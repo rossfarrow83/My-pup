@@ -2,23 +2,23 @@
 
 Written by `npm run content:lint -- --report` (scripts/content-lint.mjs; how to use it: docs/content-lint.md). Do not edit by hand: fix the content and run it again.
 
-**0 errors, 974 warnings.** Errors fail CI; warnings are for the reviewers below.
+**0 errors, 970 warnings.** Errors fail CI; warnings are for the reviewers below.
 
 | Reviewer | Errors | Warnings |
 |---|---:|---:|
 | [Vet and behaviourist](#vet-and-behaviourist) | 0 | 119 |
-| [Lawyer](#lawyer) | 0 | 39 |
-| [German reviewer](#german-reviewer) | 0 | 104 |
+| [Lawyer](#lawyer) | 0 | 38 |
+| [German reviewer](#german-reviewer) | 0 | 99 |
 | [Welsh reviewer](#welsh-reviewer) | 0 | 60 |
-| [Editor](#editor) | 0 | 652 |
+| [Editor](#editor) | 0 | 654 |
 
 | Check | Errors | Warnings |
 |---|---:|---:|
-| Long sentence | 0 | 44 |
-| Reading level | 0 | 72 |
-| Claim word | 0 | 222 |
+| Long sentence | 0 | 45 |
+| Reading level | 0 | 73 |
+| Claim word | 0 | 221 |
 | External link | 0 | 472 |
-| Same as English | 0 | 164 |
+| Same as English | 0 | 159 |
 
 Settings: a long sentence is over 30 words; reading ease is flagged below 60 for items of 20 words or more; 139 US spellings from the US edition's list; 20 glossary terms (docs/content-glossary.md).
 
@@ -154,7 +154,7 @@ Claim words in items you review: absolute statements (always, never, guaranteed)
 
 Statements about the law (illegal, the law requires, by law) anywhere, and absolute statements in items about the law. Check each is right for every place it is shown.
 
-### Claim word (39)
+### Claim word (38)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -189,20 +189,19 @@ Statements about the law (illegal, the law requires, by law) anywhere, and absol
 | rescue-lesson-try.json rescue-lesson-try/l3-try | "Never": an absolute statement: check it holds in every case | …rescues to sell puppies. It wants payment before you have met the dog Never pay before you have met the dog. It gives you an adoption contra… |
 | rescue-question-bank.json rescue-question-bank/r8 | "by law": a statement about the law: check it is right for every place it is shown | Only the rescue Only the vet Nobody, by law The owner or keeper Who must make sure a dog’s welfare needs ar… |
 | rescue-question-bank.json rescue-question-bank/r14 | "Never": an absolute statement: check it holds in every case | After a year Before the dog comes home Only in an emergency Never, the rescue does it When should you register with a vet? Registe… |
-| site.json site/figures-text | "always": an absolute statement: check it holds in every case | …rom the course itself when the site is built, so the site and the app always agree. |
 | site.json site/trust-safety-text | "always": an absolute statement: check it holds in every case | …where you live and how to spot a dodgy advert are free for everyone, always. |
 | site.json site/p-see-text | "never": an absolute statement: check it holds in every case | …e, which test parts they have passed, and their certificate code. You never see their answers, their diary, the names of people in their hou… |
-| site.json site/pricing-desc | "always": an absolute statement: check it holds in every case | {brand} is free to try. The passes we plan for launch, and what is always free. |
-| site.json site/pricing-lede | "always": an absolute statement: check it holds in every case | Free to try. Here is what we plan to charge at launch, and what will always be free. |
+| site.json site/pricing-desc | "always": an absolute statement: check it holds in every case | {brand} is free to try. Our launch pricing, and what is always free. |
+| site.json site/pricing-lede | "always": an absolute statement: check it holds in every case | Free to try. Here is our launch pricing, and what will always be free. |
 | site.json site/always-free-heading | "Always": an absolute statement: check it holds in every case | Always free |
 | site.json site/always-free-safety | "always": an absolute statement: check it holds in every case | Safety, always: when to phone the vet (“{l11}”), foods and medicines that are… |
-| strings-payments.json#payments.withdraw_placeholder | "law requires": a statement about the law: check it is right for every place it is shown | …n: a button here to withdraw from your purchase within 14 days, as EU law requires. Until then, reply to your Stripe receipt email to withdr… |
+| strings-payments.json#payments.withdraw_placeholder | "law requires": a statement about the law: check it is right for every place it is shown | Coming soon: a button here to withdraw within 14 days, as EU law requires. Until then, reply to your Stripe receipt email to withdr… |
 
 ## German reviewer
 
 Structural problems in the German copy (missing keys, placeholders, numbers), then texts that are still the same as the English: translate them, or confirm they stay (names).
 
-### Same as English (104)
+### Same as English (99)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -230,11 +229,6 @@ Structural problems in the German copy (missing keys, placeholders, numbers), th
 | de/places.json#items[wal].name | the same as the English: translate it, or confirm it stays (a name) | Wales |
 | de/places.json#items[de-hb].name | the same as the English: translate it, or confirm it stays (a name) | Bremen |
 | de/places.json#items[de-be].name | the same as the English: translate it, or confirm it stays (a name) | Berlin |
-| de/prices.json#items[uk].note | the same as the English: translate it, or confirm it stays (a name) | UK four nations. Prices include VAT; the company charges none until VAT-registered (threshold £90,000). |
-| de/prices.json#items[de].note | the same as the English: translate it, or confirm it stays (a name) | One price for the whole of Germany. The model's lower 'rest of Germany' price (€14.99 and €24.99 from month 22) cannot be charged in the same store country as Lower Saxony and Bre… |
-| de/prices.json#items[at].note | the same as the English: translate it, or confirm it stays (a name) | Same as Germany. |
-| de/prices.json#items[ch].note | the same as the English: translate it, or confirm it stays (a name) | One price for all of Switzerland (the Zurich pilot sets it). Apple price points CHF 19.90 and 29.90 to check (fallback 19.00 or 20.00). |
-| de/prices.json#items[eu-later].note | the same as the English: translate it, or confirm it stays (a name) | Not on sale yet: web sales to EU consumers owe EU VAT from the first sale (non-Union OSS or a merchant of record). Open per country when that is set up. |
 | de/puppy.json#names[@9] | the same as the English: translate it, or confirm it stays (a name) | Toffee |
 | de/question-bank.json#items[l7].opts[@0] | the same as the English: translate it, or confirm it stays (a name) | XL Bully |
 | de/question-bank.json#items[l7].opts[@1] | the same as the English: translate it, or confirm it stays (a name) | Rottweiler |
@@ -384,7 +378,7 @@ Structural problems in the Welsh copy (missing keys, placeholders, numbers), the
 
 Errors in the English, then long sentences, reading level, US spellings, glossary terms, claim words in the app's own wording, and every external link by domain. Long sentences and reading level are a guide: shorten where it helps, never at the cost of what a specialist approved.
 
-### Long sentence (44)
+### Long sentence (45)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -429,6 +423,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-kitsim.json#kitsim.setup.intro | 31 words in one sentence | Three key days with a kitten that behaves like a real one: it needs the tray, sleeps a lot, hides when it is unsure, scratches, pounces and races about at night. |
 | strings-partners.json#portal.csv_note | 33 words in one sentence | The CSV has only the people sharing with you, and only what they share: your reference, when they started sharing, road stops done, test parts passed, certificate code and when it last changed. |
 | strings-partners2.json#portal.p2.logo_intro | 32 words in one sentence | A PNG, JPEG or WebP image of up to 5 MB, at least 32 pixels each way; we turn it into a PNG of up to 100 KB here in your browser. |
+| strings-payments.json#payments.household_who | 31 words in one sentence | The plan for you and one more person in your household (Name in all): someone sharing this phone, or on their own phone once they join your household with an account. |
 | strings-pilot.json#pilot.means_totals | 34 words in one sentence | The Trial Run team sees totals for the group each week: how many people started the trial, finished lessons, passed the test and got a certificate, and how far along the road they got. |
 | strings-research.json#research.what | 61 words in one sentence | Coarse facts only: which course you did, your country or nation (such as Wales), your age band if you give one, the month you started, whether you passed the test and got a certificate and roughly how many weeks it took, test and game resu… |
 | strings-store.json#store.ai_wording | 46 words in one sentence | I agree that the questions I type in the AI helper, the place I chose in the app and up to four earlier questions and answers from the same visit are sent to Anthropic, which makes the Claude AI model, so it can write the answers. |
@@ -479,9 +474,9 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-partners2.json#portal.p2.pcodes_note | "never": an absolute statement: check it holds in every case | …ation, each giving a pass. You see how many times each code was used, never who used it or when. Numbers from 1 to 4 show as "fewer than 5". |
 | strings-partners2.json#portal.p2.emails_what | "never": an absolute statement: check it holds in every case | …and is sent once. Addresses that are not valid, appear twice or asked never to be emailed are skipped. The address is kept with the invite,… |
 | strings-partners2.json#portal.p2.how_body | "Never": an absolute statement: check it holds in every case | …ime and a member number that means nothing outside your organisation. Never a name, an email address, answers or a certificate code. For exa… |
-| strings-payments.json#payments.stripe_note | "never": an absolute statement: check it holds in every case | Payment is handled by Stripe. We never see your card details. Your receipt comes from Stripe by email. |
+| strings-payments.json#payments.stripe_note | "never": an absolute statement: check it holds in every case | Payment is handled by Stripe. We never see your card details. Your receipt comes from Stripe by email,… |
 | strings-payments.json#payments.free_heading | "Always": an absolute statement: check it holds in every case | Always free |
-| strings-payments.json#payments.free_why | "never": an absolute statement: check it holds in every case | Safety information is never behind a pass. |
+| strings-payments.json#payments.free_why | "never": an absolute statement: check it holds in every case | Safety information is never behind the paywall. |
 | strings-pilot.json#pilot.fb_intro | "never": an absolute statement: check it holds in every case | …e Trial Run team what happened. It goes to a few people at Trial Run, never to the usage statistics. You will see exactly what will be sent… |
 | strings-pilotsurveys.json#pilotsurveys.privacy_server | "never": an absolute statement: check it holds in every case | …n you finish, and only the {brand} team reads them. What you write is never part of usage statistics. |
 | strings-qa.json#qa.mine_lede | "never": an absolute statement: check it holds in every case | Only you see this list. Your name and account are never shown with a question. |
@@ -502,7 +497,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings.json#puppy.accessories.accessories_unlock_as_you_go | "never": an absolute statement: check it holds in every case | …as you go along the road ({n} of 10 stops). They are just for fun and never for sale. |
 | strings.json#skills.bronze_silver_and_gold_come | "Never": an absolute statement: check it holds in every case | …rom what you understand: lessons, games, the trial and right answers. Never from time spent. Tap a skill to see what counts. |
 
-### Reading level (72)
+### Reading level (73)
 
 | Where | Finding | Text |
 |---|---|---|
@@ -568,6 +563,7 @@ Errors in the English, then long sentences, reading level, US spellings, glossar
 | strings-partners.json#partners.share_totals | reading ease 53.5 (below 60: harder than about age 12; 26 words, 1 sentences) | Whatever you choose, {name} sees only totals that include you (such as how many people they invited), never shown when fewer than 5 people are counted. |
 | strings-partners.json#portal.intro | reading ease 56.3 (below 60: harder than about age 12; 25 words, 1 sentences) | For rescues, rehoming centres, breeders and breed clubs: invite people who are about to get a puppy, see who finishes the course, and check certificates. |
 | strings-partners2.json#portal.p2.emails_result | reading ease 59.2 (below 60: harder than about age 12; 21 words, 2 sentences) | {created} invitations made and queued. Skipped: {invalid} not valid, {duplicate} repeated or already invited, {suppressed} who asked not to be emailed. |
+| strings-payments.json#payments.cancel_store | reading ease 51.1 (below 60: harder than about age 12; 21 words, 2 sentences) | To cancel: your App Store or Google Play subscriptions (iPhone: Settings, your name, Subscriptions. Android: Google Play, Payments and subscriptions, Subscriptions). |
 | strings-payments.json#payments.free_safety | reading ease 56.3 (below 60: harder than about age 12; 25 words, 1 sentences) | Safety: when to phone the vet, foods and medicines that poison dogs, spotting a dodgy advert, the rules where you live and your handover checklist. |
 | strings-podcasts.json#podcasts.show_description | reading ease 57.7 (below 60: harder than about age 12; 47 words, 3 sentences) | Episodes and panel discussions for people getting a puppy, a kitten or a rescue dog. Vets, behaviourists, rescue staff and new owners talk through what the course covers. Every episode is checked by a vet and a behaviourist before it goes … |
 | strings-qa.json#qa.card_body | reading ease 40.2 (below 60: harder than about age 12; 20 words, 2 sentences) | Puppy questions answered by verified vets, trainers and behaviourists. Every question is checked by a moderator before it is shown. |

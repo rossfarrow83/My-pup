@@ -14,6 +14,12 @@ prices are in `www/data/backers.json`.
 | `founding-licence` | £99 | A year of the rescue or breeder partner plan on an organisation the backer owns in the partner portal, the badge, credits and the vote |
 | `sponsor-rescue` | £250 | The badge, a name on the supporters page with the rescue, the vote. An admin puts a year of the rescue plan on the rescue the backer chose, once it has a partner account |
 
+**Pricing change (December 2026), waiting for Ross:** with the monthly plan, the business pack proposes that the
+£12 and £15 tiers give 3 months of the plan, the £20 and £25 tiers 3 months of the plan + second person, and the £45
+tier 6 months (`trial-run-business/docs/pricing-change-2026-12-25.md`). Not built: redeeming a code still puts a
+Learner or Household pass on the account with no end date. If Ross approves, backer passes need an end date
+(legal list P165).
+
 Code: `supabase/migrations/0019_backers.sql` (tables, the grant, retention), `www/js/app/features/backers.js` (the
 app), `www/js/admin/backers.js` (the console's Backers tab), `www/supporters.html` and `www/js/supporters.js`.
 Tests: `supabase/tests/backers_check.sql` and `tests/backers.js`. If a tier changes, change `data/backers.json`

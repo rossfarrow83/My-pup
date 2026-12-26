@@ -16,7 +16,7 @@
      signin      sign-in by emailed code (read from the mail catcher), progress synced both ways across two browsers
      household   a household, an invite sent by email (the email Worker's cron, the provider stubbed), joined from
                  the emailed link by a second person
-     stripe      web checkout through the payments Worker; a signed Stripe webhook grants the Household pass, which
+     stripe      web checkout (a monthly subscription) through the payments Worker; a signed Stripe webhook grants the plan + second person, which
                  covers the other member too; a repeated and a forged webhook; a RevenueCat webhook
      live        a live trial shared with the household: the same puppy on both phones (needs Realtime)
      marking     the theory test drawn and marked by the database, a certificate, checked on verify.html
@@ -255,27 +255,27 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await ada.click('[data-act="paycheckout"]');
     await ada.waitForURL(/checkout\.stripe\.com/);
     const made = stubs.log.stripe.find((x) => x.method === "POST" && x.path === "/v1/checkout/sessions");
-    check(made && made.body.metadata.user_id === ids.ada && made.body.metadata.pass === "household" && made.body.metadata.app === "trial-run" && /^(uk|eu):/.test(made.body.metadata.consent || "") && made.auth === `Bearer ${TEST_KEYS.STRIPE_SECRET_KEY}`,
+    check(made && made.body.mode === "subscription" && made.body.line_items.length === 2 && made.body.metadata.user_id === ids.ada && made.body.metadata.pass === "household" && made.body.metadata.app === "trial-run" && /^(uk|eu):/.test(made.body.metadata.consent || "") && made.auth === `Bearer ${TEST_KEYS.STRIPE_SECRET_KEY}`,
       "stripe: the Worker makes a Checkout session for Ada's account, with the pass and her consent, using the test key", made && made.body.metadata);
     await ada.click("#pay");
     await ada.waitForURL((u) => u.origin === origin);
     await ada.waitForFunction(() => window.TR && window.TR.ready, null, { timeout: 15000 });
-    await until(ada, () => S.view === "paid" && /Household pass/.test(document.querySelector("#view").innerText), null, "back in the app, paid");
+    await until(ada, () => S.view === "paid" && /Monthly plan \+ second person/.test(document.querySelector("#view").innerText), null, "back in the app, paid");
     check(hooks.length === 1 && hooks[0].status === 200 && hooks[0].body && hooks[0].body.received, "stripe: the signed webhook is accepted", hooks[0] && { status: hooks[0].status, body: hooks[0].body });
     const ent = await db.until(() => db.one("select pass, source, source_ref, sandbox, revoked_at from public.entitlements where user_id = $1 and source = 'stripe'", [ids.ada]));
-    check(ent && ent.pass === "household" && ent.sandbox === true && !ent.revoked_at && /^cs_test_/.test(ent.source_ref), "stripe: the webhook grants Ada a Household pass in the database (marked as a test payment)", ent);
-    check(/Household pass/.test(await text(ada, "#view")), "stripe: back from Checkout, the app says Ada has the Household pass");
+    check(ent && ent.pass === "household" && ent.sandbox === true && !ent.revoked_at && /^cs_test_/.test(ent.source_ref), "stripe: the webhook grants Ada the plan + second person in the database (marked as a test payment)", ent);
+    check(/Monthly plan \+ second person/.test(await text(ada, "#view")), "stripe: back from Checkout, the app says Ada has the plan + second person");
     await ada.evaluate(() => go("me"));
     await ME.openMeFor(ada, "#pay-me");
-    await until(ada, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "the pass in Me");
-    check(/Household pass/.test(await text(ada, "#pay-me")), "stripe: Me shows the pass from the account");
+    await until(ada, () => /Monthly plan \+ second person/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "the pass in Me");
+    check(/Monthly plan \+ second person/.test(await text(ada, "#pay-me")), "stripe: Me shows the plan from the account");
     /* Ben, in Ada's household, is covered by it on his own phone. */
     if (!skip("stripe: Ben covered by the household pass", ["ben", "house"])) {
       await ben.reload();
       await ben.evaluate(() => go("me"));
       await ME.openMeFor(ben, "#pay-me");
-      await until(ben, () => /Household pass/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "Ben covered by the household pass");
-      check(/Household pass/.test(await text(ben, "#pay-me")), "stripe: Ben's phone has the Household pass through Ada's household");
+      await until(ben, () => /Monthly plan \+ second person/.test((document.querySelector("#pay-me") || {}).textContent || ""), null, "Ben covered by the household pass");
+      check(/Monthly plan \+ second person/.test(await text(ben, "#pay-me")), "stripe: Ben's phone has the plan through Ada's household (the second seat)");
     }
     /* The same event again: counted once. A forged signature: refused, nothing granted. */
     const ev = hooks[0] && hooks[0].event, body = JSON.stringify(ev);

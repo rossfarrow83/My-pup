@@ -42,10 +42,21 @@ export async function grant(db: Db, g: Grant): Promise<void> {
   await rest(db, "POST", "entitlements?on_conflict=source,source_ref", [{ sandbox: false, ...g }], "resolution=ignore-duplicates,return=minimal");
 }
 
-/** Marks passes as refunded or charged back. Returns how many rows changed. */
-export async function revoke(db: Db, by: { payment_ref?: string; source?: Source; source_ref?: string }, reason: "refund" | "chargeback" | "store_refund" | "admin", nowIso: string): Promise<number> {
+export type RevokeReason = "refund" | "chargeback" | "store_refund" | "admin" | "ended";
+
+/** Marks passes as refunded, charged back or ended (a subscription that was cancelled and ran out, or was replaced
+    by the other level; "ended" needs 0052_subscriptions.sql). Returns how many rows changed. */
+export async function revoke(db: Db, by: { payment_ref?: string; source?: Source; source_ref?: string }, reason: RevokeReason, nowIso: string): Promise<number> {
   const q = by.payment_ref ? `payment_ref=eq.${encodeURIComponent(by.payment_ref)}` : `source=eq.${by.source}&source_ref=eq.${encodeURIComponent(by.source_ref || "")}`;
   const rows = await rest(db, "PATCH", `entitlements?${q}&revoked_at=is.null`, { revoked_at: nowIso, revoke_reason: reason }, "return=representation");
+  return Array.isArray(rows) ? rows.length : 0;
+}
+
+/** A subscription's newest period or level replaces the earlier rows of the same subscription (payment_ref is the
+    Stripe subscription id or the store's original transaction id): every other active row of it ends, so moving
+    between the plan and the plan + second person never leaves both active. */
+export async function supersede(db: Db, paymentRef: string, keepSourceRef: string, nowIso: string): Promise<number> {
+  const rows = await rest(db, "PATCH", `entitlements?payment_ref=eq.${encodeURIComponent(paymentRef)}&source_ref=neq.${encodeURIComponent(keepSourceRef)}&revoked_at=is.null`, { revoked_at: nowIso, revoke_reason: "ended" }, "return=representation");
   return Array.isArray(rows) ? rows.length : 0;
 }
 

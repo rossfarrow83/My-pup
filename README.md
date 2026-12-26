@@ -276,7 +276,7 @@ Paid and referral links are marked `rel="sponsored"`. Every listing shows **Why 
 
 ## Payments and the free tier
 
-Off by default (`flags.payments` in `www/config.js`); with it off nothing changes. When on, the breed matcher (stop 1), the quick trial and the first three lessons are free, and two one-off passes unlock the rest: **Learner** (one person, £15) and **Household** (up to 4 people, £25), pay once, no subscription. Safety content is never locked: when to phone the vet, poisons, the rules where you live and the dodgy-advert check stay free. The certificate needs a pass.
+Off by default (`flags.payments` in `www/config.js`); with it off nothing changes. When on, the breed matcher (stop 1), the quick trial and the first three lessons are free, and the monthly plan unlocks the rest: **$6.99 a month** for one person, **+$3 a month** to add a second person, a monthly subscription that renews until cancelled (changed from one-off passes in December 2026; `docs/payments.md`). Safety content is never locked: when to phone the vet, poisons, the rules where you live and the dodgy-advert check stay free. The certificate needs a pass.
 
 The website sells through Stripe Checkout via a Cloudflare Worker (`worker/payments/`); the iOS and Android apps sell through the App Store and Google Play with RevenueCat, and never show web prices, Stripe or a code box. Passes are shared between web and apps through the account. Set-up, prices per market, the store product steps and what needs a lawyer or accountant: `docs/payments.md`. Tests: `node tests/payments.js` and, in `worker/payments`, `npx vitest run`.
 

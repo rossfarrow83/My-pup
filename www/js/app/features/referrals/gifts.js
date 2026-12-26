@@ -37,8 +37,11 @@ export const GF = { pass: "learner", message: "", sendOn: "", consent: false, bu
 const payUrl = () => String((window.TR_CONFIG || {}).paymentsUrl || "").trim().replace(/\/+$/, "");
 export const giftsOn = () => flag("referrals") === true && flag("payments") === true && !storeBuild() && !!payUrl() && cloudOn();
 const market = () => { try { return prices.payMarket(); } catch (e) { return null; } };
-/* The normal price for this market: no price test, no discount (the Worker charges the same). */
-const priceOf = (pass, m) => (m && Number.isInteger(m[pass]) ? prices.fmtPrice({ amount: m[pass], currency: m.currency }) : "");
+/* With the monthly plan (December 2026) a gift is some months of the plan paid up front (prices.json gifts.months),
+   and gifts are not on sale until that is decided and gift passes end after those months (docs/payments.md).
+   The price: the normal monthly price times the months, no price test, no discount (the Worker charges the same). */
+const giftMonths = () => { try { return prices.PRICES.gifts.onSale ? prices.PRICES.gifts.months : 0; } catch (e) { return 0; } };
+const priceOf = (pass, m) => (m && giftMonths() && Number.isInteger(m[pass]) && m[pass] > 0 ? prices.fmtPrice({ amount: m[pass] * giftMonths(), currency: m.currency }) : "");
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const inDays = (n) => { const d = new Date(Date.now() + n * 86400000); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const dateText = (iso) => { const ms = Date.parse(String(iso || "") + (String(iso).length === 10 ? "T12:00:00" : "")); return Number.isFinite(ms) ? formatDate(ms, { day: "numeric", month: "long", year: "numeric" }) : ""; };
@@ -53,12 +56,12 @@ function vGiftBuy() {
   if (!giftsOn()) return `${head}<div class="card" id="gf-off"><p>${t("referrals.gift_not_set_up")}</p></div>`;
   if (!signedIn()) return `${head}<div class="card" id="gf-signin"><p>${t("referrals.gift_sign_in")}</p><button class="btn" data-go="me" data-me="acct">${t("referrals.go_sign_in")}</button></div>`;
   const m = market();
-  if (!m) return `${head}<div class="card" id="gf-nosale"><p>${t("referrals.gift_not_on_sale")}</p></div>`;
-  const opts = PASSES.map((p) => `<label class="check"><input type="radio" name="gf-pass" value="${p}" ${GF.pass === p ? "checked" : ""}> ${t("referrals.gift_pass." + p, { price: priceOf(p, m) })}</label>`).join("");
+  if (!m || !giftMonths()) return `${head}<div class="card" id="gf-nosale"><p>${m ? t("referrals.gift_paused") : t("referrals.gift_not_on_sale")}</p></div>`;
+  const opts = PASSES.map((p) => `<label class="check"><input type="radio" name="gf-pass" value="${p}" ${GF.pass === p ? "checked" : ""}> ${t("referrals.gift_pass." + p, { price: priceOf(p, m), months: giftMonths() })}</label>`).join("");
   return `${head}${GF.back === "cancelled" ? `<div class="card" id="gf-cancelled" role="status"><p>${t("referrals.gift_cancelled")}</p></div>` : ""}
     <form class="card" id="gf-form" novalidate>
       <fieldset><legend>${t("referrals.gift_choose")}</legend>${opts}</fieldset>
-      <p class="small">${t("referrals.gift_price_note")}</p>
+      <p class="small">${t("referrals.gift_price_note", { months: giftMonths() })}</p>
       <label for="gf-message">${t("referrals.gift_message_label")}</label>
       <textarea id="gf-message" rows="3" maxlength="200" aria-describedby="gf-message-hint">${esc(GF.message)}</textarea>
       <p class="small" id="gf-message-hint">${t("referrals.gift_message_hint")}</p>

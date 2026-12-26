@@ -1,5 +1,5 @@
-/* Web purchases through the payments Worker (worker/payments): Stripe Checkout, confirming a payment, pilot and
-   partner codes, and attaching passes bought before sign-in to the account. Never used in a store build.
+/* Web purchases through the payments Worker (worker/payments): Stripe Checkout for the monthly subscription,
+   confirming it, Stripe's billing page (cancel), pilot and partner codes, and attaching passes bought before sign-in to the account. Never used in a store build.
    Every call resolves (never rejects) to an object with ok, so the paywall can always show something. */
 import { plainJson } from "../../core/i18n.js";
 import { installId, webRefs } from "./entitlements.js";
@@ -27,6 +27,8 @@ const requestId = () => { try { return crypto.randomUUID(); } catch (e) { return
 /* Start a Stripe Checkout. Resolves to { ok, url } (the page to go to) or { ok: false, error }. */
 export const startCheckout = ({ pass, market, variant, code }) => call("POST", "/checkout", { pass, market, variant: variant || undefined, code: code || undefined, consent: true, requestId: requestId() }, true);
 export const confirmSession = (id) => call("GET", "/session?id=" + encodeURIComponent(id));
+/* Stripe's billing page for the subscription started with this Checkout session (cancel, change card). { ok, url }. */
+export const openPortal = (ref) => call("POST", "/portal", { ref });
 export const checkCode = (code) => call("POST", "/code", { code });
 export const redeemCode = (code) => call("POST", "/redeem", { code }, true);
 /* After sign-in: attach this device's earlier purchases to the account. extra: a RevenueCat anonymous id. */

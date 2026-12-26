@@ -1,6 +1,10 @@
 /* Prices per market (content/en/prices.json), for the website only. The iOS and Android apps always show the
    store's own price (store.js), never these.
 
+   The monthly plan (December 2026): plan is the price a month for one person, seat the add-on a month for a second
+   person. The two pass ids stay as they were so the rest of the app (households, codes, the account) is unchanged:
+   "learner" is the plan alone, "household" the plan with the add-on seat (plan + seat a month).
+
    One price per country, because the stores allow one price per country: every German place pays the German
    price, every Swiss canton the Swiss price. Places in no market use otherPlaces ("uk": the UK price; "none":
    not on sale yet). The payments Worker reads the same file and works out the amount itself. */
@@ -12,11 +16,19 @@ import { S } from "../../core/state.js";
 import { installId } from "./entitlements.js";
 import { storeBuild } from "./store.js";
 
-export const PRICES = { markets: [], otherPlaces: "uk", priceTest: null };
+export const PRICES = { markets: [], otherPlaces: "uk", priceTest: null, interval: "month", gifts: { onSale: false, months: 0 } };
+const amt = (n) => (Number.isInteger(n) && n > 0 ? n : 0);
 if (flag("payments")) onContent("prices", (c) => {
-  PRICES.markets = c.items.map((m) => ({ id: m.id, name: m.name, country: m.country, currency: m.currency, onSale: !!m.onSale, places: m.places, learner: m.learner, household: m.household, withdrawal: m.withdrawal }));
+  PRICES.markets = c.items.map((m) => {
+    const plan = amt(m.plan), seat = amt(m.seat);
+    /* learner and household: what each choice costs a month (the gifts screen and older code read these) */
+    return { id: m.id, name: m.name, country: m.country, currency: m.currency, onSale: !!m.onSale, places: m.places, plan, seat, learner: plan, household: plan && seat ? plan + seat : 0, withdrawal: m.withdrawal };
+  });
   PRICES.otherPlaces = c.otherPlaces === "none" ? "none" : "uk";
   PRICES.priceTest = c.priceTest || null;
+  PRICES.interval = (c.billing && c.billing.interval) || "month";
+  const g = c.gifts || {};
+  PRICES.gifts = { onSale: g.onSale === true && Number.isInteger(g.months) && g.months > 0, months: Number.isInteger(g.months) ? g.months : 0 };
 });
 
 /* The market for a place id, or null when passes are not on sale there yet. */
@@ -45,17 +57,22 @@ export function priceVariant() {
   return T.variants[hashPick(installId() + ":" + T.test, T.variants.length)];
 }
 
-/* The price to show for a pass where this person lives: { amount (minor units), currency, variant } or null. */
+/* The price a month to show for a pass where this person lives: { amount (minor units), currency, variant } or
+   null. A price test variant replaces the plan's price (the add-on seat is never tested). */
 export function priceFor(pass, m = payMarket()) {
   if (!m) return null;
-  let amount = m[pass], variant = null;
+  let plan = m.plan, variant = null;
   const T = PRICES.priceTest, v = priceVariant();
-  if (v && T.market === m.id && T.pass === pass) { amount = v.amount; variant = v.key; }
-  return { amount, currency: m.currency, variant };
+  if (v && T.market === m.id && T.pass === "learner") { plan = v.amount; variant = v.key; }
+  return { amount: pass === "household" ? plan + m.seat : plan, currency: m.currency, variant };
 }
-/* £15, €19.99, CHF 19.90: whole amounts without decimals, others with two. */
+/* The add-on seat alone, a month: { amount, currency }. */
+export const seatPrice = (m = payMarket()) => (m && m.seat ? { amount: m.seat, currency: m.currency } : null);
+/* $6.99, $3, £15, €19.99, CHF 19.90: whole amounts without decimals, others with two. The narrow sign ($, not
+   US$) because the owner's prices are written "$6.99". */
 export function fmtPrice(p) {
   if (!p) return "";
-  const whole = p.amount % 100 === 0;
-  return new Intl.NumberFormat(LOCALE.intl, { style: "currency", currency: p.currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).format(p.amount / 100);
+  const whole = p.amount % 100 === 0, o = { style: "currency", currency: p.currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 };
+  try { return new Intl.NumberFormat(LOCALE.intl, Object.assign({ currencyDisplay: "narrowSymbol" }, o)).format(p.amount / 100); }
+  catch (e) { return new Intl.NumberFormat(LOCALE.intl, o).format(p.amount / 100); }
 }

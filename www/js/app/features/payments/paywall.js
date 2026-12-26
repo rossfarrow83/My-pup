@@ -5,8 +5,10 @@
    loads no extra content and changes nothing anywhere in the app.
 
    The paywall is friendly, not pushy: it opens only when someone taps something that needs a pass (or follows a
-   link to it), says what stays free, shows the price for where they live (web) or the store's price (apps),
-   "Pay once. No subscription.", Restore purchases, and on the web only, a pilot or partner code box.
+   link to it), says what stays free, shows the monthly price for where they live (web) or the store's price (apps)
+   and the add-on for a second person, how the subscription renews and how to cancel, the 14-day right to cancel
+   (web), Restore purchases, and on the web only, a pilot or partner code box. "Pass" is kept as the code's name for
+   what someone has: "learner" is the monthly plan, "household" the plan with the add-on seat (prices.js).
    Safety content is never locked (access.js). The certificate always needs a pass. */
 import { addStrings } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
@@ -21,9 +23,9 @@ import { GEN_STEPS, jur } from "../places.js";
 import { STOPS } from "../road.js";
 import { PAY_ACCESS, gateNeedsPass, gateOfClick, gateOfView, lockedOnStop, stopOfGate } from "./access.js";
 import { addWebPass, clearCloud, hasPass, payAccess, payStore, revokeWebPass, seenOnce, setCloud } from "./entitlements.js";
-import { PRICES, fmtPrice, payMarket, priceFor, priceVariant } from "./prices.js";
+import { PRICES, fmtPrice, payMarket, priceFor, priceVariant, seatPrice } from "./prices.js";
 import { IAP, platform, rcAppUserId, rcBuy, rcLogIn, rcRedeemSheet, rcRestore, rcStart, storeBuild } from "./store.js";
-import { checkCode, claimRefs, confirmSession, redeemCode, startCheckout, webPayOn } from "./web.js";
+import { checkCode, claimRefs, confirmSession, openPortal, redeemCode, startCheckout, webPayOn } from "./web.js";
 registerMeCard("pay-me", "account");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 const ON = flag("payments");
@@ -76,14 +78,26 @@ function stepsHtml() {
   const J = jur(), btn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
   return `<div class="card"><h3>${t("payments.steps_heading")}</h3><p class="small">${t("payments.steps_free")}</p><div class="stack">${GEN_STEPS.map(([k, l]) => btn(["g:" + k, l])).join("")}</div>${J.steps ? `<h3>${esc(J.name)}</h3><div class="stack">${J.steps.map(([k, l]) => btn([J.id + ":" + k, l])).join("")}</div>` : ""}</div>`;
 }
-function passCard(p, priceHtml, button) {
-  return `<div class="card pay-pass ${PW.pass === p ? "sel" : ""}" data-pass-card="${p}"><div class="row"><h3 class="grow">${passName(p)}</h3><span class="pay-price">${priceHtml}</span></div><p class="small">${p === "household" ? t("payments.household_who") : t("payments.learner_who")}</p>${button}</div>`;
+function passCard(p, priceHtml, button, total) {
+  return `<div class="card pay-pass ${PW.pass === p ? "sel" : ""}" data-pass-card="${p}"><h3>${passName(p)}</h3><p class="pay-price">${priceHtml}</p><p class="small">${p === "household" ? t("payments.household_who", { total: esc(total || "") }) : t("payments.learner_who")}</p>${button}</div>`;
+}
+/* How the subscription renews, how to cancel, and (web) the 14-day right to cancel. DRAFT FOR LEGAL REVIEW (P161). */
+function renewHtml(kind) {
+  const right = kind === "store" ? "" : `<p class="small">${kind === "eu" ? t("payments.cancel_right_eu") : t("payments.cancel_right_uk")}</p>`;
+  return `<div class="pay-once"><p><b>${t("payments.renews")}</b> ${t("payments.renews_how")}</p><p class="small">${kind === "store" ? t("payments.cancel_store") : t("payments.cancel_web")}</p>${right}<p class="small"><a href="terms.html">${t("payments.terms")}</a> · <a href="privacy.html">${t("payments.privacy")}</a></p></div>`;
+}
+/* The store's price for the add-on: the second-person level less the plan, when the store gives both as numbers. */
+function storeSeat() {
+  const a = IAP.products.learner, b = IAP.products.household, pa = a && a.product, pb = b && b.product;
+  if (!pa || !pb || typeof pa.price !== "number" || typeof pb.price !== "number" || pb.price <= pa.price || !pa.currencyCode || pa.currencyCode !== pb.currencyCode) return "";
+  return fmtPrice({ amount: Math.round((pb.price - pa.price) * 100), currency: pa.currencyCode });
 }
 function webCards(m) {
   const can = webPayOn();
   const cards = ["learner", "household"].map((p) => {
-    const pr = priceFor(p, m), was = PW.codeInfo && PW.codeInfo.percentOff ? `<span class="small">${t("payments.code_off", { n: PW.codeInfo.percentOff })}</span>` : "";
-    return passCard(p, esc(fmtPrice(pr)) + was, `<button class="btn ${PW.pass === p ? "" : "ghost"}" data-act="paypick" data-pass="${p}" ${can ? "" : "disabled"} aria-pressed="${PW.pass === p}">${PW.pass === p ? t("payments.chosen") : t("payments.choose", { name: passName(p) })}</button>`);
+    const was = PW.codeInfo && PW.codeInfo.percentOff ? ` <span class="small">${t("payments.code_off", { n: PW.codeInfo.percentOff })}</span>` : "";
+    const price = p === "household" ? t("payments.seat_add", { price: esc(fmtPrice(seatPrice(m))) }) : t("payments.per_month", { price: esc(fmtPrice(priceFor(p, m))) });
+    return passCard(p, price + was, `<button class="btn ${PW.pass === p ? "" : "ghost"}" data-act="paypick" data-pass="${p}" ${can ? "" : "disabled"} aria-pressed="${PW.pass === p}">${PW.pass === p ? t("payments.chosen") : t("payments.choose", { name: passName(p) })}</button>`, t("payments.per_month", { price: fmtPrice(priceFor("household", m)) }));
   }).join("");
   const eu = m.withdrawal === "eu";
   const consent = PW.pass && can ? `<div class="card pay-consent"><h3>${t("payments.before_you_pay")}</h3>
@@ -92,17 +106,18 @@ function webCards(m) {
     <p class="small">${t("payments.stripe_note")}</p>${eu ? `<p class="small">${t("payments.withdraw_note")} <button class="linkish" data-go="withdraw">${t("payments.withdraw_link")}</button></p>` : ""}</div>` : "";
   const code = can ? `<details class="card pay-code" ${PW.code || PW.codeOpen ? "open" : ""}><summary>${t("payments.have_a_code")}</summary><label for="pay-code-in">${t("payments.code_label")}</label><div class="row"><input type="text" id="pay-code-in" class="grow" maxlength="40" autocomplete="off" autocapitalize="characters" value="${esc(PW.code)}"><button class="btn ghost" data-act="paycode">${t("payments.apply")}</button></div><p class="small">${t("payments.code_where")}</p></details>` : "";
   return `<div class="pay-passes">${cards}</div>
-    <p class="pay-once"><b>${t("payments.pay_once")}</b> ${t("payments.no_subscription")}</p>
+    ${renewHtml(eu ? "eu" : "uk")}
     <p class="small">${t("payments.price_for", { place: esc(jur().name) })}</p>
     ${can ? "" : `<div class="alert info"><p>${t("payments.web_not_set_up")}</p></div>`}${consent}${code}`;
 }
 function storeCards() {
   const ready = IAP.state === "ready";
+  const seat = storeSeat();
   const cards = ["learner", "household"].map((p) => {
-    const it = IAP.products[p];
-    return passCard(p, it ? esc(it.priceString) : "", `<button class="btn" data-act="paybuy" data-pass="${p}" ${it && !PW.busy ? "" : "disabled"}>${t("payments.buy", { name: passName(p) })}</button>`);
+    const it = IAP.products[p], price = it ? t("payments.per_month", { price: esc(it.priceString) }) : "";
+    return passCard(p, p === "household" && seat && it ? t("payments.seat_add", { price: esc(seat) }) : price, `<button class="btn" data-act="paybuy" data-pass="${p}" ${it && !PW.busy ? "" : "disabled"}>${t("payments.buy", { name: passName(p) })}</button>`, price);
   }).join("");
-  return `<div class="pay-passes">${cards}</div><p class="pay-once"><b>${t("payments.pay_once")}</b> ${t("payments.no_subscription")}</p>
+  return `<div class="pay-passes">${cards}</div>${renewHtml("store")}
     ${ready ? "" : `<div class="alert${IAP.state === "loading" ? " info" : ""}"><p>${IAP.state === "loading" ? t("payments.store_loading") : t("payments.store_unavailable")}</p></div>`}
     ${platform() === "ios" && ready ? `<button class="btn ghost" data-act="payoffer">${t("payments.offer_code")}</button>` : ""}`;
 }
@@ -150,9 +165,17 @@ export function vWithdraw() {
 }
 
 /* ---------- Pass card in Me, locks on the Road and on buttons ---------- */
+/* Cancelling: Stripe's billing page (web, a subscription started on this device), the store's own page (apps), or
+   where they subscribed. Never a call to buy on the web in a store build. */
+function manageHtml(a) {
+  if (a.source === "household") return "";
+  if (storeBuild()) return IAP.manageUrl && a.source === "store" ? `<button class="btn ghost" data-act="paymanage">${t("payments.manage")}</button>` : `<p class="small">${t("payments.cancel_store")}</p>`;
+  if (a.source === "web" && webPayOn()) return `<p class="small">${t("payments.manage_web")}</p><button class="btn ghost" data-act="paymanage">${t("payments.manage")}</button>`;
+  return `<p class="small">${t("payments.manage_elsewhere")}</p>`;
+}
 export function meCardHtml() {
   const a = payAccess(), web = payStore().web.filter((w) => !w.revoked), eu = web.some((w) => { const m = PRICES.markets.find((x) => x.id === w.market); return m && m.withdrawal === "eu"; });
-  const body = a.pass ? `<p><b>${passName(a.pass)}</b> · ${t("payments.source." + a.source)}</p>${a.pass === "household" ? `<p class="small">${cloudOn() ? t("payments.household_accounts") : t("payments.household_device")}</p>` : ""}`
+  const body = a.pass ? `<p><b>${passName(a.pass)}</b> · ${t("payments.source." + a.source)}</p>${a.pass === "household" ? `<p class="small">${cloudOn() ? t("payments.household_accounts") : t("payments.household_device")}</p>` : ""}${manageHtml(a)}`
     : `<p class="small">${t("payments.me_free")}</p><button class="btn" data-act="paysee">${t("payments.see_passes")}</button>`;
   return `<div class="card" id="pay-me">${meHead(t("payments.me_heading"))}${body}<button class="btn ghost" data-act="payrestore">${t("payments.restore")}</button><p class="small" id="pay-me-msg" role="status" aria-live="polite">${esc(PW.view === "me" ? PW.msg : "")}</p>${eu ? `<p class="small"><button class="linkish" data-go="withdraw">${t("payments.withdraw_link")}</button></p>` : ""}</div>`;
 }
@@ -266,5 +289,17 @@ if (ON) {
     render();
   });
   registerAction("paypaid", () => { PW.paid.state = "checking"; render(); });
+  /* Manage subscription: the store's page in the apps; Stripe's billing page (through the Worker) on the web. */
+  registerAction("paymanage", async () => {
+    if (PW.busy) return;
+    if (storeBuild()) { if (IAP.manageUrl) window.open(IAP.manageUrl, "_blank", "noopener"); return; }
+    const ref = payStore().web.filter((w) => !w.revoked).map((w) => w.ref).pop();
+    if (!ref) return;
+    PW.busy = true; PW.view = S.view; PW.msg = ""; render();
+    const r = await openPortal(ref);
+    PW.busy = false;
+    if (r.ok && /^https:\/\//.test(r.url || "")) { save(); location.assign(r.url); return; }
+    PW.msg = r.error === "offline" ? t("payments.offline") : t("payments.manage_failed"); render();
+  });
   registerAction("payoffer", () => { rcRedeemSheet().then(() => rcRestore()).then(() => render()); });
 }

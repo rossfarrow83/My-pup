@@ -1,33 +1,36 @@
 {
   "type": "prices",
-  "version": 1,
-  "about": "Pass prices per market, used only when the payments flag is on. Amounts are in minor units (pence, cents, rappen) and include VAT: what the person pays. Each market is one country, because the App Store and Google Play allow one price per country; places are the place ids in places.json. In the iOS and Android apps the price shown always comes from the store, never from this file. otherPlaces: places in no market use the UK price (\"uk\") or see 'not on sale here yet' (\"none\"). priceTest: the web-only Learner pass price test (priceTest flag), one variant per install. The payments Worker reads this same file, so the app and the checkout never disagree. Prices are from the business plan (December 2026); review with the accountant before launch.",
+  "version": 2,
+  "about": "Prices for the monthly plan, used only when the payments flag is on. The owner set them in December 2026: US$6.99 a month for the plan (one person), and US$3 a month more to add a second person (the add-on seat), as a monthly subscription that renews until cancelled. Amounts are in minor units (cents) and are what the person pays each month, including any VAT. plan: the monthly plan; seat: the second-person add-on. In the app a pass id is kept for each choice: \"learner\" is the plan alone and \"household\" is the plan with the add-on seat (plan + seat a month). Each market is one country, because the App Store and Google Play allow one price per country; places are the place ids in places.json. Every market is in US dollars for now (the owner's choice); local prices (pounds, euros, francs) are a decision for the owner and the accountant. In the iOS and Android apps the price shown always comes from the store, never from this file. products: the product ids (Stripe lookup keys on the website; App Store and Google Play subscription ids in the apps). otherPlaces: places in no market use the UK market (\"uk\") or see 'not on sale here yet' (\"none\"). priceTest: the web-only plan price test (priceTest flag); it has no variants until the owner chooses prices to test, so it does nothing. gifts: gifting the plan (referrals flag) is not on sale until it is reworked for a subscription (months: how many months a gift would cover, an assumption). The payments Worker reads this same file, so the app and the checkout never disagree. Review with the accountant before launch.",
+  "billing": {
+    "interval": "month",
+    "currency": "USD",
+    "status": "draft",
+    "note": "Monthly subscription, renews each month until cancelled; cancel any time, access continues to the end of the month already paid for."
+  },
+  "products": {
+    "plan": "plan_monthly",
+    "planWithSeat": "plan_monthly_second_person",
+    "seat": "second_person_monthly"
+  },
   "otherPlaces": "uk",
   "priceTest": {
-    "test": "learner-uk-2027a",
+    "test": "plan-2027a",
     "market": "uk",
     "pass": "learner",
-    "variants": [
-      {
-        "key": "a",
-        "amount": 1000
-      },
-      {
-        "key": "b",
-        "amount": 1500
-      },
-      {
-        "key": "c",
-        "amount": 2000
-      }
-    ]
+    "variants": []
+  },
+  "gifts": {
+    "onSale": false,
+    "months": 3,
+    "note": "Assumption, not decided: a gift would be 3 months of the plan paid up front (about the value of the old one-off pass). Before switching on, gift passes must end after those months (the database grants them with no end today)."
   },
   "items": [
     {
       "id": "uk",
       "name": "United Kingdom",
       "country": "GB",
-      "currency": "GBP",
+      "currency": "USD",
       "onSale": true,
       "places": [
         "eng",
@@ -35,10 +38,10 @@
         "wal",
         "ni"
       ],
-      "learner": 1500,
-      "household": 2500,
+      "plan": 699,
+      "seat": 300,
       "withdrawal": "uk",
-      "note": "UK four nations. Prices include VAT; the company charges none until VAT-registered (threshold £90,000).",
+      "note": "UK four nations. In US dollars for now (owner's decision, December 2026); the App Store and Google Play show their own local price. VAT: the company charges none until VAT-registered (threshold £90,000); check with the accountant.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -47,7 +50,7 @@
       "id": "de",
       "name": "Germany",
       "country": "DE",
-      "currency": "EUR",
+      "currency": "USD",
       "onSale": true,
       "places": [
         "de-ni",
@@ -55,10 +58,10 @@
         "de-be",
         "de-nw"
       ],
-      "learner": 1999,
-      "household": 2999,
+      "plan": 699,
+      "seat": 300,
       "withdrawal": "eu",
-      "note": "One price for the whole of Germany. The model's lower 'rest of Germany' price (€14.99 and €24.99 from month 22) cannot be charged in the same store country as Lower Saxony and Bremen: decide before month 22 (one national price, or a separate product).",
+      "note": "One price for the whole of Germany, in US dollars for now (owner's decision). Whether to charge in euros, and EU VAT from the first sale, are for the owner and the accountant.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -67,13 +70,13 @@
       "id": "at",
       "name": "Austria",
       "country": "AT",
-      "currency": "EUR",
+      "currency": "USD",
       "onSale": true,
       "places": [
         "at"
       ],
-      "learner": 1999,
-      "household": 2999,
+      "plan": 699,
+      "seat": 300,
       "withdrawal": "eu",
       "note": "Same as Germany.",
       "status": "draft",
@@ -84,7 +87,7 @@
       "id": "ch",
       "name": "Switzerland",
       "country": "CH",
-      "currency": "CHF",
+      "currency": "USD",
       "onSale": true,
       "places": [
         "ch-zh",
@@ -92,10 +95,10 @@
         "ch-ne",
         "ch-bs"
       ],
-      "learner": 1990,
-      "household": 2990,
+      "plan": 699,
+      "seat": 300,
       "withdrawal": "uk",
-      "note": "One price for all of Switzerland (the Zurich pilot sets it). Apple price points CHF 19.90 and 29.90 to check (fallback 19.00 or 20.00).",
+      "note": "One price for all of Switzerland, in US dollars for now (owner's decision). Whether to charge in Swiss francs is for the owner and the accountant.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -104,7 +107,7 @@
       "id": "eu-later",
       "name": "Other EU countries",
       "country": "",
-      "currency": "EUR",
+      "currency": "USD",
       "onSale": false,
       "places": [
         "ie",
@@ -112,8 +115,8 @@
         "nl",
         "es"
       ],
-      "learner": 0,
-      "household": 0,
+      "plan": 0,
+      "seat": 0,
       "withdrawal": "eu",
       "note": "Not on sale yet: web sales to EU consumers owe EU VAT from the first sale (non-Union OSS or a merchant of record). Open per country when that is set up.",
       "status": "draft",

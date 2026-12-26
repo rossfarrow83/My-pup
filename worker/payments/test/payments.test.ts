@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { handle, type Deps, type Env } from "../src/index";
 import { databasePartnerCodes, NO_PARTNER_CODES, type PartnerCodes } from "../src/codes";
 import { formEncode, hmacHex, verifyStripeSignature } from "../src/stripe";
-import { priceFor, MARKETS, PRICE_TEST } from "../src/prices";
+import { priceFor, giftPrice, GIFTS, MARKETS, PRICE_TEST, PRODUCTS } from "../src/prices";
 import { passOf, rcAction } from "../src/revenuecat";
 import pkg from "../package.json";
 
@@ -20,6 +20,7 @@ class Fake {
   events = new Set<string>();
   sessions = new Map<string, Row>();
   created: { params: URLSearchParams; key: string | null }[] = [];
+  portals: URLSearchParams[] = [];
   promos: Record<string, Row> = {};
   tokens: Record<string, string> = { "good-token": ALICE };
   calls: { method: string; url: string; headers: Record<string, string> }[] = [];
@@ -49,6 +50,11 @@ class Fake {
         const s = this.sessions.get(p.split("/")[2]);
         return s ? ok(s) : ok({ error: { type: "invalid_request_error", code: "resource_missing" } }, 404);
       }
+      if (p === "billing_portal/sessions" && method === "POST") {
+        const params = new URLSearchParams(String(init.body));
+        this.portals.push(params);
+        return ok({ id: "bps_1", url: "https://billing.stripe.com/p/session/test_1" });
+      }
       if (p === "promotion_codes") {
         const promo = this.promos[url.searchParams.get("code") || ""];
         return ok({ data: promo ? [promo] : [] });
@@ -75,6 +81,7 @@ class Fake {
         if (k === "on_conflict" || k === "select") return true;
         if (v === "is.null") return r[k] == null;
         if (v.startsWith("eq.")) return String(r[k]) === v.slice(3);
+        if (v.startsWith("neq.")) return String(r[k]) !== v.slice(4);
         if (v.startsWith("in.(")) return v.slice(4, -1).split(",").map((x) => x.replace(/^"|"$/g, "")).includes(r[k]);
         throw new Error("filter " + k + "=" + v);
       });
@@ -129,7 +136,7 @@ async function stripeHook(event: Record<string, unknown>, { secret = "whsec_test
 }
 const completed = (over: Record<string, unknown> = {}, meta: Record<string, unknown> = {}) => ({
   id: "evt_paid_1", type: "checkout.session.completed", livemode: false,
-  data: { object: { id: "cs_test_session000000", payment_status: "paid", payment_intent: "pi_1", client_reference_id: null, metadata: { app: "trial-run", pass: "learner", market: "uk", variant: "", user_id: "", ...meta }, ...over } }
+  data: { object: { id: "cs_test_session000000", mode: "subscription", payment_status: "paid", subscription: "sub_1", payment_intent: null, client_reference_id: null, metadata: { app: "trial-run", pass: "learner", market: "uk", variant: "", user_id: "", ...meta }, ...over } }
 });
 const rcHook = (event: Record<string, unknown>, auth = "Bearer rc-hook-secret") =>
   new Request("https://pay.example.workers.dev/webhooks/revenuecat", { method: "POST", headers: { Authorization: auth, "Content-Type": "application/json" }, body: JSON.stringify({ api_version: "1.0", event }) });
@@ -148,56 +155,71 @@ describe("GET /health", () => {
 });
 
 describe("prices", () => {
-  it("come from www/content/en/prices.json, one per country, VAT included", () => {
-    expect(priceFor("uk", "learner", null, false)).toMatchObject({ amount: 1500, currency: "gbp" });
-    expect(priceFor("uk", "household", null, false)).toMatchObject({ amount: 2500 });
-    expect(priceFor("de", "learner", null, false)).toMatchObject({ amount: 1999, currency: "eur" });
-    expect(priceFor("at", "household", null, false)).toMatchObject({ amount: 2999, currency: "eur" });
-    expect(priceFor("ch", "learner", null, false)).toMatchObject({ amount: 1990, currency: "chf" });
+  it("come from www/content/en/prices.json: $6.99 a month, +$3 a month for a second person, one market per country", () => {
+    expect(priceFor("uk", "learner", null, false)).toMatchObject({ plan: 699, seat: 0, amount: 699, currency: "usd" });
+    expect(priceFor("uk", "household", null, false)).toMatchObject({ plan: 699, seat: 300, amount: 999, currency: "usd" });
+    expect(priceFor("de", "learner", null, false)).toMatchObject({ amount: 699, currency: "usd" });
+    expect(priceFor("at", "household", null, false)).toMatchObject({ amount: 999 });
+    expect(priceFor("ch", "learner", null, false)).toMatchObject({ amount: 699 });
     expect(priceFor("eu-later", "learner", null, false)).toBeNull();
     expect(priceFor("uk", "lifetime", null, false)).toBeNull();
     const countries = MARKETS.filter((m) => m.onSale).map((m) => m.country);
     expect(new Set(countries).size).toBe(countries.length);
+    expect(PRODUCTS).toEqual({ plan: "plan_monthly", planWithSeat: "plan_monthly_second_person", seat: "second_person_monthly" });
   });
-  it("use a price test variant only when the test is on and the variant exists", () => {
-    const v = PRICE_TEST.variants[0];
-    expect(priceFor("uk", "learner", v.key, true)).toMatchObject({ amount: v.amount, variant: v.key });
-    expect(priceFor("uk", "learner", v.key, false)).toMatchObject({ amount: 1500, variant: null });
-    expect(priceFor("uk", "learner", "zz", true)).toMatchObject({ amount: 1500, variant: null });
-    expect(priceFor("uk", "household", v.key, true)).toMatchObject({ amount: 2500, variant: null });
-    expect(priceFor("de", "learner", v.key, true)).toMatchObject({ amount: 1999, variant: null });
+  it("has no price test variants until the owner picks some; a variant (a stand-in here) replaces the plan's price only when on", () => {
+    expect(PRICE_TEST.variants).toEqual([]);
+    PRICE_TEST.variants.push({ key: "t", amount: 599 });
+    try {
+      expect(priceFor("uk", "learner", "t", true)).toMatchObject({ amount: 599, variant: "t" });
+      expect(priceFor("uk", "household", "t", true)).toMatchObject({ amount: 899, seat: 300, variant: "t" });
+      expect(priceFor("uk", "learner", "t", false)).toMatchObject({ amount: 699, variant: null });
+      expect(priceFor("uk", "learner", "zz", true)).toMatchObject({ amount: 699, variant: null });
+      expect(priceFor("de", "learner", "t", true)).toMatchObject({ amount: 699, variant: null });
+    } finally { PRICE_TEST.variants.length = 0; }
+  });
+  it("gifts are not on sale until the owner decides (months of the plan, paid once)", () => {
+    expect(GIFTS.onSale).toBe(false);
+    expect(giftPrice("uk", "learner")).toBeNull();
   });
 });
 
 describe("POST /checkout", () => {
-  it("creates a one-off Checkout session at the market's price, with the waiver wording and no subscription", async () => {
+  it("creates a monthly subscription Checkout at the market's price, with the waiver and renewal wording", async () => {
     const res = await call(post("/checkout", checkoutBody()));
     expect(res.status).toBe(200);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
     const body = (await res.json()) as { url: string };
     expect(body.url).toMatch(/^https:\/\/checkout\.stripe\.com\//);
     const p = fake.created[0].params;
-    expect(p.get("mode")).toBe("payment");
-    expect(p.get("line_items[0][price_data][unit_amount]")).toBe("1500");
-    expect(p.get("line_items[0][price_data][currency]")).toBe("gbp");
+    expect(p.get("mode")).toBe("subscription");
+    expect(p.get("line_items[0][price_data][unit_amount]")).toBe("699");
+    expect(p.get("line_items[0][price_data][currency]")).toBe("usd");
+    expect(p.get("line_items[0][price_data][recurring][interval]")).toBe("month");
     expect(p.get("line_items[0][price_data][tax_behavior]")).toBe("inclusive");
+    expect(p.get("line_items[0][price_data][product_data][metadata][product]")).toBe("plan_monthly");
+    expect(p.get("line_items[1][price_data][unit_amount]")).toBeNull();
     expect(p.get("success_url")).toBe("https://rossfarrow83.github.io/My-pup/?checkout={CHECKOUT_SESSION_ID}#paid");
     expect(p.get("cancel_url")).toBe("https://rossfarrow83.github.io/My-pup/?checkout=cancelled#paywall");
-    expect(p.get("custom_text[submit][message]")).toMatch(/lose your 14-day right to cancel/);
-    expect(p.get("payment_intent_data[description]")).toMatch(/^Learner pass\. .*lose your 14-day right to cancel/);
-    expect(p.get("metadata[consent]")).toBe("uk:2026-12-draft");
+    expect(p.get("custom_text[submit][message]")).toMatch(/lose your 14-day right to cancel.*cancel the subscription at any time.*\$6\.99 a month\. It renews automatically every month until you cancel/);
+    expect(p.get("subscription_data[description]")).toMatch(/^Monthly plan\. .*lose your 14-day right to cancel/);
+    expect(p.get("metadata[consent]")).toBe("uk:2026-12-sub-draft");
     expect(p.get("metadata[consent_at]")).toBe(NOW.toISOString());
-    expect(p.get("payment_intent_data[metadata][pass]")).toBe("learner");
+    expect(p.get("subscription_data[metadata][pass]")).toBe("learner");
     expect(p.get("allow_promotion_codes")).toBe("true");
     expect(p.get("client_reference_id")).toBeNull();
     expect(fake.created[0].key).toBe("checkout-req-12345678");
-    expect([...p.keys()].some((k) => /subscription|recurring/.test(k))).toBe(false);
+    /* A subscription Checkout takes no one-off payment settings. */
+    expect([...p.keys()].some((k) => /payment_intent_data|submit_type/.test(k))).toBe(false);
   });
-  it("uses the EU withdrawal wording and German page for Germany and Austria", async () => {
+  it("adds the second-person seat as its own monthly line, and uses the EU wording and German page for Germany and Austria", async () => {
     await call(post("/checkout", checkoutBody({ market: "de", pass: "household", requestId: "req-de-000001" })));
     const p = fake.created[0].params;
-    expect(p.get("line_items[0][price_data][unit_amount]")).toBe("2999");
-    expect(p.get("custom_text[submit][message]")).toMatch(/right of withdrawal/);
+    expect(p.get("line_items[0][price_data][unit_amount]")).toBe("699");
+    expect(p.get("line_items[1][price_data][unit_amount]")).toBe("300");
+    expect(p.get("line_items[1][price_data][recurring][interval]")).toBe("month");
+    expect(p.get("line_items[1][price_data][product_data][metadata][product]")).toBe("second_person_monthly");
+    expect(p.get("custom_text[submit][message]")).toMatch(/right of withdrawal.*\$9\.99 a month/);
     expect(p.get("locale")).toBe("de");
   });
   it("attaches the purchase to a signed-in account checked with Supabase", async () => {
@@ -222,13 +244,15 @@ describe("POST /checkout", () => {
     expect(a.id).toBe(b.id);
     expect(fake.created.length).toBe(1);
   });
-  it("charges a price test variant only when PRICE_TEST is on", async () => {
-    const v = PRICE_TEST.variants.find((x) => x.amount !== 1500)!;
-    await call(post("/checkout", checkoutBody({ variant: v.key })));
-    expect(fake.created[0].params.get("line_items[0][price_data][unit_amount]")).toBe("1500");
-    await call(post("/checkout", checkoutBody({ variant: v.key, requestId: "req-variant-01" })), env({ PRICE_TEST: "on" }));
-    expect(fake.created[1].params.get("line_items[0][price_data][unit_amount]")).toBe(String(v.amount));
-    expect(fake.created[1].params.get("metadata[variant]")).toBe(v.key);
+  it("charges a price test variant (a stand-in) only when PRICE_TEST is on", async () => {
+    PRICE_TEST.variants.push({ key: "t", amount: 599 });
+    try {
+      await call(post("/checkout", checkoutBody({ variant: "t" })));
+      expect(fake.created[0].params.get("line_items[0][price_data][unit_amount]")).toBe("699");
+      await call(post("/checkout", checkoutBody({ variant: "t", requestId: "req-variant-01" })), env({ PRICE_TEST: "on" }));
+      expect(fake.created[1].params.get("line_items[0][price_data][unit_amount]")).toBe("599");
+      expect(fake.created[1].params.get("metadata[variant]")).toBe("t");
+    } finally { PRICE_TEST.variants.length = 0; }
   });
   it("applies a pilot code (Stripe promotion code) and refuses an unknown one", async () => {
     fake.promos.PILOT50 = { id: "promo_123", active: true, coupon: { percent_off: 50 } };
@@ -253,19 +277,41 @@ describe("POST /checkout", () => {
 });
 
 describe("GET /session", () => {
-  const session = (over: Record<string, unknown> = {}) => ({ id: "cs_test_abcdefghijkl", payment_status: "paid", metadata: { app: "trial-run", pass: "household", market: "uk" }, payment_intent: { id: "pi_1", latest_charge: { refunded: false, disputed: false } }, customer_details: { email: "a@example.com" }, ...over });
-  it("confirms a paid session without returning personal details", async () => {
+  const session = (over: Record<string, unknown> = {}) => ({ id: "cs_test_abcdefghijkl", status: "complete", payment_status: "paid", metadata: { app: "trial-run", pass: "household", market: "uk" }, subscription: { id: "sub_1", status: "active", cancel_at_period_end: false }, customer: "cus_1", customer_details: { email: "a@example.com" }, ...over });
+  it("confirms a live subscription without returning personal details", async () => {
     fake.sessions.set("cs_test_abcdefghijkl", session());
     const body = await (await call(get("/session?id=cs_test_abcdefghijkl"))).json();
-    expect(body).toEqual({ paid: true, refunded: false, pass: "household", market: "uk" });
+    expect(body).toEqual({ paid: true, refunded: false, ended: false, renews: true, pass: "household", market: "uk" });
+    fake.sessions.set("cs_test_abcdefghijkl", session({ subscription: { id: "sub_1", status: "past_due", cancel_at_period_end: true } }));
+    expect(await (await call(get("/session?id=cs_test_abcdefghijkl"))).json()).toMatchObject({ paid: true, ended: false, renews: false });
   });
-  it("says refunded sessions are not paid, and hides sessions from other apps", async () => {
-    fake.sessions.set("cs_test_abcdefghijkl", session({ payment_intent: { latest_charge: { refunded: true } } }));
-    expect(await (await call(get("/session?id=cs_test_abcdefghijkl"))).json()).toMatchObject({ paid: false, refunded: true });
+  it("says an ended subscription is no longer active, and hides sessions from other apps", async () => {
+    fake.sessions.set("cs_test_abcdefghijkl", session({ subscription: { id: "sub_1", status: "canceled" } }));
+    expect(await (await call(get("/session?id=cs_test_abcdefghijkl"))).json()).toMatchObject({ paid: false, refunded: true, ended: true });
     fake.sessions.set("cs_test_otherappxyz", session({ id: "cs_test_otherappxyz", metadata: { pass: "learner" } }));
     expect((await call(get("/session?id=cs_test_otherappxyz"))).status).toBe(404);
     expect((await call(get("/session?id=cs_test_missingmissing"))).status).toBe(404);
     expect((await call(get("/session?id=../../charges"))).status).toBe(400);
+    expect(fake.calls.find((c) => c.url.includes("checkout/sessions/cs_test_abcdefghijkl"))!.url).toContain("expand%5B0%5D=subscription");
+  });
+});
+
+describe("POST /portal", () => {
+  it("opens Stripe's billing page for the subscription's customer, coming back to Me", async () => {
+    fake.sessions.set("cs_test_abcdefghijkl", { id: "cs_test_abcdefghijkl", customer: "cus_1", metadata: { app: "trial-run", pass: "learner" } });
+    const res = await call(post("/portal", { ref: "cs_test_abcdefghijkl" }));
+    expect(await res.json()).toEqual({ url: "https://billing.stripe.com/p/session/test_1" });
+    expect(fake.portals[0].get("customer")).toBe("cus_1");
+    expect(fake.portals[0].get("return_url")).toBe("https://rossfarrow83.github.io/My-pup/#me");
+  });
+  it("refuses bad refs, other apps' sessions, gifts and other origins", async () => {
+    expect((await call(post("/portal", { ref: "nope" }))).status).toBe(400);
+    fake.sessions.set("cs_test_otherappxyz", { id: "cs_test_otherappxyz", customer: "cus_2", metadata: { pass: "learner" } });
+    expect((await call(post("/portal", { ref: "cs_test_otherappxyz" }))).status).toBe(404);
+    fake.sessions.set("cs_test_giftgiftgift", { id: "cs_test_giftgiftgift", customer: "cus_3", metadata: { app: "trial-run", kind: "gift", pass: "learner" } });
+    expect((await call(post("/portal", { ref: "cs_test_giftgiftgift" }))).status).toBe(404);
+    expect((await call(post("/portal", { ref: "cs_test_abcdefghijkl" }, { origin: "https://evil.example" }))).status).toBe(403);
+    expect(fake.portals.length).toBe(0);
   });
 });
 
@@ -325,14 +371,15 @@ describe("Stripe webhook", () => {
     expect((await call(await stripeHook(ev, { at: Math.floor(NOW.getTime() / 1000) - 3600 }))).status).toBe(400);
     expect(fake.rows.length).toBe(0);
   });
-  it("a paid Checkout session writes one entitlement; repeats change nothing", async () => {
+  it("a completed subscription Checkout writes one entitlement, found again by the subscription id; repeats change nothing", async () => {
     const ev = completed({}, { user_id: ALICE });
     expect((await call(await stripeHook(ev))).status).toBe(200);
-    expect(fake.rows).toEqual([expect.objectContaining({ user_id: ALICE, pass: "learner", source: "stripe", source_ref: "cs_test_session000000", payment_ref: "pi_1", claim_ref: "cs_test_session000000", market: "uk", sandbox: true })]);
+    expect(fake.rows).toEqual([expect.objectContaining({ user_id: ALICE, pass: "learner", source: "stripe", source_ref: "cs_test_session000000", payment_ref: "sub_1", claim_ref: "cs_test_session000000", market: "uk", sandbox: true, revoked_at: null })]);
     const again = await call(await stripeHook(ev));
     expect(await again.json()).toEqual({ received: true, duplicate: true });
     await call(await stripeHook({ ...ev, id: "evt_paid_2", type: "checkout.session.async_payment_succeeded" }));
     expect(fake.rows.length).toBe(1);
+    expect(fake.rows[0].revoked_at).toBeNull();
   });
   it("an anonymous purchase is stored without an account, ready to be claimed", async () => {
     await call(await stripeHook(completed()));
@@ -346,22 +393,45 @@ describe("Stripe webhook", () => {
     expect(await (await call(post("/claim", { refs: ["cs_test_session000000"] }, { token: "bob-token" }))).json()).toEqual({ ok: true, claimed: 0 });
     expect(fake.rows[0].user_id).toBe(ALICE);
   });
-  it("unpaid sessions, other apps and other events grant nothing", async () => {
+  it("unpaid sessions, sessions without a subscription, other apps and other events grant nothing", async () => {
     await call(await stripeHook(completed({ payment_status: "unpaid" })));
+    await call(await stripeHook({ ...completed({ subscription: null }), id: "evt_nosub" }));
     await call(await stripeHook({ ...completed({}, { app: "other" }), id: "evt_other" }));
     await call(await stripeHook({ id: "evt_x", type: "customer.created", data: { object: {} } }));
     expect(fake.rows.length).toBe(0);
-    expect(fake.events.size).toBe(3);
+    expect(fake.events.size).toBe(4);
   });
-  it("a full refund or a chargeback revokes the pass; a partial refund does not; a late 'paid' event does not bring it back", async () => {
+  it("the plan ends when the subscription ends (cancelled and run out, or unpaid); cancelling for the end of the month changes nothing yet", async () => {
     await call(await stripeHook(completed({}, { user_id: ALICE })));
+    const sub = (type: string, o: Record<string, unknown>, id: string) => stripeHook({ id, type, data: { object: { id: "sub_1", metadata: { app: "trial-run", pass: "learner" }, ...o } } });
+    await call(await sub("customer.subscription.updated", { status: "active", cancel_at_period_end: true }, "evt_cancel_later"));
+    expect(fake.rows[0].revoked_at).toBeNull();
+    await call(await sub("customer.subscription.updated", { status: "past_due" }, "evt_retrying"));
+    expect(fake.rows[0].revoked_at).toBeNull();
+    await call(await sub("customer.subscription.deleted", { status: "canceled" }, "evt_ended"));
+    expect(fake.rows[0]).toMatchObject({ revoked_at: NOW.toISOString(), revoke_reason: "ended" });
+    await call(await stripeHook({ ...completed({}, { user_id: ALICE }), id: "evt_late_paid" }));
+    expect(fake.rows.length).toBe(1);
+    expect(fake.rows[0].revoked_at).toBe(NOW.toISOString());
+    fake.rows.push({ source: "stripe", source_ref: "cs_2", payment_ref: "sub_2", revoked_at: null });
+    await call(await stripeHook({ id: "evt_unpaid", type: "customer.subscription.updated", data: { object: { id: "sub_2", status: "unpaid", metadata: { app: "trial-run" } } } }));
+    expect(fake.rows[1].revoke_reason).toBe("ended");
+    fake.rows.push({ source: "stripe", source_ref: "cs_3", payment_ref: "sub_3", revoked_at: null });
+    await call(await stripeHook({ id: "evt_otherapp", type: "customer.subscription.deleted", data: { object: { id: "sub_3", status: "canceled", metadata: { app: "other" } } } }));
+    expect(fake.rows[2].revoked_at).toBeNull();
+  });
+  it("a new Checkout for the same subscription replaces the earlier row", async () => {
+    fake.rows.push({ source: "stripe", source_ref: "cs_old", payment_ref: "sub_1", pass: "learner", revoked_at: null });
+    await call(await stripeHook(completed({}, { pass: "household", user_id: ALICE })));
+    expect(fake.rows.find((r) => r.source_ref === "cs_old")).toMatchObject({ revoke_reason: "ended" });
+    expect(fake.rows.find((r) => r.source_ref === "cs_test_session000000")).toMatchObject({ pass: "household", revoked_at: null });
+  });
+  it("a full refund or a chargeback found by payment intent still revokes (older one-off rows)", async () => {
+    fake.rows.push({ source: "stripe", source_ref: "cs_1", payment_ref: "pi_1", revoked_at: null });
     await call(await stripeHook({ id: "evt_partial", type: "charge.refunded", data: { object: { payment_intent: "pi_1", refunded: false, amount_refunded: 500 } } }));
     expect(fake.rows[0].revoked_at).toBeNull();
     await call(await stripeHook({ id: "evt_refund", type: "charge.refunded", data: { object: { payment_intent: "pi_1", refunded: true } } }));
     expect(fake.rows[0]).toMatchObject({ revoked_at: NOW.toISOString(), revoke_reason: "refund" });
-    await call(await stripeHook({ ...completed({}, { user_id: ALICE }), id: "evt_late_paid" }));
-    expect(fake.rows.length).toBe(1);
-    expect(fake.rows[0].revoked_at).toBe(NOW.toISOString());
     fake.rows.push({ source: "stripe", source_ref: "cs_2", payment_ref: "pi_2", revoked_at: null });
     await call(await stripeHook({ id: "evt_dispute", type: "charge.dispute.created", data: { object: { payment_intent: "pi_2" } } }));
     expect(fake.rows[1].revoke_reason).toBe("chargeback");
@@ -383,30 +453,41 @@ describe("Stripe webhook", () => {
 });
 
 describe("RevenueCat webhook", () => {
-  const purchase = (over: Record<string, unknown> = {}) => ({ id: "rc_evt_1", type: "NON_RENEWING_PURCHASE", app_user_id: ALICE, original_app_user_id: "$RCAnonymousID:abc123def456", aliases: [], product_id: "household_pass", transaction_id: "2000000123", store: "APP_STORE", environment: "PRODUCTION", ...over });
+  const purchase = (over: Record<string, unknown> = {}) => ({ id: "rc_evt_1", type: "INITIAL_PURCHASE", app_user_id: ALICE, original_app_user_id: "$RCAnonymousID:abc123def456", aliases: [], product_id: "plan_monthly_second_person", transaction_id: "2000000123", original_transaction_id: "2000000123", store: "APP_STORE", environment: "PRODUCTION", ...over });
   it("needs the shared Authorization value", async () => {
     expect((await call(rcHook(purchase(), "Bearer wrong"))).status).toBe(401);
     expect((await call(rcHook(purchase()), env({ REVENUECAT_WEBHOOK_AUTH: "" }))).status).toBe(401);
     expect(fake.rows.length).toBe(0);
   });
-  it("an App Store or Google Play purchase writes an entitlement for the account, once", async () => {
+  it("a new App Store or Google Play subscription writes an entitlement for the account, once", async () => {
     await call(rcHook(purchase()));
     await call(rcHook(purchase()));
-    await call(rcHook(purchase({ id: "rc_evt_2", product_id: "learner_pass", transaction_id: "GPA.1234", store: "PLAY_STORE", environment: "SANDBOX", app_user_id: "$RCAnonymousID:zzz999yyy888", original_app_user_id: "$RCAnonymousID:zzz999yyy888" })));
+    await call(rcHook(purchase({ id: "rc_evt_2", product_id: "plan_monthly", transaction_id: "GPA.1234", original_transaction_id: "GPA.1234", store: "PLAY_STORE", environment: "SANDBOX", app_user_id: "$RCAnonymousID:zzz999yyy888", original_app_user_id: "$RCAnonymousID:zzz999yyy888" })));
     expect(fake.rows).toEqual([
-      expect.objectContaining({ user_id: ALICE, pass: "household", source: "app_store", source_ref: "2000000123", claim_ref: "$RCAnonymousID:abc123def456", sandbox: false }),
-      expect.objectContaining({ user_id: null, pass: "learner", source: "play_store", source_ref: "GPA.1234", claim_ref: "$RCAnonymousID:zzz999yyy888", sandbox: true })
+      expect.objectContaining({ user_id: ALICE, pass: "household", source: "app_store", source_ref: "2000000123", payment_ref: "2000000123", claim_ref: "$RCAnonymousID:abc123def456", sandbox: false }),
+      expect.objectContaining({ user_id: null, pass: "learner", source: "play_store", source_ref: "GPA.1234", payment_ref: "GPA.1234", claim_ref: "$RCAnonymousID:zzz999yyy888", sandbox: true })
     ]);
   });
-  it("a store refund (CANCELLATION) revokes; other products, stores and event types are ignored", async () => {
+  it("a renewal (or a move to the other level) replaces the earlier row; turning auto-renew off keeps access; expiry ends it", async () => {
+    await call(rcHook(purchase()));
+    await call(rcHook(purchase({ id: "rc_evt_renew", type: "RENEWAL", product_id: "plan_monthly", transaction_id: "2000000456" })));
+    expect(fake.rows.map((r) => [r.source_ref, r.pass, r.revoke_reason || null])).toEqual([["2000000123", "household", "ended"], ["2000000456", "learner", null]]);
+    await call(rcHook(purchase({ id: "rc_evt_off", type: "CANCELLATION", cancel_reason: "UNSUBSCRIBE", transaction_id: "2000000456" })));
+    expect(fake.rows[1].revoked_at).toBeNull();
+    await call(rcHook(purchase({ id: "rc_evt_exp", type: "EXPIRATION", transaction_id: "2000000456" })));
+    expect(fake.rows[1]).toMatchObject({ revoke_reason: "ended", revoked_at: NOW.toISOString() });
+  });
+  it("a store refund (CANCELLATION for customer support) revokes; other products, stores and event types are ignored", async () => {
     await call(rcHook(purchase()));
     await call(rcHook(purchase({ id: "rc_evt_refund", type: "CANCELLATION", cancel_reason: "CUSTOMER_SUPPORT" })));
     expect(fake.rows[0]).toMatchObject({ revoke_reason: "store_refund" });
     expect(rcAction(purchase({ product_id: "coins_100" }) as any)).toEqual({ kind: "ignore", why: "not_a_pass" });
+    expect(rcAction(purchase({ product_id: "learner_pass" }) as any)).toEqual({ kind: "ignore", why: "not_a_pass" });
     expect(rcAction(purchase({ store: "STRIPE" }) as any)).toEqual({ kind: "ignore", why: "other_store" });
     expect(rcAction(purchase({ type: "TEST" }) as any)).toEqual({ kind: "ignore", why: "test" });
     expect(rcAction(purchase({ type: "BILLING_ISSUE" }) as any)).toEqual({ kind: "ignore", why: "event_type" });
-    expect(passOf("learner_pass:anything")).toBe("learner");
+    expect(rcAction(purchase({ type: "NON_RENEWING_PURCHASE" }) as any)).toEqual({ kind: "ignore", why: "event_type" });
+    expect(passOf("plan_monthly:monthly-base")).toBe("learner");
   });
 });
 
@@ -436,14 +517,24 @@ describe("gifts (GIFTS = on)", () => {
     expect((await call(post("/gift", giftBody({ gift: "not-a-uuid" }), { token: "good-token" }), giftEnv())).status).toBe(400);
     expect((await call(post("/gift", giftBody({ gift: "33333333-3333-4333-8333-333333333333" }), { token: "good-token" }), giftEnv())).status).toBe(404);
     expect((await call(post("/gift", giftBody({ market: "eu-later" }), { token: "good-token" }), giftEnv())).status).toBe(400);
+    expect((await call(post("/gift", giftBody(), { token: "good-token" }), giftEnv())).status).toBe(400);
     expect(fake.created.length).toBe(0);
   });
-  it("charges the market's normal price for the pass the database says, never a price from the browser or a price test", async () => {
-    const res = await call(post("/gift", giftBody({ pass: "learner", amount: 1, variant: "a" }), { token: "good-token" }), env({ GIFTS: "on", PRICE_TEST: "on" }));
+  it("is not on sale while prices.json says gifts are paused (the monthly plan)", async () => {
+    expect(await (await call(post("/gift", giftBody(), { token: "good-token" }), giftEnv())).json()).toEqual({ error: "not_on_sale" });
+    expect(fake.created.length).toBe(0);
+  });
+  it("once on sale: months of the normal monthly price for the pass the database says, never a price from the browser or a price test", async () => {
+    GIFTS.onSale = true;
+    let res: Response;
+    try { res = await call(post("/gift", giftBody({ pass: "learner", amount: 1, variant: "a" }), { token: "good-token" }), env({ GIFTS: "on", PRICE_TEST: "on" })); } finally { GIFTS.onSale = false; }
     expect(res.status).toBe(200);
     const p = fake.created[0].params;
-    expect(p.get("line_items[0][price_data][unit_amount]")).toBe(String(MARKETS.find((m) => m.id === "uk")!.household));
-    expect(p.get("line_items[0][price_data][product_data][name]")).toBe("Gift: Household pass");
+    const uk = MARKETS.find((m) => m.id === "uk")!;
+    expect(p.get("mode")).toBe("payment");
+    expect(p.get("line_items[0][price_data][unit_amount]")).toBe(String((uk.plan + uk.seat) * GIFTS.months));
+    expect(p.get("line_items[0][price_data][recurring][interval]")).toBeNull();
+    expect(p.get("line_items[0][price_data][product_data][name]")).toBe(`Gift: Monthly plan + second person, ${GIFTS.months} months`);
     expect(p.get("metadata[kind]")).toBe("gift");
     expect(p.get("metadata[gift_id]")).toBe(GIFT);
     expect(p.get("metadata[consent]")).toMatch(/^gift:/);
@@ -471,7 +562,7 @@ describe("gifts (GIFTS = on)", () => {
     expect(fake.rpcCalls).toEqual([{ name: "gift_refunded", args: { p_payment: "pi_gift", p_reason: "refund" } }]);
     await call(await stripeHook({ id: "evt_gift_dispute", type: "charge.dispute.created", data: { object: { payment_intent: "pi_gift2" } } }), giftEnv());
     expect(fake.rpcCalls[1]).toEqual({ name: "gift_refunded", args: { p_payment: "pi_gift2", p_reason: "chargeback" } });
-    await call(await stripeHook(completed({}, { user_id: ALICE })), giftEnv());
+    fake.rows.push({ source: "stripe", source_ref: "cs_1", payment_ref: "pi_1", revoked_at: null });
     await call(await stripeHook({ id: "evt_pass_refund", type: "charge.refunded", data: { object: { payment_intent: "pi_1", refunded: true } } }), giftEnv());
     expect(fake.rows[0].revoke_reason).toBe("refund");
     expect(fake.rpcCalls.length).toBe(2);

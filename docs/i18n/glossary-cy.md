@@ -82,7 +82,8 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 | streak, badge, points | rhediad, bathodyn, pwyntiau | **Confirm** "rhediad" for a daily streak. |
 | lesson, card, question, practice | gwers, cerdyn, cwestiwn, ymarfer | |
 | dodgy advert | hysbyseb amheus | |
-| pass (payments) | tocyn (Tocyn Dysgwr, Tocyn Aelwyd) | "Pas" is also used; **confirm**. |
+| pass (payments) | tocyn (Tocyn Dysgwr, Tocyn Aelwyd) | "Pas" is also used; **confirm**. Kickstarter rewards and older text only, since December 2026. |
+| monthly plan / + second person (payments, December 2026) | cynllun misol / cynllun misol + ail berson | Draft, **needs native review**: "{price} y mis", "+{price} y mis ar gyfer ail berson", "Tanysgrifiad misol. Canslo unrhyw bryd.", "Rheoli tanysgrifiad" and the subscription waiver in `strings-payments.json`; gift wording in `strings-referrals.json`; the pilot survey's E8 and E9. |
 | puppy prep circles, meet-up | cylchoedd paratoi am gi bach, cyfarfod | |
 | report a concern | rhoi gwybod am bryder | |
 | sign in / sign out | mewngofnodi / allgofnodi | Standard Welsh software terms. |

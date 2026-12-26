@@ -235,8 +235,8 @@ the same meaning and order. Prices stay in pounds in every language. Terms chose
 | `pilotsurveys.progress` | Question {n} of {total} | Frage {n} von {total} | Cwestiwn {n} o {total} |
 | `pilotsurveys.skip` | Skip this question | Frage überspringen | Hepgor y cwestiwn hwn |
 | `pilotsurveys.export` | Export my answers | Meine Antworten exportieren | Allforio fy atebion |
-| `pilotsurveys.opt.pick.learner` | Learner pass, £15 | Lernpass, £15 | Tocyn Dysgwr, £15 |
-| `pilotsurveys.opt.pick.household` | Household pass, £25 | Haushaltspass, £25 | Tocyn Aelwyd, £25 |
+| `pilotsurveys.opt.pick.learner` | Monthly plan, $6.99 a month | Monatsabo, 6,99 $ im Monat | Cynllun misol, $6.99 y mis |
+| `pilotsurveys.opt.pick.household` | Monthly plan + second person, $9.99 a month | Monatsabo + zweite Person, 9,99 $ im Monat | Cynllun misol + ail berson, $9.99 y mis |
 | `pilotsurveys.opt.likely.only_one` | Only one of us would use it | Nur eine Person von uns würde es nutzen | Dim ond un ohonon ni fyddai’n ei ddefnyddio |
 | `pilotsurveys.price_note` | This is a question, not an offer: nothing is for sale during the pilot. | Das ist eine Frage, kein Angebot: … | Cwestiwn yw hwn, nid cynnig: … |
 

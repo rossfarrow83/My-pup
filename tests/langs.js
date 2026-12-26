@@ -189,7 +189,7 @@ function britishIn(text) {
     check(await p.evaluate(() => document.documentElement.lang === 'en' && TR.LOCALE.intl === 'en-GB' && TR.formatDate(Date.UTC(2027, 2, 14), { day: 'numeric', month: 'numeric', year: 'numeric' }) === '14/03/2027'), 'flags off: html lang en and en-GB dates in the United States');
     await p.evaluate(() => TR.go('paywall'));
     await p.waitForSelector('.pay-price');
-    check(/£15/.test(await p.locator('.pay-price').first().innerText()), 'flags off, payments on: the United States sees the UK price, as before');
+    check(/\$6\.99 a month/.test(await p.locator('.pay-price').first().innerText()), 'flags off, payments on: the United States sees the UK market price, as before');
     await ctx.close();
   }
 
@@ -274,7 +274,7 @@ function britishIn(text) {
     await ctx.close();
   }
   {
-    const prices = read('en', 'prices.json'); prices.items.push({ id: 'us-test', name: 'United States', country: 'US', currency: 'USD', onSale: true, places: ['us'], learner: 1299, household: 1999, withdrawal: 'uk', note: 'test stand-in', status: 'draft', reviewer: '', reviewedAt: '' });
+    const prices = read('en', 'prices.json'); prices.items.push({ id: 'us-test', name: 'United States', country: 'US', currency: 'USD', onSale: true, places: ['us'], plan: 1299, seat: 700, withdrawal: 'uk', note: 'test stand-in', status: 'draft', reviewer: '', reviewedAt: '' });
     const { ctx, p } = await mk({ flags: { usEdition: true, payments: true }, nation: 'us', prices });
     await p.evaluate(() => TR.go('paywall'));
     await p.waitForSelector('.pay-price');
@@ -286,7 +286,7 @@ function britishIn(text) {
     check(await p.evaluate(() => TR.langsState().variant === '' && document.documentElement.lang === 'en' && TR.t('learn.lessons.practise') === 'Practise'), 'usEdition on, England: no variant, British spelling, html lang en');
     await p.evaluate(() => TR.go('paywall'));
     await p.waitForSelector('.pay-price');
-    check(/£15/.test(await p.locator('.pay-price').first().innerText()), 'usEdition on, England: the UK price, unchanged');
+    check(/\$6\.99 a month/.test(await p.locator('.pay-price').first().innerText()), 'usEdition on, England: the UK price, unchanged');
     await ctx.close();
   }
   {

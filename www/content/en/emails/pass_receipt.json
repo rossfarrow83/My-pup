@@ -1,7 +1,7 @@
 {
   "type": "email",
   "version": 1,
-  "about": "A receipt for a Learner or Household pass. Off by default (PASS_RECEIPTS in worker/email/wrangler.toml): Stripe, Apple and Google already send receipts. Switch it on only if the payments set-up stops using Stripe's.",
+  "about": "A receipt for the monthly plan (pass ids learner and household). Off by default (PASS_RECEIPTS in worker/email/wrangler.toml): Stripe, Apple and Google already send receipts. Switch it on only if the payments set-up stops using Stripe's.",
   "category": "service",
   "items": [
     {
@@ -15,7 +15,7 @@
     {
       "id": "preheader",
       "kind": "preheader",
-      "text": "Pay once, no subscription.",
+      "text": "Your monthly plan: renews each month until you cancel.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -39,7 +39,7 @@
     {
       "id": "p1",
       "kind": "text",
-      "text": "Thank you for buying the {pass}. It is a one-off payment: there is no subscription and nothing more to pay.",
+      "text": "Thank you for subscribing to the {pass}. It is a monthly subscription: it renews automatically each month until you cancel, and you can cancel any time in the app (Me, Your plan, Manage subscription).",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

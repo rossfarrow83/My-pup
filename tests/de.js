@@ -265,14 +265,16 @@ const playSimQuickTrial = require('./lib/sim');
 
   /* ---------- 8. The paywall, flag on, in Germany, Austria and Zurich ---------- */
   const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'de-ni', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Krümel', look: 1 } };
-  for (const [place, rx, w] of [['de-ni', /19,99 €/, 320], ['at', /€ 19,99/, 320], ['ch-zh', /CHF 19\.90/, 320], ['de-hb', /29,99 €/, 390]]) {
+  /* The monthly plan is in US dollars in every market (December 2026), formatted for each place: 6,99 $ (Germany), $ 6,99
+     (Austria), $ 6.99 (Switzerland); Bremen at 390 px checks the plan + second person total, 9,99 $. */
+  for (const [place, rx, w] of [['de-ni', /6,99 \$/, 320], ['at', /\$ 6,99/, 320], ['ch-zh', /\$ 6\.99/, 320], ['de-hb', /9,99 \$/, 390]]) {
     p = await mk({ width: w, flags: { payments: true }, save: Object.assign({}, SAVE, { nation: place }) });
     await p.goto(URL);
     await p.click('#tabs button[data-go="learn"]'); await p.click('button[data-lesson="4"]'); await settle(p);
     check(await view(p) === 'paywall', `paywall opens at lesson 4 (${place}, ${w}px)`);
     const txt = sp(await p.locator('#view').innerText());
-    check(rx.test(txt), `paywall price for ${place} is ${rx.source.replace(/\\/g, '')}`, txt.match(/[^\n]*(€|CHF)[^\n]*/g));
-    check(txt.includes(DE_STR['payments.pay_once']) && !txt.includes(EN_STR['payments.pay_once']), 'paywall wording is German: "' + DE_STR['payments.pay_once'] + '"');
+    check(rx.test(txt), `paywall price for ${place} is ${rx.source.replace(/\\/g, '')}`, txt.match(/[^\n]*\$[^\n]*/g));
+    check(txt.includes(DE_STR['payments.renews']) && !txt.includes(EN_STR['payments.renews']), 'paywall wording is German: "' + DE_STR['payments.renews'] + '"');
     await screen(p, 'paywall ' + place);
     if (place === 'de-ni') await p.screenshot({ path: DIR + 'de-paywall.png', fullPage: true });
     if (await p.locator('button[data-paypick]').count()) { await p.click('button[data-paypick] >> nth=0'); await settle(p); await screen(p, 'paywall picked ' + place); }

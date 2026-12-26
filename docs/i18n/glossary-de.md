@@ -82,7 +82,8 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 | Local help | Hilfe vor Ort | |
 | breed matcher | Rassen-Check | |
 | certificate / buyer record / buyer profile | Zertifikat / Vorbereitungsbericht / Käuferprofil | |
-| Learner pass / Household pass | Lernpass / Haushaltspass | |
+| Learner pass / Household pass | Lernpass / Haushaltspass | Kickstarter rewards and older text only, since December 2026. |
+| Monthly plan / Monthly plan + second person (payments, December 2026) | Monatsabo / Monatsabo + zweite Person | Draft, **needs native review**: „{price} im Monat“, „+{price} im Monat für eine zweite Person“, „Jederzeit kündbar“, the subscription waiver (`waiver_uk`, `waiver_eu`, `cancel_right_*`) and „Abo verwalten“ in `strings-payments.json`; also `strings-referrals.json` gift wording and the pilot survey's E8 and E9. |
 | Restore purchases | Käufe wiederherstellen | |
 | Withdraw from contract | Vertrag hier widerrufen | [confirm: legal], see below |
 | vet, vet practice | Tierärztin oder Tierarzt, Tierarztpraxis | |
@@ -113,7 +114,7 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 **What the app does now.** Numbers, money and dates follow where the person lives (Me, „Wo du wohnst“), not just
 the language: `setPlace()` in `core/i18n.js` uses de-DE for German places, de-AT for Austria and de-CH (with CHF)
 for Swiss cantons, and sets `<html lang>` to `de`, `de-AT` or `de-CH`. So Austrian dates say „Jänner“, Swiss
-amounts read „CHF 1’234.50“, and pass prices come from `prices.json` per market (19,99 €, € 19,99, CHF 19.90).
+amounts read „CHF 1’234.50“, and the monthly plan price comes from `prices.json` (one US-dollar price since December 2026: 6,99 $, $ 6,99, $ 6.99).
 
 **What it does not do.** `core/content.js` has one fallback, locale to English. There is no chain de-CH → de → en,
 so there are no Austrian or Swiss wording overrides. Differences that matter, for when one is added:

@@ -1,8 +1,11 @@
 # Referrals and gifting
 
 Gift a pass, invite a friend, partner codes, and the limits that stop people gaming them. Built and **off** (the
-`referrals` flag). Nothing here changes any price: a gift costs what the pass costs (£15 Learner, £25 Household,
-€19.99 and €29.99 in Germany and Austria; `content/en/prices.json`).
+`referrals` flag). Nothing here changes any price. **Since December 2026 gifts are paused**: the consumer price is a
+monthly subscription ($6.99 a month, +$3 a month for a second person), and `content/en/prices.json` `gifts.onSale` is
+false, so the gift screen says gifts are paused and the Worker's `/gift` refuses. Switched back on, a gift is
+`gifts.months` months of the plan (3, an assumption) at the normal monthly price, paid once; gift passes must first
+be made to end after those months (`docs/payments.md`).
 
 | Part | Where |
 | --- | --- |

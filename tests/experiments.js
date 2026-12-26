@@ -256,7 +256,7 @@ const FILE = (experiments, flags = {}) => ({ about: 'Live switches', flags, expe
     await p.evaluate(() => TR.openPaywall('l4', 'learn'));
     const v = await order();
     check(v.free < v.passes && v.free > 0, 'paywall, variant b: "Always free" above the passes', v);
-    check(v.price === c.price && /£/.test(v.price), 'the same passes at the same prices in both', { c: c.price, b: v.price });
+    check(v.price === c.price && /\$6\.99 a month/.test(v.price), 'the same passes at the same prices in both', { c: c.price, b: v.price });
     const ex = await exposures(p, net);
     check(ex.map((e) => e.props.variant).join() === 'control,b' && ex.every((e) => e.props.experiment === 'paywall-free-first'), 'one exposure per install, when the paywall is shown', ex.map((e) => e.props));
     await axe(p, 'the paywall in variant b', '#view');

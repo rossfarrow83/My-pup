@@ -1,25 +1,29 @@
 /* Trial Run payments Worker. See README.md for set-up.
 
+   The consumer price is a monthly subscription (December 2026): the plan, plus an optional add-on seat for a second
+   person (www/content/en/prices.json). On the website one Stripe subscription carries both as two lines.
+
    From the web app (browser origins in ALLOWED_ORIGINS only):
-     POST /checkout  {pass, market, variant?, code?, consent: true, requestId}  -> {url, id}   a Stripe Checkout page
-     GET  /session?id=cs_...                                                    -> {paid, refunded, pass, market}
+     POST /checkout  {pass, market, variant?, code?, consent: true, requestId}  -> {url, id}   a Stripe Checkout page (a subscription)
+     GET  /session?id=cs_...                                                    -> {paid, refunded, ended, pass, market}
+     POST /portal    {ref: cs_...}                                              -> {url}   Stripe's billing page (cancel, change card)
      POST /code      {code, market, pass}                                       -> {ok, kind, percentOff?, amountOff?}
      POST /redeem    {code}                    (signed in)                      -> {ok, pass}   partner free passes
      POST /claim     {refs: [...]}             (signed in)                      -> {ok, claimed}
      POST /gift      {gift, market, consent: true, requestId}  (signed in)      -> {url, id}   a gift (GIFTS = "on"; 0033_referrals.sql)
      GET  /health                                                              -> {ok, version, configured}   admin console Service health
    From Stripe and RevenueCat (no browser):
-     POST /webhooks/stripe        Stripe-Signature checked; writes or revokes entitlements
+     POST /webhooks/stripe        Stripe-Signature checked; writes or ends entitlements (subscription started, ended)
      POST /webhooks/revenuecat    Authorization checked; writes or revokes entitlements
 
    "Signed in" means an Authorization: Bearer <Supabase access token> header, which the Worker checks with Supabase.
    Every key is a Worker secret. Logs never hold names, emails, card details, IP addresses or tokens. */
-import { checkoutMessage, consentText, CONSENT_VERSION, GIFT_CONSENT_VERSION, giftCheckoutMessage, giftConsentText } from "./consent";
+import { checkoutMessage, consentText, CONSENT_VERSION, GIFT_CONSENT_VERSION, giftCheckoutMessage, giftConsentText, PASS_NAME, renewalText } from "./consent";
 import { databasePartnerCodes, findCode, NO_PARTNER_CODES, normaliseCode, validCode, type PartnerCodes } from "./codes";
-import { isPass, priceFor, type Pass } from "./prices";
+import { giftPrice, INTERVAL, isPass, PRODUCTS, priceFor } from "./prices";
 import { rcAction, type RcEvent } from "./revenuecat";
 import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
-import { claim, eventSeen, grant, isUuid, recordEvent, revoke, rpc, userFromToken, type Db } from "./supabase";
+import { claim, eventSeen, grant, isUuid, recordEvent, revoke, rpc, supersede, userFromToken, type Db } from "./supabase";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
 
@@ -51,7 +55,11 @@ export interface Deps { fetch: Fetch; now: () => Date; partners: PartnerCodes }
 
 export const MAX_BODY = 8 * 1024;
 export const MAX_WEBHOOK_BODY = 256 * 1024;
-const PASS_NAME: Record<Pass, string> = { learner: "Learner pass", household: "Household pass" };
+/* Money for the wording on Stripe's page: "$6.99". */
+const money = (amount: number, currency: string) => { try { return new Intl.NumberFormat("en-GB", { style: "currency", currency: currency.toUpperCase(), currencyDisplay: "narrowSymbol" }).format(amount / 100); } catch { return `${(amount / 100).toFixed(2)} ${currency.toUpperCase()}`; } };
+/* Subscription states that still give access (past_due: Stripe is retrying a failed payment). */
+const LIVE = ["active", "trialing", "past_due"];
+const ENDED = ["canceled", "unpaid", "incomplete_expired"];
 const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{10,250}$/;
 const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/;
 const APP = "trial-run";
@@ -87,18 +95,22 @@ async function checkout(req: Request, env: Env, deps: Deps, h: Record<string, st
   const kind = priced.market.withdrawal;
   const consentAt = deps.now().toISOString();
   const meta = { app: APP, pass: priced.pass, market: priced.market.id, variant: priced.variant || "", user_id: user || "", consent: `${kind}:${CONSENT_VERSION}`, consent_at: consentAt, consent_text: consentText(kind, priced.pass) };
+  const recurring = { interval: INTERVAL };
+  /* One subscription: the plan, and for "household" the add-on seat as a second line. */
+  const lines: Record<string, unknown>[] = [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.plan, recurring, tax_behavior: "inclusive", product_data: { name: "Monthly plan", description: "The full course for one person. Renews every month until you cancel.", metadata: { product: PRODUCTS.plan } } } }];
+  if (priced.seat) lines.push({ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.seat, recurring, tax_behavior: "inclusive", product_data: { name: "Second person", description: "Add-on: the plan for a second person in your household. Renews every month until you cancel.", metadata: { product: PRODUCTS.seat } } } });
+  const total = money(priced.amount, priced.currency);
   const params: Record<string, unknown> = {
-    mode: "payment",
-    line_items: [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.amount, tax_behavior: "inclusive", product_data: { name: PASS_NAME[priced.pass], description: priced.pass === "household" ? "Pay once, no subscription. For up to 4 people in your household." : "Pay once, no subscription. For one person." } } }],
+    mode: "subscription",
+    line_items: lines,
     success_url: `${env.SITE_URL}?checkout={CHECKOUT_SESSION_ID}#paid`,
     cancel_url: `${env.SITE_URL}?checkout=cancelled#paywall`,
     client_reference_id: user || undefined,
     metadata: meta,
-    /* The payment description appears on Stripe's emailed receipt, so the confirmation repeats the consent (to check on a test receipt). */
-    payment_intent_data: { metadata: meta, description: `${PASS_NAME[priced.pass]}. ${consentText(kind, priced.pass)}` },
-    custom_text: { submit: { message: checkoutMessage(kind, priced.pass) } },
-    locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB",
-    submit_type: "pay"
+    /* The subscription keeps the consent, and its description (on the invoices Stripe emails) repeats it with the renewal terms (to check on a test receipt). */
+    subscription_data: { metadata: meta, description: `${PASS_NAME[priced.pass]}. ${consentText(kind, priced.pass)} ${renewalText(total)}`.slice(0, 500) },
+    custom_text: { submit: { message: checkoutMessage(kind, priced.pass, total) } },
+    locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB"
   };
   if (env.STRIPE_AUTOMATIC_TAX === "on") params.automatic_tax = { enabled: true };
   if (env.STRIPE_TERMS_CONSENT === "on") params.consent_collection = { terms_of_service: "required" };
@@ -109,7 +121,7 @@ async function checkout(req: Request, env: Env, deps: Deps, h: Record<string, st
     params.discounts = [found.promotionCode ? { promotion_code: found.promotionCode } : { coupon: found.coupon }];
   } else params.allow_promotion_codes = true;
   const s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "POST", "checkout/sessions", params, `checkout-${b.requestId}`);
-  log({ event: "checkout_created", pass: priced.pass, market: priced.market.id, variant: priced.variant, signed_in: !!user, code: !!code });
+  log({ event: "checkout_created", pass: priced.pass, market: priced.market.id, variant: priced.variant, signed_in: !!user, code: !!code, mode: "subscription" });
   return json({ url: s.url, id: s.id }, 200, h);
 }
 
@@ -117,14 +129,35 @@ async function session(url: URL, env: Env, deps: Deps, h: Record<string, string>
   const id = url.searchParams.get("id") || "";
   if (!SESSION_ID.test(id)) return json({ error: "bad_request" }, 400, h);
   let s: Record<string, any>;
-  try { s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "GET", `checkout/sessions/${id}`, { expand: ["payment_intent.latest_charge"] }); }
+  try { s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "GET", `checkout/sessions/${id}`, { expand: ["subscription"] }); }
   catch (e) { if (e instanceof StripeError && e.status === 404) return json({ error: "not_found" }, 404, h); throw e; }
   const m = s.metadata || {};
-  if (m.app !== APP || !isPass(m.pass)) return json({ error: "not_found" }, 404, h);
-  const charge = s.payment_intent && s.payment_intent.latest_charge;
-  const refunded = !!(charge && (charge.refunded || charge.disputed));
-  const paid = s.payment_status === "paid" && !refunded;
-  return json({ paid, refunded, pass: m.pass, market: m.market || null }, 200, h);
+  if (m.app !== APP || !isPass(m.pass) || m.kind === "gift") return json({ error: "not_found" }, 404, h);
+  /* The subscription decides: live while active (or while Stripe retries a failed payment); ended once cancelled
+     and run out, unpaid, or never paid. "refunded" stays for older app versions: it means "no longer active". */
+  const sub = s.subscription && typeof s.subscription === "object" ? s.subscription : null;
+  const status = sub ? String(sub.status || "") : "";
+  const ended = !!sub && ENDED.includes(status);
+  const paid = s.status === "complete" && (s.payment_status === "paid" || s.payment_status === "no_payment_required") && !!sub && LIVE.includes(status);
+  return json({ paid, refunded: ended, ended, renews: !!sub && LIVE.includes(status) && sub.cancel_at_period_end !== true, pass: m.pass, market: m.market || null }, 200, h);
+}
+
+/* Stripe's billing page for the subscription started with this Checkout session: cancel (at the end of the month
+   paid for, set in the portal settings) or change the card. Whoever holds the session id (kept on the buyer's device
+   only) can open it, as with /session. */
+async function portal(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const id = typeof r.body.ref === "string" ? r.body.ref : "";
+  if (!SESSION_ID.test(id)) return json({ error: "bad_request" }, 400, h);
+  let s: Record<string, any>;
+  try { s = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "GET", `checkout/sessions/${id}`); }
+  catch (e) { if (e instanceof StripeError && e.status === 404) return json({ error: "not_found" }, 404, h); throw e; }
+  const m = s.metadata || {};
+  const customer = typeof s.customer === "string" ? s.customer : s.customer && s.customer.id;
+  if (m.app !== APP || m.kind === "gift" || !customer) return json({ error: "not_found" }, 404, h);
+  const p = await stripe(deps.fetch, env.STRIPE_SECRET_KEY, "POST", "billing_portal/sessions", { customer, return_url: `${env.SITE_URL}#me` });
+  log({ event: "portal_opened" });
+  return json({ url: p.url }, 200, h);
 }
 
 async function code(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
@@ -149,18 +182,18 @@ async function gift(req: Request, env: Env, deps: Deps, h: Record<string, string
   if (!user) return json({ error: "signed_out" }, 401, h);
   const info = await rpc<{ pass?: string } | null>(db(env, deps), "gift_checkout_info", { p_gift: b.gift, p_user: user });
   if (!info || !isPass(info.pass)) return json({ error: "not_found" }, 404, h);
-  const priced = priceFor(b.market, info.pass, undefined, false);
+  const priced = giftPrice(b.market, info.pass);
   if (!priced) return json({ error: "not_on_sale" }, 400, h);
-  const meta = { app: APP, kind: "gift", gift_id: b.gift, pass: priced.pass, market: priced.market.id, user_id: user, consent: `gift:${GIFT_CONSENT_VERSION}`, consent_at: deps.now().toISOString(), consent_text: giftConsentText(priced.pass) };
+  const meta = { app: APP, kind: "gift", gift_id: b.gift, pass: priced.pass, market: priced.market.id, user_id: user, months: String(priced.months), consent: `gift:${GIFT_CONSENT_VERSION}`, consent_at: deps.now().toISOString(), consent_text: giftConsentText(priced.pass, priced.months) };
   const params: Record<string, unknown> = {
     mode: "payment",
-    line_items: [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.amount, tax_behavior: "inclusive", product_data: { name: `Gift: ${PASS_NAME[priced.pass]}`, description: "A single-use gift code. Pay once, no subscription." } } }],
+    line_items: [{ quantity: 1, price_data: { currency: priced.currency, unit_amount: priced.amount, tax_behavior: "inclusive", product_data: { name: `Gift: ${PASS_NAME[priced.pass]}, ${priced.months} months`, description: "A single-use gift code. Paid once: it does not renew." } } }],
     success_url: `${env.SITE_URL}?gift={CHECKOUT_SESSION_ID}#gifts`,
     cancel_url: `${env.SITE_URL}?gift=cancelled#giftbuy`,
     client_reference_id: user,
     metadata: meta,
-    payment_intent_data: { metadata: meta, description: `Gift: ${PASS_NAME[priced.pass]}. ${giftConsentText(priced.pass)}` },
-    custom_text: { submit: { message: giftCheckoutMessage(priced.pass) } },
+    payment_intent_data: { metadata: meta, description: `Gift: ${PASS_NAME[priced.pass]}. ${giftConsentText(priced.pass, priced.months)}` },
+    custom_text: { submit: { message: giftCheckoutMessage(priced.pass, priced.months) } },
     locale: priced.market.id === "de" || priced.market.id === "at" ? "de" : "en-GB",
     submit_type: "pay"
   };
@@ -216,10 +249,17 @@ async function stripeWebhook(req: Request, env: Env, deps: Deps): Promise<Respon
       if (gifts && m.app === APP && isUuid(m.gift_id) && o.payment_status === "paid")
         outcome = "gift_" + (await rpc<string>(d, "gift_mark_paid", { p_gift: m.gift_id, p_session: o.id, p_payment: typeof o.payment_intent === "string" ? o.payment_intent : null, p_market: m.market || null, p_sandbox: ev.livemode === false }));
       else outcome = "gift_ignored";
-    } else if (m.app === APP && isPass(m.pass) && o.payment_status === "paid") {
-      await grant(d, { user_id: isUuid(m.user_id) ? m.user_id : isUuid(o.client_reference_id) ? o.client_reference_id : null, pass: m.pass, source: "stripe", source_ref: o.id, payment_ref: typeof o.payment_intent === "string" ? o.payment_intent : null, claim_ref: o.id, market: m.market || null, price_variant: m.variant || null, sandbox: ev.livemode === false });
+    } else if (m.app === APP && isPass(m.pass) && (o.payment_status === "paid" || o.payment_status === "no_payment_required") && typeof o.subscription === "string") {
+      /* A subscription started: one row for it, found again by the subscription id (payment_ref) when it ends. */
+      await grant(d, { user_id: isUuid(m.user_id) ? m.user_id : isUuid(o.client_reference_id) ? o.client_reference_id : null, pass: m.pass, source: "stripe", source_ref: o.id, payment_ref: o.subscription, claim_ref: o.id, market: m.market || null, price_variant: m.variant || null, sandbox: ev.livemode === false });
+      await supersede(d, o.subscription, o.id, deps.now().toISOString());
       outcome = "granted";
     }
+  } else if (ev.type === "customer.subscription.deleted" || ev.type === "customer.subscription.updated") {
+    /* Cancelled and run out, or unpaid after Stripe's retries: the plan ends. A cancellation that waits for the end
+       of the month (cancel_at_period_end) changes nothing until Stripe sends customer.subscription.deleted. */
+    if (o.metadata && o.metadata.app === APP && typeof o.id === "string" && (ev.type === "customer.subscription.deleted" || ENDED.includes(String(o.status))))
+      outcome = (await revoke(d, { payment_ref: o.id }, "ended", deps.now().toISOString())) ? "ended" : "nothing_to_end";
   } else if (ev.type === "charge.refunded") {
     // Only a full refund takes the pass away; a partial goodwill refund leaves it.
     if (o.refunded === true && typeof o.payment_intent === "string") {
@@ -248,8 +288,8 @@ async function revenuecatWebhook(req: Request, env: Env, deps: Deps): Promise<Re
   if (await eventSeen(d, "rc:" + e.id)) return json({ received: true, duplicate: true }, 200);
   const a = rcAction(e);
   let outcome: string = a.kind;
-  if (a.kind === "grant") await grant(d, a.grant);
-  else if (a.kind === "revoke") outcome = (await revoke(d, { source: a.source, source_ref: a.source_ref }, "store_refund", deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
+  if (a.kind === "grant") { await grant(d, a.grant); if (a.grant.payment_ref) await supersede(d, a.grant.payment_ref, a.grant.source_ref, deps.now().toISOString()); }
+  else if (a.kind === "revoke") outcome = (await revoke(d, a.by, a.reason, deps.now().toISOString())) ? "revoked" : "nothing_to_revoke";
   await recordEvent(d, "rc:" + e.id, "revenuecat", e.type);
   log({ event: "revenuecat_webhook", type: e.type, outcome, why: a.kind === "ignore" ? a.why : undefined, sandbox: e.environment === "SANDBOX" });
   return json({ received: true }, 200);
@@ -276,7 +316,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
       if (!configured || (path === "/webhooks/stripe" && !env.STRIPE_WEBHOOK_SECRET)) return json({ error: "not_configured" }, 503);
       return path === "/webhooks/stripe" ? await stripeWebhook(req, env, deps) : await revenuecatWebhook(req, env, deps);
     }
-    const routes: Record<string, string> = { "/checkout": "POST", "/session": "GET", "/code": "POST", "/redeem": "POST", "/claim": "POST" };
+    const routes: Record<string, string> = { "/checkout": "POST", "/session": "GET", "/portal": "POST", "/code": "POST", "/redeem": "POST", "/claim": "POST" };
     if (env.GIFTS === "on") routes["/gift"] = "POST";
     if (!routes[path]) return json({ error: "not_found" }, 404);
     if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
@@ -290,6 +330,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
     }
     if (path === "/checkout") return await checkout(req, env, deps, h);
     if (path === "/session") return await session(url, env, deps, h);
+    if (path === "/portal") return await portal(req, env, deps, h);
     if (path === "/code") return await code(req, env, deps, h);
     if (path === "/redeem") return await redeem(req, env, deps, h);
     if (path === "/gift") return await gift(req, env, deps, h);

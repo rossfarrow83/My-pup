@@ -1,6 +1,6 @@
 {
   "type": "prices",
-  "version": 1,
+  "version": 2,
   "about": "Welsh names for the price markets. Prices, currencies and notes come from content/en/prices.json, so a price change never needs a Welsh edit. The places lists are copied from English (the translation check wants every plain list, and the app takes a list from a translation only when it has the same length).",
   "items": [
     {

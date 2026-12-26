@@ -1,9 +1,11 @@
 /* Payments and the free tier (www/js/app/features/payments, behind the payments flag).
    Checks: with the flag off nothing changes at all; what is free and what needs a pass (access.json covers every
    road item, safety content stays free even if listed as paid); the paywall at the right stops, lessons, the test,
-   the live trial and the certificate; prices per place (one per country); web checkout with the waiver tick,
-   return from Stripe, cancel, codes, restore and refunds; the web price test (stable per install, recorded in
-   analytics); store builds (RevenueCat stand-in: store prices only, no web prices, Stripe, code box or web links);
+   the live trial and the certificate; the monthly plan ($6.99 a month, +$3 a month for a second person) per place
+   (one market per country), with the renewal, cancelling and 14-day wording; web checkout with the waiver tick,
+   return from Stripe, cancel, codes, restore, an ended subscription and Manage subscription (Stripe's billing page);
+   the web price test (stand-in variants: stable per install, recorded in analytics); store builds (RevenueCat
+   stand-in: monthly subscriptions, store prices only, no web prices, Stripe, code box or web links);
    passes from an account and a household; analytics events without personal data.
    The payments Worker, Stripe and RevenueCat are replaced by stand-ins: nothing leaves the machine.
    Run with: NODE_PATH=$(npm root -g) node tests/payments.js */
@@ -33,11 +35,12 @@ const worker = () => ({ checkouts: [], claims: [], sessions: {}, codes: { PILOT5
 /* A stand-in for RevenueCat's Capacitor plugin (installed before the app loads). */
 const CAPACITOR = (platform) => `(function () {
   var owned = [], log = window.__rc = [];
-  var info = function () { var a = {}; owned.forEach(function (p) { if (p === 'household_pass') { a.household = {}; a.learner = {}; } if (p === 'learner_pass') a.learner = {}; }); return { entitlements: { active: a }, allPurchasedProductIdentifiers: owned.slice() }; };
+  var info = function () { var a = {}; owned.forEach(function (p) { if (p === 'plan_monthly_second_person') { a.household = {}; a.learner = {}; } if (p === 'plan_monthly') a.learner = {}; }); return { entitlements: { active: a }, allPurchasedProductIdentifiers: owned.slice(), managementURL: owned.length ? 'https://apps.apple.com/account/subscriptions' : null }; };
+  window.__rcLapse = function () { owned = []; };
   window.__rcOwn = function (p) { owned.push(p); };
   window.Capacitor = { isNativePlatform: function () { return true; }, getPlatform: function () { return '${platform}'; }, Plugins: { Purchases: {
     configure: function (o) { log.push(['configure', o.apiKey, o.appUserID]); return Promise.resolve(); },
-    getProducts: function (o) { log.push(['getProducts', o.productIdentifiers.join(','), o.type]); return Promise.resolve({ products: [{ identifier: 'learner_pass', priceString: '£14.99' }, { identifier: 'household_pass', priceString: '£24.99' }] }); },
+    getProducts: function (o) { log.push(['getProducts', o.productIdentifiers.join(','), o.type]); return Promise.resolve({ products: [{ identifier: 'plan_monthly', priceString: '£5.49', price: 5.49, currencyCode: 'GBP' }, { identifier: 'plan_monthly_second_person', priceString: '£7.99', price: 7.99, currencyCode: 'GBP' }] }); },
     getCustomerInfo: function () { return Promise.resolve({ customerInfo: info() }); },
     purchaseStoreProduct: function (o) { log.push(['purchase', o.product.identifier]); if (window.__rcCancel) return Promise.reject({ code: '1', userCancelled: true }); owned.push(o.product.identifier); return Promise.resolve({ customerInfo: info(), productIdentifier: o.product.identifier }); },
     restorePurchases: function () { log.push(['restore']); return Promise.resolve({ customerInfo: info() }); },
@@ -62,7 +65,7 @@ const CLOUD = (passes, covered) => `(function () {
   await new Promise((r) => server.listen(PORT, r));
   const b = await chromium.launch();
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); else console.log('ok', m); };
-  const mk = async ({ flags = {}, config = {}, save = SAVE, capacitor = null, cloud = null, stubPayments = false, access = null, W = worker(), viewport = { width: 390, height: 844 } } = {}) => {
+  const mk = async ({ flags = {}, config = {}, save = SAVE, capacitor = null, cloud = null, stubPayments = false, access = null, prices = null, W = worker(), viewport = { width: 390, height: 844 } } = {}) => {
     const ctx = await b.newContext({ viewport, timezoneId: 'Europe/London', serviceWorkers: 'block' });
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, save);
     /* Analytics events, kept across reloads and the trip to Stripe (sessionStorage). */
@@ -88,9 +91,12 @@ const CLOUD = (passes, covered) => `(function () {
       if (u.pathname === '/code') { const c = W.codes[body.code]; return c ? send(200, c) : send(404, { ok: false, error: 'unknown_code' }); }
       if (u.pathname === '/claim') { W.claims.push(body.refs); return send(200, { ok: true, claimed: body.refs.length }); }
       if (u.pathname === '/redeem') return send(200, { ok: true, pass: 'learner' });
+      if (u.pathname === '/portal') { W.portals = (W.portals || []).concat([body.ref]); return send(200, { url: 'https://billing.stripe.com/p/session/test_fake' }); }
       return send(404, {});
     });
     await ctx.route('https://checkout.stripe.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stripe Checkout (stand-in)</title><p>Pay</p>' }));
+    await ctx.route('https://billing.stripe.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stripe billing (stand-in)</title><p>Cancel</p>' }));
+    if (prices) await ctx.route('**/content/en/prices.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(prices) }));
     const p = await ctx.newPage();
     require('./lib/ready')(p);
     p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
@@ -120,6 +126,9 @@ const CLOUD = (passes, covered) => `(function () {
     const placed = PRICES.items.flatMap((m) => m.places);
     check(new Set(placed).size === placed.length && placed.every((id) => PLACES.items.some((x) => x.id === id)), 'prices.json: each place is in at most one market and every place id exists');
     check(['de-ni', 'de-hb', 'de-be', 'de-nw'].every((id) => PRICES.items.find((m) => m.id === 'de').places.includes(id)), 'every German place (Lower Saxony, Bremen, Berlin, NRW) pays the one German price');
+    check(markets.every((m) => m.currency === 'USD' && m.plan === 699 && m.seat === 300) && PRICES.billing.interval === 'month', 'prices.json: the owner\'s monthly plan, $6.99 a month and +$3 a month for a second person, in US dollars', markets.map((m) => [m.id, m.currency, m.plan, m.seat]));
+    check(PRICES.products.plan === 'plan_monthly' && PRICES.products.planWithSeat === 'plan_monthly_second_person' && PRICES.products.seat === 'second_person_monthly', 'prices.json: product ids for the monthly plan and the add-on seat');
+    check(Array.isArray(PRICES.priceTest.variants) && PRICES.priceTest.variants.length === 0 && PRICES.gifts.onSale === false, 'no price test prices and no gifts until the owner decides');
   }
 
   /* ---------- 2. Flag off (the shipped config): no change at all ---------- */
@@ -158,7 +167,7 @@ const CLOUD = (passes, covered) => `(function () {
     await p.goto(URL);
     check(p.asked.some((u) => /access\.json/.test(u)) && p.asked.some((u) => /prices\.json/.test(u)) && p.asked.some((u) => /strings-payments\.json/.test(u)), 'flag on: the access, price and wording files load');
     check(await p.locator('button.stop-btn[data-stop="9"] .pay-lock').count() === 1 && await p.locator('button.stop-btn[data-stop="1"] .pay-lock').count() === 0, 'Road: a lock on a stop that needs a pass (the test), none on stop 1');
-    check(/needs a pass/.test(await p.getAttribute('button.stop-btn[data-stop="9"]', 'aria-label')), 'the lock is announced to screen readers');
+    check(/in the monthly plan/.test(await p.getAttribute('button.stop-btn[data-stop="9"]', 'aria-label')), 'the lock is announced to screen readers');
     for (const n of [1, 2, 3]) { await openLesson(p, n); check(await p.evaluate((n) => TR.S.view === 'learn' && TR.S.learn.open === n, n), `lesson ${n} is free`); }
     for (const n of [6, 11]) { await openLesson(p, n); check(await p.evaluate((n) => TR.S.view === 'learn' && TR.S.learn.open === n, n), `lesson ${n} (safety) is free`); }
     await p.click('#tabs button[data-go="learn"]'); await p.evaluate(() => { TR.S.learn.open = null; TR.render(); });
@@ -168,13 +177,14 @@ const CLOUD = (passes, covered) => `(function () {
     check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 'ad'), 'Spot the dodgy advert is free');
     await p.click('#tabs button[data-go="learn"]');
     await p.click('button[data-lesson="4"]'); await until(p, () => TR.S.view === 'paywall');
-    check(await view(p) === 'paywall' && /This part needs a pass/.test(await text(p)), 'lesson 4 opens the paywall');
+    check(await view(p) === 'paywall' && /This part is in the monthly plan/.test(await text(p)), 'lesson 4 opens the paywall');
     check(/stop 7: The law where you live/.test(await text(p)), 'the paywall says which stop was reached');
     const ev = await events(p), shown = ev.filter(([n]) => n === 'paywall_shown');
     check(shown.length === 1 && shown[0][1].stop === 7 && shown[0][1].gate === 'l4' && shown[0][1].market === 'uk', 'paywall_shown is tracked once, with the stop id', shown);
     const t = await text(p);
-    check(/Pay once\. No subscription\./.test(t) && /Restore purchases/.test(t), 'the paywall says pay once, no subscription, and offers Restore purchases');
-    check(/£15/.test(t) && /£25/.test(t) && /Learner pass/.test(t) && /Household pass/.test(t) && /up to 4 people/.test(t), 'UK prices: Learner £15 and Household £25 for up to 4 people');
+    check(/A monthly subscription\. Cancel any time\./.test(t) && /renews automatically every month/.test(t) && /until the end of the month you've paid for/.test(t) && /Restore purchases/.test(t), 'the paywall says it is a monthly subscription, how it renews and that access lasts to the end of the paid month, and offers Restore purchases');
+    check(/\$6\.99 a month/.test(t) && /\+\$3 a month for a second person/.test(t) && /Monthly plan\b/.test(t) && /Monthly plan \+ second person/.test(t) && /one more person/.test(t) && /\$9\.99 a month in all/.test(t) && !/£|US\$/.test(t), 'UK: "$6.99 a month" and "+$3 a month for a second person" ($9.99 a month in all)');
+    check(/To cancel, or to change your card: Me, Your plan, Manage subscription/.test(t) && /14-day right to cancel/.test(t) && await p.locator('.pay-once a[href="terms.html"]').count() === 1 && await p.locator('.pay-once a[href="privacy.html"]').count() === 1, 'how to cancel, the 14-day right to cancel, and links to the terms and privacy notice');
     check(/Always free/.test(t) && /when to phone the vet/.test(t) && /dodgy advert/.test(t) && /rules where you live/.test(t), 'the paywall lists what stays free, safety first');
     check(await p.locator('summary', { hasText: 'pilot or partner code' }).count() === 1, 'web: a pilot or partner code box');
     await p.screenshot({ path: DIR + 'payments-paywall-web.png', fullPage: true });
@@ -182,7 +192,7 @@ const CLOUD = (passes, covered) => `(function () {
     check(await view(p) === 'learn', 'Back returns to where they were');
     // the stop screen, deep links, the live trial, the certificate
     await p.evaluate(() => { TR.S.stop = 7; TR.go('stop'); });
-    check(await p.locator('#pay-stop').count() === 1 && /Some parts of this stop need a pass/.test(await text(p)) && await p.locator('#juris').count() === 1, 'stop 7: the law card for your place is there, with a note that one part needs a pass');
+    check(await p.locator('#pay-stop').count() === 1 && /Some parts of this stop are in the monthly plan/.test(await text(p)) && await p.locator('#juris').count() === 1, 'stop 7: the law card for your place is there, with a note that one part needs a pass');
     await p.goto(URL + '#test');
     check(await view(p) === 'paywall' && (await events(p)).some(([n, x]) => n === 'paywall_shown' && x.gate === 'test' && x.stop === 9), 'a link straight to the test opens the paywall (stop 9)');
     await p.goto(URL + '#pass');
@@ -238,19 +248,20 @@ const CLOUD = (passes, covered) => `(function () {
     const p = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY } });
     await p.goto(URL + '#paywall');
     const priceAt = async (nation) => { await p.evaluate((n) => { TR.S.nation = n; TR.S.view = 'paywall'; TR.render(); }, nation); return p.locator('.pay-price').allInnerTexts(); };
-    check(JSON.stringify(await priceAt('sco')) === JSON.stringify(['£15', '£25']), 'Scotland: £15 and £25', await priceAt('sco'));
-    check(JSON.stringify(await priceAt('de-ni')) === JSON.stringify(['€19.99', '€29.99']), 'Lower Saxony: €19.99 and €29.99', await priceAt('de-ni'));
-    check(JSON.stringify(await priceAt('de-be')) === JSON.stringify(['€19.99', '€29.99']), 'Berlin pays the same German price (one price per country)');
-    check(JSON.stringify(await priceAt('at')) === JSON.stringify(['€19.99', '€29.99']), 'Austria: €19.99 and €29.99');
+    const MONTHLY = JSON.stringify(['$6.99 a month', '+$3 a month for a second person']);
+    check(JSON.stringify(await priceAt('sco')) === MONTHLY, 'Scotland: $6.99 a month, +$3 a month for a second person', await priceAt('sco'));
+    check(JSON.stringify(await priceAt('de-ni')) === MONTHLY, 'Lower Saxony: the same US dollar prices (owner\'s choice for now)', await priceAt('de-ni'));
+    check(JSON.stringify(await priceAt('de-be')) === MONTHLY, 'Berlin pays the same German price (one price per country)');
+    check(JSON.stringify(await priceAt('at')) === MONTHLY, 'Austria: the same');
     const ch = await priceAt('ch-zh');
-    check(ch.length === 2 && /CHF\s?19\.90/.test(ch[0]) && /CHF\s?29\.90/.test(ch[1]), 'Canton Zurich: CHF 19.90 and CHF 29.90', ch);
+    check(JSON.stringify(ch) === MONTHLY, 'Canton Zurich: the same', ch);
     check(JSON.stringify(await priceAt('ch-bs')) === JSON.stringify(ch), 'every Swiss canton pays the Swiss price');
-    check(JSON.stringify(await priceAt('us')) === JSON.stringify(['£15', '£25']), 'United States (no market yet): falls back to the UK price');
+    check(JSON.stringify(await priceAt('us')) === MONTHLY, 'United States (no market yet): falls back to the UK market');
     await priceAt('fr');
     check(/not on sale in France yet/.test(await text(p)) && await p.locator('.pay-price').count() === 0, 'France: "not on sale here yet", no price');
     await p.evaluate(() => { TR.S.nation = 'de-ni'; TR.S.view = 'paywall'; TR.render(); });
     await p.click('button[data-act="paypick"][data-pass="learner"]');
-    check(/right of withdrawal/.test(await p.locator('.pay-consent').innerText()) && await p.locator('button[data-go="withdraw"]').count() === 1, 'Germany: the EU withdrawal wording and a "withdraw from contract" link');
+    check(/right of withdrawal/.test(await p.locator('.pay-consent').innerText()) && /14-day right of withdrawal/.test(await text(p)) && await p.locator('button[data-go="withdraw"]').count() === 1, 'Germany: the EU withdrawal wording and a "withdraw from contract" link');
     await p.click('button[data-go="withdraw"]');
     check(await view(p) === 'withdraw' && /Withdraw from contract/.test(await text(p)), 'the withdrawal link opens its (placeholder) page');
     await p.context().close();
@@ -267,7 +278,7 @@ const CLOUD = (passes, covered) => `(function () {
     await p.click('button[data-act="paypick"][data-pass="learner"]');
     const box = p.locator('#pay-consent');
     check(await box.count() === 1 && !(await box.isChecked()), 'the cancellation waiver box is there and not ticked');
-    check(/lose my 14-day right to cancel/.test(await p.locator('.pay-consent').innerText()), 'UK waiver wording (draft for legal review)');
+    check(/lose my 14-day right to cancel\. I can still cancel the subscription at any time to stop future payments/.test(await p.locator('.pay-consent').innerText()), 'UK waiver wording, with cancelling the subscription (draft for legal review)');
     check(await p.locator('button[data-act="paycheckout"]').isDisabled(), 'no checkout without the tick');
     await p.click('summary:has-text("pilot or partner code")');
     await p.fill('#pay-code-in', 'nope');
@@ -280,13 +291,13 @@ const CLOUD = (passes, covered) => `(function () {
     check(!(await p.locator('button[data-act="paycheckout"]').isDisabled()), 'the tick enables checkout');
     await Promise.all([p.waitForURL(/checkout\.stripe\.com/), p.click('button[data-act="paycheckout"]')]);
     const sent = W.checkouts[0];
-    check(sent && sent.pass === 'learner' && sent.market === 'uk' && sent.consent === true && sent.code === 'PILOT50' && /^[\w-]{8,64}$/.test(sent.requestId) && !('amount' in sent), 'checkout asks the Worker for a Learner pass in the UK, with consent and the code, never an amount', sent);
+    check(sent && sent.pass === 'learner' && sent.market === 'uk' && sent.consent === true && sent.code === 'PILOT50' && /^[\w-]{8,64}$/.test(sent.requestId) && !('amount' in sent), 'checkout asks the Worker for the monthly plan in the UK, with consent and the code, never an amount', sent);
     check(p.url().startsWith('https://checkout.stripe.com/'), 'the browser goes to Stripe Checkout');
     await p.goto(URL + '?checkout=cs_test_paid0000001#paid');
     await p.waitForFunction(() => TR.S.view === 'paid' && /Thank you/.test(document.getElementById('view').innerText), null, { timeout: 5000 }).catch(() => {});
     check(/Thank you/.test(await text(p)) && /receipt comes from Stripe/.test(await text(p)), 'back from Stripe: thank you, and the receipt comes from Stripe');
     check(!/checkout=/.test(p.url()) && /#paid$/.test(p.url()), 'the session id is removed from the address bar', p.url());
-    check(await p.evaluate(() => TR.hasPass() && TR.payAccess().pass === 'learner'), 'the Learner pass is on this device');
+    check(await p.evaluate(() => TR.hasPass() && TR.payAccess().pass === 'learner'), 'the monthly plan is on this device');
     await openLesson(p, 5);
     check(await p.evaluate(() => TR.S.view === 'learn' && TR.S.learn.open === 5) && await p.locator('.pay-locked').count() === 0, 'with a pass, lesson 5 opens and nothing shows a lock');
     await p.goto(URL + '#test');
@@ -297,16 +308,21 @@ const CLOUD = (passes, covered) => `(function () {
     const pay = ev.filter(([n]) => /paywall|purchase|price_test/.test(n));
     check(pay.every(([, x]) => Object.keys(x).every((k) => ALLOWED_PROPS.includes(k)) && !/@|cs_test|jwt|Biscuit/.test(JSON.stringify(x))), 'events carry no personal data (no names, emails, session ids or tokens)', pay);
     await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
-    check(/Learner pass/.test(await p.locator('#pay-me').innerText()) && /bought on this device/.test(await p.locator('#pay-me').innerText()), 'Me shows the pass');
-    // a refund, found by Restore purchases
-    W.sessions.cs_test_paid0000001 = { paid: false, refunded: true, pass: 'learner', market: 'uk' };
+    const me = await p.locator('#pay-me').innerText();
+    check(/Your plan/.test(me) && /Monthly plan/.test(me) && /started on this device/.test(me) && await p.locator('#pay-me button[data-act="paymanage"]').count() === 1, 'Me shows the plan, with Manage subscription');
+    // Manage subscription: Stripe's billing page, through the Worker, for this device's subscription
+    await Promise.all([p.waitForURL(/billing\.stripe\.com/), p.click('#pay-me button[data-act="paymanage"]')]);
+    check(JSON.stringify(W.portals) === JSON.stringify(['cs_test_paid0000001']), 'Manage subscription asks the Worker for Stripe\'s billing page for this subscription', W.portals);
+    await p.goto(URL + '#me'); await ME.openMeFor(p, '#pay-me');
+    // the subscription ended (cancelled and run out), found by Restore purchases
+    W.sessions.cs_test_paid0000001 = { paid: false, refunded: true, ended: true, pass: 'learner', market: 'uk' };
     await p.click('#pay-me button[data-act="payrestore"]');
     await until(p, () => !TR.hasPass(), { timeout: 15000 });   /* the Worker's answer: on a slow runner it can take a while */
-    check(await p.evaluate(() => !TR.hasPass()), 'a refunded web purchase loses the pass');
+    check(await p.evaluate(() => !TR.hasPass()), 'an ended (or refunded) subscription loses the plan');
     W.sessions.cs_test_paid0000001 = { paid: true, refunded: false, pass: 'learner', market: 'uk' };
     await p.click('#pay-me button[data-act="payrestore"]');
-    await until(p, () => TR.hasPass() && /Found your Learner pass/.test(document.getElementById('pay-me')?.innerText || ''), { timeout: 15000 });
-    check(await p.evaluate(() => TR.hasPass()) && /Found your Learner pass/.test(await p.locator('#pay-me').innerText()) && (await events(p)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'web'), 'Restore purchases finds it again (purchase_restored)');
+    await until(p, () => TR.hasPass() && /Found your Monthly plan/.test(document.getElementById('pay-me')?.innerText || ''), { timeout: 15000 });
+    check(await p.evaluate(() => TR.hasPass()) && /Found your Monthly plan/.test(await p.locator('#pay-me').innerText()) && (await events(p)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'web'), 'Restore purchases finds it again (purchase_restored)');
     // cancelled at Stripe
     await p.evaluate(() => { localStorage.removeItem('trialrun.pay.v1'); });
     await p.goto(URL + '?checkout=cancelled#paywall');
@@ -314,30 +330,37 @@ const CLOUD = (passes, covered) => `(function () {
     await p.context().close();
   }
 
-  /* ---------- 7. Price test (web only, priceTest flag) ---------- */
+  /* ---------- 7. Price test (web only, priceTest flag). prices.json has no variants until the owner picks some,
+     so these are stand-ins (test-only amounts, not prices). ---------- */
   {
-    const p = await mk({ flags: { payments: true, priceTest: true }, config: { paymentsUrl: PAY } });
+    const PT = JSON.parse(JSON.stringify(PRICES));
+    PT.priceTest.variants = [{ key: 'a', amount: 599 }, { key: 'b', amount: 699 }, { key: 'c', amount: 799 }];
+    const z = await mk({ flags: { payments: true, priceTest: true }, config: { paymentsUrl: PAY } });
+    await z.goto(URL + '#paywall');
+    check(await z.evaluate(() => TR.priceVariant() === null && !TR.priceTestOn()), 'price test flag on, but no variants in prices.json: no test, the normal price');
+    await z.context().close();
+    const p = await mk({ flags: { payments: true, priceTest: true }, config: { paymentsUrl: PAY }, prices: PT });
     await p.goto(URL);
     await openLesson(p, 4);
     const v1 = await p.evaluate(() => TR.priceVariant());
     const shown1 = (await p.locator('.pay-price').allInnerTexts())[0];
     await p.reload();
     const v2 = await p.evaluate(() => TR.priceVariant());
-    check(v1 && v2 && v1.key === v2.key && PRICES.priceTest.variants.some((v) => v.key === v1.key), 'price test: the variant is stable for an install across reloads', [v1, v2]);
-    check(shown1 === '£' + v1.amount / 100, 'price test: the Learner pass shows the variant price', [shown1, v1]);
-    check((await p.locator('.pay-price').allInnerTexts())[1] === '£25', 'price test: the Household pass is unchanged');
-    const spread = await p.evaluate(() => { const c = {}; for (let i = 0; i < 300; i++) { const k = TR.hashPick('install-' + i + ':learner-uk-2027a', 3); c[k] = (c[k] || 0) + 1; } return c; });
+    check(v1 && v2 && v1.key === v2.key && PT.priceTest.variants.some((v) => v.key === v1.key), 'price test: the variant is stable for an install across reloads', [v1, v2]);
+    check(shown1 === '$' + (v1.amount / 100).toFixed(2) + ' a month', 'price test: the plan shows the variant price', [shown1, v1]);
+    check((await p.locator('.pay-price').allInnerTexts())[1] === '+$3 a month for a second person', 'price test: the add-on seat is unchanged');
+    const spread = await p.evaluate(() => { const c = {}; for (let i = 0; i < 300; i++) { const k = TR.hashPick('install-' + i + ':plan-2027a', 3); c[k] = (c[k] || 0) + 1; } return c; });
     check(Object.keys(spread).length === 3 && Object.values(spread).every((n) => n > 60), 'price test: installs spread across all variants', spread);
     const ev = await events(p);
-    check(ev.filter(([n]) => n === 'price_test_assigned').length === 1 && ev.some(([n, x]) => n === 'paywall_shown' && x.variant === v1.key && x.price_test === 'learner-uk-2027a'), 'price test: recorded in analytics once, and on paywall_shown', ev);
+    check(ev.filter(([n]) => n === 'price_test_assigned').length === 1 && ev.some(([n, x]) => n === 'paywall_shown' && x.variant === v1.key && x.price_test === 'plan-2027a'), 'price test: recorded in analytics once, and on paywall_shown', ev);
     await p.click('button[data-act="paypick"][data-pass="learner"]');
     await p.check('#pay-consent');
     await Promise.all([p.waitForURL(/checkout\.stripe\.com/), p.click('button[data-act="paycheckout"]')]);
     check(p.W.checkouts[0].variant === v1.key, 'price test: the variant goes to the Worker (which decides the amount)');
     await p.context().close();
-    const q = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY } });
+    const q = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY }, prices: PT });
     await q.goto(URL + '#paywall');
-    check(await q.evaluate(() => TR.priceVariant() === null) && (await q.locator('.pay-price').allInnerTexts())[0] === '£15', 'price test off: no variant, normal price');
+    check(await q.evaluate(() => TR.priceVariant() === null) && (await q.locator('.pay-price').allInnerTexts())[0] === '$6.99 a month', 'price test off: no variant, normal price');
     await q.context().close();
   }
 
@@ -350,23 +373,28 @@ const CLOUD = (passes, covered) => `(function () {
     await p.waitForFunction(() => TR.IAP.state === 'ready', null, { timeout: 5000 }).catch(() => {});
     await p.evaluate(() => TR.render());
     const t = await text(p), html = await p.evaluate(() => document.getElementById('view').innerHTML);
-    check(await view(p) === 'paywall' && /£14\.99/.test(t) && /£24\.99/.test(t), 'store build: the paywall shows the store prices (from RevenueCat)');
-    check(!/£15\b|£25\b|€|CHF/.test(t), 'store build: no web prices');
+    check(await view(p) === 'paywall' && /£5\.49 a month/.test(t) && /\+£2\.50 a month for a second person/.test(t) && /£7\.99 a month in all/.test(t), 'store build: the paywall shows the store prices a month (from RevenueCat), the add-on as the difference', t);
+    check(!/\$6\.99|\$3\b|\$9\.99|€|CHF/.test(t), 'store build: no web prices');
     check(!/Stripe/i.test(t) && await p.locator('[data-act="paycheckout"], #pay-consent').count() === 0, 'store build: no Stripe checkout');
     check(await p.locator('#pay-code-in, .pay-code').count() === 0 && !/pilot or partner code/.test(t), 'store build: no code entry box');
     check(!/href="https?:/.test(html) && !/website|on the web|cheaper/i.test(t), 'store build: no links or calls to buy on the web');
     check(await p.evaluate(() => TR.priceVariant() === null), 'store build: no price test');
-    check(/Pay once\. No subscription\./.test(t) && /Restore purchases/.test(t), 'store build: pay once, no subscription, Restore purchases');
+    check(/A monthly subscription\. Cancel any time\./.test(t) && /App Store or Google Play subscriptions/.test(t) && !/14-day right/.test(t) && /Restore purchases/.test(t), 'store build: monthly subscription, cancel in the store\'s subscriptions, Restore purchases');
     check(await p.locator('button[data-act="payoffer"]').count() === 1, 'iOS: Apple\'s own offer code sheet is offered');
     const rc = await p.evaluate(() => window.__rc);
-    check(rc.some((c) => c[0] === 'configure' && c[1] === 'appl_test_public') && rc.some((c) => c[0] === 'getProducts' && c[1] === 'learner_pass,household_pass' && c[2] === 'NON_SUBSCRIPTION'), 'RevenueCat is configured with the iOS key and the two non-consumable products', rc);
+    check(rc.some((c) => c[0] === 'configure' && c[1] === 'appl_test_public') && rc.some((c) => c[0] === 'getProducts' && c[1] === 'plan_monthly,plan_monthly_second_person' && c[2] === 'SUBSCRIPTION'), 'RevenueCat is configured with the iOS key and the two monthly subscriptions', rc);
     await p.screenshot({ path: DIR + 'payments-paywall-store.png', fullPage: true });
     await p.evaluate(() => { window.__rcCancel = true; });
     await p.click('button[data-act="paybuy"][data-pass="household"]'); await until(p, () => /No payment was taken/.test(document.getElementById('view').innerText));
     check(/No payment was taken/.test(await text(p)) && await p.evaluate(() => !TR.hasPass()), 'a cancelled store purchase takes nothing and unlocks nothing');
     await p.evaluate(() => { window.__rcCancel = false; });
     await p.click('button[data-act="paybuy"][data-pass="household"]'); await until(p, () => TR.payAccess().pass === 'household');
-    check(await p.evaluate(() => TR.payAccess().pass === 'household'), 'buying the Household pass in the app unlocks everything');
+    check(await p.evaluate(() => TR.payAccess().pass === 'household'), 'subscribing to the plan + second person in the app unlocks everything');
+    await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
+    check(await p.locator('#pay-me button[data-act="paymanage"]').count() === 1 && !/Stripe/.test(await p.locator('#pay-me').innerText()), 'Me: Manage subscription opens the store\'s own page (no Stripe)');
+    await p.evaluate(() => window.__rcLapse());
+    await p.click('#pay-me button[data-act="payrestore"]'); await until(p, () => !TR.hasPass());
+    check(await p.evaluate(() => !TR.hasPass()), 'a store subscription that has run out (no active entitlement) unlocks nothing');
     const ev = await events(p);
     check(ev.some(([n, x]) => n === 'purchase_started' && x.channel === 'app_store') && ev.some(([n, x]) => n === 'purchase_completed' && x.pass === 'household' && x.channel === 'app_store'), 'store purchase events (app_store channel)');
     check(!p.W.calls.length, 'store build: the web checkout Worker is never called');
@@ -376,9 +404,9 @@ const CLOUD = (passes, covered) => `(function () {
     await q.goto(URL + '#paywall');
     await q.waitForFunction(() => TR.IAP.state === 'ready', null, { timeout: 5000 }).catch(() => {});
     check(await q.locator('button[data-act="payoffer"]').count() === 0, 'Android: no App Store offer code button');
-    await q.evaluate(() => window.__rcOwn('learner_pass'));
+    await q.evaluate(() => window.__rcOwn('plan_monthly'));
     await q.click('button[data-act="payrestore"]'); await until(q, () => TR.payAccess().pass === 'learner');
-    check(await q.evaluate(() => TR.payAccess().pass === 'learner') && (await events(q)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'play_store'), 'Android: Restore purchases restores the Learner pass (purchase_restored)');
+    check(await q.evaluate(() => TR.payAccess().pass === 'learner') && (await events(q)).some(([n, x]) => n === 'purchase_restored' && x.channel === 'play_store'), 'Android: Restore purchases restores the monthly plan (purchase_restored)');
     await q.context().close();
   }
 
@@ -396,7 +424,7 @@ const CLOUD = (passes, covered) => `(function () {
     await until.node(() => W.claims.length >= 1);
     check(W.claims.length === 1 && W.claims[0].includes('cs_test_earlier00001') && W.calls.find((c) => c.path === '/claim').auth === 'Bearer jwt-test', 'on sign-in, purchases made on this device are claimed for the account (with the access token)', W.claims);
     await p.click('#tabs button[data-go="me"]'); await ME.openMeFor(p, '#pay-me');
-    check(/shared by your household/.test(await p.locator('#pay-me').innerText()), 'Me says the pass is shared by the household');
+    check(/shared by your household/.test(await p.locator('#pay-me').innerText()) && /one more person|first person who joins/.test(await p.locator('#pay-me').innerText()), 'Me says the plan is shared by the household (the add-on seat: one more person)');
     await p.context().close();
     const q = await mk({ flags: { payments: true }, config: { paymentsUrl: PAY }, cloud: CLOUD([{ pass: 'learner', source: 'app_store' }], false) });
     await q.goto(URL);
@@ -421,7 +449,7 @@ const CLOUD = (passes, covered) => `(function () {
     await q.goto(URL + '#paywall');
     await until(q, () => [...document.querySelectorAll('#view .alert')].some((e) => /not switched on in this version yet/.test(e.textContent)));
     const note = await q.evaluate(() => { const a = [...document.querySelectorAll('#view .alert')].find((e) => /not switched on in this version yet/.test(e.textContent)); return a ? { info: a.classList.contains('info'), bg: getComputedStyle(a).backgroundColor } : null; });
-    check(note && note.info, 'the "Buying a pass is not switched on" note is styled as information, not an error');
+    check(note && note.info, 'the "Subscribing is not switched on" note is styled as information, not an error');
     await q.context().close();
   }
 

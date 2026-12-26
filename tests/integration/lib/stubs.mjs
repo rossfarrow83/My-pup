@@ -52,12 +52,12 @@ export function createStubs({ passThrough }) {
     if (auth !== `Bearer ${TEST_KEYS.STRIPE_SECRET_KEY}`) return json(401, { error: { type: "invalid_request_error", code: "api_key_invalid" } });
     const path = url.pathname.replace(/^\/v1\//, "");
     if (req.method === "POST" && path === "checkout/sessions") {
-      const li = (body.line_items && body.line_items[0]) || {};
-      const pd = li.price_data || {};
+      const lines = body.line_items || [];
+      const pd = (lines[0] && lines[0].price_data) || {};
       const s = {
         id: id("cs_test_", 40), object: "checkout.session", mode: body.mode, status: "open", payment_status: "unpaid",
         url: "", success_url: body.success_url, cancel_url: body.cancel_url, client_reference_id: body.client_reference_id || null,
-        metadata: body.metadata || {}, currency: pd.currency, amount_total: Number(pd.unit_amount || 0), payment_intent: null, livemode: false
+        metadata: body.metadata || {}, currency: pd.currency, amount_total: lines.reduce((n, l) => n + Number((l.price_data || {}).unit_amount || 0) * Number(l.quantity || 1), 0), payment_intent: null, subscription: null, customer: null, livemode: false
       };
       s.url = `https://checkout.stripe.com/c/pay/${s.id}`;
       sessions.set(s.id, s);
@@ -67,9 +67,11 @@ export function createStubs({ passThrough }) {
     if (req.method === "GET" && m) {
       const s = sessions.get(m[1]);
       if (!s) return json(404, { error: { type: "invalid_request_error", code: "resource_missing" } });
-      const expand = [...url.searchParams.entries()].some(([k, v]) => k.startsWith("expand") && v === "payment_intent.latest_charge");
-      const pi = s.payment_intent && expand ? { id: s.payment_intent, object: "payment_intent", latest_charge: { id: s.charge, refunded: !!s.refunded, disputed: false } } : s.payment_intent;
-      return json(200, { ...s, payment_intent: pi });
+      const expand = (what) => [...url.searchParams.entries()].some(([k, v]) => k.startsWith("expand") && v === what);
+      const pi = s.payment_intent && expand("payment_intent.latest_charge") ? { id: s.payment_intent, object: "payment_intent", latest_charge: { id: s.charge, refunded: !!s.refunded, disputed: false } } : s.payment_intent;
+      /* A subscription Checkout (the monthly plan): the subscription is active once paid, canceled if ended in a test. */
+      const sub = s.subscription && expand("subscription") ? { id: s.subscription, object: "subscription", status: s.ended ? "canceled" : "active", cancel_at_period_end: false } : s.subscription;
+      return json(200, { ...s, payment_intent: pi, subscription: sub });
     }
     // Promotion codes and coupons: none exist in this test account.
     if (req.method === "GET" && /^(promotion_codes|coupons)/.test(path)) return json(200, { object: "list", data: [], has_more: false });
@@ -80,7 +82,8 @@ export function createStubs({ passThrough }) {
   function pay(sessionId) {
     const s = sessions.get(sessionId);
     if (!s) throw new Error("stripe stub: no session " + sessionId);
-    Object.assign(s, { status: "complete", payment_status: "paid", payment_intent: id("pi_test_"), charge: id("ch_test_") });
+    if (s.mode === "subscription") Object.assign(s, { status: "complete", payment_status: "paid", subscription: id("sub_test_"), customer: id("cus_test_") });
+    else Object.assign(s, { status: "complete", payment_status: "paid", payment_intent: id("pi_test_"), charge: id("ch_test_") });
     return {
       id: id("evt_test_"), object: "event", type: "checkout.session.completed", livemode: false, created: Math.floor(Date.now() / 1000),
       data: { object: { ...s } }

@@ -15,7 +15,7 @@
     {
       "id": "preheader",
       "kind": "preheader",
-      "text": "Talu unwaith, dim tanysgrifiad.",
+      "text": "Eich cynllun misol: yn adnewyddu bob mis nes i chi ganslo.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -39,7 +39,7 @@
     {
       "id": "p1",
       "kind": "text",
-      "text": "Diolch am brynu’r {pass}. Taliad untro yw hwn: does dim tanysgrifiad a dim byd arall i’w dalu.",
+      "text": "Diolch am danysgrifio i’r {pass}. Tanysgrifiad misol yw hwn: mae’n adnewyddu’n awtomatig bob mis nes i chi ganslo, a gallwch chi ganslo unrhyw bryd yn yr ap (Fi, Eich cynllun, Rheoli tanysgrifiad).",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

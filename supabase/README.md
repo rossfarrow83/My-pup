@@ -178,7 +178,7 @@ still to be agreed with whoever does safeguarding (items `moderation_reports`, e
 
 Run `supabase/migrations/0003_entitlements.sql` in the SQL editor, after 0001 and 0002, when you set up
 payments (see `docs/payments.md` and `worker/payments/README.md`). It adds `entitlements` and
-`payment_events`, and `household_pass_for_me()`, which says whether someone is covered by a Household pass
+`payment_events`, and `household_pass_for_me()`, which says whether someone is covered by a Household pass (since `0052_subscriptions.sql`: the monthly plan's second-person seat, covering one more person)
 held by them or by a member of their household (the holder and the first 3 others to join).
 
 The browser can only **read its own** passes. Inserts, updates and deletes are refused for everyone except the
@@ -449,7 +449,7 @@ PGHOST=localhost PGPORT=5432 PGUSER=postgres bash supabase/tests/run.sh
 
 It runs `rls_check.sql` and `entitlements_check.sql` on one database (the second reuses the first's helpers),
 ending with "All community RLS checks passed." and "All entitlement RLS checks passed." (21 checks: people
-read only their own passes, cannot write any, one pass per payment, the Household pass covers at most 4), then
+read only their own passes, cannot write any, one pass per payment, the Household pass covers at most 4, then 2 from 0052), then
 `partners_check.sql` on a fresh database, ending with "All partner RLS checks passed.", then `admin_check.sql`
 on another fresh database, ending with "All admin RLS checks passed." (128 checks: only listed admins get
 anything, moderators cannot use admin-only functions, every action needs a reason and is audited, the audit log

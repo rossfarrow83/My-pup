@@ -1,4 +1,5 @@
--- Checks the row-level security and the household pass rule of 0003_entitlements.sql on a local PostgreSQL.
+-- Checks the row-level security and the household pass rule of 0003_entitlements.sql (as changed by
+-- 0052_subscriptions.sql: the add-on seat covers ONE more person) on a local PostgreSQL.
 -- Run with supabase/tests/run.sh, after rls_check.sql (it reuses the test.* helpers that file creates).
 -- Every check raises an error when it fails, so the script stops at the first problem.
 
@@ -42,7 +43,7 @@ select test.expect_error($$ select * from public.entitlements $$, '42501', 'the 
 select test.expect_error($$ select public.household_pass_for_me() $$, '42501', 'or ask about household passes');
 reset role;
 
-\echo '--- the household pass covers the holder and three more people'
+\echo '--- the plan with the add-on seat covers the holder and one more person (0052)'
 -- G holds a household pass and owns a household; H, I, J and K join in that order.
 set role authenticated;
 select test.as_user(:'G');
@@ -57,10 +58,12 @@ select test.ok(public.household_pass_for_me(), 'the holder is covered');
 select test.as_user(:'H');
 select test.ok(public.household_pass_for_me(), 'the first member to join is covered');
 select test.ok((select count(*) from public.entitlements) = 0, 'and still cannot read the holder''s row');
+select test.as_user(:'I');
+select test.ok(not public.household_pass_for_me(), 'the second member to join is not (two people in all, since 0052)');
 select test.as_user(:'J');
-select test.ok(public.household_pass_for_me(), 'the third member to join is covered (four people in all)');
+select test.ok(not public.household_pass_for_me(), 'nor the third');
 select test.as_user(:'K');
-select test.ok(not public.household_pass_for_me(), 'the fourth member to join is not');
+select test.ok(not public.household_pass_for_me(), 'nor the fourth');
 select test.as_user(:'F');
 select test.ok(not public.household_pass_for_me(), 'someone outside the household is not');
 select test.as_user('');

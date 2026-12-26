@@ -1,7 +1,8 @@
 # Pilot surveys (`pilotSurveys` flag)
 
 The closed pilot's entry and exit surveys, inside the app, so the pilot can measure how confidence changes and how
-people answer the price questions (the £15 Learner pass and the £25 Household pass) without a separate survey tool.
+people answer the price questions (since December 2026: the monthly plan at $6.99 a month and +$3 a month for a second
+person; before that the £15 Learner pass and the £25 Household pass) without a separate survey tool.
 The questions are the research plan's own wording (`trial-run-business/pilot/research-plan.md`, "Entry survey" S1 to
 S6 and "Exit survey" E1 to E14); only button labels are shortened. Part of the pilot kit (`docs/pilot.md`).
 

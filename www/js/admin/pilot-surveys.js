@@ -7,7 +7,9 @@
    - Completion by pilot group: entry and exit done out of the people who joined (from the weekly report).
    - Confidence before and after, per topic (S6 against E6): only people who answered that topic in both, paired by the
      respondent number admin_pilot_surveys() gives (the same person within one answer; never the account).
-   - The price questions: E8 (£15 Learner pass), E9 (£25 Household pass) and E10 (which they would pick), as counts.
+   - The price questions: E8 (the $6.99 a month plan), E9 (+$3 a month for a second person) and E10 (which they would
+     pick), as counts. Until December 2026 E8 and E9 asked about one-off passes (£15, £25): answers from before then
+     are about those, not the monthly plan.
    - Languages: how many surveys were answered in each language, per pilot group (counts only: since 0049 no single
      answer carries its language, and answers carry the day they were finished, never the time).
    - CSV of the choices only (no free text, no language), and, separately, quotes: free text only from exit surveys

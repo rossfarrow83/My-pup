@@ -3,9 +3,10 @@
 @media (min-width: 560px) { .pay-passes { grid-template-columns: 1fr 1fr; } }
 .pay-pass { gap: 8px; }
 .pay-pass.sel { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
-.pay-price { font-family: var(--display); font-weight: 800; font-size: 1.5rem; white-space: nowrap; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.pay-price { font-family: var(--display); font-weight: 800; font-size: 1.25rem; margin: 0; overflow-wrap: anywhere; }
 .pay-price .small { font-family: inherit; font-weight: 700; font-size: 0.75rem; color: var(--muted); }
-.pay-once { margin: 4px 0 0; }
+.pay-once { margin: 4px 0 0; display: grid; gap: 6px; }
+.pay-once p { margin: 0; }
 .pay-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .pay-tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; }
 .pay-tick input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--green); }

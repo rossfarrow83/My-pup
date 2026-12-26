@@ -357,7 +357,7 @@ const REPORT = { generated_at: T0, cohorts: [
     await p.waitForSelector('#pi-surveys #pi-sv-confidence', { timeout: 10000 }).catch(() => {});
     check(calls.some(([n]) => n === 'admin_pilot_surveys') && (await text(p, '#pi-sv-entry')).startsWith('3') && (await text(p, '#pi-sv-both')).startsWith('2'), 'the Pilot tab has a Surveys section with counts');
     check(/Toilet training\s+2\s+2\.5\s+3\.5\s+\+1\.0\s+1/.test(await text(p, '#pi-sv-confidence')), 'confidence before and after per topic', await text(p, '#pi-sv-confidence'));
-    check(/Definitely\s+1\s+50%/.test(await text(p, '#pi-sv-E8')) && /Only one of us would use it\s+1/.test(await text(p, '#pi-sv-E9')) && /Household pass, £25\s+1/.test(await text(p, '#pi-sv-E10')), 'the price questions with the app\'s own wording');
+    check(/Definitely\s+1\s+50%/.test(await text(p, '#pi-sv-E8')) && /Only one of us would use it\s+1/.test(await text(p, '#pi-sv-E9')) && /Monthly plan \+ second person, \$9\.99 a month\s+1/.test(await text(p, '#pi-sv-E10')), 'the price questions with the app\'s own wording');
     check(/Edinburgh rescue cohort\s+12\s+3 25%\s+2 17%\s+2/.test(await text(p, '#pi-sv-groups')), 'completion by group', await text(p, '#pi-sv-groups'));
     check(/Group\s+English\s+Welsh\s+Surveys/.test(await text(p, '#pi-sv-langs')) && /Edinburgh rescue cohort\s+3\s+2\s+5/.test(await text(p, '#pi-sv-langs')) && /Cardiff vets\s+1\s+0\s+1/.test(await text(p, '#pi-sv-langs')),
       'the languages as counts per group (no answer shows its own)', await text(p, '#pi-sv-langs'));

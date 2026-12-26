@@ -123,3 +123,5 @@ fresh defaults                                # launch scale (0050): the rewritt
 check supabase/tests/launch_scale_check.sql
 fresh defaults                                # launch queue (0051): the queue kept in a table gives 0042's places after random changes and on the load test's data; launch_status as 0049's with its limit; the public count from one row; the analytics hourly cap exact over shards
 check supabase/tests/launch_queue_check.sql
+fresh defaults                                # the monthly plan (0052): the ended reason, the add-on seat covers one more person, grants unchanged
+check supabase/tests/subscriptions_check.sql

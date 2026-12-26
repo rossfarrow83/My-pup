@@ -150,7 +150,9 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   const b = await chromium.launch();
   const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 600) : '')); else console.log('ok', m); };
   const outside = [];
-  const mk = async ({ uid = '', config = ON, width = 390, height = 844, locale = 'en-GB', native = false, storage = null } = {}) => {
+  /* Gifts are paused in prices.json while the plan is monthly (gifts.onSale false); the gift flow is tested with a stand-in that switches them on. */
+  const GIFTPRICES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/prices.json'), 'utf8')); GIFTPRICES.gifts.onSale = true;
+  const mk = async ({ uid = '', config = ON, width = 390, height = 844, locale = 'en-GB', native = false, storage = null, gifts = true } = {}) => {
     const ctx = await b.newContext({ viewport: { width, height }, timezoneId: 'Europe/London', locale, serviceWorkers: 'block', storageState: storage || undefined });
     await ctx.addInitScript((x) => { window.__uid = x; }, uid);
     await ctx.addInitScript((s) => { try { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify(s)); } catch (e) { /* about:blank */ } }, DONE);
@@ -158,6 +160,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
     await ctx.route(/^https?:\/\/(?!localhost)(?!proj\.supabase\.co\/rest)(?!pay\.example\.test)/, (r) => { outside.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stand-in</title><p>Stand-in page</p>' }); });
     await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: config }));
     await ctx.route('**/js/cloud.js', (r) => r.fulfill({ contentType: 'text/javascript', body: STUB }));
+    if (gifts) await ctx.route('**/content/en/prices.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(GIFTPRICES) }));
     await ctx.route(SUPA + '/rest/v1/**', (r) => {
       const req = r.request(), url = req.url(), auth = (req.headers()['authorization'] || '').replace(/^Bearer /, '');
       if (req.headers()['apikey'] !== 'anon') return r.fulfill({ status: 401, contentType: 'application/json', body: '{"message":"No API key"}' });
@@ -296,6 +299,12 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   await p.context().close();
 
   /* ---------- 5. Gift a pass ---------- */
+  p = await mk({ uid: 'u-ann', config: PAYON, gifts: false });
+  await open(p);
+  await p.evaluate(() => TR.go('giftbuy'));
+  await p.waitForSelector('#gf-nosale');
+  check(/paused while we move to the monthly plan/.test(await text(p, '#gf-nosale')) && await p.locator('#gf-form').count() === 0, 'gifts are paused while prices.json has them off (the monthly plan)');
+  await p.context().close();
   p = await mk({ uid: 'u-ann', config: PAYON });
   await open(p);
   await p.click('#tabs button[data-go="me"]');
@@ -303,7 +312,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   await p.click('#rf-me [data-go="giftbuy"]');
   await p.waitForSelector('#gf-form');
   const opts = await p.$$eval('#gf-form input[name="gf-pass"]', (xs) => xs.map((x) => x.parentElement.innerText.trim()));
-  check(opts[0] === 'Learner pass, £15' && opts[1] === 'Household pass, £25', 'gift prices are the normal UK prices', opts);
+  check(opts[0] === `Monthly plan for ${GIFTPRICES.gifts.months} months, $${(6.99 * GIFTPRICES.gifts.months).toFixed(2)}` && opts[1] === `Monthly plan + second person for ${GIFTPRICES.gifts.months} months, $${(9.99 * GIFTPRICES.gifts.months).toFixed(2)}`, 'gift prices: months of the normal monthly price', opts);
   check(!(await p.isChecked('#gf-consent')), 'the consent box starts unticked');
   await p.check('input[name="gf-pass"][value="household"]');
   await p.fill('#gf-message', 'Call me on 07700900123');
@@ -328,7 +337,7 @@ const NATIVE = () => { window.Capacitor = { isNativePlatform: () => true, getPla
   await p.waitForSelector('#gf-list');
   check(/Thank you/.test(await text(p, '#gf-back')) && !/gift=/.test(p.url()), 'back from Checkout: thanks, and the address is tidied', p.url());
   const card = await text(p, '#gf-list li');
-  check(/Paid/.test(card) && /Household pass/.test(card) && /Happy dog day!/.test(card) && /plan to give it on/.test(card), 'Your gifts: paid, with the message and date', card);
+  check(/Paid/.test(card) && /Monthly plan \+ second person/.test(card) && /Happy dog day!/.test(card) && /plan to give it on/.test(card), 'Your gifts: paid, with the message and date', card);
   await p.click('[data-act="gfreveal"]');
   await p.waitForSelector('[id^="gf-code-"]');
   const giftCode = await p.inputValue('[id^="gf-code-"]'), giftLink = await p.inputValue('[id^="gf-link-"]');

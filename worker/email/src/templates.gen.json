@@ -835,7 +835,7 @@
      {
       "id": "preheader",
       "kind": "preheader",
-      "text": "Talu unwaith, dim tanysgrifiad."
+      "text": "Eich cynllun misol: yn adnewyddu bob mis nes i chi ganslo."
      },
      {
       "id": "heading",
@@ -850,7 +850,7 @@
      {
       "id": "p1",
       "kind": "text",
-      "text": "Diolch am brynu’r {pass}. Taliad untro yw hwn: does dim tanysgrifiad a dim byd arall i’w dalu."
+      "text": "Diolch am danysgrifio i’r {pass}. Tanysgrifiad misol yw hwn: mae’n adnewyddu’n awtomatig bob mis nes i chi ganslo, a gallwch chi ganslo unrhyw bryd yn yr ap (Fi, Eich cynllun, Rheoli tanysgrifiad)."
      },
      {
       "id": "p2",
@@ -1929,12 +1929,12 @@
      {
       "id": "subject",
       "kind": "subject",
-      "text": "Deine Quittung für den {pass}"
+      "text": "Deine Quittung für das {pass}"
      },
      {
       "id": "preheader",
       "kind": "preheader",
-      "text": "Einmal zahlen, kein Abo."
+      "text": "Dein Monatsabo: verlängert sich jeden Monat, bis du kündigst."
      },
      {
       "id": "heading",
@@ -1949,7 +1949,7 @@
      {
       "id": "p1",
       "kind": "text",
-      "text": "Danke, dass du den {pass} gekauft hast. Es ist eine einmalige Zahlung: Es gibt kein Abo und nichts weiter zu bezahlen."
+      "text": "Danke, dass du das {pass} abgeschlossen hast. Es ist ein Monatsabo: Es verlängert sich jeden Monat automatisch, bis du kündigst, und du kannst jederzeit in der App kündigen (Ich, Dein Abo, Abo verwalten)."
      },
      {
       "id": "p2",
@@ -3033,7 +3033,7 @@
      {
       "id": "preheader",
       "kind": "preheader",
-      "text": "Pay once, no subscription."
+      "text": "Your monthly plan: renews each month until you cancel."
      },
      {
       "id": "heading",
@@ -3048,7 +3048,7 @@
      {
       "id": "p1",
       "kind": "text",
-      "text": "Thank you for buying the {pass}. It is a one-off payment: there is no subscription and nothing more to pay."
+      "text": "Thank you for subscribing to the {pass}. It is a monthly subscription: it renews automatically each month until you cancel, and you can cancel any time in the app (Me, Your plan, Manage subscription)."
      },
      {
       "id": "p2",
