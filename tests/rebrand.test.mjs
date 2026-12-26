@@ -21,8 +21,10 @@ import * as RB from "../scripts/rebrand.mjs";
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NAME = "Example Pets", APP_ID = "com.example.pets", DOMAIN = "examplepets.example";
-const BRAND = JSON.parse(fs.readFileSync(path.join(REPO, "www/brand.json"), "utf8"));
-const OLD = BRAND.name, OLD_PKG = BRAND.appId.replace(/\./g, "/"), OLD_ICON = "ic_stat_" + (OLD === "Trial Run" ? "trialrun" : OLD.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+/* The name being replaced, in each of its forms, as the command itself works them out from www/brand.json and
+   capacitor.config.json: "Trial Run" before the real rebrand, the real name after it. */
+const CTX0 = RB.makeContext(RB.validate({ name: NAME, short: "Pets", appId: APP_ID, domain: DOMAIN }).value, REPO);
+const OLD = CTX0.oldName, OLD_HYPHENED = OLD.replace(/ /g, "-"), OLD_SLUG = CTX0.oldSlug, OLD_PKG = CTX0.oldAppId.replace(/\./g, "/"), OLD_ICON = CTX0.oldIcon;
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 let COPY;
 const git = (...a) => execFileSync("git", a, { cwd: COPY, encoding: "utf8" }).trim();
@@ -68,6 +70,14 @@ test("text rules: the name, articles, possessives, German compounds, download na
   assert.equal(apply(kept), kept);
   const ctx2 = { ...ctx, name: "Paw Permit" };
   assert.equal(RB.textRules(ctx2).reduce((t, [, rx, fn]) => t.replace(rx, fn), "a Trial Run admin, Trial Run's"), "a Paw Permit admin, Paw Permit's");
+  /* A second rename, from a one-word name: its German compounds keep their hyphens too. */
+  const ctx3 = { ...ctx, oldName: "Pawsome", oldSlug: "pawsome", oldAppId: "com.pawsome.app", oldIcon: "ic_stat_pawsome" };
+  const apply3 = (t) => RB.textRules(ctx3).reduce((x, [, rx, fn]) => x.replace(rx, fn), t);
+  assert.equal(apply3("auf der Pawsome-Website, Pawsome's note, a Pawsome admin"), "auf der Example-Pets-Website, Example Pets' note, an Example Pets admin");
+  assert.equal(apply3('a.download = "pawsome-my-data.json"; com.pawsome.app java/com/pawsome/app/ ic_stat_pawsome'), 'a.download = "example-pets-my-data.json"; com.example.pets java/com/example/pets/ ic_stat_example_pets');
+  /* And from this repository's own name, whatever it is now. */
+  const applyNow = (t) => RB.textRules(CTX0).reduce((x, [, rx, fn]) => x.replace(rx, fn), t);
+  assert.equal(applyNow(`auf der ${OLD_HYPHENED}-Website; ${OLD} support; "${OLD_SLUG}-my-data.json"`), 'auf der Example-Pets-Website; Example Pets support; "example-pets-my-data.json"');
 });
 
 test("the scan sorts what may stay from what a person could see", () => {
@@ -84,6 +94,12 @@ test("the scan sorts what may stay from what a person could see", () => {
   assert.ok(r.byRule.storage && r.byRule.caches && r.byRule.database && r.byRule.words);
   assert.equal(r.pending.length, 1);
   assert.equal(RB.scan([{ path: "www/config.js", text: 'supportEmail: "support@trialrun.example",' }], { domain: true }).failing.length, 1, "a placeholder left after --domain fails");
+  /* A second rename (from the made-up "Pawsome"): the app id chosen the first time may stay unless --app-id is given. */
+  const second = [{ path: "android/app/build.gradle", text: 'applicationId "com.pawsome.app"' }, { path: "android/app/src/main/java/com/pawsome/app/MainActivity.java", text: "package com.pawsome.app;" }, { path: "www/privacy.html", text: "<h1>Pawsome privacy</h1> <p>PAWSOME</p>" }];
+  const kept2 = RB.scan(second, { extraNames: ["Pawsome"], keptAppId: "com.pawsome.app" });
+  assert.deepEqual(kept2.failing.map((f) => f.match), ["Pawsome", "PAWSOME"]);
+  assert.equal(kept2.byRule["app-id"].count, 3);
+  assert.deepEqual(RB.scan(second, { extraNames: ["Pawsome"], appId: true }).failing.map((f) => f.path), ["android/app/build.gradle", "android/app/src/main/java/com/pawsome/app/MainActivity.java", "android/app/src/main/java/com/pawsome/app/MainActivity.java", "www/privacy.html", "www/privacy.html"], "an app id left after --app-id fails");
   for (const x of RB.SCAN_RULES) assert.ok(x.reason && x.reason.length > 40, `${x.id} has a reason`);
 });
 
@@ -126,7 +142,7 @@ test("a dry run changes nothing, and lists what would change", () => {
   /* Without --domain and --app-id the placeholders may stay (pending), and the dry run still passes. */
   const r2 = rebrand("--name", NAME, "--dry-run");
   assert.equal(r2.status, 0, r2.stdout + r2.stderr);
-  assert.match(r2.stdout, /pending .*until --domain is given/);
+  if (/trialrun\.example/.test(read("www/config.js"))) assert.match(r2.stdout, /pending .*until --domain is given/);
   assert.deepEqual(snapshot(), before0.snap);
 });
 
@@ -219,6 +235,7 @@ test("the real run: one commit on rebrand/example-pets, every place a person see
   assert.equal(read("www/js/app/features/analytics/catalogue.js"), before0.catalogue, "analytics event names are unchanged");
   assert.match(read("worker/payments/src/index.ts"), /const APP = "trial-run";/);
   assert.match(read("worker/email/wrangler.toml"), /^name = "trial-run-email"$/m);
+  assert.equal(read("CHANGELOG.md"), read("CHANGELOG.md", REPO), "the release history is as it was written");
   assert.match(read("CHANGELOG.md"), /Trial Run/);
 
   /* The generated copies agree, and the scan finds nothing a person could see */

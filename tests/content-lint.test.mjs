@@ -166,14 +166,14 @@ test("hard-coded English: shown text in the code is an error; logs, errors, keys
   for (const f of got) { assert.equal(f.level, "error"); assert.equal(f.reviewer, "editor"); assert.match(f.key, /^line \d+$/); }
   const texts = got.map((f) => f.text).sort();
   assert.deepEqual(texts, ["Close", "Delete this meet-up?", "Done", "Left the meet-up", "Nothing here yet.", "Off", "On", "Open menu",
-    "Saved", "Saving...", "Something went wrong, try again.", "Pawprentice", "Your name"].sort(), texts.join(" | "));
+    "Saved", "Saving...", "Something went wrong, try again.", "Example Brand", "Your name"].sort(), texts.join(" | "));
 });
 
 test("hard-coded English: the allowlist lets an entry through, and an entry that matches nothing is an error", async () => {
-  const allow = { "features/sample.js": { "Pawprentice": "the brand name", "Not in the file": "stale" } };
+  const allow = { "features/sample.js": { "Example Brand": "a made-up brand name", "Not in the file": "stale" } };
   const r = await CL.lint({ content: path.join(FIX, "content"), glossary: path.join(FIX, "glossary.md"), www: FIX, views: new Set(["road", "learn", "stop"]), jsAllow: allow });
   const hc = r.findings.filter((f) => f.check === "hardcoded");
-  assert.ok(!hc.some((f) => f.text === "Pawprentice"), "allowed");
+  assert.ok(!hc.some((f) => f.text === "Example Brand"), "allowed");
   assert.ok(hc.some((f) => f.text === "Not in the file" && /matches nothing/.test(f.message)), "a stale entry");
   assert.equal(hc.filter((f) => /move it to a wording key/.test(f.message)).length, 12);
 });

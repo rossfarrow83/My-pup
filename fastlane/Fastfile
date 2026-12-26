@@ -32,7 +32,7 @@ def write_secret(name, file)
   file
 end
 
-# The stores refuse example ids; the native projects still have com.pawprentice.app until the rebrand sets the real one.
+# The stores refuse example ids (com.example.*, the placeholder before a rebrand sets the real one with --app-id).
 def check_store_id(id, where)
   UI.user_error!("The app id in #{where} is #{id}: set the real one before uploading (docs/release.md)") if id.nil? || id.start_with?("com.example.")
 end

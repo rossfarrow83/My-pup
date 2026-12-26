@@ -97,8 +97,8 @@ target needs signing with an App Group that only the account holder can create. 
 plugin is useless without the extension and the App Group, and it is added in the same Xcode session.
 
 1. **Apple Developer account** (Certificates, Identifiers & Profiles):
-   - Identifiers, App Groups, **+**: create `group.com.pawprentice.app` (or `group.` followed by the real bundle id;
-     this id is a **placeholder** in three files, below).
+   - Identifiers, App Groups, **+**: create `group.com.pawprentice.app` (`group.` followed by the app's bundle id;
+     it is written in three files, below).
    - The app's App ID (`com.pawprentice.app`): tick **App Groups** and choose the group.
    - A new App ID for the extension: `com.pawprentice.app.TrialRunWidgets`, with **App Groups** and the same group.
    - Regenerate the app's provisioning profiles and make ones for the extension (development and App Store).

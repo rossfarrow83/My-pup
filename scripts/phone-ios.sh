@@ -8,8 +8,8 @@
 # Optional settings (environment variables):
 #   TR_TEAM_ID    your 10-character team ID. Found by itself when this Mac has exactly one Apple Development certificate.
 #   TR_BUNDLE_ID  the app ID to install under. Default: a stable one made from this Mac's user and host name, because a
-#                 free Apple ID can't use com.pawprentice.app. Keep it the same between runs, or the phone gets a
-#                 second copy of the app with empty progress.
+#                 free Apple ID can't use the store app's id, com.pawprentice.app. Keep it the same between runs, or
+#                 the phone gets a second copy of the app with empty progress.
 #   TR_DEVICE     the iPhone's name or identifier, when more than one is connected.
 #
 # What a free Apple ID can't sign is left out of this build only: push notifications (App.entitlements). Reminders
@@ -64,7 +64,7 @@ SUFFIX="$(printf '%s@%s' "$(id -un)" "$(scutil --get LocalHostName 2>/dev/null |
 USERPART="$(id -un | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9')"; [ -n "$USERPART" ] || USERPART=me
 BUNDLE="${TR_BUNDLE_ID:-com.$USERPART.trialrun.t$SUFFIX}"
 [[ "$BUNDLE" =~ ^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z][A-Za-z0-9-]*)+$ ]] || fail "TR_BUNDLE_ID should look like com.yourname.trialrun (got $BUNDLE)."
-[ "$BUNDLE" != "com.pawprentice.app" ] || fail "com.pawprentice.app can't be signed by your Apple ID." "Leave TR_BUNDLE_ID unset, or use your own, such as com.yourname.trialrun."
+[ "$BUNDLE" != "com.pawprentice.app" ] || fail "com.pawprentice.app is the store app's id: it can't be signed by your Apple ID." "Leave TR_BUNDLE_ID unset, or use your own, such as com.yourname.trialrun."
 echo "Team $TEAM, app ID $BUNDLE"
 
 step "3/6 Finding the iPhone"

@@ -29,6 +29,6 @@ export function sample(el, on, id, x, e, comm, w, h) {
   // say("In a comment")
   /* toast("Also a comment") */
   el.textContent = ".x{color:red}";
-  const brand = x || "Pawprentice";                                     // allowed in the test's allowlist
+  const brand = x || "Example Brand";                                 // allowed in the test's allowlist (a made-up name: never the real brand, which a rebrand rewrites)
   return [later, html, box, div, svg, re, half, third, brand];
 }

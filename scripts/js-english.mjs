@@ -196,8 +196,19 @@ function jsFiles(dir) {
 }
 
 /* ---------- Allowed on purpose ---------- */
+/* The product's name (www/brand.json, so it follows a rebrand), where the code has it as the fallback for BRAND.name.
+   Listed only when the reader reports the name at all: a name of two words reads as an English sentence,
+   a one-word name does not, and an entry that matches nothing would be stale. */
+const BRAND_NAME = (() => { try { return JSON.parse(fs.readFileSync(path.join(REPO, "www/brand.json"), "utf8")).name || ""; } catch { return ""; } })();
+const brandName = (byFile) => (BRAND_NAME && scanSource(JSON.stringify(BRAND_NAME) + ";").length
+  ? Object.fromEntries(Object.entries(byFile).map(([file, why]) => [file, { [BRAND_NAME]: why }])) : {});
+
 /* file (relative to www/js/app) → { text: reason }. "*" as the text allows the whole file (a developer-only screen). */
 export const ALLOW = {
+  ...brandName({
+    "features/meetups/index.js": "the brand name, the fallback when config.js has none (BRAND.name)",
+    "features/meetups/rules.js": "the brand name, the fallback for the calendar file's organiser"
+  }),
   "main.js": {
     "Could not load the course": "shown when the content files cannot load, so the wording file may be what failed (loadFailed); docs/i18n/translation-gaps.md",
     "Check your connection and try again.": "as above: the screen for content that failed to load",

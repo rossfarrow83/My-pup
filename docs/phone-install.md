@@ -46,7 +46,7 @@ Management** > your Apple ID > **Trust**. Then tap Pawprentice on the home scree
 
 - **7 days.** The app stops opening after 7 days. Plug the phone in and run `npm run phone:ios` again: it renews it and
   your progress is kept.
-- **The app ID.** A free Apple ID can't use the placeholder `com.pawprentice.app`, so the script makes one from this
+- **The app ID.** A free Apple ID can't use the store app's id `com.pawprentice.app`, so the script makes one from this
   Mac's user and host name (for example `com.ross.trialrun.t1a2b3c`) and uses the same one every time. To choose your
   own: `export TR_BUNDLE_ID=com.yourname.trialrun`. Changing it later installs a second copy with empty progress.
 - **No push notifications.** A free Apple ID can't sign them, so this build leaves them out (only for this build; the

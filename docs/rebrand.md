@@ -77,6 +77,8 @@ fails, it puts everything back as it was. Running it again with the same options
 - **The docs and the tests** that quote the name, so the tests still pass on the new name.
 - English articles before the name ("a Trial Run admin" becomes "an Example Pets admin") and possessives ("Example
   Pets' admins" for a name ending in s).
+- German compounds keep their hyphens, from a one-word name too ("Pawprentice-Website" becomes
+  "Example-Pets-Website").
 
 ## What it never changes, and why
 
@@ -96,6 +98,7 @@ name fails the run.
 | Cloudflare Worker and Pages project names (`trial-run-ask`, `trial-run-email`, ...), CI artefact names, npm package names | Renaming one makes a new Worker or project at a new address. Rename them in the dashboards later if wanted; nothing in the app shows them. |
 | The partner webhook headers (`X-TrialRun-Signature`, `-Delivery`, `-Event`) | Partners' systems check them by name. |
 | Native class, plugin and target names (`TrialRunWidgets`, `TrialRunWidget.java`, `trialrun_widget_*.xml`) | Internal; renaming them means renaming the Xcode target and the plugin bridge together, for nothing anyone sees. |
+| The app id already chosen with `--app-id` (for example `com.pawpermit.app`), on a later rename that does not give `--app-id` again | Once the app is in the stores its id can never change. The scan allows it, its Java package folder and the App Group, and still fails anything else with the old name. |
 | `CHANGELOG.md` | It records what shipped under the old name. |
 | The GitHub Pages address as the app's last-resort site address (`www/js/app/core/site.js`, used only when `config.js` has no valid `siteUrl`) | Links already out there use it, and the forwarding page sends them on to the new domain. |
 | Made-up test data (`ada@trialrun.example` and the like) | Fixtures, never shown. |

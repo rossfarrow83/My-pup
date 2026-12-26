@@ -146,12 +146,13 @@ export function textRules(ctx) {
        "Unicorn" or "Hour" by hand: docs/rebrand.md). */
     const an = /^[AEIOUaeiou]/.test(ctx.name);
     R.push(["name", new RegExp(`(?<![\\w-])(a|an|A|An) (?=${f}(?![\\w]))`, "g"), (m, art) => (art[0] === "A" ? "A" : "a") + (an ? "n " : " ")]);
+    /* German compounds: "Trial-Run-Website", "Pawprentice-Website" become "Example-Pets-Website". Before the plain name,
+       which would otherwise take a one-word name out of its compound ("Example Pets-Website"). */
+    R.push(["name", new RegExp(`(?<!(?<!\\\\)[\\w-])${esc(hyphened(from))}(?=-[\\p{L}])`, "gu"), () => hyphened(ctx.name)]);
     /* Possessive: a name ending in s takes only the apostrophe ("Example Pets' admins"). */
     R.push(["name", new RegExp(`(?<!(?<!\\\\)[\\w-])${f}(['’])s\\b`, "g"), (m, q) => ctx.name + q + (/s$/i.test(ctx.name) ? "" : "s")]);
     R.push(["name", new RegExp(`(?<!(?<!\\\\)[\\w-])${f}(?![\\w])`, "g"), () => ctx.name]);
     R.push(["name", new RegExp(`(?<!(?<!\\\\)[\\w-])${esc(from.toUpperCase())}(?![\\w])`, "g"), () => ctx.name.toUpperCase()]);
-    /* German compounds: "Trial-Run-Website" */
-    if (from.includes(" ")) R.push(["name", new RegExp(`(?<!(?<!\\\\)[\\w-])${esc(hyphened(from))}(?=-[\\p{L}])`, "gu"), () => hyphened(ctx.name)]);
   }
   for (const from of [...new Set([WORKING.slug, ctx.oldSlug].filter((s) => s && s !== ctx.slug))]) {
     const keep = from === WORKING.slug ? `(?!(?:${KEEP_AFTER_SLUG.join("|")})(?![a-z0-9]))` : "";
@@ -386,6 +387,12 @@ export const SCAN_RULES = [
     when: (x) => /^trial[ _]run/.test(x.match) || /^Trial run/.test(x.match) },
   { id: "placeholder-contacts", pending: "--domain", reason: "The placeholder addresses support@ and security@trialrun.example (and trialrun.example in examples): replaced by the real ones with --domain.",
     when: (x) => /^\.example\b/.test(x.after) && x.match === "trialrun" },
+  { id: "app-id", reason: "The app id already chosen (iOS bundle id, Android application id, its Java package folder, the App Group), kept because --app-id was not given: once the app is in the stores its id can never change, so a later rename keeps it. Only checked on a rename after the first.",
+    when: (x) => !!x.keptAppId && [x.keptAppId, x.keptAppId.replace(/\./g, "/")].some((id) => {
+      const full = x.before + x.match + x.after, at = x.before.length;
+      for (let i = full.indexOf(id); i >= 0; i = full.indexOf(id, i + 1)) if (i <= at && at + x.match.length <= i + id.length) return true;
+      return false;
+    }) },
   { id: "placeholder-app-id", pending: "--app-id", reason: "The placeholder app id com.example.trialrun (and its Java package folder): replaced with --app-id once the store ids are chosen.",
     when: (x) => /com[./]example[./]$/.test(x.before) && x.match === "trialrun" }
 ];
@@ -396,13 +403,17 @@ function scanPattern(extraNames) {
   return new RegExp(`(${alts.join("|")})`, "gi");
 }
 
-/* Scan a set of { path, text } (text null: only the path is checked). Returns { byRule, failing, pending, followUp }. */
+/* Scan a set of { path, text } (text null: only the path is checked). Returns { byRule, failing, pending, followUp }.
+   opts: extraNames (the old name when it is not the working one), domain and appId (whether they were given), keptAppId
+   (the old app id when it stays: SCAN_RULES "app-id"). */
 export function scan(entries, opts = {}) {
   const rx = scanPattern(opts.extraNames || []);
   const given = { "--domain": !!opts.domain, "--app-id": !!opts.appId };
   const byRule = {}, failing = [], pending = [], followUp = [];
   const classify = (x) => {
-    x.display = /^(Trial[\s-]Run|TRIAL RUN)$/.test(x.match) || (opts.extraNames || []).some((n) => x.match.toLowerCase() === n.toLowerCase() || x.match.toLowerCase() === hyphened(n).toLowerCase());
+    /* Shown: the name as it is written (or in capitals), not a lower-case id or file name made from it. */
+    x.display = /^(Trial[\s-]Run|TRIAL RUN)$/.test(x.match) || (opts.extraNames || []).some((n) => [n, hyphened(n), n.toUpperCase(), hyphened(n).toUpperCase()].includes(x.match));
+    x.keptAppId = opts.keptAppId || "";
     const rule = SCAN_RULES.find((r) => r.when(x));
     const at = x.before.length, hit = { path: x.path, line: x.lineNo, match: x.match, text: (at > 70 ? "…" : "") + x.line.slice(Math.max(0, at - 70), at + x.match.length + 70).trim() };
     if (!rule) return failing.push(hit);
@@ -462,6 +473,11 @@ function printScan(r, log = console.log) {
 
 /* ---------- main ---------- */
 
+/* What the scan after a rename looks for: the old name too, when this is not the first rename; the old app id may stay
+   unless --app-id was given (the placeholder has its own rule). */
+const scanOpts = (ctx) => ({ extraNames: ctx.oldName !== WORKING.name ? [ctx.oldName] : [], domain: !!ctx.domain, appId: !!ctx.appId,
+  keptAppId: !ctx.appId && ctx.oldAppId !== WORKING.appId ? ctx.oldAppId : "" });
+
 const HELP = fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n\/\* ?/, "");
 
 function run(cmd, args, opts = {}) {
@@ -477,7 +493,7 @@ function main(argv) {
 
   if (o.scan) {
     const brand = JSON.parse(fs.readFileSync(path.join(ROOT, "www/brand.json"), "utf8"));
-    const r = scan(repoEntries(), { extraNames: [], domain: !/trialrun\.example/.test(fs.readFileSync(path.join(ROOT, "www/config.js"), "utf8")), appId: brand.appId !== WORKING.appId });
+    const r = scan(repoEntries(), { extraNames: [], domain: !/trialrun\.example/.test(fs.readFileSync(path.join(ROOT, "www/config.js"), "utf8")), appId: brand.appId !== WORKING.appId, keptAppId: brand.appId !== WORKING.appId ? brand.appId : "" });
     if (o.json) console.log(JSON.stringify(r, null, 1));
     else { console.log(`Remaining old names (brand.json name: ${brand.name}):`); printScan(r); }
     return r.failing.length ? 1 : 0;
@@ -507,7 +523,7 @@ function main(argv) {
     for (const [rel, { counts }] of [...p.files].sort()) console.log(`  ${rel}  ${Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(", ")}`);
     for (const [a, b] of p.renames) console.log(`  move ${a} -> ${b}`);
     console.log(`Then it would run: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, app-links.mjs, worker/email/scripts/build-templates.mjs, sw-list.mjs${ctx.logo ? ", app-icons.mjs --master " + ctx.logo : ""}; and commit on ${branch === target ? branch : "a new branch " + target}.`);
-    const r = scan(repoEntries(ROOT, p), { extraNames: ctx.oldName !== WORKING.name ? [ctx.oldName] : [], domain: !!ctx.domain, appId: !!ctx.appId });
+    const r = scan(repoEntries(ROOT, p), scanOpts(ctx));
     console.log("Scan of the result:"); printScan(r);
     console.log("Dry run: nothing was changed.");
     return r.failing.length ? 1 : 0;
@@ -550,7 +566,7 @@ function main(argv) {
   if (!git(["diff", "--name-only", "--", "www/sw.js"]).trim()) fs.writeFileSync(swFile, sw.replace(/^const CACHE = "trialrun-shell-(\d+)";$/m, (m, n) => `const CACHE = "trialrun-shell-${Number(n) + 1}";`));
 
   const problems = nativeCheck();
-  const r = scan(repoEntries(), { extraNames: ctx.oldName !== WORKING.name ? [ctx.oldName] : [], domain: !!ctx.domain, appId: !!ctx.appId });
+  const r = scan(repoEntries(), scanOpts(ctx));
   const sites = ctx.domain ? siteLeft(repoEntries(), ctx.oldSiteUrl) : [];
   console.log("Scan:"); printScan(r);
   if (problems.length || r.failing.length || sites.length) {

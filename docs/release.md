@@ -194,8 +194,9 @@ it to `completed` so testers get each build straight away.
 
 ### Before the first upload
 
-- **The app ids.** The native projects still use `com.pawprentice.app`, which neither store accepts; the upload lanes
-  stop with a message until it is changed. Set the real id in `ios/App/App.xcodeproj` (`PRODUCT_BUNDLE_IDENTIFIER`),
+- **The app ids.** The native projects use `com.pawprentice.app` (set by `npm run rebrand`, docs/rebrand.md). The
+  upload lanes stop with a message while an id is still a `com.example.` placeholder, which neither store accepts. To
+  change the id by hand, set it in `ios/App/App.xcodeproj` (`PRODUCT_BUNDLE_IDENTIFIER`),
   `android/app/build.gradle` (`applicationId`, and `namespace` with the Java package folder) and `www/brand.json`
   (`npm run brand`), see the Rebrand section of `docs/ARCHITECTURE.md`.
 - **Create the apps** in App Store Connect and Play Console with that id. Google Play needs the very first bundle

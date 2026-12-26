@@ -80,7 +80,7 @@ npm run ios
 Xcode opens `ios/App/App.xcodeproj`. Then:
 
 1. Select the **App** target, open **Signing & Capabilities**, and choose your team.
-2. Change the bundle identifier from the placeholder `com.pawprentice.app` to one you own. Change `appId` in `capacitor.config.json` to match.
+2. The bundle identifier is the store app's id, `com.pawprentice.app`. Without the store account's team, change it to one you own, and change `appId` in `capacitor.config.json` to match.
 3. Pick a simulator or a connected iPhone and press Run.
 
 After any change to `www/`, run `npm run sync` to copy it into the iOS project.
