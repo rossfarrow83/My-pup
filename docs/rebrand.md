@@ -128,7 +128,8 @@ name fails the run.
   redraw it from the logo as a one-colour vector.
 - **Pictures that show the name** are not text and are not changed: store screenshots
   (`scripts/store-screenshots.mjs`), the demo video and bundle (`npm run demo:video`, `npm run demo:zip`), lesson
-  posters and any image under `www/media/` with the name drawn in. Remake the ones that show it.
+  posters, the Kickstarter page's pictures (`scripts/back-media.mjs`, `docs/backers.md`) and any other image under
+  `www/media/` with the name drawn in. Remake the ones that show it.
 - **Database:** nothing for a later rename. The research data dictionary's heading named the working name
   (`supabase/migrations/0038_research.sql`, `admin_research_export`); `0053_research_heading.sql` made it
   brand-neutral ("Research dataset: data dictionary"), so it no longer changes with the name.

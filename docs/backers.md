@@ -4,6 +4,10 @@ The in-app side of the Kickstarter rewards: backer codes, redeeming them, the fo
 `www/supporters.html` and the founding backers' vote. Everything is behind the `backers` flag (off by default) and
 needs accounts (Supabase in `www/config.js`). The campaign page itself is `www/back.html`; the tiers, names and
 prices are in `www/data/backers.json`.
+The page's pictures (`www/media/puppy-game-loop.gif`, `puppy-game-still.webp` and `back-road`, `back-training`,
+`back-certificate.webp`) are taken from the app by `NODE_PATH=$(npm root -g) node scripts/back-media.mjs` (Playwright
+and ffmpeg, on your own computer): rerun it after a rebrand or a change of look, then check the pictures' alt text in
+`back.html` still describes them.
 
 | Tier (`data/backers.json` id) | Pledge | What redeeming the code does |
 |---|---|---|
