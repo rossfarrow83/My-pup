@@ -453,7 +453,7 @@
   },
   {
    "id": "bedroom",
-   "label": "your bedroom",
+   "label": "bedroom",
    "status": "draft",
    "tag": "GA",
    "sourceIds": [
