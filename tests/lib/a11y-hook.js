@@ -29,14 +29,13 @@ async function scan(p, why) {
     seen.add(sig);
     /* A scroll the app has just started (a card brought into view smoothly) ends first: resized in the middle of it,
        the screen would be left half way (with the tablet layouts, wideLayouts, the place on the screen is kept across
-       a resize), not as the person would see it. A few frames when nothing moves; at most 1.5 s. */
-    await p.evaluate(() => new Promise((done) => {
-      const pos = () => [...document.querySelectorAll('*')].map((e) => e.scrollTop).join();
-      let last = pos(), still = 0; const t0 = performance.now();
-      setTimeout(done, 1600);
-      const tick = () => { const now = pos(); still = now === last ? still + 1 : 0; last = now; if (still >= 3 || performance.now() - t0 > 1500) done(); else requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    })).catch(() => {});
+       a resize), not as the person would see it. Until nothing has moved for 150 ms; at most 1.5 s. */
+    {
+      /* read from here, not timed in the page: a suite may have the page's clock stopped (page.clock) */
+      const pos = () => p.evaluate(() => [...document.querySelectorAll('*')].map((e) => e.scrollTop).join()).catch(() => null);
+      let last = await pos(), still = 0;
+      for (let i = 0; i < 20 && still < 2; i++) { await new Promise((r) => setTimeout(r, 75)); const now = await pos(); still = now === last ? still + 1 : 0; last = now; }
+    }
     const vp = p.viewportSize();
     /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
        clamp that (a shorter screen at 1280 px), so it is put back after, as the suite left it. Pages that scroll as a
