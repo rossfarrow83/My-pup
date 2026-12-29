@@ -535,6 +535,11 @@ main:focus { outline: none; }
 .split { display: grid; gap: 28px; align-items: start; }
 .split > .shot { width: min(280px, 100%); justify-self: center; }
 @media (min-width: 800px) { .split { grid-template-columns: 1fr 280px; } }
+/* computers: a larger screenshot, the words beside its middle rather than a gap under them */
+@media (min-width: 1200px) {
+  .split { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 64px; align-items: center; }
+  .split > .shot { width: 340px; }
+}
 /* Cards and grids */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--lift); }
 /* Why practise first */

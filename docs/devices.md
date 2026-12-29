@@ -234,7 +234,10 @@ optional (`docs/store-polish.md`); none are taken yet.
 - With the flag on, very large text (48 px) on a 390 px phone is usable but long: rows wrap and the game's buttons go
   two to a row.
 - The website (`www/site/`) had a desktop pass: its text is capped at about 75 characters a line (it ran 1,080 px
-  wide on a 1920 px screen). Its layout was otherwise already fine on wide screens.
+  wide on a 1920 px screen). Looked at again at 1280, 1440 and 1920 px (December 2026): from 1200 px the app's
+  screenshots beside a list ("How it works": the road, the lessons, the test) are 340 px wide instead of 280 and the
+  words sit beside their middle rather than at the top over an empty gap. The hero, the cards and the reading widths
+  were already balanced; the 1,160 px column centred on a 1920 px screen was kept.
 - Phone in landscape (844 x 390), done (December 2026): the panel beside the room is denser there (a shorter line of
   text, the short bar's four buttons in one row, empty panels taking no space), so the clock, the room, the line of
   text, Phone the vet, the four actions and "Finish the day" all fit without scrolling while the game runs; nothing
