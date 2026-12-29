@@ -45,8 +45,13 @@ html.wl #app { max-width: max(460px, 28.75rem); }
   html.wl .road-head { flex-wrap: wrap; }
   html.wl .road-head .road-pup { max-width: 100%; }
   html.wl .sim-rooms { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.wl .sim-acts, html.wl .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.wl .sim-bar .big-yes, html.wl .sim-acts.folded .big-yes { grid-column: span 2; }
+  html.wl .sim-acts:not(.folded) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.wl .sim-bar .sim-acts:not(.folded) .big-yes { grid-column: span 2; }
+  /* The short bar (large text makes every phone screen "short", simui/play.js) stays one row of four as on the phone
+     layout, so it takes no more of the screen than it did there, and without the keys drawn on its buttons (no room;
+     they are still in aria-keyshortcuts and the list of shortcuts). Two to a row only under 11.25 em (a 390 px phone
+     at about 220 % text). */
+  html.wl .sim-bar .sim-acts.folded .btn[aria-keyshortcuts]::after { content: none; }
   html.wl .looks { grid-template-columns: minmax(0, 1fr); }
   html.wl .row.wrap, html.wl .sim-tools { flex-wrap: wrap; }
   html.wl .skillsum { grid-template-columns: minmax(0, 1fr); }
