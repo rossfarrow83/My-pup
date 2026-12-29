@@ -544,7 +544,7 @@ behaviourist (as in `glossary-cy.md`) and "papur lapio" for a wrapper; "Digwyddi
 
 ### Every screen size (`wideLayouts` flag, December 2026)
 
-New wording for the tablet and computer layouts behind the `wideLayouts` flag (off by default; `docs/devices.md`), in
+New wording for the tablet and computer layouts behind the `wideLayouts` flag (on as shipped; `docs/devices.md`), in
 `strings-devices.json`: the side panel's headings, the list of the game's keyboard shortcuts, and onboarding2's tip
 when the tabs are a rail on the left. All German and Welsh texts are **drafts that need native review**; German uses
 du, Welsh uses chi, as the rest of the app. Key names follow each language's keyboards: German „Leertaste“, „Strg+Z“;

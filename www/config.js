@@ -159,6 +159,6 @@ window.TR_CONFIG = {
     guideLinks: false,
     onboarding2: true,
     lifeEvents: true,
-    wideLayouts: false
+    wideLayouts: true
   }
 };

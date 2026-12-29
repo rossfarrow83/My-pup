@@ -1,25 +1,31 @@
-/* Every screen size: the device test lab (wideLayouts flag, off by default; features/devices, css/devices.css,
+/* Every screen size: the device test lab (wideLayouts flag, on as shipped; features/devices, css/devices.css,
    docs/devices.md).
    Checks:
-   1. Flag off: nothing of it is fetched (module, stylesheet, wording); at 1280 px and on a phone on its side the app is
-      the phone column it always was (460 px, the tab bar at the bottom, no side panel, no shortcut list, no key on the
-      game's buttons). The remote switches may only turn it off.
-   2. The lab, flag on (with onboarding2 and lifeEvents on, as they will ship): 14 viewports from a 320 x 568 phone to a
+   1. As shipped: a phone in portrait (touch, 390 x 844 and 360 x 800) fetches nothing of the layouts before the Road,
+      only the small watcher after it, and is the phone column as before; turned on its side (844 x 390) the layouts
+      come in without redrawing the Road or a key day under way (the rail on the left, the same screen and scroll),
+      and stay when it turns back. A tablet (1024 x 768, touch) has them before the first screen, and the watcher does
+      nothing. Switched off (wideLayouts: false): nothing of it is fetched, the watcher included; at 1280 px and on a
+      phone on its side the app is the phone column it always was (460 px, the tab bar at the bottom, no side panel,
+      no shortcut list, no key on the game's buttons). The remote switches may only turn it off.
+   2. The lab (with onboarding2 and lifeEvents, as shipped): 14 viewports from a 320 x 568 phone to a
       1920 x 1080 desktop, portrait and landscape, foldable and iPads. At each: the first run, the Road, a lesson, a key
       day of the game and Me are drawn; nothing scrolls sideways; no button, link or field is cut off by the screen or
       a box, or overlaps another; every target is at least 24 x 24 (WCAG 2.5.8); lines of text stay at a reading width;
       and the layout is the one for that width: the bottom tab bar on phones and small tablets, the navigation rail on
       tablets, computers and phones on their side, the Road beside its next stop and a lesson beside the list of
-      lessons from 900 px, Me and the game in two columns where the screen allows. A screenshot of each is saved in
-      tests/shots/devices/.
+      lessons from 900 px, Me and the game in two columns where the screen allows; a phone in portrait without the
+      layouts' files. A screenshot of each is saved in tests/shots/devices/.
    3. Larger text: text twice as large (the browser's text size at 32 px) and the largest setting (48 px, as Safari's
-      300 %) at 390 and 1280 px, and 200 % page zoom at 1280 px: nothing sideways, the screens drawn, targets big enough.
+      300 %) at 390 and 1280 px, and 200 % page zoom at 1280 px: nothing sideways, the screens drawn, targets big enough
+      (at 390 px the watcher brings the layouts in after the Road: the window is under 20 em).
    4. Resizing mid-flow (a foldable opened, Split View, a window dragged): the Road keeps its screen and the stop at the
       top of the screen; a lesson keeps its card; a key day keeps its clock, room and pause, and runs on.
    5. Keyboard, mouse and trackpad: a focus ring on the rail and the lesson list, the lesson list before the lesson in
       the tab order, Enter on a lesson opens it; hover changes a button; the game's shortcut list opens by keyboard and
       lists the keys, each action button shows its key, and the list's own "Letter keys" choice switches them to
-      Alt+Shift or off (WCAG 2.1.4); a touch-only phone shows neither.
+      Alt+Shift or off (WCAG 2.1.4); a touch-only phone shows neither (in portrait it has not fetched them; on its side
+      they are hidden).
    6. German and Welsh: the side panel, the lesson list and the shortcut list in the language, no wording key left.
    7. axe (WCAG 2.2 AA) at 320, 768, 1024 and 1440 px, light and dark, on the Road, a lesson, a key day and Me.
    Run with: NODE_PATH=$(npm root -g) node tests/devices.js */
@@ -69,6 +75,8 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     p.on('dialog', (d) => d.accept());
     await p.goto(URL + hash);
     await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 30000 });
+    /* the layouts the watcher brings in after the Road (features/devices/watch.js), when it does */
+    await p.evaluate(() => window.TR.wideLoaded);
     await p.waitForTimeout(200);
     return p;
   };
@@ -149,10 +157,73 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     return { vw: innerWidth, vh: innerHeight, tabs: R('#tabs'), side: R('#wl-side'), view: R('#view'), content: Math.round(v.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), wl: document.documentElement.classList.contains('wl'), app: R('#app') };
   });
 
-  /* ---------- 1. Flag off ---------- */
+  /* ---------- 1. As shipped, and switched off ---------- */
   if (want(1)) {
+    check(/^\s+wideLayouts: true,?\s*$/m.test(CONFIG), 'www/config.js ships with wideLayouts on');
+    const LF = fs.readFileSync(path.join(ROOT, 'js', 'app', 'core', 'lazy-files.js'), 'utf8');
+    const MAIN = fs.readFileSync(path.join(ROOT, 'js', 'app', 'main.js'), 'utf8');
+    check(/^later\(on\("wideLayouts"\), "devicesWatch", \(\) => import\("\.\/features\/devices\/watch\.js"\), \{ after: true \}\);$/m.test(MAIN) && /"\.\/features\/devices\/index\.js":\{[^}]*"media":"\(min-width: 37\.5em\), \(orientation: landscape\)"/.test(LF), 'the layouts are wanted before the first screen only on a wide or landscape window (core/lazy-files.js has the query for the hints and the watcher); the watcher loads after it');
+    const layouts = (p) => p.fetched.filter((u) => ours(u) && !/devices\/watch\.js/.test(u)).map((u) => u.replace(/^.*?\/\/[^/]+\//, ''));
+    const watcher = (p) => p.fetched.some((u) => /features\/devices\/watch\.js/.test(u));
+    const mark = (p) => p.evaluate(() => { const n = document.querySelector('#view > *'); n.__mark = 1; });
+    const same = (p) => p.evaluate(() => { const n = document.querySelector('#view > *'); return !!n && n.__mark === 1; });
+    /* a phone in portrait: none of the layouts, only the watcher (after the Road), the phone column as before */
+    for (const [w, h] of [[390, 844], [360, 800]]) {
+      const p = await mk({ width: w, height: h, touch: true });
+      const g = await geo(p);
+      check(!layouts(p).length && watcher(p), `as shipped, a phone in portrait (${w}x${h}): none of the layouts is fetched, only the watcher`, layouts(p));
+      check(!g.wl && !g.side && g.app.w <= 460 && g.tabs.b >= g.vh - 1 && g.tabs.w > 300, `as shipped, a phone in portrait (${w}x${h}): the phone column as before (the tab bar at the bottom, no side panel)`, g);
+      if (w === 390) {
+        /* turned on its side: the layouts come in, the Road is not redrawn, the rail is on the left */
+        await p.evaluate(() => { const v = document.getElementById('view'); v.scrollTop = 120; });
+        await mark(p);
+        await p.setViewportSize({ width: 844, height: 390 });
+        await p.waitForFunction(() => !!window.TR.wideLoaded, null, { timeout: 10000 }); await p.evaluate(() => window.TR.wideLoaded); await p.waitForTimeout(250);
+        const r = await geo(p), tip = await p.evaluate(() => { const n = document.querySelector('#ob2-tour p'); return n ? n.innerText : null; });
+        check(['js/app/features/devices/index.js', 'css/devices.css', 'content/en/strings-devices.json'].every((f) => layouts(p).includes(f)), 'turned on its side: the layouts, their stylesheet and wording come in', layouts(p));
+        check(r.wl && r.tabs && r.tabs.l <= 1 && r.tabs.h >= r.vh * 0.9 && r.tabs.w <= 130, 'turned on its side: the tabs are a rail on the left', r.tabs);
+        check(await p.evaluate(() => TR.S.view) === 'road' && await same(p), 'turned on its side: still the Road, not redrawn');
+        if (tip !== null) check(/on the left/.test(tip) && !/at the bottom/.test(tip), 'turned on its side: the tip says the tabs are on the left', tip);
+        await healthy(p, 'turned on its side, the Road');
+        await shot(p, 'rotated-844x390-road');
+        await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(250);
+        const back = await geo(p);
+        check(back.wl && back.tabs.b >= back.vh - 1 && back.tabs.w > 300 && await same(p), 'turned back upright: the tab bar at the bottom again, the layouts kept, the Road not redrawn', back.tabs);
+        check(await p.evaluate(() => getComputedStyle(document.querySelector('#ob2-tour p .wl-at-left') || document.body).display === 'none' || !document.querySelector('#ob2-tour')), 'turned back upright: the tip says "at the bottom" again');
+      }
+      await close(p);
+    }
+    /* a key day under way when the phone turns: the same game, paused, its clock; no shortcut list on a touch screen */
+    {
+      const p = await mk({ width: 390, height: 844, touch: true });
+      await startDay(p); await pause(p);
+      await p.evaluate(() => { document.getElementById('sim-play').__mark = 1; });
+      const game = () => p.evaluate(() => ({ paused: !!TR.S.sim.paused, clock: (document.querySelector('#sim-status .clock') || { textContent: '' }).textContent.trim(), same: document.getElementById('sim-play').__mark === 1 }));
+      const g0 = await game();
+      await p.setViewportSize({ width: 844, height: 390 });
+      await p.waitForFunction(() => !!window.TR.wideLoaded, null, { timeout: 10000 }); await p.evaluate(() => window.TR.wideLoaded); await p.waitForTimeout(300);
+      const g1 = await game(), k = await p.evaluate(() => ({ wl: document.documentElement.classList.contains('wl'), list: document.getElementById('wl-keys') ? getComputedStyle(document.getElementById('wl-keys')).display : 'absent', two: getComputedStyle(document.querySelector('.sim-play')).display }));
+      check(g1.paused && g1.same && g1.clock === g0.clock && k.wl, `a key day when the phone turns on its side: the same game, paused at ${g0.clock}, in the new layout`, [g0, g1, k]);
+      check(k.list === 'none' || k.list === 'absent', 'a key day on a touch phone on its side: no shortcut list', k);
+      await shot(p, 'rotated-844x390-game');
+      await close(p);
+    }
+    /* a tablet: the layouts before the first screen; the watcher has nothing to do */
+    {
+      const p = await mk({ width: 1024, height: 768, touch: true });
+      const g = await geo(p);
+      check(g.wl && !!g.side && ['js/app/features/devices/index.js', 'css/devices.css'].every((f) => layouts(p).includes(f)) && await p.evaluate(() => window.TR.wideLoaded === null), 'as shipped, a tablet (1024x768): the layouts from the start (the rail, the side panel); the watcher does nothing', g);
+      await close(p);
+    }
+    /* switched off */
+    {
+      const p = await mk({ flags: { wideLayouts: false }, width: 390, height: 844, touch: true });
+      await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(400);
+      check(!p.fetched.some(ours) && !(await geo(p)).wl, 'switched off, a phone in portrait turned on its side: nothing of it is fetched, the watcher neither');
+      await close(p);
+    }
     for (const [w, h] of [[1280, 800], [844, 390]]) {
-      const p = await mk({ flags: {}, width: w, height: h });
+      const p = await mk({ flags: { wideLayouts: false }, width: w, height: h });
       const g = await geo(p);
       check(!p.fetched.some(ours), `flag off, ${w}x${h}: nothing of it is fetched`);
       check(!g.wl && !g.side && g.app.w <= 460 && g.tabs.b >= g.vh - 1 && g.tabs.w > 300, `flag off, ${w}x${h}: the phone column as before (460 px, the tab bar at the bottom, no side panel)`, g);
@@ -233,7 +304,9 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
       await healthy(p, label + ', Me');
       await shot(p, `${width}x${height}-me`);
     }
-    check(p.fetched.some((u) => /css\/devices\.css/.test(u)), `${label}: the stylesheet came with the flag`);
+    /* a phone in portrait has none of it (features/devices/watch.js brings it in when it turns) */
+    if (width >= 600 || width > height) check(p.fetched.some((u) => /css\/devices\.css/.test(u)), `${label}: the stylesheet came with the flag`);
+    else check(!p.fetched.some((u) => /css\/devices\.css|features\/devices\/index\.js/.test(u)), `${label}: a phone in portrait fetches none of the layouts`);
     await close(p);
   }
 
@@ -349,7 +422,7 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     const q = await mk({ width: 390, height: 844, touch: true });
     await startDay(q);
     const tq = await q.evaluate(() => { const n = document.querySelector('#sim-bar [aria-keyshortcuts]'); return { list: document.getElementById('wl-keys') ? getComputedStyle(document.getElementById('wl-keys')).display : 'absent', after: n ? getComputedStyle(n, '::after').content : 'none' }; });
-    check(tq.list === 'none' && (tq.after === 'none' || tq.after === 'normal'), 'a touch-only phone: no shortcut list and no key on the buttons', tq);
+    check((tq.list === 'none' || tq.list === 'absent') && (tq.after === 'none' || tq.after === 'normal'), 'a touch-only phone: no shortcut list and no key on the buttons', tq);
     await close(q);
   }
 

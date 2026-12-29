@@ -92,6 +92,14 @@ const RUNS = +process.env.PERF_RUNS || 3;
    median (20 frames a second; 17 ms measured), so a layout that makes each frame lay the page out again fails here.
    With every flag on, wideLayouts adds the same module and stylesheet: Road 7.1 s, 1281 KB in 141 files measured
    (ALL_BUDGET 7.5 s, 1300 KB in 145 files: still within, with about 20 KB of JavaScript left).
+   wideLayouts on as shipped (December 2026): on a wide or landscape window only (its later(...) line's media query), so
+   a phone in portrait fetches none of it before the Road and keeps the shipped BUDGET; the watcher
+   (features/devices/watch.js) brings it in after the Road when the window turns. Median of three: shipped profile
+   (390 x 844) fcp 1.5 s, Road 4.2 s, everything 7.4 s, 510,641 bytes of JavaScript in 58 files (512,519 just before
+   the switch, which added 864 bytes; core/lazy-files.js keeping only what the app reads took 2,730 off); low-end
+   Android 360 x 800 the same bytes, Road 4.1 s; tablet 1024 x 768 fcp 1.5 s, Road 4.2 s, everything 7.4 s, 522,403
+   bytes in 59 files; a fold opened brings the layouts in and draws them in 121 ms (local server); a resize drawn in 72
+   ms at the median; the key day's frames 17 ms at the median. No budget raised.
    The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
    reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
@@ -143,14 +151,19 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   const gated = first.files.filter((f) => GATED.test(f));
   check(!gated.length, 'no flag-gated module is fetched with its flag off', gated);
   /* The flag-gated features' stylesheets (main.js later(..., { css }), core/lazy.js loadCss) load only with them. */
-  const CSS_LINES = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\((?:on\("(\w+)"\))?.*\bcss: "([\w-]+)"/gm)].map((x) => ({ flag: x[1], css: 'css/' + x[2] + '.css' }));
+  const CSS_LINES = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\((?:on\("(\w+)"\))?.*\bcss: "([\w-]+)".*$/gm)].map((x) => ({ flag: x[1], css: 'css/' + x[2] + '.css', media: /\bmedia: "/.test(x[0]) }));
   const LAZY_CSS = [...new Set(CSS_LINES.map((l) => l.css))];
   /* those whose flag ships on (true in www/config.js; onboarding2: docs/onboarding2.md) load with it, before the Road */
   const CONFIG_SRC = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
   const SHIPPED_CSS = [...new Set(CSS_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,?\\s*$', 'm').test(CONFIG_SRC)).map((l) => l.css))];
+  /* (but those for wide or landscape windows only, later(..., { media }): not on this phone in portrait) */
+  const WIDE_CSS = CSS_LINES.filter((l) => l.media && SHIPPED_CSS.includes(l.css)).map((l) => l.css);
   const css = first.cssFiles.filter((f) => LAZY_CSS.includes(f) && !SHIPPED_CSS.includes(f));
   check(LAZY_CSS.length >= 14 && !css.length, `none of the ${LAZY_CSS.length - SHIPPED_CSS.length} flag-gated stylesheets is fetched with its flag off (${first.cssFiles.length} stylesheets before the Road; ${SHIPPED_CSS.length} ship on)`, css);
-  check(SHIPPED_CSS.every((f) => first.cssFiles.includes(f)), `the stylesheets whose flag ships on load with it (${SHIPPED_CSS.join(', ')})`, first.cssFiles);
+  check(SHIPPED_CSS.filter((f) => !WIDE_CSS.includes(f)).every((f) => first.cssFiles.includes(f)), `the stylesheets whose flag ships on load with it (${SHIPPED_CSS.filter((f) => !WIDE_CSS.includes(f)).join(', ')})`, first.cssFiles);
+  /* wideLayouts ships on, but a phone in portrait fetches none of it before the Road (docs/devices.md) */
+  const wideEarly = runs.flatMap((r) => r.files.filter((f) => /features\/devices\//.test(f)).concat(r.cssFiles.filter((f) => WIDE_CSS.includes(f))));
+  check(WIDE_CSS.length >= 1 && !wideEarly.length, `wideLayouts (on as shipped): a phone in portrait fetches none of it before the Road (${WIDE_CSS.join(', ')}, features/devices)`, [...new Set(wideEarly)]);
   check(runs.every((r) => !r.cssFiles.includes('css/sim.css')), 'the simulation\'s stylesheet is not fetched before the Road (it comes with the simulation)', runs.map((r) => r.cssFiles.filter((f) => /sim/.test(f))));
   const early = runs.flatMap((r) => r.files.filter((f) => SCREENS.includes(f)));
   check(SCREENS.length >= 25 && !early.length, `the course's screens (${SCREENS.length} modules: the Puppy tab and the trial, lessons, Test, certificate, Me...) are not fetched before the Road is interactive`, [...new Set(early)]);
@@ -208,24 +221,27 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   }
   server.close();
 
-  /* Every screen size (wideLayouts on; docs/devices.md): the Road on a low-end Android phone and on a tablet, then a
-     resize (a fold opened) and the key day's frames, throttled. The module and its stylesheet load before the first
-     screen (the layout is drawn with them, so nothing jumps), so they are measured here: tests/lib/perf-load.js has
-     WIDE_BUDGET, RESIZE_BUDGET and FRAME_BUDGET, and the numbers they come from are in the header above. */
+  /* Every screen size (wideLayouts, on as shipped; docs/devices.md): the Road on a low-end Android phone and on a tablet,
+     then a fold opened and a resize, and the key day's frames, throttled. On a wide or landscape window the module and
+     its stylesheet load before the first screen (the layout is drawn with them, so nothing jumps), so they are measured
+     here against WIDE_BUDGET; a phone in portrait fetches none of it before the Road, so it keeps the shipped budget
+     (BUDGET). RESIZE_BUDGET and FRAME_BUDGET: tests/lib/perf-load.js; the numbers they come from are in the header. */
   {
-    const CONFIG = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
-    const srv = await startServer({ files: { '/config.js': CONFIG + '\nwindow.TR_CONFIG.flags.wideLayouts = true;' } });
-    for (const [label, viewport, mobile] of [['low-end Android phone, 360x800', { width: 360, height: 800 }, true], ['tablet, 1024x768', { width: 1024, height: 768 }, false]]) {
+    const srv = await startServer({});
+    for (const [label, viewport, mobile, budget, wide] of [['low-end Android phone, 360x800', { width: 360, height: 800 }, true, BUDGET, false], ['tablet, 1024x768', { width: 1024, height: 768 }, false, WIDE_BUDGET, true]]) {
       const w = [];
       for (let i = 0; i < RUNS; i++) { const r = await measureLoad(b, srv.url, save, { viewport, mobile }); w.push(r); console.log(`wideLayouts on, ${label}, load ${i + 1}: ${describe(r)}`); }
       check(w.every((r) => r.view === 'road' && r.road && !r.pageErrs.length && r.simOk), `wideLayouts on, ${label}: each load ends on the Road, no page errors, the simulation then loads`, w.map((r) => [r.view, r.pageErrs]));
-      check(w.every((r) => r.files.includes('js/app/features/devices/index.js') && r.cssFiles.includes('css/devices.css')), `wideLayouts on, ${label}: its module and stylesheet come before the Road (drawn with them, nothing jumps)`);
+      if (wide) check(w.every((r) => r.files.includes('js/app/features/devices/index.js') && r.cssFiles.includes('css/devices.css')), `wideLayouts on, ${label}: its module and stylesheet come before the Road (drawn with them, nothing jumps)`);
+      else check(w.every((r) => !r.files.some((f) => /features\/devices\//.test(f)) && !r.cssFiles.includes('css/devices.css')), `wideLayouts on, ${label}: none of it before the Road (a phone in portrait)`, w.map((r) => r.files.filter((f) => /devices/.test(f))));
       const wm = medians(w);
-      console.log(`wideLayouts on, ${label}, median`, JSON.stringify(wm), 'budget', JSON.stringify(WIDE_BUDGET));
-      if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(WIDE_BUDGET)) check(wm[k] <= WIDE_BUDGET[k], `wideLayouts on, ${label}: ${k} ${wm[k]} within the budget of ${WIDE_BUDGET[k]}`);
+      console.log(`wideLayouts on, ${label}, median`, JSON.stringify(wm), 'budget', JSON.stringify(budget));
+      if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(budget)) check(wm[k] <= budget[k], `wideLayouts on, ${label}: ${k} ${wm[k]} within the budget of ${budget[k]}`);
     }
-    /* Once loaded on the throttled phone: a fold opened (360 to 1024 px wide), and the time until the next frame is drawn
-       in the new layout; then the key day at 1366 x 1024 (a 13-inch iPad), its frames for 3 seconds, still at 4x. */
+    /* Once loaded on the throttled phone: a fold opened (360 to 1024 px wide), which brings the layouts in
+       (features/devices/watch.js) and the time until they are drawn; then resizes back and forth and the time until
+       the next frame is drawn in the new layout; then the key day at 1366 x 1024 (a 13-inch iPad), its frames for 3
+       seconds, still at 4x. */
     {
       const ctx = await b.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
       /* a learner with a puppy named, past the breed matcher, so the Puppy tab offers the key day */
@@ -235,6 +251,14 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
       await p.goto(srv.url); await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 60000 });
       const cdp = await ctx.newCDPSession(p);
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      check(await p.evaluate(() => !document.documentElement.classList.contains('wl') && window.TR.wideLoaded === null), 'wideLayouts on, low-end Android in portrait: the layouts not in');
+      await p.evaluate(() => { window.__rs = performance.now(); });
+      await p.setViewportSize({ width: 1024, height: 768 });
+      await p.waitForFunction(() => !!window.TR.wideLoaded, null, { timeout: 10000 });
+      const brought = Math.round(await p.evaluate(() => window.TR.wideLoaded.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(performance.now() - window.__rs)))))));
+      console.log(`wideLayouts on, low-end Android: a fold opened, the layouts brought in and drawn in ${brought} ms (local server, no network throttling)`);
+      check(await p.evaluate(() => document.documentElement.classList.contains('wl') && !!document.getElementById('wl-side') && !document.getElementById('wl-side').hidden), 'wideLayouts on, low-end Android: a fold opened brings the tablet layout in (the side panel)');
+      await p.setViewportSize({ width: 360, height: 800 }); await p.waitForTimeout(300);
       const times = [];
       for (const [w, h] of [[1024, 768], [360, 800], [1024, 768], [360, 800], [1024, 768]]) {
         await p.evaluate(() => { window.__rs = performance.now(); window.__rd = 0; addEventListener('resize', () => requestAnimationFrame(() => requestAnimationFrame(() => { window.__rd = performance.now() - window.__rs; })), { once: true }); });
@@ -292,9 +316,9 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     check(all.every((r) => r.view === 'road' && r.road), 'everything on: each load ends on the Road', all.map((r) => r.view));
     check(all.every((r) => !r.pageErrs.length), 'everything on: no page errors', all.map((r) => r.pageErrs));
     check(all.every((r) => r.simOk), 'everything on: the simulation then loads behind the Road', all.map((r) => r.simOk));
-    /* The modules main.js marks { after: true } (core/lazy-files.js) load after the first screen, never before it. */
-    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'core', 'lazy-files.js'), 'utf8').matchAll(/"\.\/([^"]+)": ?\{[^}]*"after": ?true/g)].map((x) => 'js/app/' + x[1]);
-    check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (core/lazy-files.js)`);
+    /* The modules main.js marks { after: true } load after the first screen, never before it. */
+    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\), \{[^}]*\bafter: true\b[^}]*\}\);$/gm)].map((x) => 'js/app/' + x[1]);
+    check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (main.js { after: true })`);
     const early = all[0].files.filter((f) => AFTER.includes(f));
     check(!early.length, 'everything on: none of them is fetched before the Road is interactive', early);
     const am = medians(all);

@@ -1,10 +1,12 @@
-/* Every screen size (wideLayouts flag, off by default; features/devices/index.js, docs/devices.md). Loaded only with the
-   flag (core/lazy.js loadCss), last of the area stylesheets, so its rules come after each area's own. Every rule is
-   under html.wl, which features/devices/index.js sets as it loads: the single-file build has this file inline whatever
-   the flags say, and with the flag off nothing here applies.
+/* Every screen size (wideLayouts flag, on as shipped; features/devices/index.js, docs/devices.md). Loaded only with the
+   flag, on a wide or landscape window (on a phone in portrait once it turns: features/devices/watch.js), last of the
+   area stylesheets, so its rules come after each area's own. Every rule is under html.wl, which
+   features/devices/index.js sets as it loads: the single-file build has this file inline whatever the flags say, and
+   with the flag off nothing here applies.
 
    Four widths, portrait and landscape:
      phone            below 600 px     the phone column as before; hover, focus and the game's shortcut list only
+                                       (a phone in portrait has none of it until it turns or a window widens)
      large phone,     600 to 899 px    the column grows to a reading width (about 70 characters a line); the tab bar
      small tablet                      stays at the bottom, as wide as it needs; Me and Learn's list in two columns and
                                        the game's room beside its panel once the screen's own width allows (container
@@ -36,10 +38,7 @@ html.wl .wl-lesson:focus-visible { outline: 3px solid var(--sun); outline-offset
    column is at least 28.75 rem wide (460 px at 16 px), so a 1280 px window with text three times as large is not a
    strip of a few words a line. At the usual size it is the 460 px column as before. */
 html.wl #app { max-width: max(460px, 28.75rem); }
-/* The game's room: its things kept clear of the room's edges, so a door or the bed by the wall is not cut off on a
-   narrow phone; the wide bed a little narrower below 360 px (and with very large text). */
-html.wl .sim-objs { inset: 0 14px; }
-@media (max-width: 22.5em) { html.wl .sim-obj.wide { width: 64px; } }
+/* (The game's room keeps its things clear of its edges on a narrow phone in css/sim.css, for every phone.) */
 /* Very large text on a phone (the column narrower than 22.5 em: 360 px at 16 px, but a 390 px phone at 270 % text): rows
    of side-by-side buttons that could not fit go two to a row or one under another, so nothing runs off the screen. */
 @media (max-width: 22.5em) {

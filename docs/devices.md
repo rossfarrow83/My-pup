@@ -1,22 +1,43 @@
 # Every screen size: tablets, foldables and computers
 
 Until now the app was phone-shaped everywhere: on a tablet or a computer it showed one 460 px column in the middle of
-the screen, with the tab bar at the bottom. The `wideLayouts` flag gives it layouts for every screen size. It is
-**built and off** (`www/config.js`): with it off nothing of it is fetched and the app is exactly as before. The owner
-decides after seeing the screenshots.
+the screen, with the tab bar at the bottom. The `wideLayouts` flag gives it layouts for every screen size. It is **on as
+shipped** since December 2026 (the owner's decision, with iPad at launch): `wideLayouts: true` in `core/flags.js`
+DEFAULTS and `www/config.js`. A phone in portrait fetches none of it before the Road (below, "What loads where"), so the
+phone's first screen costs exactly what it did.
 
 Code: `www/js/app/features/devices/index.js` (the little JavaScript), `www/css/devices.css` (the layouts),
 `www/content/<locale>/strings-devices.json` (wording; German and Welsh are drafts, `docs/i18n/translation-gaps.md`).
 Test: `tests/devices.js` (the device lab, below). Speed: `tests/perf.js`, "Every screen size".
 
-## How to switch it on
+## Switching it off
 
-- Everyone: `wideLayouts: true` in `www/config.js` `flags`, then `npm run sw`.
-- To look first, in one browser: open the app with the flag on in a staging build (`docs/release.md`, staging has its
-  own flags), or run `tests/devices.js`, which saves a screenshot of every screen at every size in
-  `tests/shots/devices/`.
+- Everyone: `wideLayouts: false` in `www/config.js` `flags`, then `npm run sw`. With it off nothing of it is fetched
+  (not even the watcher below) and the app is the 460 px phone column at every size, as before.
 - Remotely (`www/flags.json`, `core/remote-flags.js`) it can only be switched **off**, never on: a layout change
   should come with a release that has been looked at.
+- To look at every screen at every size: `tests/devices.js` saves a screenshot of each in `tests/shots/devices/`.
+
+## What loads where
+
+The JavaScript budget before the Road on a phone is nearly used up (`tests/lib/perf-load.js` `BUDGET`), and a phone in
+portrait gains nothing from the layouts, so they load only where they draw something:
+
+- **A wide or landscape window at start-up** (`(min-width: 37.5em), (orientation: landscape)`: a tablet, a computer,
+  a phone on its side, a foldable opened): the module and stylesheet load **before the first screen**, as before, so the
+  Road is drawn in its layout and nothing jumps. The media query is on the module's `later(...)` line in `main.js`
+  (`{ media: "..." }`, `core/lazy.js`); `npm run sw` copies it into `core/lazy-files.js`, so `js/app/hints.js` starts
+  fetching them early only when the window matches too.
+- **A phone in portrait** (narrower than 600 px and taller than wide): nothing of it before the Road. After the Road a
+  small watcher (`features/devices/watch.js`, about 3 KB, `{ after: true }`) waits for the window to match; when the
+  phone turns on its side, a foldable opens or a window is widened, it brings the module, stylesheet and wording in
+  (wording first, so nothing is drawn without it), runs their hooks once and lays the screen out again **without
+  redrawing it**: the Road, a lesson or a key day under way stay as they were. Once in, they stay when it turns back.
+- **Very large text on a narrow window** (under 20 em: a 390 px phone with text at 20 px or more, or a screen under 320
+  px such as a Galaxy Fold's outer screen): the watcher brings them in straight after the Road, for the rows of buttons
+  that wrap so nothing runs off the screen. A 320 px phone at the usual text size does not need them.
+- The game's room keeping its things clear of its edges on a narrow phone (the bed by the wall was cut off at 320 px)
+  is in `css/sim.css` now, for every phone, flag or not; it was in `css/devices.css`.
 
 Nothing is stored, and nothing about the device is sent anywhere: the layout follows the window's width and the text
 size, read by CSS in the browser.
@@ -99,17 +120,24 @@ says so).
 Run: `NODE_PATH=$(npm root -g) node tests/devices.js` (about 4 minutes; in CI at the end of the app job, and in the
 accessibility suite's list). `DEVICES_ONLY=2,5` runs only those sections while working on them.
 
-1. **Flag off**, at 1280 x 800 and 844 x 390: nothing of it is fetched, the phone column and bottom tab bar as before,
-   no shortcut list or key badges, still nothing after a key day. The remote switch can turn it off, never on.
+1. **As shipped, and switched off**. A touch phone in portrait (390 x 844, 360 x 800): none of the layouts fetched, only
+   the watcher, the phone column as before. Turned on its side (844 x 390): the module, stylesheet and wording come in,
+   the tabs become the rail, the Road is not redrawn (the same elements, the tip says "on the left"), nothing is cut
+   off; turned back upright: the bottom bar again. A key day paused when the phone turns: the same game and clock, in
+   the new layout, no shortcut list on a touch screen. A tablet (1024 x 768): the layouts from the start, the watcher
+   idle. Switched off (`wideLayouts: false`): nothing fetched (the watcher neither), at 1280 x 800 and 844 x 390 the
+   phone column and bottom tab bar as before, no shortcut list or key badges, still nothing after a key day. The remote
+   switch can turn it off, never on.
 2. **The lab**, with `wideLayouts`, `onboarding2` and `lifeEvents` on, at 14 sizes: 320 x 568, 360 x 800 (small
    Android), 390 x 844, 430 x 932, 844 x 390 (phone landscape), 600 x 960 (foldable inner screen), 768 x 1024 and
    1024 x 768 (iPad), 820 x 1180 (iPad Air), 1024 x 1366 and 1366 x 1024 (13-inch iPad), 1280 x 800, 1440 x 900,
-   1920 x 1080. At each: the first run, the Road, a lesson, a key day of the game and Me are drawn in the layout for
+   1920 x 1080. At each (the phones in portrait without the layouts' files, as shipped): the first run, the Road, a lesson, a key day of the game and Me are drawn in the layout for
    that width (rail or bottom bar, side panel or not, columns, reading widths); nothing scrolls sideways; no
    interactive element is cut off or overlaps another where a person can see it; every tap target is at least 24 x 24
    px (WCAG 2.5.8) or has the spacing the rule allows; no line of text is wider than 800 px; a screenshot of each.
 3. **Larger text**: text twice as large (32 px, "200% zoom") and three times as large (48 px, the largest text
-   setting) at 390 and 1280 px wide: the same checks on the Road, the game and Me.
+   setting) at 390 and 1280 px wide: the same checks on the Road, the game and Me (at 390 px the watcher brings the
+   layouts in after the Road).
 4. **Resizing mid-flow**: the Road scrolled to stop 5, a lesson on its third card, and a paused and a running key day,
    resized through 600 x 960, 390 x 844, 844 x 390, 1366 x 1024 and 1280 x 800: the same screen, the same place,
    the same game (the same clock, not redrawn).
@@ -126,22 +154,31 @@ Screenshots go to `tests/shots/devices/` (gitignored); delete them after looking
 ## Speed
 
 Measured in `tests/perf.js` (the same cold load as the shipped budget: 4x CPU throttling and Slow 4G, a "low-end
-Android" phone at 360 x 800 and a tablet at 1024 x 768; December 2026, median of three):
+Android" phone at 360 x 800 and a tablet at 1024 x 768; December 2026, with `wideLayouts` on as shipped, median of
+three):
 
 | | First paint | Road interactive | Everything loaded | JavaScript before the Road | CSS before the Road |
 |---|---|---|---|---|---|
-| Shipped flags (phone) | 1.5 s | 4.0 s | 7.1 s | 487 KB in 56 files | 56 KB in 10 |
-| `wideLayouts` on, low-end Android 360 x 800 | 1.5 s | 4.0 s | 7.1 s | 498 KB in 57 | 72 KB in 11 |
-| `wideLayouts` on, tablet 1024 x 768 | 1.5 s | 4.0 s | 7.1 s | 498 KB in 57 | 72 KB in 11 |
+| Shipped profile (phone 390 x 844) | 1.5 s | 4.2 s | 7.4 s | 510,641 bytes (499 KB) in 58 files | 64 KB in 11 |
+| Low-end Android 360 x 800 | 1.5 s | 4.1 s | 7.3 s | 510,641 bytes in 58 | 64 KB in 11 |
+| Tablet 1024 x 768 | 1.5 s | 4.2 s | 7.4 s | 522,403 bytes (510 KB) in 59 | 80 KB in 12 |
 
-The module (11 KB) and stylesheet (17 KB, 5 KB gzipped) load before the first screen, because they draw its layout
-(loading them after would make the Road jump). Then, on the throttled phone: a resize (360 to 1024 px and back) is
-drawn within 44 to 57 ms; the key day at 1366 x 1024 runs at a median 17 ms a frame (95th percentile 17, longest 33).
+The phone in portrait fetches none of it before the Road: the same bytes and files as the shipped profile, and 1,878
+bytes fewer than just before the switch (512,519 bytes in 58 files: the branch was then 519 bytes over the 512,000-byte
+budget). The switch itself added 864 bytes before the Road (the `media` option in `core/lazy.js`, `main.js`,
+`js/app/hints.js` and `core/lazy-files.js`, and the flag's comment); `core/lazy-files.js` keeping only what the app
+reads took 2,730 off. On a tablet the module (12 KB) and stylesheet (16 KB, 5 KB gzipped) load before the first
+screen, because they draw its layout (loading them after would make the Road jump). Then, on the throttled phone: a
+fold opened (360 to 1024 px) brings the layouts in and draws them in 121 ms from a local server (on a real network add
+one round trip: the module, stylesheet and wording come together, the wording first); a resize (360 to 1024 px and
+back) is drawn within 56 to 103 ms (median 72); the key day at 1366 x 1024 runs at a median 17 ms a frame (95th
+percentile 17, longest 33).
 
-Budgets (`tests/lib/perf-load.js`): `WIDE_BUDGET` Road 5.6 s, 540 KB of JavaScript in 66 files (about 40% and 8% of
-headroom, like the shipped budget); `RESIZE_BUDGET` 250 ms; `FRAME_BUDGET` 50 ms at the median. With every flag on the
-load is 7.1 s and 1281 KB in 141 files against `ALL_BUDGET`'s 7.5 s and 1300 KB in 145: within, but only about 20 KB of
-JavaScript is left there for the next feature that loads before the Road.
+Budgets (`tests/lib/perf-load.js`): the phone in portrait keeps the shipped `BUDGET` (500 KB, 512,000 bytes, in 64
+files; 1,359 bytes left); `WIDE_BUDGET` for the tablet: Road 5.6 s, 540 KB of JavaScript in 66 files;
+`RESIZE_BUDGET` 250 ms; `FRAME_BUDGET` 50 ms at the median. None was raised. With every flag on (390 x
+844, so without the layouts before the Road) the load is 7.1 s and 1,278,583 bytes in 139 files against `ALL_BUDGET`'s
+7.5 s and 1300 KB (1,331,200 bytes) in 145.
 
 ## iPad (iOS app): approved, done
 
@@ -155,9 +192,10 @@ The owner approved iPad at launch on 29 December 2026. The iOS project now targe
 - `tests/store.js` checks all of this. `docs/store-review.md` item 5 has the steps before submitting, and
   `docs/store-polish.md` and `scripts/store/screenshots.json` now take the 13-inch iPad screenshots by default.
 
-**Before the iPad version is submitted, switch `wideLayouts` on** (or decide not to): with it off an iPad shows the
-phone column in the middle of the screen. It works at every size (the lab checks the flag-off layout at 1280 px too),
-but App Review judges an app that declares iPad support on its iPad layout (App Review Guidelines 2.4.1).
+`wideLayouts` is on as shipped, so the iPad version is submitted with its iPad layouts (App Review judges an app
+that declares iPad support on its iPad layout, App Review Guidelines 2.4.1). Switched off, an iPad would show the phone
+column in the middle of the screen: it works at every size (the lab checks the flag-off layout at 1280 px too), but
+looks like a phone app.
 
 ## Android: tablets, foldables and Chromebooks
 

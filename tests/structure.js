@@ -26,13 +26,16 @@ const PORT = 5191, URL = `http://localhost:${PORT}/`;
    those ending { after: true } after the first screen. The course's screens are later(...) lines too, ending
    { screen: true }: always wanted, after the first screen unless the page load needs them before it. */
 const ALL_LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\((?:on\("(\w+)"\)|\(\) => flags\.flag\("(\w+)"\) === true && !catsSpecies\.catMode,)/.exec(m[0]) || []).slice(1).find(Boolean) }));
+  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], media: (/\bmedia: "([^"]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\((?:on\("(\w+)"\)|\(\) => flags\.flag\("(\w+)"\) === true && !catsSpecies\.catMode,)/.exec(m[0]) || []).slice(1).find(Boolean) }));
 const LATER_LINES = ALL_LATER_LINES.filter((l) => !l.screen), SCREEN_LINES = ALL_LATER_LINES.filter((l) => l.screen);
 const LATER = LATER_LINES.map((l) => l.file), SCREENS = SCREEN_LINES.map((l) => l.file);
 /* Flag-gated modules whose flag ships on (true in config.js, as soundEngine: docs/sound.md, and art2: docs/art2.md, on a
    puppy page, the line's when() being on("flag") or the flag and a puppy): fetched as shipped. */
 const CONFIG_SRC = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const SHIPPED_ON = LATER_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,?\\s*$', 'm').test(CONFIG_SRC)).map((l) => l.file);
+/* Of those, the ones with a media query (later(..., { media }): wideLayouts' layouts, on a wide or landscape window) are
+   not fetched on the phone in portrait these checks use (390 x 844); tests/devices.js checks them where they are. */
+const WIDE_ONLY = LATER_LINES.filter((l) => l.media && SHIPPED_ON.includes(l.file));
 /* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
 const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
 /* Those whose flag ships on (onboarding2: docs/onboarding2.md): fetched as shipped. */
@@ -52,6 +55,8 @@ const LATER_DEPS = [...reach(LATER, true)].filter((m) => fs.existsSync(path.join
 const GATED = (m) => LATER.includes(m) || LATER_DEPS.includes(m);
 /* What the modules that ship on import, statically (fetched with them) and with import() as well (may be). */
 const SHIPPED_DEPS = [...reach(SHIPPED_ON, false)].filter((m) => GATED(m) && !SHIPPED_ON.includes(m));
+const SHIPPED_PHONE = SHIPPED_ON.filter((m) => !WIDE_ONLY.some((l) => l.file === m));
+const SHIPPED_PHONE_CSS = SHIPPED_CSS.filter((c) => !WIDE_ONLY.some((l) => 'css/' + l.css + '.css' === c));
 const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filter(GATED)]);
 
 (async () => {
@@ -80,9 +85,10 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     check(missing.length === 0, `every module in www/js/app is loaded from main.js (${modules.filter((m) => !LAZY(m) && !GATED(m)).length} modules; ${LATER.length} more only with their flags on)`, missing);
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     check(LATER.length > 20 && modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m)).every((m) => !loaded.has(m)), `with their flags off (as shipped), no flag-gated module is fetched (${SHIPPED_ON.length} ship on, with ${SHIPPED_DEPS.length} modules they import)`, modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m) && loaded.has(m)));
-    check(SHIPPED_ON.length >= 5 && [...SHIPPED_ON, ...SHIPPED_DEPS].every((m) => loaded.has(m)), 'the flag-gated modules whose flag ships on, and what they import, are fetched', [...SHIPPED_ON, ...SHIPPED_DEPS].filter((m) => !loaded.has(m)));
+    check(SHIPPED_ON.length >= 5 && [...SHIPPED_PHONE, ...SHIPPED_DEPS].every((m) => loaded.has(m)), 'the flag-gated modules whose flag ships on, and what they import, are fetched', [...SHIPPED_PHONE, ...SHIPPED_DEPS].filter((m) => !loaded.has(m)));
+    check(WIDE_ONLY.length >= 1 && WIDE_ONLY.every((l) => !loaded.has(l.file) && !loaded.has('css/' + l.css + '.css')), `those for wide or landscape windows only (${WIDE_ONLY.map((l) => l.file).join(', ')}) are not fetched on a phone in portrait`, WIDE_ONLY.filter((l) => loaded.has(l.file)).map((l) => l.file));
     check(LAZY_CSS.length >= 14 && LAZY_CSS.filter((c) => !SHIPPED_CSS.includes(c)).every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length - SHIPPED_CSS.length} flag-gated features' stylesheets is fetched (${SHIPPED_CSS.length} ship on)`, LAZY_CSS.filter((c) => !SHIPPED_CSS.includes(c) && loaded.has(c)));
-    check(SHIPPED_CSS.length >= 1 && SHIPPED_CSS.every((c) => loaded.has(c)), `the stylesheets of the flags that ship on are fetched (${SHIPPED_CSS.join(', ')})`, SHIPPED_CSS.filter((c) => !loaded.has(c)));
+    check(SHIPPED_PHONE_CSS.length >= 1 && SHIPPED_PHONE_CSS.every((c) => loaded.has(c)), `the stylesheets of the flags that ship on are fetched (${SHIPPED_PHONE_CSS.join(', ')})`, SHIPPED_PHONE_CSS.filter((c) => !loaded.has(c)));
     check(!loaded.has(SIM_CSS), 'with sim2 off, the simulation\'s stylesheet is not fetched');
     /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it
        there), so all of them are fetched as soon as main.js arrives, not a round trip or more later (tests/perf.js). */
@@ -155,6 +161,8 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
       p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
       await p.goto(URL);
       check(await p.evaluate((sp) => window.TR && window.TR.ready === true && TR.speciesNow() === sp && TR.catMode === (sp === 'cat'), species), `every flag on (${Object.keys(all).length}), ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: the app starts`);
+      /* the puppy course turned on its side, so the layouts for wide windows come in too (features/devices/watch.js) */
+      if (course === 'dog') { await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => !!TR.wideLoaded, null, { timeout: 10000 }); await p.evaluate(() => TR.wideLoaded); }
       const views = await p.evaluate(() => Object.keys(TR.VIEWS));
       for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
       check(logs.length === 0, `every flag on, ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: no console errors or warnings across ${views.length} views`, logs);

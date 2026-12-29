@@ -9,7 +9,8 @@
      load    () => import("./features/...") with the path written out, so the single-file build (esbuild) can bundle it.
      opts    optional: { after: true } when it is not needed to draw the Road or the first run: it loads after the
              first screen (below). { css: "name" }: its stylesheet, loaded with it and in before it draws (loadCss).
-             { screen: true }: one of the course's screens (below).
+             { screen: true }: one of the course's screens (below). { media: "query" }: wanted only when the window
+             matches it at start-up as well (the layouts for wide screens: not fetched on a phone in portrait).
    What each one needs fetched with it, its own imports and the content and wording files it asks for, is in
    core/lazy-files.js (written by npm run sw from these lines and the modules): fetched at once with it, so a module
    costs one round trip, and its content does not wait until it has run. js/app/hints.js (from index.html) starts on
@@ -47,7 +48,8 @@ import { LATER_FILES } from "./lazy-files.js";
 const LATER = [];
 export function later(when, name, load, opts = {}) {
   const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
-  LATER.push({ when, name, load, after: opts.after === true, screen: opts.screen === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
+  const q = opts.media;
+  LATER.push({ when: q ? () => when() && matchMedia(q).matches : when, name, load, after: opts.after === true, screen: opts.screen === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
 
 /* A feature's stylesheet, css/<name>.css (later(..., { css: "name" }); js/app/hints.js starts it early). The <link> goes

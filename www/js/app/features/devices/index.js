@@ -1,6 +1,7 @@
-/* Every screen size (wideLayouts flag, off by default; docs/devices.md). main.js loads this with later(...) before the
-   first screen, only with the flag on, together with css/devices.css; with the flag off nothing here is fetched and the
-   app is the phone-shaped column it always was.
+/* Every screen size (wideLayouts flag, on as shipped; docs/devices.md). main.js loads this with later(...) before the
+   first screen, with the flag on and a wide or landscape window, together with css/devices.css; on a phone in portrait
+   features/devices/watch.js brings both in after the Road once the window turns wide (a rotation, a fold opened). With
+   the flag off nothing here is fetched and the app is the phone-shaped column it always was.
 
    The layouts themselves are CSS (css/devices.css: media queries on the window, container queries on #view). This
    module does the little the CSS cannot:

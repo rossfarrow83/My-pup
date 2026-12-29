@@ -338,9 +338,11 @@ later(on("onboarding2"), "onboarding2Home", () => import("./features/onboarding2
 later(on("lifeEvents"), "lifeEvents", () => import("./features/lifeevents/load.js"));
 
 /* every screen size (wideLayouts flag; features/devices, docs/devices.md): tablet and desktop layouts, landscape phones,
-   hover and focus, the game's list of keyboard shortcuts. Before the first screen: it lays out the Road. Nothing
-   fetched with the flag off, and the phone-shaped column is exactly as before. */
-later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"), { css: "devices" });
+   hover and focus, the game's keyboard shortcuts. Before the first screen on a wide or landscape window (it lays out the
+   Road); a phone in portrait fetches none of it before the Road, only the watcher after it, which brings it in once the
+   window turns wide or landscape (a rotation, a fold opened). */
+later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"), { css: "devices", media: "(min-width: 37.5em), (orientation: landscape)" });
+later(on("wideLayouts"), "devicesWatch", () => import("./features/devices/watch.js"), { after: true });
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

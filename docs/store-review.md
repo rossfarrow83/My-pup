@@ -143,10 +143,11 @@ Version 1 is offered for **iPhone and iPad**. Earlier it was iPhone only; the ow
 **Before submitting:**
 
 1. Look at every screen at iPad sizes, including Split View and Slide Over. The app's own layouts for tablets and
-   computers are behind the `wideLayouts` flag (`docs/devices.md`), **off for now**: until it is on, an iPad shows the
-   phone-shaped column in the middle of the screen (it works at every size, but looks like a phone app). Switching
-   `wideLayouts` on before the iPad version is submitted is recommended (App Review guideline 2.4.1 asks that iPhone
-   apps also running on iPad look good there; a native iPad app is judged on its iPad layout).
+   computers (the `wideLayouts` flag, `docs/devices.md`) are **on as shipped** since December 2026 (the owner's
+   decision), so an iPad gets its own layout: the navigation rail, the Road beside its next stop, a lesson beside the
+   list of lessons, Me in two columns (App Review guideline 2.4.1: a native iPad app is judged on its iPad layout).
+   Keep it on for the iPad submission: switched off (`wideLayouts: false` in `www/config.js`, or remotely), an iPad
+   would show the phone-shaped column in the middle of the screen.
 2. Take the 13-inch iPad screenshots (`ipad-13` in `scripts/store/screenshots.json`, now taken by default;
    `docs/store-polish.md`), with the flags as they will ship, and add them in App Store Connect.
 3. Fill in the iPad parts of App Store Connect (screenshots; the description says nothing about iPhone only).

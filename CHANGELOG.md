@@ -9,6 +9,15 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
 
 ## Unreleased
 
+### Every screen size: on as shipped
+- `wideLayouts` is on by default (December 2026, the owner's decision, with iPad at launch): tablets, foldables,
+  computers and phones on their side get their own layouts. A phone in portrait fetches none of it before the Road; a
+  small watcher after the Road brings it in when the phone turns or a foldable opens, without redrawing the screen.
+  `wideLayouts: false` in `www/config.js` switches it off; remotely it can only be switched off (docs/devices.md).
+- Speed: `core/lazy-files.js` keeps only what the app reads (2.7 KB less before the Road), so the phone's JavaScript
+  before the Road is 1.9 KB smaller than before the switch, within the shipped budget.
+- The game's room keeps its things clear of its edges on every narrow phone (the bed by the wall was cut off at 320 px).
+
 ### Release tooling
 - One version number: `package.json`, copied by `scripts/version.mjs` into the app (shown at the bottom of Me), the
   Android `versionName`/`versionCode` and the iOS `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`; CI checks they agree.
@@ -84,7 +93,7 @@ number was 0.2.0 from the start; this is the first release recorded here.
   App Review demo sign-in (each behind its own flag, off).
 - Rebrand from one file (`www/brand.json`, `npm run brand`); single-file build for the Claude artifact.
 
-### Every screen size (built, off)
+### Every screen size (built, off; on as shipped since, see Unreleased)
 - `wideLayouts`: layouts for tablets and computers (a side rail instead of the bottom tabs, the Road beside the next
   stop, the lesson list beside the lesson, Me in two columns, the puppy game's room beside its buttons), kept through
   window resizes; the game's keyboard shortcuts listed and switchable off; a device lab of 14 screen sizes in CI
