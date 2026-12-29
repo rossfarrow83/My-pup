@@ -112,7 +112,10 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
   /* What a person would notice at this size: sideways scrolling, controls cut off or on top of each other, small targets,
      lines of text too long to read. Controls inside the game's room are left to the overlap check of their own suites
      (the puppy walks over the bowl on purpose), but must still be inside the room. */
-  const audit = (p) => p.evaluate(() => {
+  /* checked as drawn: a frame after anything just done (under tests/a11y.js the hook has just put the window back from
+     1280 px, and the game places its puppy on the next frame) */
+  const audit = async (p) => { await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); return audit1(p); };
+  const audit1 = (p) => p.evaluate(() => {
     const vw = document.documentElement.clientWidth, view = document.getElementById('view');
     const SEL = 'a[href], button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])';
     const shown = (e) => { if (e.closest('.sr-only, [hidden], [inert]')) return false; if (e.checkVisibility && !e.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true, opacityProperty: true })) return false; const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
