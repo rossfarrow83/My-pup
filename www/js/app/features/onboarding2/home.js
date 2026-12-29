@@ -21,7 +21,7 @@ import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBeforeRender, onBoot, registerAction, registerMeCard, soundCue } from "../../core/registry.js";
 import { render } from "../../core/router.js";
-import { S, save } from "../../core/state.js";
+import { S, save, saveLocal } from "../../core/state.js";
 import { $, RM, announce, esc, meHead, toast } from "../../core/ui.js";
 import { catMode } from "../cats/species.js";
 import { breed } from "../match.js";
@@ -217,5 +217,7 @@ onBoot(() => {
   ob2();
   /* the reminder is handed to features/notify again at each start (it keeps its sources in memory only) */
   if (flag("nativePush")) setTimeout(resubmit, 0);
-  document.addEventListener("visibilitychange", () => { if (document.hidden && S && S.ob2) { S.ob2.seen = Date.now(); save(); } });
+  /* when they were last in, kept on this phone only (saveLocal): uploading here would let an older phone, sent to the
+     background, overwrite newer progress from another phone (tests/integration/journeys.mjs, the sync journey) */
+  document.addEventListener("visibilitychange", () => { if (document.hidden && S && S.ob2) { S.ob2.seen = Date.now(); saveLocal(); } });
 });

@@ -301,7 +301,9 @@ async function tour(b, URL, o) {
   }
   for (const id of Object.keys(EXPECT)) {
     const st = await stop(p, info, id, o.lang);
-    const good = await EXPECT[id](st, p);
+    /* a slower machine (GitHub's) can still be laying the screen out after the stop's pause: look again for up to 5 s */
+    let good = await EXPECT[id](st, p);
+    for (let i = 0; !good && i < 10; i++) { await p.waitForTimeout(500); good = await EXPECT[id](st, p); }
     check(good, `${combo}: tour stop "${id}" shows its screen (${st.url} ${st.view || ''} ${st.h1.join(' | ')})`);
     /* The household panel stays as it is past the app's connect timeout (10 s, features/live/sync.js): before the demo's
        live connection said it was up, the panel then said "Live sharing is not available right now" and kept coming

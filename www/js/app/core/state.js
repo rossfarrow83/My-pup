@@ -109,6 +109,10 @@ export function putAside(raw) {
     if (a !== raw && b !== raw) localStorage.setItem(a == null ? UNREADABLE_KEY : UNREADABLE_KEY + ".last", raw);
   } catch (e) { /* storage refused: nothing more can be kept */ }
 }
+/* Keep the progress on this phone only, without sending it to the account: for bookkeeping that is not a change made
+   by the person (such as when they were last in). save() would upload this phone's copy, and an older phone put in
+   the background would then overwrite newer progress made on another one. */
+export function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); STORE.saveFailed = false; } catch (e) { STORE.saveFailed = true; } }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); STORE.saveFailed = false; } catch (e) { STORE.saveFailed = true; /* carry on in memory; features/robust.js says so */ } if (window.TRCloud && TRCloud.enabled && TRCloud.user()) TRCloud.pushProgress(S); }
 /* The saved progress, or null when there is none. A save that is there but cannot be read is put aside, not dropped. */
 export function loadSaved() {

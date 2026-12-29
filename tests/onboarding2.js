@@ -290,6 +290,25 @@ const EVENTS = () => {
     await close(p);
   }
 
+  /* Going to the background keeps "last in" on this phone only: an older phone must never upload its copy then, or it
+     would overwrite newer progress made on another phone (the sync journey in tests/integration/journeys.mjs). */
+  {
+    const p = await mk({ save: Object.assign({}, SAVE, { ob2: { celInit: 1, cel: {}, tips: { tour: 1 }, tabs: { road: 1, trial: 1, learn: 1, me: 1 }, seen: 1 } }) });
+    const r = await p.evaluate(() => {
+      let pushed = 0;
+      const was = window.TRCloud;
+      window.TRCloud = Object.assign({}, was || {}, { enabled: true, user: () => ({ id: 'u' }), pushProgress: () => { pushed++; } });
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      delete document.hidden;
+      window.TRCloud = was;
+      const kept = JSON.parse(localStorage.getItem('trialrun.v1') || '{}');
+      return { pushed, seen: kept.ob2 && kept.ob2.seen };
+    });
+    check(r.pushed === 0 && r.seen > 1, 'going to the background: "last in" is saved on this phone and nothing is uploaded', r);
+    await close(p);
+  }
+
   /* ---------- 7. The reminder ---------- */
   {
     const base = Object.assign({}, SAVE, { learn: { done: { 1: true } }, ob2: { celInit: 1, cel: {}, tips: { tour: 1 }, tabs: { road: 1, trial: 1, learn: 1, me: 1 }, seen: Date.now() } });
