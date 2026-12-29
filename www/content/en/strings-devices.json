@@ -1,0 +1,19 @@
+{
+  "devices.side.label": "Your next stop",
+  "devices.side.open": "Open this stop",
+  "devices.lessons.label": "Lessons",
+  "devices.keys.title": "Keyboard shortcuts",
+  "devices.keys.intro": "These keys work while the game is on screen, as long as you are not typing in a box. Each one is also a button.",
+  "devices.keys.off": "Letter keys are off. Escape, Ctrl+Z and the arrow keys still work.",
+  "devices.keys.setting": "Letter keys can get in the way of speech input or a screen reader. Switch them off here, or make them need Alt+Shift:",
+  "devices.keys.space": "Space",
+  "devices.keys.escape": "Esc",
+  "devices.keys.undo_key": "Ctrl+Z (⌘Z on a Mac)",
+  "devices.keys.arrows": "Up and down arrows",
+  "devices.keys.pup": "Go to the puppy and hear how it is",
+  "devices.keys.undo": "Undo the last thing you did",
+  "devices.keys.training": "While training",
+  "devices.keys.walk": "On a walk",
+  "devices.keys.night": "at night: {what}",
+  "devices.ob2.tour_rail": "Tip: the tabs on the left hold your puppy, the lessons and your progress. Have a look round whenever you like."
+}

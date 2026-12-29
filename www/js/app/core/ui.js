@@ -137,7 +137,7 @@ export function focusView() {
    Focus anywhere else (a dialog, the page itself) is left alone, and code that moves focus itself (after render, or
    in an onAfterRender hook) wins. */
 const SKIP_DATA = /^data-(wired)$/;
-const REDRAWN = "#top, #view, #tabs";
+const REDRAWN = "#top, #view, #tabs, #wl-side";   /* #wl-side: the side panel on wide screens (wideLayouts flag; features/devices) */
 function keyOf(el) {
   if (el.id) return "#" + CSS.escape(el.id);
   let sel = "";

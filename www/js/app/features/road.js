@@ -50,7 +50,7 @@ export const stopsDone = () => STOPS.filter((st) => stopInfo(st).done).length;
    A simulation trial kept while the simulation is off (simui/load.js simPaused) is not: the quick trial is offered.
    While the simulation is still loading (after the first screen) its trial counts as under way. */
 const trialUnderWay = () => S.trial.status === "running" || !!(simExpected() && S.sim && ["play", "debrief", "planner", "skip"].includes(S.sim.phase));
-const trialLabel = () => (trialUnderWay() ? t("road.carry_on") : simPaused() ? t("road.sim_paused_start") : t("road.start"));
+export const trialLabel = () => (trialUnderWay() ? t("road.carry_on") : simPaused() ? t("road.sim_paused_start") : t("road.start"));
 /* Exactly the next thing to do: the first unfinished item of the first unfinished stop. */
 export function nextStep() {
   const R = roadState(), x = R.find((y) => !y.done);

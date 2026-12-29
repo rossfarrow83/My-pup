@@ -158,6 +158,7 @@ window.TR_CONFIG = {
     lessonClips: true,
     guideLinks: false,
     onboarding2: true,
-    lifeEvents: true
+    lifeEvents: true,
+    wideLayouts: false
   }
 };

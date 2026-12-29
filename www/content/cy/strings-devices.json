@@ -1,0 +1,19 @@
+{
+  "devices.side.label": "Eich arhosfan nesaf",
+  "devices.side.open": "Agor yr arhosfan hon",
+  "devices.lessons.label": "Gwersi",
+  "devices.keys.title": "Llwybrau byr bysellfwrdd",
+  "devices.keys.intro": "Mae'r bysellau hyn yn gweithio tra bo'r gêm ar y sgrin, cyn belled nad ydych chi'n teipio mewn blwch. Mae botwm ar gyfer pob un hefyd.",
+  "devices.keys.off": "Mae'r bysellau llythrennau wedi'u diffodd. Mae Esc, Ctrl+Z a'r bysellau saeth yn dal i weithio.",
+  "devices.keys.setting": "Gall bysellau llythrennau amharu ar fewnbwn llais neu ddarllenydd sgrin. Diffoddwch nhw yma, neu gwnewch iddyn nhw fod angen Alt+Shift:",
+  "devices.keys.space": "Bylchwr",
+  "devices.keys.escape": "Esc",
+  "devices.keys.undo_key": "Ctrl+Z (⌘Z ar Mac)",
+  "devices.keys.arrows": "Saethau i fyny ac i lawr",
+  "devices.keys.pup": "Mynd at y ci bach a chlywed sut mae e",
+  "devices.keys.undo": "Dadwneud y peth olaf a wnaethoch",
+  "devices.keys.training": "Wrth hyfforddi",
+  "devices.keys.walk": "Ar dro",
+  "devices.keys.night": "yn y nos: {what}",
+  "devices.ob2.tour_rail": "Awgrym: mae’r tabiau ar y chwith yn dal eich ci bach, y gwersi a’ch cynnydd. Edrychwch o gwmpas pryd bynnag y mynnwch."
+}

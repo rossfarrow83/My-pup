@@ -1,0 +1,19 @@
+{
+  "devices.side.label": "Dein nächster Halt",
+  "devices.side.open": "Diesen Halt öffnen",
+  "devices.lessons.label": "Lektionen",
+  "devices.keys.title": "Tastenkürzel",
+  "devices.keys.intro": "Diese Tasten funktionieren, solange das Spiel zu sehen ist und du nicht in ein Feld tippst. Jede gibt es auch als Schaltfläche.",
+  "devices.keys.off": "Die Buchstabentasten sind aus. Esc, Strg+Z und die Pfeiltasten funktionieren weiter.",
+  "devices.keys.setting": "Buchstabentasten können bei Spracheingabe oder einem Screenreader stören. Schalte sie hier aus oder lass sie nur mit Alt+Umschalt wirken:",
+  "devices.keys.space": "Leertaste",
+  "devices.keys.escape": "Esc",
+  "devices.keys.undo_key": "Strg+Z (⌘Z auf dem Mac)",
+  "devices.keys.arrows": "Pfeiltasten nach oben und unten",
+  "devices.keys.pup": "Zum Welpen gehen und hören, wie es ihm geht",
+  "devices.keys.undo": "Das Letzte rückgängig machen",
+  "devices.keys.training": "Beim Training",
+  "devices.keys.walk": "Beim Spaziergang",
+  "devices.keys.night": "nachts: {what}",
+  "devices.ob2.tour_rail": "Tipp: Links findest du deinen Welpen, die Lektionen und deinen Fortschritt. Schau dich um, wann immer du magst."
+}

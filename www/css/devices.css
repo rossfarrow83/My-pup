@@ -1,0 +1,214 @@
+/* Every screen size (wideLayouts flag, off by default; features/devices/index.js, docs/devices.md). Loaded only with the
+   flag (core/lazy.js loadCss), last of the area stylesheets, so its rules come after each area's own. Every rule is
+   under html.wl, which features/devices/index.js sets as it loads: the single-file build has this file inline whatever
+   the flags say, and with the flag off nothing here applies.
+
+   Four widths, portrait and landscape:
+     phone            below 600 px     the phone column as before; hover, focus and the game's shortcut list only
+     large phone,     600 to 899 px    the column grows to a reading width (about 70 characters a line); the tab bar
+     small tablet                      stays at the bottom, as wide as it needs; Me and Learn's list in two columns and
+                                       the game's room beside its panel once the screen's own width allows (container
+                                       queries on #view, "wlview")
+     tablet           900 to 1199 px   the tab bar becomes a navigation rail on the left; the Road beside its next stop,
+                                       a lesson beside the list of lessons (#wl-side)
+     desktop          1200 px and up   the same, with wider columns; text never runs wider than its reading width
+   A phone on its side (600 px wide or more and at most 500 px tall) gets the rail too, so the screen's height goes to
+   the content, not to the tab bar.
+   Nothing changes what a screen holds, only where it sits: resizing a window (a foldable, Split View, a desktop
+   window) keeps the screen, its scroll position and a game under way (features/devices/index.js keeps the scroll). */
+
+/* ---------- Hover, focus and pointer (all widths) ---------- */
+@media (hover: hover) {
+  html.wl .btn:not(:disabled):hover { filter: brightness(0.94); }
+  html.wl .btn.ghost:not(:disabled):hover, html.wl .btn.opt:not(:disabled):hover { border-color: var(--ink); filter: none; }
+  html.wl .tab:hover { color: var(--ink); background: var(--line); }
+  html.wl .tab[aria-current="page"]:hover { background: var(--green-soft); }
+  html.wl .stop-btn:hover .stop-lab { border-color: var(--ink); }
+  html.wl .look:hover, html.wl .sim-room:hover, html.wl .sim-obj:hover { border-color: var(--ink); }
+  html.wl .wl-lesson:hover { background: var(--line); }
+  html.wl #wl-keys summary:hover { text-decoration: underline; }
+}
+/* A focus ring on everything that can take focus, beside the areas' own (which still win: :where() has no weight). */
+html.wl :where(a, button, summary, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+html.wl .wl-lesson:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+
+/* The phone column grows with the text: with a large default text size (a computer's or tablet's text setting) the
+   column is at least 28.75 rem wide (460 px at 16 px), so a 1280 px window with text three times as large is not a
+   strip of a few words a line. At the usual size it is the 460 px column as before. */
+html.wl #app { max-width: max(460px, 28.75rem); }
+/* The game's room: its things kept clear of the room's edges, so a door or the bed by the wall is not cut off on a
+   narrow phone; the wide bed a little narrower below 360 px (and with very large text). */
+html.wl .sim-objs { inset: 0 14px; }
+@media (max-width: 22.5em) { html.wl .sim-obj.wide { width: 64px; } }
+/* Very large text on a phone (the column narrower than 22.5 em: 360 px at 16 px, but a 390 px phone at 270 % text): rows
+   of side-by-side buttons that could not fit go two to a row or one under another, so nothing runs off the screen. */
+@media (max-width: 22.5em) {
+  html.wl .road-head { flex-wrap: wrap; }
+  html.wl .road-head .road-pup { max-width: 100%; }
+  html.wl .sim-rooms { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.wl .sim-acts, html.wl .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.wl .sim-bar .big-yes, html.wl .sim-acts.folded .big-yes { grid-column: span 2; }
+  html.wl .looks { grid-template-columns: minmax(0, 1fr); }
+  html.wl .row.wrap, html.wl .sim-tools { flex-wrap: wrap; }
+  html.wl .skillsum { grid-template-columns: minmax(0, 1fr); }
+  html.wl .shelf { grid-template-columns: repeat(auto-fill, minmax(min(92px, 100%), 1fr)); }
+  html.wl .shelf li { min-width: 0; overflow-wrap: anywhere; }
+  html.wl .me-sec-btn { grid-template-columns: minmax(0, 1fr) auto; overflow-wrap: anywhere; }
+}
+
+/* ---------- The game's keyboard shortcuts (all widths, with a keyboard or a mouse or trackpad) ----------
+   The list under the game (#wl-keys) and the key on each of the action bar's buttons show only where there is a
+   precise pointer or hover (a computer, a tablet with a trackpad or mouse); a touch-only phone or tablet is as before.
+   The key on a button is aria-keyshortcuts drawn after its label, with empty alternative text, so its name is unchanged
+   (the screen reader already has aria-keyshortcuts). Escape, Control+Z and the arrows are in the list only. */
+html.wl #wl-keys { display: none; }
+@media (any-hover: hover), (any-pointer: fine) {
+  html.wl #wl-keys { display: flex; }
+  html.wl .sim-bar .btn[aria-keyshortcuts] { position: relative; }
+  html.wl .sim-bar .btn[aria-keyshortcuts]:not([aria-keyshortcuts^="Control"], [aria-keyshortcuts^="Arrow"], [aria-keyshortcuts="Space"])::after,
+  html.wl .sim-bar .btn[aria-keyshortcuts="Space"]::after {
+    position: absolute; top: 2px; right: 3px; font-size: 0.6875rem; font-weight: 700; line-height: 1.2; padding: 0 4px; border-radius: 4px;
+    border: 1px solid currentColor; background: var(--surface); color: var(--ink); pointer-events: none;
+  }
+  html.wl .sim-bar .btn[aria-keyshortcuts]:not([aria-keyshortcuts^="Control"], [aria-keyshortcuts^="Arrow"], [aria-keyshortcuts="Space"])::after { content: attr(aria-keyshortcuts) / ""; }
+  html.wl .sim-bar .btn[aria-keyshortcuts="Space"]::after { content: var(--wl-key-space, "Space") / ""; }
+  html.wl .sim-bar .btn[aria-keyshortcuts^="Alt+Shift"]::after { font-size: 0.625rem; }
+}
+html.wl .wl-keys { gap: 8px; }
+html.wl .wl-keys summary { font-family: var(--display); font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+html.wl .wl-keys dl { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr); gap: 6px 12px; margin: 0; align-items: baseline; }
+html.wl .wl-keys dt { margin: 0; }
+html.wl .wl-keys dd { margin: 0; }
+html.wl .wl-keys kbd { font: inherit; font-size: 0.875rem; font-weight: 700; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: var(--surface); white-space: nowrap; }
+html.wl .wl-keys h4 { margin: 6px 0 0; font-size: 1rem; }
+html.wl .wl-keys .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+html.wl .wl-keys .seg .btn { min-height: 44px; padding: 8px 12px; }
+
+/* onboarding2's tip says where the tabs are: at the bottom, or (with the rail, below) on the left */
+html.wl .wl-at-left { display: none; }
+
+/* ---------- The side panel's contents (shown from 900 px; features/devices/index.js) ---------- */
+html.wl #wl-side { display: none; }
+html.wl .wl-next { gap: 10px; }
+html.wl .wl-next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+html.wl .wl-next li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+html.wl .wl-next li .grow { flex: 1 1 140px; min-width: 0; }
+html.wl .wl-next li .btn { flex: none; }
+html.wl .wl-lessons ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+html.wl .wl-lesson { font: inherit; width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 0; border-radius: 12px; padding: 8px 10px; color: var(--ink); cursor: pointer; }
+html.wl .wl-lesson .n { font-family: var(--display); font-weight: 800; color: var(--green); width: 1.5em; flex: none; text-align: right; }
+html.wl .wl-lesson .t { flex: 1; min-width: 0; }
+html.wl .wl-lesson[aria-current="true"] { background: var(--green-soft); font-weight: 700; box-shadow: inset 3px 0 0 var(--green); }
+html.wl .wl-lessons h2 { padding: 0 10px 6px; }
+
+/* ---------- 600 px and wider: a reading width, not the phone's 460 px ---------- */
+@media (min-width: 37.5em) {
+  html.wl #app { max-width: none; }
+  html.wl header.top { padding-inline: max(16px, calc((100% - var(--wl-measure, 45rem)) / 2)); }
+  /* #view stays the one scrolling box at every width, so its scroll position survives a change of layout. Its own
+     padding centres the content at the screen's reading width (--wl-measure), so cards and lines never run wider. */
+  html.wl #view { container: wlview / inline-size; padding-inline: max(24px, calc((100% - var(--wl-measure, 45rem)) / 2)); padding-inline-end: max(24px, env(safe-area-inset-right, 0px), calc((100% - var(--wl-measure, 45rem)) / 2)); }
+  html.wl #app { --wl-measure: 45rem; }
+  html.wl #app[data-wl-view="me"], html.wl #app[data-wl-view="learn"] { --wl-measure: 65rem; }
+  html.wl #app[data-wl-view="game"] { --wl-measure: 73.75rem; }
+  html.wl .nextbar { margin-inline: 0; padding-inline: 0; }
+  html.wl nav.tabs { padding-inline: max(6px, calc((100% - 640px) / 2)); }
+  /* Text inside wide cards stays readable: about 70 characters at most. */
+  html.wl #view :is(p, dd, label, ul:not([class]) > li, ol:not([class]) > li) { max-width: 72ch; }
+  html.wl #view .sim-acts p, html.wl #view .nextbar, html.wl #view .sitelinks { max-width: none; }
+  html.wl .toast { max-width: min(560px, calc(100vw - 32px)); }
+}
+
+/* From 720 px of screen: Learn's list of lessons two or three to a row, Me in two columns */
+@container wlview (min-width: 45em) {
+  html.wl #app[data-wl-view="learn"] #view > .stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: stretch; }
+  html.wl #app[data-wl-view="learn"] #view > .stack > .card { justify-content: space-between; }
+  /* Me: the cards: the cards of each section side by side (meGroups, as shipped), or Me's own cards (meGroups off) */
+  html.wl #app[data-wl-view="me"] .me-sec-body:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  html.wl #app[data-wl-view="me"] .me-sec-body > :is(.me-more, details, .alert, .note, p) { grid-column: 1 / -1; }
+  html.wl #app[data-wl-view="me"] #view:not(:has(.me-secs)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: start; }
+  html.wl #app[data-wl-view="me"] #view:not(:has(.me-secs)) > :not(.card) { grid-column: 1 / -1; }
+  html.wl #app[data-wl-view="me"] .me-toc ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+}
+/* The game, from 640 px of screen (a phone on its side, a small tablet): the room on the left, larger; the clock, the
+   messages, the needs and the actions beside it. */
+@container wlview (min-width: 40em) {
+  /* The room stays in view (sticky) while the panel scrolls. The action bar is no longer stuck to the bottom: it sits
+     in the panel, under the needs, where nothing can cover it. */
+  html.wl .sim-play { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); grid-auto-flow: row dense; column-gap: 18px; row-gap: 0; align-items: start; }
+  html.wl .sim-play > * { grid-column: 2; margin-bottom: 10px; }
+  html.wl .sim-play > #sim-status { grid-column: 1 / -1; }
+  html.wl .sim-play > #sim-stage { grid-column: 1; grid-row: 2 / span 8; position: sticky; top: 0; align-self: start; }
+  html.wl .sim-play > .sr-only { margin: -1px; }
+  html.wl .sim-play .sim-scene:not(.practice) { height: clamp(190px, min(36cqw, 100dvh - 200px), 520px); }
+  html.wl .sim-play .sim-bar { position: static; border-top: 0; padding-top: 0; }
+  html.wl .sim-play .sim-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.wl .sim-play .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.wl .sim-play .sim-bar .big-yes { grid-column: auto; }
+  html.wl .sim-play .sim-acts.folded .big-yes { grid-column: auto; }
+  html.wl .sim-play > .sim-foot { margin-bottom: 0; }
+}
+@container wlview (min-width: 62.5em) {
+  html.wl .sim-play .sim-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.wl .sim-play .sim-bar .big-yes { grid-column: span 2; }
+  html.wl #app[data-wl-view="lesson"] .dcard { min-height: 360px; }
+}
+
+/* ---------- The navigation rail: tablets and computers (900 px and wider), and phones on their side ----------
+   #app becomes a grid: the rail down the left, the top bar across, then any notices (the storage, status and offline
+   bars, which other features put before #view), then the screen and the side panel. Empty rows and an empty side
+   panel take no room. */
+@media (min-width: 56.25em), (min-width: 37.5em) and (max-height: 31.25em) {
+  html.wl #app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+  html.wl #app > * { grid-column: 2 / -1; }
+  html.wl #app > header.top { grid-row: 1; }
+  html.wl #app > main#view { grid-row: 5; grid-column: 2; }
+  html.wl #app > #wl-side { grid-row: 5; grid-column: 3; }
+  html.wl #app.wl-side-start { grid-template-columns: auto auto minmax(0, 1fr); }
+  html.wl #app.wl-side-start > main#view { grid-column: 3; }
+  html.wl #app.wl-side-start > #wl-side { grid-column: 2; }
+  html.wl #app > nav.tabs { grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; width: 96px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 8px calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px));
+    border-top: 0; border-right: 1px solid var(--line); box-shadow: 6px 0 18px -14px rgba(43, 32, 26, 0.35); overflow-y: auto; box-sizing: content-box; }
+  html.wl .tab { min-height: 64px; padding: 8px 4px; font-size: 0.8125rem; }
+  html.wl .tab svg { width: 26px; height: 26px; }
+  html.wl #app.intro > header.top, html.wl #app.intro > main#view { grid-column: 1 / -1; }
+  html.wl #app.intro > nav.tabs { display: none; }
+  html.wl .wl-at-bottom { display: none; }
+  html.wl .wl-at-left { display: inline; }   /* the first run has no tabs (road.css), at any width */
+  html.wl #app:not(.intro) > header.top { padding-inline: 24px max(24px, env(safe-area-inset-right, 0px)); }
+  /* The toast sits at the foot of the screen, not above a tab bar that is no longer there. */
+  html.wl .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+}
+/* A phone on its side: a slimmer top bar and rail. */
+@media (min-width: 37.5em) and (max-height: 31.25em) {
+  html.wl header.top { padding-top: calc(4px + env(safe-area-inset-top, 0px)); padding-bottom: 2px; }
+  html.wl header.top .mark { width: 32px; height: 32px; }
+  html.wl #app > nav.tabs { width: 76px; gap: 2px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+  html.wl .tab { min-height: 52px; padding: 4px 2px; font-size: 0.75rem; }
+  html.wl .tab svg { width: 22px; height: 22px; }
+  html.wl #view { padding-top: 2px; }
+}
+
+/* ---------- The side panel: tablets and computers ---------- */
+@media (min-width: 56.25em) {
+  html.wl #app > #wl-side:not([hidden]) { display: flex; flex-direction: column; gap: 14px; width: clamp(280px, 28vw, 400px); overflow-y: auto; padding: 6px 16px 24px; }
+  html.wl #app.wl-side-start > #wl-side:not([hidden]) { width: clamp(260px, 24vw, 320px); padding-inline: 12px 0; }
+  html.wl #app.wl-side-end > #wl-side:not([hidden]) { padding-inline: 0 calc(24px + env(safe-area-inset-right, 0px)); }
+  html.wl #app[data-wl-view="road"], html.wl #app[data-wl-view="lesson"] { --wl-measure: 47.5rem; }
+}
+@media (min-width: 75em) {
+  html.wl nav.tabs { width: 108px; }
+  html.wl .tab { font-size: 0.875rem; }
+  html.wl #app[data-wl-view="road"] { --wl-measure: 51.25rem; }
+}
+
+/* Larger text: every query above is in em (the browser's default text size), so 200 % page zoom or a larger default
+   text size moves a screen into a narrower layout (a 1280 px window with text twice as large is laid out like a 640 px
+   one), and the reading widths are in rem, so a line holds about the same number of words. The px in the comments
+   are at the usual 16 px default. Nothing here fixes a height in px that text has to fit in. */
+@media (forced-colors: active) {
+  html.wl .wl-lesson[aria-current="true"] { outline: 2px solid CanvasText; }
+  html.wl #app > nav.tabs { border-right-color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { html.wl .btn:hover { transition: none; } }

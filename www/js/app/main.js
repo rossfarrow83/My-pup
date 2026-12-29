@@ -337,6 +337,11 @@ later(on("onboarding2"), "onboarding2Home", () => import("./features/onboarding2
    registers them with the simulation, which fetches the rest with itself, after the first screen (docs/life-events.md). */
 later(on("lifeEvents"), "lifeEvents", () => import("./features/lifeevents/load.js"));
 
+/* every screen size (wideLayouts flag; features/devices, docs/devices.md): tablet and desktop layouts, landscape phones,
+   hover and focus, the game's list of keyboard shortcuts. Before the first screen: it lays out the Road. Nothing
+   fetched with the flag off, and the phone-shaped column is exactly as before. */
+later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"), { css: "devices" });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

@@ -541,3 +541,35 @@ options, grades and "why" lines may still change):
 **Confirm:** "von 9 bis 1 Uhr mittags" (kept as "9 to 1" so the numbers match the English, as the content lint
 asks); „Hundepension“ for boarding; „Verhaltensberatung“ for a qualified behaviourist; Welsh "ymddygiadwr" for
 behaviourist (as in `glossary-cy.md`) and "papur lapio" for a wrapper; "Digwyddiadau bywyd" for "Life events".
+
+### Every screen size (`wideLayouts` flag, December 2026)
+
+New wording for the tablet and computer layouts behind the `wideLayouts` flag (off by default; `docs/devices.md`), in
+`strings-devices.json`: the side panel's headings, the list of the game's keyboard shortcuts, and onboarding2's tip
+when the tabs are a rail on the left. All German and Welsh texts are **drafts that need native review**; German uses
+du, Welsh uses chi, as the rest of the app. Key names follow each language's keyboards: German „Leertaste“, „Strg+Z“;
+Welsh "Bylchwr". None of these texts gives health, behaviour, money or legal advice.
+
+**Confirm** in particular: the key names (German keyboards print „Strg“, not "Ctrl"; Welsh users mostly have English
+keyboards, so "Ctrl" is kept there); „Dein nächster Halt“ / "Eich arhosfan nesaf" (it matches the Road's "stop"); and
+the tip that the tabs are on the left, which must say the same as `onboarding2.next.tour` but for the left.
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `devices.side.label` | Your next stop | Dein nächster Halt | Eich arhosfan nesaf |
+| `devices.side.open` | Open this stop | Diesen Halt öffnen | Agor yr arhosfan hon |
+| `devices.lessons.label` | Lessons | Lektionen | Gwersi |
+| `devices.keys.title` | Keyboard shortcuts | Tastenkürzel | Llwybrau byr bysellfwrdd |
+| `devices.keys.intro` | These keys work while the game is on screen, as long as you are not typing in a box. Each one is also a button. | Diese Tasten funktionieren, solange das Spiel zu sehen ist und du nicht in ein Feld tippst. Jede gibt es auch als Schaltfläche. | Mae'r bysellau hyn yn gweithio tra bo'r gêm ar y sgrin, cyn belled nad ydych chi'n teipio mewn blwch. Mae botwm ar gyfer pob un hefyd. |
+| `devices.keys.off` | Letter keys are off. Escape, Ctrl+Z and the arrow keys still work. | Die Buchstabentasten sind aus. Esc, Strg+Z und die Pfeiltasten funktionieren weiter. | Mae'r bysellau llythrennau wedi'u diffodd. Mae Esc, Ctrl+Z a'r bysellau saeth yn dal i weithio. |
+| `devices.keys.setting` | Letter keys can get in the way of speech input or a screen reader. Switch them off here, or make them need Alt+Shift: | Buchstabentasten können bei Spracheingabe oder einem Screenreader stören. Schalte sie hier aus oder lass sie nur mit Alt+Umschalt wirken: | Gall bysellau llythrennau amharu ar fewnbwn llais neu ddarllenydd sgrin. Diffoddwch nhw yma, neu gwnewch iddyn nhw fod angen Alt+Shift: |
+| `devices.keys.space` | Space | Leertaste | Bylchwr |
+| `devices.keys.escape` | Esc | Esc | Esc |
+| `devices.keys.undo_key` | Ctrl+Z (⌘Z on a Mac) | Strg+Z (⌘Z auf dem Mac) | Ctrl+Z (⌘Z ar Mac) |
+| `devices.keys.arrows` | Up and down arrows | Pfeiltasten nach oben und unten | Saethau i fyny ac i lawr |
+| `devices.keys.pup` | Go to the puppy and hear how it is | Zum Welpen gehen und hören, wie es ihm geht | Mynd at y ci bach a chlywed sut mae e |
+| `devices.keys.undo` | Undo the last thing you did | Das Letzte rückgängig machen | Dadwneud y peth olaf a wnaethoch |
+| `devices.keys.training` | While training | Beim Training | Wrth hyfforddi |
+| `devices.keys.walk` | On a walk | Beim Spaziergang | Ar dro |
+| `devices.keys.night` | at night: {what} | nachts: {what} | yn y nos: {what} |
+| `devices.ob2.tour_rail` | Tip: the tabs on the left hold your puppy, the lessons and your progress. Have a look round whenever you like. | Tipp: Links findest du deinen Welpen, die Lektionen und deinen Fortschritt. Schau dich um, wann immer du magst. | Awgrym: mae’r tabiau ar y chwith yn dal eich ci bach, y gwersi a’ch cynnydd. Edrychwch o gwmpas pryd bynnag y mynnwch. |
