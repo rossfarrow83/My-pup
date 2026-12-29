@@ -451,6 +451,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 img, svg { max-width: 100%; }
 img { height: auto; display: block; }
 p { margin: 0; }
+/* lines short enough to read on a wide screen (a 1920 px window): about 75 characters at most */
+:where(main, footer) :is(p, li) { max-width: 75ch; }
 a { color: var(--green); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
