@@ -95,7 +95,7 @@ try {
       const W = d.width / d.scale, H = d.height / d.scale;
       const band = CAPTIONS ? Math.round(H * (CFG.captionBand || 0.2)) : 0;
       const ctx = await browser.newContext({ viewport: { width: W, height: H - band }, deviceScaleFactor: d.scale, colorScheme: "light",
-        reducedMotion: "reduce", locale: CFG.locales[loc], timezoneId: "Europe/London", serviceWorkers: "block", isMobile: !/ipad/.test(d.id), hasTouch: true });
+        reducedMotion: "reduce", locale: CFG.locales[loc], timezoneId: "Europe/London", serviceWorkers: "block", isMobile: !d.tablet, hasTouch: true });
       /* Nothing outside this computer: the app's own fallbacks show (no accounts, no AI box answers, no remote switches). */
       await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.fulfill({ status: 404, body: "" }));
       /* The chosen language switched on, as a release would (config.js keeps English only until launch). */
@@ -105,6 +105,8 @@ try {
         const page = await ctx.newPage();
         await page.goto(URL + "#" + s.hash);
         await page.waitForFunction(() => window.TR && (window.TR.ready === true || window.TR.ready === "failed"), null, { timeout: 30000 });
+        /* a tablet in its own layout (wideLayouts, on as shipped: loaded before the first screen on a wide window) */
+        if (d.tablet && !(await page.evaluate(() => document.documentElement.classList.contains("wl")))) problems.push(`${loc} ${d.id} ${s.id}: not in the tablet layout (is wideLayouts off?)`);
         if (await page.evaluate(() => window.TR.ready === "failed")) problems.push(`${loc} ${d.id} ${s.id}: the app could not load its content`);
         await page.evaluate(async () => { await document.fonts.ready; const t = document.getElementById("toast"); if (t) t.style.visibility = "hidden"; window.scrollTo(0, 0); });
         await page.waitForTimeout(500);

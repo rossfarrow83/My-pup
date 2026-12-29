@@ -243,4 +243,7 @@ optional (`docs/store-polish.md`); none are taken yet.
   text, Phone the vet, the four actions and "Finish the day" all fit without scrolling while the game runs; nothing
   moved in the reading or focus order. A card that comes up (a decision) still sits above the bar and may need a
   scroll: its own choices are the actions then.
-- Tablet screenshots for Google Play are not taken yet (optional there).
+- Store screenshots for tablets: `scripts/store-screenshots.mjs` takes `ipad-13` (2064 x 2752) and
+  `android-tablet-10` (1620 x 2880, Google Play's optional large-screen set) with the same five screens as the
+  phones, as tablets in the tablet layout (the script checks it). Generated, not committed (`store-screenshots/` is
+  gitignored); check them by eye before uploading.
