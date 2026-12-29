@@ -14,8 +14,8 @@
       a box, or overlaps another; every target is at least 24 x 24 (WCAG 2.5.8); lines of text stay at a reading width;
       and the layout is the one for that width: the bottom tab bar on phones and small tablets, the navigation rail on
       tablets, computers and phones on their side, the Road beside its next stop and a lesson beside the list of
-      lessons from 900 px, Me and the game in two columns where the screen allows; a phone in portrait without the
-      layouts' files. A screenshot of each is saved in tests/shots/devices/.
+      lessons from 900 px, Me and the game in two columns where the screen allows (on a phone on its side, the game's
+      actions on the screen without scrolling); a phone in portrait without the layouts' files. A screenshot of each is saved in tests/shots/devices/.
    3. Larger text: text twice as large (the browser's text size at 32 px) and the largest setting (48 px, as Safari's
       300 %) at 390 and 1280 px, and 200 % page zoom at 1280 px: nothing sideways, the screens drawn, targets big enough
       (at 390 px the watcher brings the layouts in after the Road: the window is under 20 em).
@@ -292,6 +292,13 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
          screen, so with a card open it can sit over the room's lower edge, as it always has on a phone) */
       else check(m.barL < m.stageR - 100 && m.barW >= m.roomW - 2, `${label}: the actions under the room, as on a phone`, m);
       if (width >= 1024 && height >= 768) check(m.room >= 280, `${label}: the room is larger on a large screen (${m.room} px tall)`, m);
+      /* a phone on its side: with any card answered, the line, Phone the vet and the four actions on the screen
+         without scrolling (devices.css, the denser panel) */
+      if (two && height <= 500) {
+        for (let i = 0; i < 4 && (await p.locator('#sim-card [data-sim-opt]').count()); i++) { await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('#sim-card [data-sim="choose"]'); await p.waitForTimeout(150); }
+        const f = await p.evaluate(() => { const v = document.getElementById('view'); v.scrollTop = 0; window.scrollTo(0, 0); const b = [...document.querySelectorAll('#sim-bar [data-sim-act]')].map((n) => n.getBoundingClientRect()); return { n: b.length, bottom: Math.round(Math.max(...b.map((r) => r.bottom))), vh: innerHeight }; });
+        check(f.n >= 5 && f.bottom <= f.vh, `${label}: the actions are on the screen without scrolling (${f.n} buttons, the lowest ends at ${f.bottom} of ${f.vh} px)`, f);
+      }
       await pause(p);
       await healthy(p, label + ', a key day (paused)');
       await shot(p, `${width}x${height}-game`);
