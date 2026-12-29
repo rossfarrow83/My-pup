@@ -231,8 +231,11 @@ optional (`docs/store-polish.md`); none are taken yet.
 ## Open items
 
 - German and Welsh wording: drafts, for native review (`docs/i18n/translation-gaps.md`).
-- With the flag on, very large text (48 px) on a 390 px phone is usable but long: rows wrap and the game's buttons go
-  two to a row.
+- Very large text on a phone (the column under 20 em: a 390 px phone from about 125 % text) brings the layouts in after
+  the Road, for their large-text rules. At 48 px on a 390 px phone it is usable but long: rows wrap and the game's
+  buttons go two to a row. The short bar (Phone the vet and one row, which large text always gets) stays one row of
+  four, as on the phone layout, until about 220 % text (11.25 em), without the keys drawn on its buttons there, so it
+  takes no more than a quarter of the screen (robust.js).
 - The website (`www/site/`) had a desktop pass: its text is capped at about 75 characters a line (it ran 1,080 px
   wide on a 1920 px screen). Looked at again at 1280, 1440 and 1920 px (December 2026): from 1200 px the app's
   screenshots beside a list ("How it works": the road, the lessons, the test) are 340 px wide instead of 280 and the

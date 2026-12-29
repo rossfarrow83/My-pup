@@ -16,7 +16,16 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
   `wideLayouts: false` in `www/config.js` switches it off; remotely it can only be switched off (docs/devices.md).
 - Speed: `core/lazy-files.js` keeps only what the app reads (2.7 KB less before the Road), so the phone's JavaScript
   before the Road is 1.9 KB smaller than before the switch, within the shipped budget.
-- The game's room keeps its things clear of its edges on every narrow phone (the bed by the wall was cut off at 320 px).
+- The game's room keeps its things clear of its edges on every narrow phone (the bed by the wall was cut off at 320 px),
+  and the puppy stays inside the room at its edges (asleep on the kitchen bed it was cut off on a narrow room).
+- A phone on its side (844 x 390): the panel beside the room is denser, so the line of text, Phone the vet, the four
+  actions and Finish the day fit on the screen without scrolling.
+- A phone with large text keeps the game's short bar to one row of four, as before the layouts (two to a row only
+  from about 220 % text); the lesson list's numbers stay readable on hover (contrast).
+- Store screenshots for tablets: iPad 13-inch and a Google Play 10-inch tablet set (9:16), in the tablet layout
+  (`scripts/store-screenshots.mjs`, docs/store-polish.md).
+- Website on computer screens: from 1200 px the app screenshots beside "How it works" are larger and the words sit
+  beside their middle.
 
 ### Release tooling
 - One version number: `package.json`, copied by `scripts/version.mjs` into the app (shown at the bottom of Me), the
