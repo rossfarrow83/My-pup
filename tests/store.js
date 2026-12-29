@@ -312,7 +312,13 @@ const capacitor = (o) => {
     check(/SCHEDULE_EXACT_ALARM" tools:node="remove"/.test(manifest) && /USE_EXACT_ALARM" tools:node="remove"/.test(manifest)
       && !/<uses-permission android:name="android\.permission\.(SCHEDULE|USE)_EXACT_ALARM"\s*\/>/.test(manifest), 'Android manifest: exact alarm permissions are removed');
     const pbx = fs.readFileSync(path.join(__dirname, '..', 'ios/App/App.xcodeproj/project.pbxproj'), 'utf8');
-    check((pbx.match(/TARGETED_DEVICE_FAMILY = 1;/g) || []).length === 2 && !/TARGETED_DEVICE_FAMILY = "1,2"/.test(pbx), 'iOS project: iPhone only');
+    /* iPhone and iPad (the owner's decision, 29 December 2026; docs/store-review.md item 5): both of the App target's build
+       configurations, every iPad orientation, and nothing that asks for the whole screen, so Split View and Slide Over work */
+    check((pbx.match(/TARGETED_DEVICE_FAMILY = "1,2";/g) || []).length === 2 && !/TARGETED_DEVICE_FAMILY = 1;/.test(pbx), 'iOS project: iPhone and iPad');
+    const plist = fs.readFileSync(path.join(__dirname, '..', 'ios/App/App/Info.plist'), 'utf8');
+    const ipad = (/<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>([\s\S]*?)<\/array>/.exec(plist) || [])[1] || '';
+    check(['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight'].every((o) => ipad.includes('UIInterfaceOrientation' + o + '<')) && !/<key>UIRequiresFullScreen<\/key>\s*<true\/>/.test(plist), 'iOS Info.plist: every iPad orientation, and no full-screen requirement (Split View works)');
+    check(!/android:screenOrientation=|android:resizeableActivity="false"|<uses-feature[^>]*android:required="true"|android\.hardware\.telephony"(?![^>]*required="false")/.test(manifest), 'Android manifest: tablets, foldables and Chromebooks are not shut out (no fixed orientation, resizable, no required hardware)');
   }
 
   /* ---------- 5. Universal links and App Links ---------- */

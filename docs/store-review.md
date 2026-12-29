@@ -10,7 +10,7 @@ store listing text, privacy label and data safety answers are in the private bus
 | 2. AI helper consent and "Report this answer" | `flags.aiConsent` | `features/store/ai.js`, `js/ask.js` (hooks), `strings-store.json`, migration 0009, admin console "AI answers" tab | Migration 0009; privacy notice update (below) |
 | 3. Native share sheet | `flags.nativeShare` | `features/store/native.js` | A native build (`npx cap sync`) |
 | 4. No exact alarms on Android | always (native Android only) | `AndroidManifest.xml`, `features/store/native.js` | Nothing |
-| 5. iPhone only | always (iOS project) | `ios/App/App.xcodeproj/project.pbxproj` | Nothing |
+| 5. iPhone and iPad | always (iOS project) | `ios/App/App.xcodeproj/project.pbxproj`, `ios/App/App/Info.plist` | iPad screenshots (13-inch); the iPad layout check below |
 | 6. Universal links and App Links | `flags.appLinks`, `config.js` `appLinkHosts` | `features/store/links.js`, `www/.well-known/` | A custom domain, Apple team ID, Android signing fingerprint, native project changes (below) |
 | 7. Moderator email alerts | Worker `MODERATOR_EMAIL` | migration 0010, `worker/email` | Migrations 0006 and 0010, the email Worker running |
 | 8. Turnstile checked on the server | `config.js` `turnstileSiteKey` + `waitlistUrl` (and `concernUrl`); Worker `TURNSTILE_SECRET` | `join.html`, `js/pages.js`, `worker/email/src/store.ts` (`/forms/waitlist`, `/forms/concern`) | A Turnstile widget in Cloudflare |
@@ -126,18 +126,32 @@ is wrapped in `features/store/native.js`, so the trial's reminders code is uncha
 "Allow reminders on time". Android may deliver a reminder a few minutes late, especially when the phone is idle.
 In Play Console you no longer need an exact alarm declaration.
 
-## 5. iPhone only for version 1
+## 5. iPhone and iPad (approved by the owner, 29 December 2026)
 
-`TARGETED_DEVICE_FAMILY = 1` in both build configurations, so the app is offered for iPhone only (it still runs on
-iPad in iPhone mode, which Apple reviewers may test). To bring iPad back:
+Version 1 is offered for **iPhone and iPad**. Earlier it was iPhone only; the owner approved iPad at launch on
+29 December 2026.
 
-1. In Xcode: App target → General → Supported Destinations → add iPad (or set `TARGETED_DEVICE_FAMILY = "1,2"` in
-   both the Debug and Release blocks of `project.pbxproj`). `Info.plist` still has the iPad orientations.
-2. Check every screen at iPad sizes, including split view and slide over.
-3. Add iPad screenshots (13-inch) in App Store Connect.
+- `project.pbxproj`: `TARGETED_DEVICE_FAMILY = "1,2"` in both of the App target's build configurations (Debug and
+  Release). There is no other target.
+- `Info.plist`: `UISupportedInterfaceOrientations~ipad` lists all four orientations (portrait, upside-down portrait,
+  landscape left and right), there is a launch storyboard (`LaunchScreen`), and there is no `UIRequiresFullScreen`, so
+  the app works in Split View, Slide Over and Stage Manager (iPadOS asks for exactly these three things). The App icon
+  is a single universal 1024 px image, which covers iPad.
+- `tests/store.js` checks all of this, so it cannot slip back to iPhone only by accident.
+- Android needed no change for tablets, foldables and Chromebooks (`docs/devices.md`, "Android").
 
-Once a version with iPad support is on the App Store, a later version cannot drop iPad again, so only do this when
-the iPad layout is ready.
+**Before submitting:**
+
+1. Look at every screen at iPad sizes, including Split View and Slide Over. The app's own layouts for tablets and
+   computers are behind the `wideLayouts` flag (`docs/devices.md`), **off for now**: until it is on, an iPad shows the
+   phone-shaped column in the middle of the screen (it works at every size, but looks like a phone app). Switching
+   `wideLayouts` on before the iPad version is submitted is recommended (App Review guideline 2.4.1 asks that iPhone
+   apps also running on iPad look good there; a native iPad app is judged on its iPad layout).
+2. Take the 13-inch iPad screenshots (`ipad-13` in `scripts/store/screenshots.json`, now taken by default;
+   `docs/store-polish.md`), with the flags as they will ship, and add them in App Store Connect.
+3. Fill in the iPad parts of App Store Connect (screenshots; the description says nothing about iPhone only).
+
+Once a version with iPad support is on the App Store, a later version cannot drop iPad again.
 
 ## 6. Universal links (iOS) and App Links (Android)
 

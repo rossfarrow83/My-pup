@@ -40,7 +40,7 @@ exactly the store size with no alpha channel. Output: `store-screenshots/<locale
 | `iphone-6.9` (default) | 1320 x 2868 | iPhone with Dynamic Island, large display; also 1290 x 2796 or 1260 x 2736. Used, scaled, for smaller iPhones when given. [Apple: Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) |
 | `iphone-6.3` (default) | 1206 x 2622 | Apple's page lists "at least one screenshot for iPhone with Dynamic Island (medium display)" under required sizes; also 1179 x 2556. Same source. |
 | `iphone-6.5` | 1284 x 2778 | iPhone with Face ID, large display: "required if app runs on iPhone and screenshots for iPhone with Dynamic Island (large display) aren't provided". Same source. |
-| `ipad-13` | 2064 x 2752 | Only if the app runs on iPad; version 1 is iPhone only (`docs/store-review.md` item 5). Same source. |
+| `ipad-13` (default) | 2064 x 2752 | Needed: the app runs on iPad from version 1 (`docs/store-review.md` item 5, approved 29 December 2026). Take it with the flags as they will ship: with `wideLayouts` off an iPad shows the phone column (`docs/devices.md`). Same source. |
 | `android-phone` (default) | 1080 x 1920 | Google Play phone screenshots: PNG or JPEG without alpha, each side 320 to 3840 px, the long side at most twice the short side, at least 2 (4 at 1080 px or more recommended). **Check against current store rules**: Google's help page ("Add preview assets to showcase your app") could not be fetched from this environment, so this row comes from secondary sources and the limits are also enforced by the test as config, not as fact. |
 
 Apple accepts PNG or JPEG with no transparency, up to 10 per size. Both stores reject alpha; the script checks it.
