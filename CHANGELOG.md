@@ -77,10 +77,18 @@ number was 0.2.0 from the start; this is the first release recorded here.
 - Closed pilot kit: "Send feedback" everywhere, pilot invite codes, the admin Pilot tab.
 
 ### Store readiness
-- iOS (Capacitor 8, iPhone only) and Android wrappers, CI builds for both; local notifications.
+- iOS (Capacitor 8, iPhone and iPad: the owner approved iPad at launch on 29 December 2026; every iPad orientation,
+  Split View and Slide Over) and Android wrappers (tablets, foldables and Chromebooks not shut out), CI builds for
+  both; local notifications.
 - AI helper consent naming Anthropic and "Report this answer"; native share sheet; universal links and App Links;
   App Review demo sign-in (each behind its own flag, off).
 - Rebrand from one file (`www/brand.json`, `npm run brand`); single-file build for the Claude artifact.
+
+### Every screen size (built, off)
+- `wideLayouts`: layouts for tablets and computers (a side rail instead of the bottom tabs, the Road beside the next
+  stop, the lesson list beside the lesson, Me in two columns, the puppy game's room beside its buttons), kept through
+  window resizes; the game's keyboard shortcuts listed and switchable off; a device lab of 14 screen sizes in CI
+  (docs/devices.md).
 
 ### Quality
 - Content review workflow (reviewer packs, review log, launch gate in CI), review mode and launch mode.
