@@ -376,6 +376,9 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     const running = await game(); await p.waitForTimeout(400);
     await p.setViewportSize({ width: 600, height: 960 }); await p.waitForTimeout(1200);
     await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(1200);
+    /* the next minute on its clock (a game minute takes a few seconds; under tests/a11y.js the hook's checks after the
+       click can leave less of one before this point) */
+    await p.waitForFunction((c) => (document.querySelector('#sim-status .clock') || { textContent: c }).textContent.trim() !== c, running.clock, { timeout: 10000 }).catch(() => {});
     const after = await game();
     check(after.phase === 'play' && !after.paused && after.clock !== running.clock && after.clock >= '07:', `resized while running: the key day runs on (${running.clock} to ${after.clock})`, [running, after]);
     await close(p);
