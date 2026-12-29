@@ -83,9 +83,12 @@ function layout() {
 }
 
 /* ---------- 3. The scroll position across a resize ---------- */
-let anchor = null;
+let anchor = null, moved = null;
 function noteAnchor() {
   const view = doc.getElementById("view"); if (!view) return;
+  /* A scroll made here to keep the place is not a new place: through several resizes in a row (a window dragged, a
+     fold opened and closed) the place the person chose is kept, not one picked in a layout passed through. */
+  if (moved !== null) { const mine = Math.abs(view.scrollTop - moved) < 1; moved = null; if (mine) return; }
   if (view.scrollTop < 2) { anchor = { top: true }; return; }
   const top = view.getBoundingClientRect().top;
   /* The element under the top edge of the screen: one of #view's children, or one of theirs if that child is taller
@@ -97,10 +100,10 @@ function noteAnchor() {
 }
 function keepAnchor() {
   const view = doc.getElementById("view"); if (!view || !anchor) return;
-  if (anchor.top) { view.scrollTop = 0; return; }
+  if (anchor.top) { if (view.scrollTop) { view.scrollTop = 0; moved = view.scrollTop; } return; }
   if (!anchor.el.isConnected || !view.contains(anchor.el)) return;
   const d = anchor.el.getBoundingClientRect().top - view.getBoundingClientRect().top - anchor.off;
-  if (Math.abs(d) >= 1) view.scrollTop += d;
+  if (Math.abs(d) >= 1) { view.scrollTop += d; moved = view.scrollTop; }
 }
 export const scrollAnchor = () => anchor;
 

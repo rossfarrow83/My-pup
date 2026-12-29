@@ -264,6 +264,10 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
       /* the stop that was near the top of the screen is still near the top (the layout above it may have changed) */
       check(await p.evaluate(() => TR.S.view) === 'road' && t0 && t1 && t1.st > 0 && Math.abs(+t1.id - +t0.id) <= 1 && t1.off <= Math.max(160, t0.off + 120), `resized to ${w}x${h}: still the Road, scrolled to the same place (stop ${t0 && t0.id} near the top: ${t0 && t0.off} px, now stop ${t1 && t1.id} at ${t1 && t1.off} px)`, [t0, t1]);
     }
+    /* back at the size it started at (1280 x 800) after four others: exactly the place the person scrolled to, not one
+       picked in a layout passed through on the way */
+    const back = await top();
+    check(back && t0 && back.id === t0.id && Math.abs(back.off - t0.off) <= 2, `resized back to 1280x800 after four other sizes: stop ${t0 && t0.id} exactly where it was (${t0 && t0.off} px, now ${back && back.off} px)`, [t0, back]);
     /* a lesson on its third card */
     await openLesson(p, 3); await p.click('[data-act="lnext"]'); await p.click('[data-act="lnext"]'); await p.waitForTimeout(150);
     const card = await p.evaluate(() => [TR.S.learn.open, TR.S.learn.card, document.querySelector('#view .dcard h2, #view .dcard h3') && document.querySelector('#view .dcard h2, #view .dcard h3').textContent]);
