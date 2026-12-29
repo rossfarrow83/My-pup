@@ -147,6 +147,19 @@ html.wl .wl-lessons h2 { padding: 0 10px 6px; }
   html.wl .sim-play .sim-acts.folded .big-yes { grid-column: auto; }
   html.wl .sim-play > .sim-foot { margin-bottom: 0; }
 }
+/* A phone on its side (844 x 390): the panel beside the room made denser, so the line of text and the actions fit on
+   the screen without scrolling. The line is a little shorter and smaller, and the short bar (Phone the vet and one row,
+   simui/play.js foldBar) keeps its four buttons in one row. Nothing moves in the reading or focus order. */
+@media (min-width: 37.5em) and (max-height: 31.25em) {
+  @container wlview (min-width: 40em) {
+    html.wl .sim-play > * { margin-bottom: 8px; }
+    html.wl .sim-play > :is(#sim-help, #sim-meters):empty { margin-bottom: 0; }
+    html.wl .sim-play .sim-line { min-height: calc(2.6em + 12px); padding: 6px 10px; font-size: 0.875rem; }
+    html.wl .sim-play .sim-acts.folded { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    html.wl .sim-play .sim-acts.folded .btn { padding-inline: 2px; }
+    html.wl .sim-play .sim-bar { gap: 6px; padding-bottom: 0; }
+  }
+}
 @container wlview (min-width: 62.5em) {
   html.wl .sim-play .sim-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   html.wl .sim-play .sim-bar .big-yes { grid-column: span 2; }

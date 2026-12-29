@@ -235,8 +235,9 @@ optional (`docs/store-polish.md`); none are taken yet.
   two to a row.
 - The website (`www/site/`) had a desktop pass: its text is capped at about 75 characters a line (it ran 1,080 px
   wide on a 1920 px screen). Its layout was otherwise already fine on wide screens.
-- Phone in landscape (844 x 390): the game's room and its buttons sit side by side, but only the room, the status
-  and the first card fit on the screen; the action buttons are a short scroll down in the right-hand column (the room
-  stays in view while they scroll). Nothing is lost, but a denser landscape bar (actions first, the line of text
-  after) would save the scroll; left for a later sprint.
+- Phone in landscape (844 x 390), done (December 2026): the panel beside the room is denser there (a shorter line of
+  text, the short bar's four buttons in one row, empty panels taking no space), so the clock, the room, the line of
+  text, Phone the vet, the four actions and "Finish the day" all fit without scrolling while the game runs; nothing
+  moved in the reading or focus order. A card that comes up (a decision) still sits above the bar and may need a
+  scroll: its own choices are the actions then.
 - Tablet screenshots for Google Play are not taken yet (optional there).
