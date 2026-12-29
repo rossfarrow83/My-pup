@@ -19,7 +19,7 @@
    PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall. */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const { BUDGET, ALL_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const { BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
 const SI = require('./lib/standins');
 const PORT = 5217;
 const RUNS = +process.env.PERF_RUNS || 3;
@@ -76,7 +76,23 @@ const RUNS = +process.env.PERF_RUNS || 3;
    module that has to load before the Road, or more content, shows here first); everything loaded 12 s (about a third
    over 9.2 s, as for the shipped times); 1300 KB of JavaScript in 145 files (about a tenth over 1178 KB and 131, as for
    the shipped bytes), so a module that moves before the Road, or a big new one, fails here.
-   The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET), with the load measurement, which tests/all-flags.js
+   Every screen size (wideLayouts on, docs/devices.md; December 2026, median of three, the same 4x CPU and Slow 4G):
+     low-end Android phone   fcp 1.5 s, Road interactive 4.0 s, 498 KB of JavaScript (194 KB gzipped) in 57 files,
+       (360 x 800)             72 KB of CSS in 11 files, 313 KB on the wire; everything in by 7.1 s. Against the shipped
+                               flags in the same run (fcp 1.5 s, Road 4.0 s, 487 KB in 56 files, 56 KB of CSS in 10):
+                               one module (11 KB) and one stylesheet (17 KB, 5 KB gzipped) more, no time added
+     tablet (1024 x 768)     the same: fcp 1.5 s, Road interactive 4.0 s, everything in by 7.1 s
+     a resize (a fold        drawn by the second frame after it in 44 to 57 ms (median 53) on the throttled phone, 360
+       opened)                 to 1024 px and back, five times
+     the key day, 13-inch    180 frames in 3 s at 4x CPU: median 17 ms, 95th percentile 17 ms, longest 33 ms
+       iPad (1366 x 1024)
+   WIDE_BUDGET keeps the Road to 5.6 s (about 40% over 4.0 s, like the shipped budget's third plus the flag's files),
+   540 KB in 66 files (about 8% and 9 files over); RESIZE_BUDGET 250 ms (over four times the 53 ms measured: a slow
+   runner, still far under the 1 s a person waits before a resized window feels stuck); FRAME_BUDGET 50 ms at the
+   median (20 frames a second; 17 ms measured), so a layout that makes each frame lay the page out again fails here.
+   With every flag on, wideLayouts adds the same module and stylesheet: Road 7.1 s, 1281 KB in 141 files measured
+   (ALL_BUDGET 7.5 s, 1300 KB in 145 files: still within, with about 20 KB of JavaScript left).
+   The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
    reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
    flag-gated module or of the simulation, or a big new module, fails here. */
@@ -191,6 +207,62 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     await ctx2.close();
   }
   server.close();
+
+  /* Every screen size (wideLayouts on; docs/devices.md): the Road on a low-end Android phone and on a tablet, then a
+     resize (a fold opened) and the key day's frames, throttled. The module and its stylesheet load before the first
+     screen (the layout is drawn with them, so nothing jumps), so they are measured here: tests/lib/perf-load.js has
+     WIDE_BUDGET, RESIZE_BUDGET and FRAME_BUDGET, and the numbers they come from are in the header above. */
+  {
+    const CONFIG = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
+    const srv = await startServer({ files: { '/config.js': CONFIG + '\nwindow.TR_CONFIG.flags.wideLayouts = true;' } });
+    for (const [label, viewport, mobile] of [['low-end Android phone, 360x800', { width: 360, height: 800 }, true], ['tablet, 1024x768', { width: 1024, height: 768 }, false]]) {
+      const w = [];
+      for (let i = 0; i < RUNS; i++) { const r = await measureLoad(b, srv.url, save, { viewport, mobile }); w.push(r); console.log(`wideLayouts on, ${label}, load ${i + 1}: ${describe(r)}`); }
+      check(w.every((r) => r.view === 'road' && r.road && !r.pageErrs.length && r.simOk), `wideLayouts on, ${label}: each load ends on the Road, no page errors, the simulation then loads`, w.map((r) => [r.view, r.pageErrs]));
+      check(w.every((r) => r.files.includes('js/app/features/devices/index.js') && r.cssFiles.includes('css/devices.css')), `wideLayouts on, ${label}: its module and stylesheet come before the Road (drawn with them, nothing jumps)`);
+      const wm = medians(w);
+      console.log(`wideLayouts on, ${label}, median`, JSON.stringify(wm), 'budget', JSON.stringify(WIDE_BUDGET));
+      if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(WIDE_BUDGET)) check(wm[k] <= WIDE_BUDGET[k], `wideLayouts on, ${label}: ${k} ${wm[k]} within the budget of ${WIDE_BUDGET[k]}`);
+    }
+    /* Once loaded on the throttled phone: a fold opened (360 to 1024 px wide), and the time until the next frame is drawn
+       in the new layout; then the key day at 1366 x 1024 (a 13-inch iPad), its frames for 3 seconds, still at 4x. */
+    {
+      const ctx = await b.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
+      /* a learner with a puppy named, past the breed matcher, so the Puppy tab offers the key day */
+      const pupSave = JSON.stringify({ v: 1, view: 'road', onboard: { done: true, step: 'done', wee: true }, nation: 'eng', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, xp: 40 });
+      await ctx.addInitScript((s) => localStorage.setItem('trialrun.v1', s), pupSave);
+      const p = await ctx.newPage(); require('./lib/ready')(p);
+      await p.goto(srv.url); await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 60000 });
+      const cdp = await ctx.newCDPSession(p);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      const times = [];
+      for (const [w, h] of [[1024, 768], [360, 800], [1024, 768], [360, 800], [1024, 768]]) {
+        await p.evaluate(() => { window.__rs = performance.now(); window.__rd = 0; addEventListener('resize', () => requestAnimationFrame(() => requestAnimationFrame(() => { window.__rd = performance.now() - window.__rs; })), { once: true }); });
+        await p.setViewportSize({ width: w, height: h });
+        await p.waitForFunction(() => window.__rd > 0, null, { timeout: 10000 });
+        times.push(Math.round(await p.evaluate(() => window.__rd)));
+      }
+      const rs = times.slice().sort((x, y) => x - y)[Math.floor(times.length / 2)];
+      console.log(`wideLayouts on, low-end Android: a resize drawn in ${times.join(', ')} ms (median ${rs})`);
+      check(await p.evaluate(() => document.documentElement.classList.contains('wl') && !!document.getElementById('wl-side')), 'wideLayouts on, low-end Android: after the resizes the tablet layout is drawn (the side panel)');
+      if (!process.env.PERF_NO_BUDGET) check(rs <= RESIZE_BUDGET, `wideLayouts on, low-end Android: a resize drawn in ${rs} ms, within the budget of ${RESIZE_BUDGET}`, times);
+      await p.setViewportSize({ width: 1366, height: 1024 });
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+      await p.click('#tabs [data-go="trial"]'); await p.waitForSelector('[data-sim="start"]', { timeout: 60000 });
+      if (await p.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await p.click('[data-sim-mode="quick"]');
+      await p.click('[data-sim="start"]'); await p.waitForSelector('#sim-session'); await p.click('[data-sim-session="0"]');
+      await p.waitForSelector('#sim-bar [data-sim-act]');
+      for (let i = 0; i < 4 && (await p.locator('#sim-card [data-sim-opt]').count()); i++) { await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('#sim-card [data-sim="choose"]'); await p.waitForTimeout(150); }
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      const f = await p.evaluate(() => new Promise((done) => { const d = []; let last = performance.now(); const t0 = last; const step = (n) => { d.push(n - last); last = n; if (n - t0 < 3000) requestAnimationFrame(step); else done(d); }; requestAnimationFrame(step); }));
+      const fs2 = f.slice().sort((x, y) => x - y), fm = Math.round(fs2[Math.floor(fs2.length / 2)]), f95 = Math.round(fs2[Math.floor(fs2.length * 0.95)]);
+      console.log(`wideLayouts on, the key day at 1366x1024, 4x CPU: ${f.length} frames in 3 s, median ${fm} ms, 95th percentile ${f95} ms, longest ${Math.round(fs2[fs2.length - 1])} ms`);
+      check(await p.evaluate(() => !!document.querySelector('#sim-play') && getComputedStyle(document.querySelector('.sim-play')).display === 'grid'), 'wideLayouts on: the key day runs in its side-by-side layout');
+      if (!process.env.PERF_NO_BUDGET) check(fm <= FRAME_BUDGET, `wideLayouts on, the key day at 1366x1024, 4x CPU: median frame ${fm} ms, within the budget of ${FRAME_BUDGET}`, f95);
+      await ctx.close();
+    }
+    srv.close();
+  }
 
   /* Everything on: every flag of core/flags.js (read from its defaults, as tests/all-flags.js does), with accounts and
      the outside services stood in for (tests/lib/standins.js), as a pilot with several features on would be. */

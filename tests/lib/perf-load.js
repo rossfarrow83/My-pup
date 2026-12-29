@@ -4,7 +4,8 @@
    Files are served over HTTP/2 and gzipped, as GitHub Pages does. tests/perf.js says what each number means.
    startServer({ port, files }) serves www/ (files: { "/config.js": "body" } served instead of those files, so they go
    through the same throttled network); measureLoad(browser, url, save, { prepare }) loads the app once (prepare(ctx)
-   can add routes, for stand-ins) and returns the timings, bytes and files. */
+   can add routes, for stand-ins; viewport, mobile and cpu, the throttling rate, change the device: tests/perf.js's
+   every-screen-size section) and returns the timings, bytes and files. */
 const http2 = require('http2'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -19,6 +20,14 @@ const BUDGET = { fcp: 2500, ready: 5300, loaded: 9000, jsBytes: 500 * 1024, jsFi
    (December 2026); the load is bound by about 650 KB over Slow 4G, so runner speed moves it. The shipped flags keep
    the 6,300 ms target; this one guards against modules sliding back before the first screen. */
 const ALL_BUDGET = { fcp: 2500, ready: 7500, loaded: 12000, jsBytes: 1300 * 1024, jsFiles: 145 };
+/* Every screen size (wideLayouts on; tests/perf.js "Every screen size", docs/devices.md): the Road on a low-end Android
+   phone (360 x 800, the same 4x CPU and Slow 4G) and on a tablet (1024 x 768, the same network and CPU), against the
+   shipped budget plus what the flag adds before the Road (one module and one stylesheet, about 30 KB: 40 KB and 2
+   files of headroom); and, once loaded on the throttled phone, a window resize (a fold opened: 360 to 1024 px wide)
+   drawn within RESIZE_BUDGET ms, and the key day's frames at 1366 x 1024 (4x CPU) with no frame over FRAME_BUDGET ms
+   at the median. Measured and why these numbers: tests/perf.js. */
+const WIDE_BUDGET = { fcp: 2500, ready: 5600, loaded: 9500, jsBytes: 540 * 1024, jsFiles: 66 };
+const RESIZE_BUDGET = 250, FRAME_BUDGET = 50;
 const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
 /* Static server over HTTP/2 with gzip, like the hosted site (GitHub Pages). Browsers speak HTTP/2 only over TLS, so
@@ -44,8 +53,8 @@ async function startServer({ port = 0, files = {} } = {}) {
   return { url: `https://localhost:${server.address().port}/`, close: () => { server.close(); fs.rmSync(TMP, { recursive: true, force: true }); } };
 }
 
-async function measureLoad(b, url, save, { prepare } = {}) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
+async function measureLoad(b, url, save, { prepare, viewport = { width: 390, height: 844 }, mobile = true, cpu = 4 } = {}) {
+  const ctx = await b.newContext({ viewport, deviceScaleFactor: 2, isMobile: mobile, hasTouch: true, serviceWorkers: 'block', ignoreHTTPSErrors: true });
   if (prepare) await prepare(ctx);
   await ctx.addInitScript((s) => {
     localStorage.setItem('trialrun.v1', s);
@@ -71,7 +80,7 @@ async function measureLoad(b, url, save, { prepare } = {}) {
   await cdp.send('Network.enable');
   await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 1.6 * 1024 * 1024 / 8 * 0.9, uploadThroughput: 750 * 1024 / 8 * 0.9 });
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
   await p.goto(url, { waitUntil: 'commit' });
   await p.waitForFunction(() => window.__idleAt, null, { timeout: 30000, polling: 50 });
   const idle = await p.evaluate(() => ({ view: window.TR.S && window.TR.S.view, road: !!document.querySelector('#view .stop, #view [data-stop]') }));
@@ -101,4 +110,4 @@ async function measureLoad(b, url, save, { prepare } = {}) {
 const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; CSS ${(r.cssBytes / 1024).toFixed(1)} KB (${r.cssBytes} bytes, ${(r.cssWire / 1024).toFixed(1)} KB gzipped) in ${r.cssFiles.length} files; content and wording ${(r.jsonBytes / 1024).toFixed(0)} KB (${(r.jsonWire / 1024).toFixed(0)} KB gzipped) in ${r.jsonFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
 const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)), cssBytes: median(runs.map((r) => r.cssBytes)), cssFiles: median(runs.map((r) => r.cssFiles.length)), jsonBytes: median(runs.map((r) => r.jsonBytes)), wire: median(runs.map((r) => r.wire)) });
 
-module.exports = { BUDGET, ALL_BUDGET, median, medians, describe, startServer, measureLoad };
+module.exports = { BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, median, medians, describe, startServer, measureLoad };
