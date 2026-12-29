@@ -191,6 +191,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/onboarding2.js
       - name: Life events in the puppy simulation (lifeEvents flag on as shipped, and switched off; set-up list, practice room, a life event in the trial and its debrief; keyboard, 320 px, dark, axe, German and Welsh)
         run: bash scripts/ci-test.sh tests/life-events.js
+      - name: Every screen size - the device lab (wideLayouts flag off as before; 14 viewports from 320 x 568 to 1920 x 1080 with onboarding2 and lifeEvents on - the rail, side panel and columns, no sideways scroll, nothing cut off or overlapping, 24 px targets; text 200 and 300 percent; resizing mid-flow keeps the screen, scroll and game; keyboard shortcuts and their switch; de, cy; axe at 4 widths)
+        run: bash scripts/ci-test.sh tests/devices.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)
