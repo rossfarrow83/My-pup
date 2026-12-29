@@ -28,6 +28,7 @@
   html.wl .stop-btn:hover .stop-lab { border-color: var(--ink); }
   html.wl .look:hover, html.wl .sim-room:hover, html.wl .sim-obj:hover { border-color: var(--ink); }
   html.wl .wl-lesson:hover { background: var(--line); }
+  html.wl .wl-lesson:hover .n { color: var(--ink); } /* green on the hover colour is 4.2:1, under 4.5:1 */
   html.wl #wl-keys summary:hover { text-decoration: underline; }
 }
 /* A focus ring on everything that can take focus, beside the areas' own (which still win: :where() has no weight). */
@@ -59,6 +60,7 @@ html.wl #app { max-width: max(460px, 28.75rem); }
   html.wl .shelf li { min-width: 0; overflow-wrap: anywhere; }
   html.wl .me-sec-btn { grid-template-columns: minmax(0, 1fr) auto; overflow-wrap: anywhere; }
 }
+@media (max-width: 11.25em) { html.wl .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- The game's keyboard shortcuts (all widths, with a keyboard or a mouse or trackpad) ----------
    The list under the game (#wl-keys) and the key on each of the action bar's buttons show only where there is a
