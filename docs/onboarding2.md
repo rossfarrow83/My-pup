@@ -1,8 +1,12 @@
 # The first run and first session, second version (`onboarding2`)
 
-Behind the `onboarding2` flag, **off** by default (`core/flags.js` DEFAULTS and `www/config.js`). The remote switches
-(`core/remote-flags.js`) can turn it off, never on. Why it exists, the audit, the research it follows and the ranked
-list of improvements are in `docs/ux-onboarding-2.md`.
+Behind the `onboarding2` flag. **Status: on by default since December 2026** (the owner's decision): `onboarding2:
+true` is set in `core/flags.js` DEFAULTS and `www/config.js`; `onboarding2: false` in `www/config.js` brings back the
+earlier first run exactly as it was. The remote switches (`core/remote-flags.js`) can turn it off, never on. The
+offline investor demo switches every flag on (`scripts/demo.mjs`), so it already shows it. The wording is still a
+**draft**: the German and Welsh texts wait for the native-speaker review, and the puppy's and kitten's reaction lines
+and the worries for the content editor or behaviourist (see "Needs review"). Why it exists, the audit, the research it
+follows and the ranked list of improvements are in `docs/ux-onboarding-2.md`.
 
 ## What it does
 
@@ -25,12 +29,21 @@ step skippable, nothing asked before the person has had something of value.
 
 ## Flag behaviour
 
-- **Off (default)**: `main.js` does not load `features/onboarding2/`, `css/onboarding2.css` or
-  `strings-onboarding2.json`; the first run, the Road and the tabs are exactly as before (`tests/onboarding2.js`
-  part 1 checks that nothing is fetched, the old first step, and no new cards, dots or saved keys).
-- **On**: two `later(on("onboarding2"), …)` lines in `main.js` (the first run's module with its stylesheet before the
-  first screen; the Road and tabs module after it). The progress keeps `S.ob2` (`who`, `worry`, `tips`, `tabs`,
-  `cel`, `celInit`, `seen`, `remind`, `petted`), ignored when the flag is off again.
+- **On (as shipped)**: two `later(on("onboarding2"), …)` lines in `main.js` (the first run's module with its
+  stylesheet before the first screen; the Road and tabs module after it). The progress keeps `S.ob2` (`who`, `worry`,
+  `tips`, `tabs`, `cel`, `celInit`, `seen`, `remind`, `petted`), ignored when the flag is off again. Someone who
+  finished the earlier first run keeps their progress: they go straight to the Road (with the next-step card, the
+  one-line tabs tip and the first-visit cards once each); stops they had already finished are not celebrated.
+- **Switched off** (`onboarding2: false` in `www/config.js`, or remotely): `main.js` does not load
+  `features/onboarding2/`, `css/onboarding2.css` or `strings-onboarding2.json`; the first run, the Road and the tabs
+  are exactly as before (`tests/onboarding2.js` part 1 checks the shipped state, then with it switched off that
+  nothing is fetched, the old first step, and no new cards, dots or saved keys).
+- **Speed as shipped**: its two modules (about 33 KB) and stylesheet load before the first screen, as the first run
+  and the Road draw from them. That put the Road over its JavaScript budget (`tests/perf.js`, 532 KB against 500 KB),
+  so Me in sections (`meGroups`, used only by Me) now loads after the first screen instead. Shipped flags, median of
+  three on a shared machine (December 2026): first paint 1,520 ms, Road interactive 4,260 ms, everything loaded
+  7,486 ms (budgets 2,500, 5,300 and 9,000), JavaScript before the Road 499 KB (510,687 bytes) in 58 files (budget
+  500 KB, 512,000 bytes, in 64): about 1.3 KB to spare, so the next module before the Road needs room made for it.
 - **Turned off after being on**: the person sees the app as before; `S.ob2` stays in the save, harmless. A scheduled
   reminder (id 47000) still fires once; `features/notify` keeps its range so it is cancelled with the `lifecycle`
   category.
@@ -68,8 +81,9 @@ the three), then `step()` in `features/onboarding2/index.js` sends it instead of
 2. Get the German and Welsh drafts reviewed (`docs/i18n/translation-gaps.md`, "The first run, second version").
 3. Have the content editor check `WORRY_ITEMS` (which lesson answers which worry, per course) and `ESTIMATES` (the
    minutes) in `features/onboarding2/home.js`.
-4. Decide the questions below, then turn the flag on for the pilot (`www/config.js` `flags.onboarding2: true`), and
-   compare the funnel with the flag off.
+4. Done (December 2026): switched on for release (`www/config.js` `flags.onboarding2: true`). To switch it off
+   again: remotely (`flags.json`, off only), or `onboarding2: false` in `www/config.js` for a release. Compare the
+   funnel with earlier releases (the first wee is still the first action, decision 4).
 
 ## Needs review
 

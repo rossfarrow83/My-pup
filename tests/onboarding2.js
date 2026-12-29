@@ -1,9 +1,10 @@
-/* The first run and first session, second version (onboarding2 flag, off by default; features/onboarding2,
-   docs/onboarding2.md, docs/ux-onboarding-2.md).
+/* The first run and first session, second version (onboarding2 flag, on as shipped since December 2026;
+   features/onboarding2, docs/onboarding2.md, docs/ux-onboarding-2.md).
    Checks:
-   1. Flag off: nothing of it is fetched (modules, stylesheet, wording); the first run, the Road and the tabs are as
-      before (the old "Name your puppy" first step, no next-step card, no tab dots, no first-visit cards). The remote
-      switches may only turn it off.
+   1. On with the shipped config: the module, stylesheet and wording load and a new visitor meets the puppy first.
+      Switched off (config.js onboarding2: false, as a remote switch can): nothing of it is fetched (modules,
+      stylesheet, wording); the first run, the Road and the tabs are as before (the old "Name your puppy" first step,
+      no next-step card, no tab dots, no first-visit cards). The remote switches may only turn it off.
    2. Flag on, a new puppy owner at 390 px: Meet first, with "Step 1 of 3 · under a minute" and the three named steps
       (aria-current on this one); the puppy reacts to a tap, to Enter and Space on the keyboard and to a stroke (a
       happy pose, a line in a status region, hearts), and to a new look; "Another name"; Enter in the name box is
@@ -14,7 +15,7 @@
       the name.
    3. Skip paths: "Skip the intro" on Meet and on About you; "Skip this step"; a replay of the intro from Me.
    4. The tabs: a dot on the tabs not visited yet; first-visit cards on Puppy, Learn and Me with one action each and
-      "Got it" (kept after a reload); Me's "Getting started" card: change the answers (Save, Cancel), show the tips again.
+      "Got it" (kept after a reload), each after its screen's h1; Me's "Getting started" card: change the answers (Save, Cancel), show the tips again.
    5. A stop finished: the celebration card on the Road (the puppy happy, a burst, "Next up"), announced; "Nice" moves
       focus to the next step; with reduced motion, no burst and no hearts.
    6. A returning user (away more than 30 minutes): "Welcome back. Pick up where you left off" and Carry on; not for
@@ -107,17 +108,25 @@ const EVENTS = () => {
   const txt = (p, sel) => p.evaluate((s) => { const n = document.querySelector(s); return n ? n.textContent.replace(/\u2060/g, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim() : null; }, sel);
   const ours = (u) => /features\/onboarding2\/|css\/onboarding2\.css|strings-onboarding2/.test(u);
 
-  /* ---------- 1. Flag off ---------- */
+  /* ---------- 1. On as shipped; switched off (config.js onboarding2: false, or remotely): as before ---------- */
   {
     const p = await mk({ flags: {} });
-    check(!p.fetched.some(ours), 'flag off: no module, stylesheet or wording of onboarding2 is fetched');
-    check(await p.$('#ob-name') !== null && await p.$('#ob2-pup') === null && await p.$('.ob2-prog') === null, 'flag off: the first run starts with the old "Name your puppy" step');
-    check(await txt(p, '#view h1') === 'Name your puppy', 'flag off: its heading is unchanged', await txt(p, '#view h1'));
+    check(await p.evaluate(() => TR.flag('onboarding2') === true), 'on by default: TR.flag("onboarding2") is true with the shipped config');
+    check(p.fetched.some(ours) && await p.$('#ob2-pup') !== null && await p.$('#ob-name') === null, 'shipped config: the module, stylesheet and wording load, and the first screen is Meet');
+    check(await txt(p, '#view h1') === W.en['onboarding2.hello.title'], 'shipped config: the first heading is Meet\'s', await txt(p, '#view h1'));
+    await close(p);
+  }
+  {
+    const p = await mk({ flags: { onboarding2: false } });
+    check(await p.evaluate(() => TR.flag('onboarding2') === false), 'switched off: TR.flag("onboarding2") is false');
+    check(!p.fetched.some(ours), 'switched off: no module, stylesheet or wording of onboarding2 is fetched');
+    check(await p.$('#ob-name') !== null && await p.$('#ob2-pup') === null && await p.$('.ob2-prog') === null, 'switched off: the first run starts with the old "Name your puppy" step');
+    check(await txt(p, '#view h1') === 'Name your puppy', 'switched off: its heading is unchanged', await txt(p, '#view h1'));
     await p.click('[data-act="obname"]'); await p.click('[data-look="2"]'); await p.click('#ob-door'); await p.click('[data-act="obdone"]');
-    check(await p.evaluate(() => TR.S.view) === 'road' && await p.$('#ob2-next') === null && await p.$('.ob2-new') === null, 'flag off: the Road has no next-step card and the tabs no dots');
+    check(await p.evaluate(() => TR.S.view) === 'road' && await p.$('#ob2-next') === null && await p.$('.ob2-new') === null, 'switched off: the Road has no next-step card and the tabs no dots');
     for (const tab of ['trial', 'learn', 'me']) { await p.click(`#tabs [data-go="${tab}"]`); await p.waitForTimeout(150); }
-    check(await p.$('.ob2-tipcard') === null && await p.$('#ob2-me') === null && !(await p.evaluate(() => 'ob2' in TR.S)), 'flag off: no first-visit cards, no Me card, nothing kept in the progress');
-    check(!p.fetched.some(ours), 'flag off: still nothing fetched after the first run and the tabs');
+    check(await p.$('.ob2-tipcard') === null && await p.$('#ob2-me') === null && !(await p.evaluate(() => 'ob2' in TR.S)), 'switched off: no first-visit cards, no Me card, nothing kept in the progress');
+    check(!p.fetched.some(ours), 'switched off: still nothing fetched after the first run and the tabs');
     const rf = await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8')).toString('base64'));
     check(rf.REMOTE_POLICY.onboarding2 && rf.REMOTE_POLICY.onboarding2.off === true && rf.REMOTE_POLICY.onboarding2.on === false, 'remote switches: onboarding2 may only be switched off');
     const r1 = rf.applyRemote({ onboarding2: false }, { onboarding2: true }, {}), r2 = rf.applyRemote({ onboarding2: true }, { onboarding2: false }, {});
@@ -197,9 +206,13 @@ const EVENTS = () => {
     check(await p.$('#ob2-tip-learn') === null && await focused(p) !== 'BODY', 'Learn: "Got it" removes it, focus on the screen');
     await p.click('#tabs [data-go="trial"]'); await p.waitForTimeout(300);
     check(await p.$('#ob2-tip-trial') !== null && await p.getAttribute('#ob2-tip-trial .btn:not(.ghost)', 'data-go') === 'match', 'Puppy: a first-visit card, "Choose a breed"');
+    /* the card comes after the screen's h1, which sits in a row on the Puppy tab (it was put above it: WCAG 1.3.1, part 4) */
+    const firstH = () => p.evaluate(() => { const h = [...document.querySelectorAll('#view h1, #view h2')].filter((x) => x.getClientRects().length)[0]; return h ? h.tagName : ''; });
+    check(await firstH() === 'H1', 'Puppy: the screen still starts with its h1, the card after it', await firstH());
     await shot(p, 'puppy');
     await p.click('#tabs [data-go="me"]'); await p.waitForTimeout(300);
     check(await p.$('#ob2-tip-me') !== null && await p.$('#ob2-me') !== null, 'Me: a first-visit card and the "Getting started" card');
+    check(await firstH() === 'H1', 'Me: the screen still starts with its h1', await firstH());
     await ME.openMeFor(p, '#ob2-me');
     check((await txt(p, '#ob2-me')).includes('Who is getting ready: Me and my household') && (await txt(p, '#ob2-me')).includes('Most unsure about: Toilet training'), 'Me: the answers, in words');
     await shot(p, 'me');
@@ -329,6 +342,12 @@ const EVENTS = () => {
   }
 
   /* ---------- 9. German and Welsh ---------- */
+  /* The kitten course rewords "puppy" by itself in English only (features/cats/course.js kittenWords), so every German
+     or Welsh text that names the puppy needs its kitten version (cats.over.*). */
+  for (const [lang, pup] of [['de', /Welpe/], ['cy', /\b(c|g|ngh|ch)(i|ŵn) bach/i]]) {
+    const L = W[lang], missing = Object.keys(L).filter((k) => !k.startsWith('cats.') && pup.test(L[k]) && !L['cats.over.' + k]);
+    check(!missing.length, `${lang}: every text that names the puppy has a kitten version (cats.over.*)`, missing);
+  }
   for (const lang of ['de', 'cy']) {
     const p = await mk({ lang });
     const L = W[lang];

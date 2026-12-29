@@ -1,4 +1,4 @@
-/* After the first run, second version (onboarding2 flag, off by default; docs/onboarding2.md). Loaded with index.js,
+/* After the first run, second version (onboarding2 flag, on as shipped since December 2026; docs/onboarding2.md). Loaded with index.js,
    only with the flag on; with it off nothing here is fetched and the Road and the tabs are exactly as before.
 
    - The Road's "Your next step" card, under the title: the next step itself, the stop it belongs to, a time estimate
@@ -201,8 +201,12 @@ onAfterRender(() => {
     if (remindWanted() && !bits.cel && !bits.remindSeen) { bits.remindSeen = true; step("remind", "shown"); }
   } else if (TIP_TABS.includes(S.view) && !$(".ob2-tipcard")) {
     const html = tipHtml(S.view); if (!html) return;
-    const h1 = view.querySelector("h1"), after = h1 && h1.nextElementSibling && h1.nextElementSibling.classList.contains("lede") ? h1.nextElementSibling : h1;
-    if (after && after.parentElement === view) after.insertAdjacentHTML("afterend", html); else view.insertAdjacentHTML("afterbegin", html);
+    /* after the screen's h1 (or the row that holds it, as on the Puppy tab) and its lede, so the screen still starts
+       with its h1 (WCAG 1.3.1; tests/onboarding2.js part 4) */
+    let top = view.querySelector("h1");
+    while (top && top.parentElement !== view) top = top.parentElement;
+    const after = top && top.nextElementSibling && top.nextElementSibling.classList.contains("lede") ? top.nextElementSibling : top;
+    if (after) after.insertAdjacentHTML("afterend", html); else view.insertAdjacentHTML("afterbegin", html);
     if (!bits["tip_" + S.view]) { bits["tip_" + S.view] = true; step("tip_" + S.view, "shown"); }
   }
   if (S.view === "me" && !$("#ob2-me")) {

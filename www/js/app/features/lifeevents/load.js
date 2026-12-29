@@ -1,4 +1,4 @@
-/* Life events in the puppy simulation (lifeEvents flag, off; docs/life-events.md): real-life disruptions a new owner
+/* Life events in the puppy simulation (lifeEvents flag, on as shipped since December 2026; docs/life-events.md): real-life disruptions a new owner
    meets (a morning at work, a family party, a thunderstorm at night, something it should not have eaten, a weekend away),
    built as life scenarios on the simulation's own cards, director and scoring.
 

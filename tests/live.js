@@ -7,6 +7,7 @@
    trial stays for anyone who started one before the switch, or a deployer who sets sim2: false. The simulation's own
    live trial and reminders are in sim-ui.js and sim-default.js. */
 const { chromium } = require('playwright');
+const reloadWith = require('./lib/reseed');   /* a save for the next load (the app saves as the page is hidden) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
@@ -241,8 +242,7 @@ const NATIVE = () => {
   await p.goto(URL);
   st = await p.evaluate(() => ({ mode: S.trial.mode, status: S.trial.status, day: S.trial.day, LS: S.liveSetup, view: S.view }));
   check(st.mode === 'quick' && st.status === 'running' && st.day === 2 && st.LS.mode === 'quick' && st.LS.days === 3 && st.view === 'trial', 'a save from before live trials loads as a quick trial', st);
-  await p.evaluate(() => { localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, view: 'trial', breed: 'lab', trial: { status: 'running', mode: 'live', live: null }, liveSetup: { mode: 'live', days: 9, from: 5, cover: { night: 7 } } })); });
-  await p.reload();
+  await reloadWith(p, { v: 1, view: 'trial', breed: 'lab', trial: { status: 'running', mode: 'live', live: null }, liveSetup: { mode: 'live', days: 9, from: 5, cover: { night: 7 } } });
   st = await p.evaluate(() => ({ mode: S.trial.mode, status: S.trial.status, LS: S.liveSetup }));
   check(st.status === 'idle' && st.mode === 'quick' && st.LS.days === 3 && st.LS.from === 23 && st.LS.cover.night === 0 && st.LS.mode === 'live', 'a damaged live trial is cleared and bad settings fall back to defaults', st);
   await p.context().close();

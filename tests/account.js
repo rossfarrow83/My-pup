@@ -2,6 +2,7 @@
    Checks: the account card is hidden when accounts are off; sign-in by code; progress from the account replaces
    older local progress; household set-up and invite; invite links; checkable certificate with a QR code; delete. */
 const { chromium } = require('playwright');
+const toRoom = require('./lib/firstrun');   /* the first run up to its room, as shipped (onboarding2) or switched off */
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a card first */
 const ROOT = path.join(__dirname, '..', 'www');
@@ -63,7 +64,7 @@ const STUB = `(function () {
   p = await mk(true);
   await p.goto(URL);
   // The first run's "Save your puppy" opens the account card when accounts are on
-  await p.click('button[data-act="obname"]'); await p.click('button[data-look="0"]'); await p.click('button[data-act="obdoor"]');
+  await toRoom(p, { look: 0 }); await p.click('button[data-act="obdoor"]');
   await p.click('button[data-act="obsave"]');
   check(await p.evaluate(() => S.view) === 'me' && await p.locator('#acct').count() === 1, 'account card shows when accounts are on (Me tab, reached from "Save your puppy")');
   await p.fill('#acct-email', 'nope');

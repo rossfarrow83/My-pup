@@ -11,7 +11,7 @@
    5. the theory test has "Leave the test", which asks first and says what is kept; leaving marks nothing (no score, no
       points, nothing for review) and puts an earlier result back as it was; "Keep going" returns to the same question;
    6. the first toast uses the Road's Next step words, one line in German at 390 px (two at most with other fonts, and
-      a wrapped toast uses its full width, not half the screen), clear of the stop titles;
+      a wrapped toast uses its full width, not half the screen), clear of the next step (its card and stop);
    7. the Learn tab shows "N of 12 lessons done" (the kitten course counts its own lessons);
    8. the first-run room: lower, with a window on the wall and a bigger puppy on a laptop, the puppy clear of the Bowl
       label and the door (tests/firstrun.js checks 320 and 390 px in more languages and courses);
@@ -22,6 +22,7 @@
    Nothing here changes scores, game rules, prices or lesson facts.
    Run with: NODE_PATH=$(npm root -g) node tests/ux2.js */
 const { chromium } = require('playwright');
+const toRoom = require('./lib/firstrun');   /* the first run up to its room, as shipped (onboarding2) or switched off */
 const { AxeBuilder } = require('@axe-core/playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
@@ -73,7 +74,8 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
   const noSideways = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   /* how many lines a button's words take */
   const linesOf = (p, sel) => p.evaluate((s) => [...document.querySelectorAll(s)].map((el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top))).size; }), sel);
-  const firstRun = async (p) => { await p.click('button[data-act="obname"]'); await p.click('button[data-look="2"]'); };
+  /* the first run up to its room, as shipped (onboarding2: Meet, About you) or switched off (tests/lib/firstrun.js) */
+  const firstRun = (p, look = 2) => toRoom(p, { look });
 
   /* ---------- 1. The next question is read out ---------- */
   for (const [scheme, viewport] of [['light', { width: 390, height: 844 }], ['dark', { width: 320, height: 700 }], ['light', { width: 1280, height: 800 }]]) {
@@ -255,7 +257,11 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
     const r = await p.evaluate(() => {
       const t = document.getElementById('toast'), tr = t.getBoundingClientRect(), nb = document.querySelector('.nextbar [data-next]'), nbr = document.querySelector('.nextbar').getBoundingClientRect();
       const lh = parseFloat(getComputedStyle(t).lineHeight) || 20, pad = parseFloat(getComputedStyle(t).paddingTop) + parseFloat(getComputedStyle(t).paddingBottom);
-      const titles = [...document.querySelectorAll('.stop-lab b')].map((x) => x.getBoundingClientRect()).filter((x) => x.bottom <= nbr.top && x.top >= 0);
+      /* what the toast must leave clear: the Road's next step, its "Your next step" card (onboarding2, on as shipped)
+         and the next stop's title. Further down the Road, a stop's title may sit where the toast shows for a moment:
+         with the card the Road is taller, so stop 2's title is just above the Next step bar at 390 px. */
+      const next = TR.nextStep().stop, keep = [...document.querySelectorAll(`#ob2-next, [data-stop="${next}"] .stop-lab b`)];
+      const titles = (keep.length ? keep : [...document.querySelectorAll('.stop-lab b')]).map((x) => x.getBoundingClientRect()).filter((x) => x.bottom <= nbr.top && x.top >= 0);
       return { text: t.textContent, label: TR.nextStep().label, next: nb.textContent, lines: Math.round((tr.height - pad) / lh), width: Math.round(tr.width), room: Math.round(Math.min(420, innerWidth * 0.92)), covers: titles.filter((x) => x.left < tr.right && tr.left < x.right && x.top < tr.bottom && tr.top < x.bottom).length };
     });
     check(r.text === fill(STR[lang]['onboarding.saved_next_step'], { label: r.label }) && r.next === fill(STR[lang]['road.next_step_2'], { label: r.label }), `${tag}: the first toast names the Road's Next step in the same words ("${r.text}" / "${r.next}")`, r);
@@ -265,17 +271,18 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
        must use (nearly) all the width it may have. */
     check(r.lines <= 2, `${tag}: the toast is ${r.lines} line(s) (at most two; was four in German)`, r);
     check(r.lines === 1 || r.width >= r.room * 0.8, `${tag}: a toast that wraps uses the width it may have (${r.width} of ${r.room} px), not half the screen`, r);
-    check(r.covers === 0, `${tag}: the toast covers none of the Road's stop titles (those above the Next step bar)`, r);
+    check(r.covers === 0, `${tag}: the toast covers neither the Road's next-step card nor the next stop's title`, r);
     if (lang === 'de' && scheme === 'light' && viewport.width === 390) await shot(p, 'toast-de');
     await p.context().close();
   }
 
   /* ---------- 7. The Learn tab's count ---------- */
+  /* (the lessons are the list's buttons, not the first-visit card's "Start lesson 1": onboarding2, on as shipped) */
   for (const [lang, viewport, scheme, done] of [['en', { width: 390, height: 844 }, 'light', {}], ['en', { width: 320, height: 700 }, 'dark', { 1: true, 2: true }], ['de', { width: 390, height: 844 }, 'dark', { 1: true }], ['cy', { width: 1280, height: 800 }, 'light', { 1: true, 2: true, 3: true }]]) {
     const tag = `${lang} ${viewport.width} px ${scheme}`;
     const p = await mk({ save: Object.assign({}, SAVE, { learn: { done, open: null, card: 0, qi: 0, picked: null, seen: {}, tr: null, tryOk: {} } }), viewport, colorScheme: scheme, lang });
     await p.evaluate(() => TR.go('learn'));
-    const r = await p.evaluate(() => { const c = document.getElementById('learn-count'), bar = c && c.nextElementSibling; return { text: c && c.textContent, shown: !!(c && c.getClientRects().length && getComputedStyle(c).position !== 'absolute'), barHidden: bar && bar.matches('.progress') && bar.getAttribute('aria-hidden') === 'true', lessons: document.querySelectorAll('#view button[data-lesson]:not([data-lesson="ad"]):not([data-lesson="snack"])').length }; });
+    const r = await p.evaluate(() => { const c = document.getElementById('learn-count'), bar = c && c.nextElementSibling; return { text: c && c.textContent, shown: !!(c && c.getClientRects().length && getComputedStyle(c).position !== 'absolute'), barHidden: bar && bar.matches('.progress') && bar.getAttribute('aria-hidden') === 'true', lessons: document.querySelectorAll('#view button[data-lesson]:not([data-lesson="ad"]):not(.ob2-tipcard *):not([data-lesson="snack"])').length }; });
     const n = Object.keys(done).length;
     check(r.shown && r.text === fill(STR[lang]['learn.lessons.of_lessons_done'], { done: n, total: 12 }) && r.lessons === 12 && r.barHidden, `${tag}: the Learn tab shows "${r.text}" above its bar (the bar itself is not read out twice)`, r);
     if (lang === 'en' && !n) check(r.text === '0 of 12 lessons done', 'English: "0 of 12 lessons done"');
@@ -285,7 +292,7 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
   {
     const p = await mk({ flags: { cats: true }, save: Object.assign({}, SAVE, { species: 'cat', speciesSet: true, learn: { done: { 1: true }, open: null, card: 0, qi: 0, picked: null, seen: {}, tr: null, tryOk: {} } }) });
     await p.evaluate(() => TR.go('learn'));
-    const r = await p.evaluate(() => ({ cat: TR.catMode, text: (document.getElementById('learn-count') || {}).textContent, total: TR.MODULES.length, lessons: document.querySelectorAll('#view button[data-lesson]:not([data-lesson="ad"]):not([data-lesson="snack"])').length }));
+    const r = await p.evaluate(() => ({ cat: TR.catMode, text: (document.getElementById('learn-count') || {}).textContent, total: TR.MODULES.length, lessons: document.querySelectorAll('#view button[data-lesson]:not([data-lesson="ad"]):not(.ob2-tipcard *):not([data-lesson="snack"])').length }));
     check(r.cat && r.text === `1 of ${r.total} lessons done` && r.total === r.lessons, `kitten course: the count comes from its own lessons ("${r.text}")`, r);
     await p.context().close();
   }
@@ -295,7 +302,7 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
     const tag = `${viewport.width} px ${scheme}`;
     for (const look of [0, 2]) {
       const p = await mk({ viewport, colorScheme: scheme });
-      await p.click('button[data-act="obname"]'); await p.click(`button[data-look="${look}"]`); await p.waitForTimeout(600);
+      await firstRun(p, look); await p.waitForTimeout(600);
       const r = await p.evaluate(() => {
         const sc = document.getElementById('ob-scene'), s = sc.getBoundingClientRect(), dog = document.getElementById('ob-dog');
         const fx = [...sc.querySelectorAll('.fix')].map((f) => f.getBoundingClientRect());
@@ -322,9 +329,11 @@ const CHOSEN = Object.assign({}, SAVE, { breed: 'lab', match: { step: 0, a: {}, 
   }
 
   /* ---------- 9. "Pick a look": the puppies line up ---------- */
+  /* The earlier first run's look picker, so onboarding2 (on as shipped; its Meet screen has the looks without labels)
+     is switched off here, as config.js onboarding2: false can. */
   for (const [lang, viewport, scheme] of [['en', { width: 390, height: 844 }, 'light'], ['en', { width: 320, height: 700 }, 'dark'], ['de', { width: 320, height: 700 }, 'light'], ['cy', { width: 390, height: 844 }, 'dark'], ['en', { width: 1280, height: 800 }, 'light']]) {
     const tag = `${lang} ${viewport.width} px ${scheme}`;
-    const p = await mk({ viewport, colorScheme: scheme, lang });
+    const p = await mk({ viewport, colorScheme: scheme, lang, flags: { onboarding2: false } });
     await p.click('button[data-act="obname"]');
     const r = await p.evaluate(() => {
       const looks = [...document.querySelectorAll('.looks [data-look]')].map((x) => { const bx = x.getBoundingClientRect(), sv = x.querySelector('svg').getBoundingClientRect(), sp = x.querySelector('span'), rg = document.createRange(); rg.selectNodeContents(sp); return { row: Math.round(bx.top), svg: Math.round(sv.top), lines: new Set([...rg.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top))).size }; });

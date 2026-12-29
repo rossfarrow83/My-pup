@@ -70,9 +70,11 @@ const DEFAULTS = {
   statusBanner: false,  // a dismissible service notice at the top of the app with config.js statusText, the same message as status.html; remotely only off (docs/status.md)
   pilotSurveys: false,   // with pilot: the closed pilot's entry and exit surveys in the app (offered to pilot participants, answers to pilot_survey_responses, 0043), the admin Pilot tab's Surveys section (docs/pilot-surveys.md); remotely only off
   guideLinks: false,     // the topic guides (www/guides/, scripts/seo-pages.mjs) link straight into a lesson (#lesson=N) instead of the Learn screen (#learn): features/guides/links.js; npm run seo after a change (docs/seo.md)
-  onboarding2: false,    // the first run and first session, second version: meet the puppy first (it reacts to a tap or stroke), 3 skippable steps with a progress line, "About you" choices that tailor the Road's suggestions, the Road's next-step card with time estimates, stop celebrations, a welcome-back card, first-visit tab cards, one opt-in reminder (with nativePush); remotely only off (docs/onboarding2.md)
+  onboarding2: true,     // the first run and first session, second version: meet the puppy first (it reacts to a tap or stroke), 3 skippable steps with a progress line, "About you" choices that tailor the Road's suggestions, the Road's next-step card with time estimates, stop celebrations, a welcome-back card, first-visit tab cards, one opt-in reminder (with nativePush) (docs/onboarding2.md); on by
+                         // default since December 2026 (the owner's decision); set onboarding2: false in config.js to switch off; remotely only off
   launchKit: false,      // launch kit: the waitlist queue with invite links ("move up the queue"), share cards, campaign tags only with consent, launchAt countdown and "Start now" on join.html, the admin Launch tab (docs/launch-kit.md)
-  lifeEvents: false,     // life events in the puppy simulation (work day, family party, thunderstorm night, something it ate, weekend away) on the later key days and in the practice room; draft, needs vet and behaviourist review (docs/life-events.md)
+  lifeEvents: true,      // life events in the puppy simulation (work day, family party, thunderstorm night, something it ate, weekend away) on the later key days and in the practice room; wording still a draft for the vet and behaviourist review (docs/life-events.md); on by
+                         // default since December 2026 (the owner's decision); set lifeEvents: false in config.js to switch off; remotely only off
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

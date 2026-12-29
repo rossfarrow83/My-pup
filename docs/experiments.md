@@ -156,7 +156,7 @@ events, exposures included (`analytics_forget`).
 
 | Point | Variants | Where | Notes |
 |---|---|---|---|
-| `onboarding.intro` | `control` (the headline and line as they were), `b` ("First, give your puppy a name" and a shorter line, `strings-experiments.json`) | First run, name step | Puppy course only: the kitten and rescue overlays reword the control. German and Welsh `b` wording are drafts for native review. |
+| `onboarding.intro` | `control` (the headline and line as they were), `b` ("First, give your puppy a name" and a shorter line, `strings-experiments.json`) | First run, name step | Puppy course only: the kitten and rescue overlays reword the control. German and Welsh `b` wording are drafts for native review. The name step is the earlier first run's: with `onboarding2` on (as shipped since December 2026) the first screen is Meet, the point is not shown and no exposure is sent, so an experiment on it collects nothing unless `onboarding2: false` (`tests/experiments.js` 2b). |
 | `paywall.explainer` | `control` (`free_last`: "Always free" below the passes, as it was), `b` (`free_first`: "Always free" above the passes) | The paywall, web, without a pass | Presentation only: the same passes at the same prices in both (`tests/experiments.js` checks). |
 
 No experiment is running in the shipped `flags.json`.

@@ -1,5 +1,6 @@
 /* Life scenarios in the practice room (plan item B2, features/simui/scenarios.js on features/sim/scenarios.js).
-   Checks: the list shows all ten, open only once they have come up in a trial (or a trial is finished); three
+   Checks: the list shows all ten (and the five life events, lifeEvents on as shipped, open from the start), open only
+   once they have come up in a trial (or a trial is finished); three
    scenarios played through the screens: fireworks handled well (as good as a careful owner, nothing left for later,
    shown gently), the crate at night handled poorly ("May be harder later" with its lesson), and the first vet visit
    with "Phone the vet" pressed on a card; every choice explains why with a lesson link; focus moves to each new
@@ -16,6 +17,9 @@ const server = http.createServer((req, res) => {
 });
 const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const SEEN = ['firstVetVisit', 'fireworks', 'crateNight'];
+/* The five life events (lifeEvents, on as shipped since December 2026; docs/life-events.md): listed with the ten, open
+   from the start (simui/scenarios.js SC_OPEN). tests/life-events.js has the list with the flag switched off. */
+const LIFE = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/lifeevents/scenarios.json'), 'utf8')).items.map((x) => x.id);
 const SAVE = { v: 1, view: 'trial', onboard: { done: true, step: 'done' }, nation: 'eng', breed: 'lab', match: { step: 0, a: {}, done: true }, pup: { name: 'Biscuit', look: 1 }, sim: { v: 1, phase: 'idle', scenSeen: SEEN } };
 
 (async () => {
@@ -41,9 +45,9 @@ const SAVE = { v: 1, view: 'trial', onboard: { done: true, step: 'done' }, natio
   await p.click('[data-sim="practice"]');
   await p.waitForSelector('#sim-scenarios');
   const items = await p.locator('#sim-scenarios li').count();
-  check(items === 10, 'the practice room lists the ten life scenarios', items);
+  check(items === 10 + LIFE.length && LIFE.length === 5, 'the practice room lists the ten life scenarios and the five life events', items);
   const tries = await p.locator('[data-sc-try]').evaluateAll((ns) => ns.map((n) => n.dataset.scTry));
-  check(JSON.stringify(tries.sort()) === JSON.stringify(SEEN.slice().sort()), 'only scenarios that came up in a trial can be tried', tries);
+  check(JSON.stringify(tries.sort()) === JSON.stringify(SEEN.concat(LIFE).sort()), 'only scenarios that came up in a trial can be tried (and the life events, open from the start)', tries);
   check(await p.locator('#sim-scenarios li', { hasText: 'Rainy-day boredom' }).innerText().then((t) => /Comes up in the trial first/.test(t)), 'a scenario not met yet says it comes up in the trial first');
   check(await p.locator('[data-sc-try="fireworks"]').evaluate((n) => /Fireworks/.test(n.textContent)), 'each Try button names its scenario for screen readers');
 

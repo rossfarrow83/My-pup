@@ -157,7 +157,7 @@ window.TR_CONFIG = {
     pilotSurveys: false,
     lessonClips: true,
     guideLinks: false,
-    onboarding2: false,
-    lifeEvents: false
+    onboarding2: true,
+    lifeEvents: true
   }
 };

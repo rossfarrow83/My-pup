@@ -35,6 +35,8 @@ const CONFIG_SRC = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
 const SHIPPED_ON = LATER_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,?\\s*$', 'm').test(CONFIG_SRC)).map((l) => l.file);
 /* The flag-gated features' stylesheets (later(..., { css: "name" }), core/lazy.js loadCss): fetched only with them. */
 const LAZY_CSS = [...new Set(LATER_LINES.map((l) => l.css).filter(Boolean))].map((n) => 'css/' + n + '.css');
+/* Those whose flag ships on (onboarding2: docs/onboarding2.md): fetched as shipped. */
+const SHIPPED_CSS = [...new Set(LATER_LINES.filter((l) => l.css && SHIPPED_ON.includes(l.file)).map((l) => 'css/' + l.css + '.css'))];
 /* The simulation's stylesheet: loaded with the simulation, after the first screen (features/simui/load.js loadSim,
    core/lazy.js loadCss("sim")), in its place in index.html (a <meta name="lazy-css" content="sim">). */
 const SIM_CSS = 'css/sim.css';
@@ -79,7 +81,8 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     check(modules.filter(LAZY).every((m) => !loaded.has(m)), 'with sim2 off, no simulation module is fetched', modules.filter((m) => LAZY(m) && loaded.has(m)));
     check(LATER.length > 20 && modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m)).every((m) => !loaded.has(m)), `with their flags off (as shipped), no flag-gated module is fetched (${SHIPPED_ON.length} ship on, with ${SHIPPED_DEPS.length} modules they import)`, modules.filter((m) => GATED(m) && !SHIPPED_MAY.has(m) && loaded.has(m)));
     check(SHIPPED_ON.length >= 5 && [...SHIPPED_ON, ...SHIPPED_DEPS].every((m) => loaded.has(m)), 'the flag-gated modules whose flag ships on, and what they import, are fetched', [...SHIPPED_ON, ...SHIPPED_DEPS].filter((m) => !loaded.has(m)));
-    check(LAZY_CSS.length >= 14 && LAZY_CSS.every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length} flag-gated features' stylesheets is fetched`, LAZY_CSS.filter((c) => loaded.has(c)));
+    check(LAZY_CSS.length >= 14 && LAZY_CSS.filter((c) => !SHIPPED_CSS.includes(c)).every((c) => !loaded.has(c)), `with their flags off, none of the ${LAZY_CSS.length - SHIPPED_CSS.length} flag-gated features' stylesheets is fetched (${SHIPPED_CSS.length} ship on)`, LAZY_CSS.filter((c) => !SHIPPED_CSS.includes(c) && loaded.has(c)));
+    check(SHIPPED_CSS.length >= 1 && SHIPPED_CSS.every((c) => loaded.has(c)), `the stylesheets of the flags that ship on are fetched (${SHIPPED_CSS.join(', ')})`, SHIPPED_CSS.filter((c) => !loaded.has(c)));
     check(!loaded.has(SIM_CSS), 'with sim2 off, the simulation\'s stylesheet is not fetched');
     /* Every module the first screen needs is imported by main.js itself (a bare import line where nothing else needs it
        there), so all of them are fetched as soon as main.js arrives, not a round trip or more later (tests/perf.js). */
@@ -389,9 +392,12 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     await p.waitForFunction(() => window.TR && window.TR.ready, null, { timeout: 15000 }).catch(() => {});
     check(await p.evaluate(() => window.TR && window.TR.ready === true && TR.S.view === 'intro'), 'offline single file: the app renders and starts with the first run');
     check(await p.evaluate(() => document.fonts.check("16px 'Atkinson Hyperlegible'") && [...document.fonts].some((f) => f.family.includes('Bricolage') && f.status === 'loaded')), 'offline single file: the fonts are inlined');
-    await p.fill('#ob-name', 'Biscuit');
-    await p.click('button[data-act="obname"]');
-    await p.click('button[data-look="1"]');
+    /* the first run as shipped (onboarding2, docs/onboarding2.md): Meet (name and look), About you, then the first job */
+    check(await p.locator('#ob2-pup').count() === 1, 'offline single file: the first run starts with Meet (onboarding2, on as shipped)');
+    await p.fill('#ob2-name', 'Biscuit');
+    await p.click('button[data-ob2look="1"]');
+    await p.click('button[data-act="ob2next"]');
+    await p.click('button[data-act="ob2next"]');
     await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 });
     { const d = await (await p.$('#ob-dog')).boundingBox(), dr = await (await p.$('#ob-door')).boundingBox();
       await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.mouse.move(dr.x + dr.width / 2, dr.y + dr.height / 2, { steps: 12 }); await p.mouse.up(); }

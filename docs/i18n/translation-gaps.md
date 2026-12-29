@@ -404,7 +404,7 @@ product's old working name. Drafts, **need native review**:
 
 ### The first run, second version (`onboarding2` flag, December 2026)
 
-New wording for the first run and first session behind the `onboarding2` flag (off by default;
+New wording for the first run and first session behind the `onboarding2` flag (on as shipped since December 2026;
 `docs/onboarding2.md`), in `strings-onboarding2.json`. All German and Welsh texts are **drafts that need native
 review**; German uses du, Welsh uses chi, as the rest of the app. The kitten course's English overrides
 (`cats.over.onboarding2.*`) say "kitten" where the puppy course says "puppy"; the rescue course's words come from the
@@ -524,8 +524,9 @@ back line; and the reminder's wording (one reminder, nothing else).
 | `cats.over.onboarding2.tip.trial_title` | Your practice kitten lives here | Hier wohnt dein Übungskätzchen | Dyma lle mae’ch cath fach ymarfer yn byw |
 | `cats.over.onboarding2.tip.trial_body` | Find out which cat suits you, then look after your kitten for a practice week: meals, the litter tray, play and sleep. Pause whenever you like. | Finde heraus, welche Katze zu dir passt, und kümmere dich dann eine Übungswoche lang um dein Kätzchen: Futter, Katzenklo, Spielen und Schlafen. Pausieren kannst du jederzeit. | Darganfyddwch pa gath sy’n addas i chi, yna gofalwch am eich cath fach am wythnos ymarfer: prydau bwyd, yr hambwrdd, chwarae a chysgu. Gallwch oedi pryd bynnag y mynnwch. |
 | `cats.over.onboarding2.tip.trial_go_breed` | Which cat suits you? | Welche Katze passt zu dir? | Pa gath sy’n addas i chi? |
+| `cats.over.onboarding2.next.tour` (added December 2026: the kitten course's automatic rewording covers English only, so German and Welsh said „Welpen“ / "ci bach" here) | Tip: the tabs at the bottom hold your kitten, the lessons and your progress. Have a look round whenever you like. | Tipp: Unten findest du dein Kätzchen, die Lektionen und deinen Fortschritt. Schau dich um, wann immer du magst. | Awgrym: mae’r tabiau ar y gwaelod yn dal eich cath fach, y gwersi a’ch cynnydd. Edrychwch o gwmpas pryd bynnag y mynnwch. |
 
-## Life events in the puppy simulation (branch `feat/life-events`, `lifeEvents` flag, docs/life-events.md; drafts)
+## Life events in the puppy simulation (branch `feat/life-events`, `lifeEvents` flag, on as shipped since December 2026, docs/life-events.md; drafts)
 
 New, all **drafts that need native review** (and the vet and behaviourist review of the English first, since the
 options, grades and "why" lines may still change):

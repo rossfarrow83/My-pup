@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');
 const { until } = require('./lib/until');
+const toRoom = require('./lib/firstrun');   /* the first run up to its room, as shipped (onboarding2) or switched off */
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -51,19 +52,22 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1 || [...document.querySelectorAll('#view *, #tabs *, #top *')].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > window.innerWidth + 1; }));
   const events = (p) => p.evaluate(() => window.__ev);
 
-  /* ---------- 1. First run: three taps, first action well within 20 seconds, celebration ---------- */
+  /* ---------- 1. First run: Meet, About you, the first action well within 20 seconds, celebration ---------- */
+  /* The first run as shipped (onboarding2, docs/onboarding2.md): Meet (the name and the look on one screen), About you
+     (optional), then the room. tests/onboarding2.js covers it in full, and the earlier first run switched off. */
   let p = await mk();
   const t0 = Date.now();
   await p.goto(URL);
-  check(await p.evaluate(() => S.view) === 'intro' && await p.locator('#ob-name').count() === 1, 'a new visitor starts with the first run, at "Name your puppy"');
-  check((await p.inputValue('#ob-name')).length > 0, 'the name field has a suggested name');
+  check(await p.evaluate(() => S.view) === 'intro' && await p.locator('#ob2-pup').count() === 1 && await p.locator('#ob2-name').count() === 1, 'a new visitor starts with the first run, at Meet (the puppy and its name)');
+  check((await p.inputValue('#ob2-name')).length > 0, 'the name field has a suggested name');
   check(await p.locator('#tabs .tab').evaluateAll((ns) => ns.every((n) => n.offsetParent === null)), 'the tab bar is out of the way during the first run');
-  await p.fill('#ob-name', 'Biscuit');
-  await p.click('button[data-act="obname"]');                                   // tap 1
-  check(await p.locator('button.look').count() === 4, 'four looks to pick from');
+  await p.fill('#ob2-name', 'Biscuit');
+  check(await p.locator('button[data-ob2look]').count() === 4, 'four looks to pick from');
   /* the looks' coats: the old drawing's fills, or the new art's coat colour (art2, on as shipped: --pr-coat on the svg) */
-  const coats = await p.locator('button.look svg').evaluateAll((ns) => [...new Set(ns.flatMap((n) => [(/--pr-coat:\s*([^;]+)/.exec(n.getAttribute('style') || '') || [])[1], ...[...n.querySelectorAll('ellipse')].map((e) => e.getAttribute('fill'))]).filter(Boolean))]);
-  await p.click('button[data-look="2"]');                                       // tap 2
+  const coats = await p.locator('button[data-ob2look] svg').evaluateAll((ns) => [...new Set(ns.flatMap((n) => [(/--pr-coat:\s*([^;]+)/.exec(n.getAttribute('style') || '') || [])[1], ...[...n.querySelectorAll('ellipse')].map((e) => e.getAttribute('fill'))]).filter(Boolean))]);
+  await p.click('button[data-ob2look="2"]');
+  await p.click('button[data-act="ob2next"]');                                  // Meet: Next
+  await p.click('button[data-act="ob2next"]');                                  // About you: Next (both questions optional)
   check(await p.evaluate(() => S.pup.name === 'Biscuit' && S.pup.look === 2 && S.onboard.step === 'room'), 'name and look are kept, and the puppy appears in its room');
   check(await p.locator('#ob-dog svg').evaluate((n) => n.outerHTML.toUpperCase().includes('#3A3A3A')) && coats.length >= 4, 'the drawing uses the chosen look', coats);
   await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 });
@@ -162,7 +166,7 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   /* ---------- 5. Reduced motion: no flips or confetti ---------- */
   p = await mk({ reducedMotion: 'reduce' });
   await p.goto(URL);
-  await p.click('button[data-act="obname"]'); await p.click('button[data-look="0"]'); await p.click('button[data-act="obdoor"]');
+  await toRoom(p, { look: 0 }); await p.click('button[data-act="obdoor"]');
   check(await p.locator('.burst').count() === 0 && await p.locator('#ob-yay').count() === 1, 'with reduced motion: the celebration message, without the paw burst');
   await p.evaluate(() => { S.trial.status = 'done'; ['mc', 'hz', 'rd'].forEach((k) => { S.test[k].passed = true; }); S.road.flipSeen = false; S.onboard.done = true; save(); go('road'); });
   const tr = await p.locator('#road .flip-in').evaluate((n) => getComputedStyle(n).transitionDuration);
@@ -173,8 +177,8 @@ const OLD_SAVE = { v: 1, view: 'home', name: 'Old Saver', xp: 222, match: { step
   p = await mk({ viewport: { width: 320, height: 640 } });
   await p.goto(URL);
   check(!(await overflow(p)), 'no sideways overflow at 320px: first run');
-  await p.click('button[data-act="obname"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: looks');
-  await p.click('button[data-look="3"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: room');
+  await p.click('button[data-ob2look="3"]'); await p.click('button[data-act="ob2next"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: About you');
+  await p.click('button[data-act="ob2next"]'); check(!(await overflow(p)), 'no sideways overflow at 320px: room');
   await p.click('button[data-act="obdoor"]'); await p.click('button[data-act="obdone"]');
   for (const v of ['road', 'trial', 'learn', 'me']) { await p.click(`.tab[data-go="${v}"]`); check(!(await overflow(p)), 'no sideways overflow at 320px: ' + v); }
   for (const n of [1, 7, 10]) { await p.evaluate((n) => { S.stop = n; go('stop'); }, n); check(!(await overflow(p)), 'no sideways overflow at 320px: stop ' + n); }

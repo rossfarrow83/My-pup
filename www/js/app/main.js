@@ -298,8 +298,10 @@ later(on("widgets"), "widgets", () => import("./features/widgets/index.js"), { a
 later(on("councilPortal"), "council", () => import("./features/council/index.js"), { after: true, css: "partners" });
 later(on("councilPortal"), "councilHandoff", () => import("./features/council/handoff.js"), { after: true });
 
-/* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened */
-later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"));
+/* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened.
+   After the Road: only Me uses it, and Me (one of the course's screens) is drawn once the modules after the first screen
+   are in (core/router.js waitsForLater), so the Road does not wait for it. */
+later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"), { after: true });
 
 /* the redrawn puppy and kitten (art2 flag; features/art2/, docs/art2.md): the puppy's brings the animated rig with it */
 later(() => flags.flag("art2") === true && !catsSpecies.catMode, "art2Puppy", () => import("./features/art2/puppy.js"), { after: true });

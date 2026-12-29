@@ -129,14 +129,22 @@ const mySuites = (suites) => {
 
   /* ---------- 1. First run (no save) ---------- */
   if (want('1')) {
+    /* as shipped (onboarding2, docs/onboarding2.md): Meet, About you, the room, then the Road's next-step card */
     const p = await mk({ save: null });
-    await step(p, 'intro-name', async () => {});
-    await step(p, 'intro-look', () => p.click('[data-act="obname"]'));
-    await step(p, 'intro-look-picked', () => p.click('[data-look="0"]'));
-    await step(p, 'intro-room-cue', async () => { await ev(p, () => { TR.S.onboard.step = 'room'; TR.render(); }); await run(p, 3500); });
+    await step(p, 'intro-meet', async () => {});
+    await step(p, 'intro-meet-petted', () => p.click('#ob2-pup'));
+    await step(p, 'intro-you', () => p.click('[data-act="ob2next"]'));
+    await step(p, 'intro-you-picked', async () => { await p.click('[data-ob2set="who:house"]'); await p.click('[data-ob2set="worry:nights"]'); });
+    await step(p, 'intro-room-cue', async () => { await p.click('[data-act="ob2next"]'); await run(p, 3500); });
     await step(p, 'intro-yay', () => p.click('#ob-door'));
     await step(p, 'road-first', () => p.click('[data-act="obdone"]'));
     await p.context().close();
+    /* switched off (config.js onboarding2: false): the earlier first run */
+    const q = await mk({ save: null, flags: { onboarding2: false } });
+    await step(q, 'intro-name (onboarding2 off)', async () => {});
+    await step(q, 'intro-look (onboarding2 off)', () => q.click('[data-act="obname"]'));
+    await step(q, 'intro-look-picked (onboarding2 off)', () => q.click('[data-look="0"]'));
+    await q.context().close();
   }
   /* ---------- 2. The course, flags off: road, match, trial, games, lessons, test, certificate, Me ---------- */
   if (want('2')) {
@@ -285,7 +293,8 @@ const mySuites = (suites) => {
     const p = await mk({ flags: { cats: true }, save: null });
     await step(p, 'species', () => p.waitForSelector('button[data-species="cat"]'));
     await step(p, 'kitten-intro', async () => { await p.click('button[data-species="cat"]'); await p.waitForFunction(() => window.TR && TR.ready && TR.catMode, null, { timeout: 15000 }); });
-    await p.click('[data-act="obname"]'); await p.locator('.look').nth(4).click();
+    await step(p, 'kitten-intro-you', async () => { await p.locator('[data-ob2look]').nth(4).click(); await p.click('[data-act="ob2next"]'); });
+    await p.click('[data-act="ob2next"]');
     await step(p, 'kitten-intro-room', async () => { await ev(p, () => { TR.S.onboard.step = 'room'; TR.render(); }); await run(p, 3500); });
     await p.click('[data-act="obdoor"]'); await p.click('[data-act="obdone"]');
     await step(p, 'kitten-road', () => go(p, 'road'));
@@ -407,8 +416,12 @@ const mySuites = (suites) => {
     const p = await mk({ save: null, clock: false }); kpage = p;
     const V = () => ev(p, () => TR.S.view);
     await kstep('first run', async () => {
-      await kbd(p, '#ob-name', 'first run', 'Tab'); await p.keyboard.press('Shift+Tab'); await p.keyboard.type('Biscuit');
-      await kbd(p, '[data-act="obname"]', 'first run'); await kbd(p, '[data-look="0"]', 'first run');
+      /* as shipped (onboarding2): the puppy (Enter says hello), the name, a look and Next on Meet; About you's choices and Next */
+      await kbd(p, '#ob2-pup', 'first run');
+      await kbd(p, '#ob2-name', 'first run', 'Tab'); await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Control+A'); await p.keyboard.type('Biscuit');
+      await kbd(p, '[data-ob2look="0"]', 'first run'); await kbd(p, '[data-act="ob2next"]', 'first run');
+      await p.waitForSelector('[data-act="ob2youskip"]', { timeout: 8000 });
+      await kbd(p, '[data-ob2set="worry:toilet"]', 'first run'); await kbd(p, '[data-act="ob2next"]', 'first run');
       await p.waitForSelector('[data-act="obdoor"]', { timeout: 8000 }); await kbd(p, '[data-act="obdoor"]', 'first run');
       await p.waitForSelector('[data-act="obdone"]', { timeout: 8000 }); await kbd(p, '[data-act="obdone"]', 'first run');
       if (await V() !== 'road') throw new Error('first run did not end on the Road');

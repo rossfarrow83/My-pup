@@ -68,7 +68,8 @@ const showCard = (p, n, c) => p.evaluate(([n, c]) => { const S = TR.S; S.onboard
     const banner = await p.locator('.rv-banner').innerText();
     check(/Review mode/.test(banner) && /of \d+ items approved/.test(banner), 'a banner says review mode is on, with approval counts', banner);
     check(await p.locator('.rv-filter input#rv-unreviewed').count() === 1, 'Learn has a "Show unreviewed only" switch');
-    const lessonBadges = await p.evaluate(() => [...document.querySelectorAll('button[data-lesson]')].map((b) => { const c = b.closest('.card'); const r = c && c.querySelector('.rv'); return r ? r.className : ''; }));
+    /* the lessons' own buttons (not the first-visit card's "Start lesson 1": onboarding2, on as shipped) */
+    const lessonBadges = await p.evaluate(() => [...document.querySelectorAll('button[data-lesson]')].filter((b) => !b.closest('.ob2-tipcard')).map((b) => { const c = b.closest('.card'); const r = c && c.querySelector('.rv'); return r ? r.className : ''; }));
     check(lessonBadges.length === 14 && lessonBadges.every(Boolean), 'every lesson and game in Learn has a status badge', lessonBadges);
     check(/rv-approved/.test(lessonBadges[0]) && /rv-draft/.test(lessonBadges[1]), 'a fully approved lesson shows Approved, the others Draft', lessonBadges.slice(0, 2));
     const ruleBadges = await p.evaluate(() => [...document.querySelectorAll('ul.rules li')].map((li) => (li.querySelector('.rv') || {}).className || ''));

@@ -1,7 +1,9 @@
 /* Life events in the puppy simulation (lifeEvents flag, features/lifeevents, docs/life-events.md).
    Checks:
-   1. Flag off (as shipped): nothing in features/lifeevents or content/<locale>/lifeevents is fetched, no wording file,
-      the set-up screen has no "Life events" list and the practice room lists its ten scenarios, as before.
+   1. On with the shipped config (since December 2026): the life events load and the set-up screen lists them.
+      Switched off (config.js lifeEvents: false, as a remote switch can): nothing in features/lifeevents or
+      content/<locale>/lifeevents is fetched, no wording file, the set-up screen has no "Life events" list and the
+      practice room lists its ten scenarios, as before; the remote switches may only turn it off.
    2. Flag on: the set-up screen lists the five life events, each with "Practise" (named for screen readers); keyboard
       only, Practise opens the event in the practice room with focus on its heading.
    3. Each event played through in the practice room: a work day and the storm handled well (as good as a careful
@@ -113,18 +115,30 @@ const SHOTS = process.env.SHOTS || '';
   const best = (card, opts) => { for (const it of EN.items) for (const bt of it.beats) if (bt.card.title === card) return bt.card.options.find((o) => o.grade === 'best').id; return opts[0]; };
   const worst = (card, opts) => { const rank = { harmful: 0, poor: 1, good: 2, best: 3 }; for (const it of EN.items) for (const bt of it.beats) if (bt.card.title === card) return bt.card.options.slice().sort((a, c) => rank[a.grade] - rank[c.grade])[0].id; return opts[0]; };
 
-  /* ---------- 1. Flag off (as shipped) ---------- */
+  /* ---------- 1. On as shipped; switched off (config.js lifeEvents: false, or remotely): as before ---------- */
   {
-    const p = await mk({ flags: { sim2: true } });
+    const p = await mk({ flags: {} });
+    await p.goto(URL);
+    await ready(p);
+    await p.waitForSelector('#le-setup');
+    check(await p.evaluate(() => TR.FLAGS.lifeEvents === true && TR.FLAGS.sim2 === true), 'on by default: lifeEvents is on with the shipped config');
+    check(p.asked.some((u) => /features\/lifeevents\/load\.js/.test(u)) && await p.locator('#le-setup [data-le-try]').count() === IDS.length, 'shipped config: the life events load and the set-up screen lists them');
+    check((await p.locator('#le-setup').innerText()).includes(STR['lifeevents.draft_note']), 'shipped config: the list still says the situations are a draft waiting for the vet and behaviourist');
+    await p.context().close();
+  }
+  {
+    const p = await mk({ flags: { sim2: true, lifeEvents: false } });
     await p.goto(URL);
     await p.waitForFunction(() => window.TR && TR.simLoadedOk === true, null, { timeout: 20000 });
     await p.waitForSelector('[data-sim="practice"]');
-    check(await p.evaluate(() => TR.FLAGS.lifeEvents) === false, 'flag off: lifeEvents is off as shipped');
-    check(await p.locator('#le-setup').count() === 0, 'flag off: the set-up screen has no life events list');
-    check(!p.asked.some((u) => /features\/lifeevents\/|content\/\w+\/lifeevents\/|strings-lifeevents/.test(u)), 'flag off: nothing of the life events is fetched', p.asked.filter((u) => /lifeevents/.test(u)));
-    check(await p.evaluate(() => window.TR.lifeEventsReady === undefined), 'flag off: the life events never start');
+    check(await p.evaluate(() => TR.FLAGS.lifeEvents) === false, 'switched off: lifeEvents is off');
+    check(await p.locator('#le-setup').count() === 0, 'switched off: the set-up screen has no life events list');
+    check(!p.asked.some((u) => /features\/lifeevents\/|content\/\w+\/lifeevents\/|strings-lifeevents/.test(u)), 'switched off: nothing of the life events is fetched', p.asked.filter((u) => /lifeevents/.test(u)));
+    check(await p.evaluate(() => window.TR.lifeEventsReady === undefined), 'switched off: the life events never start');
+    const pol = await p.evaluate(async () => (await import('/js/app/core/remote-flags.js')).REMOTE_POLICY.lifeEvents);
+    check(pol && pol.off === true && pol.on === false, 'remote switches may turn lifeEvents off, never on', pol);
     await p.click('[data-sim="practice"]'); await p.waitForSelector('#sim-scenarios');
-    check(await p.locator('#sim-scenarios li').count() === 10, 'flag off: the practice room lists its ten scenarios, as before');
+    check(await p.locator('#sim-scenarios li').count() === 10, 'switched off: the practice room lists its ten scenarios, as before');
     await p.context().close();
   }
 
@@ -256,7 +270,8 @@ const SHOTS = process.env.SHOTS || '';
   await p.click(`#sim-card [data-sim-opt="${pick}"]`); await p.click('[data-sim="choose"]'); await settle(p, 200);
   const dec = await p.evaluate((card) => window.__ev.filter(([n, pr]) => n === 'sim_decision' && pr.id === card).map(([, pr]) => pr), life);
   check(dec.length === 1 && dec[0].grade === 'best' && Object.keys(dec[0]).every((k) => ['id', 'grade', 'expired', 'seconds'].includes(k)), 'the decision is reported like every other card (id, grade, timing: no free text)', dec);
-  check(!(await p.evaluate(() => window.__ev.map(([n]) => n))).some((n) => /life/i.test(n)), 'no usage event of its own');
+  /* (not lifecycle_message: the first session's tips send that, onboarding2 on as shipped) */
+  check(!(await p.evaluate(() => window.__ev.map(([n]) => n))).some((n) => /life_?event|^life_/i.test(n)), 'no usage event of its own');
   /* The rest of the day on the plan, then the debrief. */
   for (let i = 0; i < 6 && await p.locator('#sim-card').count(); i++) { if (!(await p.locator('[data-sim="choose"]').count())) await p.locator('#sim-card [data-sim-opt]').first().click(); await p.click('[data-sim="choose"]'); await settle(p, 150); }
   await p.click('[data-sim="endDay"]'); await p.waitForSelector('[data-sim="toPlanner"]', { timeout: 30000 });

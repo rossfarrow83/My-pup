@@ -1,4 +1,4 @@
-/* The first run, second version (onboarding2 flag, off by default; docs/onboarding2.md). main.js loads this with
+/* The first run, second version (onboarding2 flag, on as shipped since December 2026; docs/onboarding2.md). main.js loads this with
    later(...) before the first screen, only with the flag on, so with it off nothing here is fetched and the first run
    is exactly as before (features/onboarding.js).
 

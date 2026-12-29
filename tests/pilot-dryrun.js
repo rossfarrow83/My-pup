@@ -255,8 +255,9 @@ const J = {
     await ph.p.waitForSelector('#acct-code'); await ph.p.fill('#acct-code', '123456'); await ph.p.click('[data-act="acode"]');
     await T.until(ph, () => !!(window.TRCloud && TRCloud.user()));
   },
-  /* The first run, from wherever the person is: the Road's "Meet your puppy" card, the course choice, then name, look
-     and the first wee. course: puppy, rescue or cat. */
+  /* The first run, from wherever the person is: the Road's "Meet your puppy" card, the course choice, then Meet (name
+     and look) and About you as shipped (onboarding2; name, then look, with it switched off) and the first wee.
+     course: puppy, rescue or cat. */
   async firstRun(T, ph, { course = 'puppy', name = 'Biscuit', keyboard = false } = {}) {
     const press = async (sel) => { if (keyboard) { await ph.p.focus(sel); await ph.p.keyboard.press('Enter'); } else await ph.p.click(sel); };
     if (!['intro', 'track'].includes(await T.view(ph))) await press('#view [data-act="intro"]');
@@ -264,10 +265,19 @@ const J = {
       await press(`button[data-course="${course}"]`);
       if (course !== 'puppy') await ph.p.waitForFunction((c) => window.TR && TR.ready && (c === 'cat' ? !!TR.catMode : !!TR.rescueMode), course, { timeout: 20000 });
     }
-    await T.until(ph, () => TR.S.view === 'intro' && !!document.querySelector('#ob-name, [data-act="obname"]'));
-    await ph.p.fill('#ob-name', name);
-    await press('[data-act="obname"]');
-    await press('#view .look >> nth=0');
+    await T.until(ph, () => TR.S.view === 'intro' && !!document.querySelector('#ob2-pup, #ob-name, [data-act="obname"]'));
+    if (await ph.p.locator('#ob2-pup').count()) {
+      /* the first run as shipped (onboarding2, docs/onboarding2.md): Meet (name and look), About you (both optional) */
+      await ph.p.fill('#ob2-name', name);
+      await press('[data-ob2look="0"]');
+      await press('[data-act="ob2next"]');
+      await ph.p.waitForSelector('[data-act="ob2youskip"]');
+      await press('[data-act="ob2next"]');
+    } else {
+      await ph.p.fill('#ob-name', name);
+      await press('[data-act="obname"]');
+      await press('#view .look >> nth=0');
+    }
     await press('[data-act="obdoor"]');
     await press('[data-act="obdone"]');
     await T.until(ph, () => TR.S.view === 'road' && TR.S.onboard.done);

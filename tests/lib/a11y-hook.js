@@ -28,6 +28,10 @@ async function scan(p, why) {
     if (sig === null || seen.has(sig)) return;
     seen.add(sig);
     const vp = p.viewportSize();
+    /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
+       clamp that (a shorter screen at 1280 px), so it is put back after, as the suite left it. Pages that scroll as a
+       whole (the admin, the website) are left as before. */
+    const at = await p.evaluate(() => { const doc = [document.scrollingElement, document.documentElement, document.body]; window.__a11yAt = [...document.querySelectorAll('*')].filter((e) => !doc.includes(e) && (e.scrollTop || e.scrollLeft)).map((e) => [e, e.scrollLeft, e.scrollTop]); return true; }).catch(() => null);
     const view = await p.evaluate(() => (window.TR && TR.S ? TR.S.view : location.pathname.split('/').slice(-2).join('/') + location.hash)).catch(() => '');
     /* No transitions while the width changes and back: a position in % would otherwise glide from where it was at
        1280px for a second after the check, and the suite's own layout checks would catch it half way. */
@@ -60,6 +64,7 @@ async function scan(p, why) {
       if (meShut.length) await p.evaluate((shut) => { for (const [b, body, h] of shut) { const x = document.getElementById(b), y = document.getElementById(body); if (x && y) { x.setAttribute('aria-expanded', 'false'); y.setAttribute('hidden', h); } } }, meShut).catch(() => {});
       await p.emulateMedia({ colorScheme: null }).catch(() => {});
       if (vp) await p.setViewportSize(vp).catch(() => {});
+      if (at) await p.evaluate(() => { for (const [e, x, y] of window.__a11yAt || []) e.scrollTo({ left: x, top: y, behavior: 'instant' }); delete window.__a11yAt; }).catch(() => {});
       await p.evaluate(() => { void document.body.offsetHeight; const st = document.getElementById('a11y-no-transition'); if (st) st.remove(); }).catch(() => {});
     }
   } catch (e) { /* the page went away mid-check */ } finally { busy = false; }

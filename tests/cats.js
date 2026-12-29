@@ -84,10 +84,14 @@ const DOG_SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, na
   await p.click('button[data-species="cat"]');
   await p.waitForFunction(() => window.TR && TR.ready && TR.catMode, null, { timeout: 15000 });
   check(await p.evaluate(() => TR.S.species === 'cat' && TR.S.view === 'intro'), 'choosing a kitten reloads into the kitten first run');
-  check(/Name your kitten/.test(await text(p)), 'first run says kitten');
-  await p.fill('input', 'Miso'); await p.getByText('Next').click();
-  check(await p.locator('.look svg').count() >= 6 && /Tortoiseshell/.test(await text(p)), 'six kitten looks to pick from');
-  await p.locator('.look').nth(4).click();
+  /* the first run as shipped (onboarding2, docs/onboarding2.md): Meet with the name and the look, About you, the room */
+  check(/Meet your practice kitten/.test(await text(p)) && /Tap or stroke your kitten/.test(await text(p)), 'first run says kitten');
+  await p.fill('#ob2-name', 'Miso');
+  check(await p.locator('[data-ob2look] svg').count() >= 6 && await p.locator('[data-ob2look][aria-label="Tortoiseshell"]').count() === 1, 'six kitten looks to pick from');
+  await p.locator('[data-ob2look]').nth(4).click();
+  await p.click('[data-act="ob2next"]');
+  check(/Litter training/.test(await text(p)), 'About you offers the kitten course\'s worries (litter training)');
+  await p.click('[data-act="ob2next"]');
   check(/Litter tray/.test(await text(p)) && !/Garden door/.test(await text(p)), 'the first trip is to the litter tray, not the garden door');
   { const d = await (await p.$('[data-act="obdog"]')).boundingBox(), t = await (await p.$('[data-act="obdoor"]')).boundingBox();
     await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 10 }); await p.mouse.up(); }

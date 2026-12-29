@@ -29,7 +29,9 @@ scripted checks in `tests/a11y.js`. No screen reader testing on real devices yet
    console including Insights, the partner portal and partner invites, payments and the paywall, AI consent,
    analytics consent, circles, emails, the insurer card, review mode, store builds, German, Welsh, backer rewards and the redeem form): those suites are
    run again with `tests/lib/a11y-hook.js` loaded, which runs axe in both colour schemes and both widths after each
-   of their steps, reusing their stand-ins for Supabase, Stripe, RevenueCat and the Workers. The server-marking and pilot suites are
+   of their steps, reusing their stand-ins for Supabase, Stripe, RevenueCat and the Workers; it then puts the page
+   back as it was, the app screen's scroll position included (a shorter screen at 1280 px would otherwise leave it
+   clamped, and the suite's next step somewhere else). The server-marking and pilot suites are
    not run this way (a step waits 200 ms for a note, or counts requests); the pilot's Feedback button and dialog
    are checked in their own section instead, with focus kept in the dialog and returned to the button. `A11Y_QUICK=1` skips
    this part; `A11Y_ONLY=7a,7h` runs only some sections.

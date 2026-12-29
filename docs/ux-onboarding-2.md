@@ -1,8 +1,8 @@
 # Onboarding and the first session: audit, benchmark and what was built (December 2026)
 
 A deeper look at how Pawprentice greets a new person and carries them through their first session, measured against
-published onboarding and learning research, and the improvements built behind the new `onboarding2` flag (off by
-default; `docs/onboarding2.md` says how it works and how to switch it on). The earlier sweeps
+published onboarding and learning research, and the improvements built behind the new `onboarding2` flag (on as
+shipped since December 2026; `docs/onboarding2.md` says how it works and how to switch it off). The earlier sweeps
 (`docs/ux-ideas.md`, `docs/ux-review.md`) fixed many small problems on the screens themselves; this one is about the
 shape of the first minute and the first session.
 

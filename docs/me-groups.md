@@ -33,7 +33,7 @@ The flag is **on** as shipped since December 2026 (`core/flags.js`, `config.js`;
 
 ## How it works
 
-`features/me-groups/index.js` (loaded with `later(on("meGroups"), ...)`, so with the flag off it is never fetched) runs after every other after-render hook (order 9000) on Me: it adds the contents list after the `h1`, the sections before "Start over", and moves every card into its section. A `MutationObserver` on `#view` moves in cards that arrive later (the simulation's Play settings, which load after the first screen; cards that wait for the server). Its wording is `content/<locale>/strings-megroups.json`; its styles are injected by the module.
+`features/me-groups/index.js` (loaded with `later(on("meGroups"), ..., { after: true })`, so with the flag off it is never fetched; after the first screen since December 2026, when `onboarding2` shipped on and the Road needed the room in its speed budget, `tests/perf.js`: only Me uses it, and Me is drawn once the modules after the first screen are in) runs after every other after-render hook (order 9000) on Me: it adds the contents list after the `h1`, the sections before "Start over", and moves every card into its section. A `MutationObserver` on `#view` moves in cards that arrive later (the simulation's Play settings, which load after the first screen; cards that wait for the server). Its wording is `content/<locale>/strings-megroups.json`; its styles are injected by the module.
 
 Each feature says which section its card belongs to, next to its imports:
 

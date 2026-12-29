@@ -7,13 +7,14 @@
    - the breed shortlist says that choosing one finishes the step on the road (the road item needs a breed);
    - the practice games opened from the Puppy tab ("Catch the sit", "A short walk") have "Not now" back to the Puppy
      tab, with focus on that game's Play button, and no "Not now" during a running trial;
-   - choosing a course or species (a reload) and changing language in Me keep focus on the new screen's heading or on
-     the language menu, which names Welsh as "Cymraeg";
+   - choosing a course or species (a reload) and changing language in Me keep focus on the new screen's heading (Meet,
+     the first run as shipped: onboarding2) or on the language menu, which names Welsh as "Cymraeg";
    - segmented buttons: "2 min" stays on one line at 390 px, and the speed note is not glued to its buttons.
    Run with: NODE_PATH=$(npm root -g) node tests/firstrun.js */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ME = require('./lib/me');   /* Me in sections (meGroups, on as shipped): opens the section holding a control first */
+const toRoom = require('./lib/firstrun');
 const ROOT = path.join(__dirname, '..', 'www'), DIR = path.join(__dirname, 'shots') + path.sep;
 fs.mkdirSync(DIR, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -45,7 +46,8 @@ const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done', wee: tru
   };
   const shot = (p, n) => p.screenshot({ path: DIR + 'firstrun-' + n + '.png' });
   const focused = (p) => p.evaluate(() => { const a = document.activeElement; return a ? (a.id ? '#' + a.id : a.tagName + (a.dataset.act ? '[' + a.dataset.act + ']' : '')) + ' ' + (a.textContent || '').trim().slice(0, 40) : ''; });
-  const firstMinute = async (p, look = 2) => { await p.click('button[data-act="obname"]'); await p.click(`button[data-look="${look}"]`); };
+  /* the first run up to its room, as shipped (onboarding2: Meet, About you) or with it switched off (tests/lib/firstrun.js) */
+  const firstMinute = (p, look = 2) => toRoom(p, { look });
   /* The painted parts of the puppy against the Bowl label and the door, in px. */
   const room = (p) => p.evaluate(() => {
     const fx = [...document.querySelectorAll('#ob-scene .fix')].map((f) => f.getBoundingClientRect());
@@ -159,7 +161,8 @@ const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done', wee: tru
     await p.focus(`[data-course="${course}"]`); await p.keyboard.press('Enter');
     await p.waitForFunction(() => window.TR && TR.ready && TR.S.view === 'intro', null, { timeout: 15000 });
     await p.waitForTimeout(100);
-    check(/^H1 Name your (kitten|dog)/.test(await focused(p)), `choosing the ${course} course: focus on "Name your ..." after the reload, not the top of the page`, await focused(p));
+    /* the first run as shipped (onboarding2) starts with Meet: "Meet your practice kitten" or "... dog" */
+    check(/^H1 Meet your practice (kitten|dog)/.test(await focused(p)), `choosing the ${course} course: focus on "Meet your practice ..." after the reload, not the top of the page`, await focused(p));
     check(await p.evaluate(() => sessionStorage.getItem('trialrun.refocus')) === null, 'the note is used once');
     await p.context().close();
   }
@@ -167,7 +170,7 @@ const SAVE = { v: 1, view: 'road', onboard: { done: true, step: 'done', wee: tru
     const p = await mk({ flags: { cats: true } });
     await p.focus('[data-species="cat"]'); await p.keyboard.press('Enter');
     await p.waitForFunction(() => window.TR && TR.ready && TR.catMode, null, { timeout: 15000 }); await p.waitForTimeout(100);
-    check(/^H1 Name your kitten/.test(await focused(p)), 'puppy or kitten (cats flag alone): focus on "Name your kitten" after the reload', await focused(p));
+    check(/^H1 Meet your practice kitten/.test(await focused(p)), 'puppy or kitten (cats flag alone): focus on "Meet your practice kitten" after the reload', await focused(p));
     await p.reload(); await p.waitForTimeout(100);
     check(!/^H1 /.test(await focused(p)), 'a later reload the person did not ask for through the app leaves focus alone');
     await p.context().close();

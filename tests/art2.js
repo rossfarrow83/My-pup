@@ -148,9 +148,14 @@ const ART2_FILES = /features\/art2\/|strings-art2\.json/;
     /* The live puppy can also get overexcited mid-check (high arousal or mouthing makes its eyes wide and brows raised):
        settle its needs before re-setting the pose, so the check is about the drawing, not the simulation's mood. */
     const settle = () => p.evaluate(() => { const m = TR.sim && TR.sim(); if (m && m.s && m.s.needs) Object.assign(m.s.needs, { arousal: 0, stress: 0, sleepPressure: 0 }); });
-    await settle(); await pose(p, 'stand');
+    /* Settling the needs does not change what the paused puppy is doing (a mouthy or excited moment keeps its wide eyes),
+       and the accessibility scans keep the day running for a while before it is paused (tests/a11y.js part 4 failed
+       here two times in three, December 2026): so its face is set calm too (simui/play.js P.rigLayers, as training
+       does), and the brows must follow. */
+    await settle(); await p.evaluate(() => { TR.P.rigLayers = { ears: 'neutral', eyes: 'soft', mouth: 'relaxed', tail: 'neutral' }; }); await pose(p, 'stand');
     let ok = false; for (let i = 0; i < 20 && !(ok = await calm()); i++) { if (i % 5 === 4) { await settle(); await pose(p, 'stand'); } else await p.waitForTimeout(250); }
     check(ok, 'relaxed: neutral brows, no worry marks', await attrs(p));
+    await p.evaluate(() => { TR.P.rigLayers = null; });
     /* The same for the next shapes: the live puppy's mood stays out of the way (settled), the pose or signal decides. */
     await settle();
     await p.evaluate(() => { const r = TR.P.rig; r.play('lipLick', 30, performance.now()); r.apply(performance.now()); });

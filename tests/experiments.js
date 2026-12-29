@@ -7,6 +7,8 @@
       sent once, with only the experiment and the variant; it is sticky across a reload (no second exposure); someone
       who started before the experiment is left out of a "new people only" one; withdrawing deletes the record and
       brings back the control.
+   2b. With the first run as shipped (onboarding2 on; the other sections switch it off, as the headline point is on the
+      earlier first run's "Name your puppy" screen): Meet has its own heading and no exposure is sent for the point.
    3. Flag on, not agreed (unanswered, then "No thanks"): the control, no draw, nothing stored, no event.
    4. A remote file with invalid definitions (unknown keys, bad weights, an unknown event, a denied point, a list that is
       not a list): each is ignored with its reason, the control shows, nothing is sent.
@@ -31,7 +33,11 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 const SUPA = 'https://proj.supabase.co';
-const CONFIG = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+/* The first run's headline point (onboarding.intro) is on the earlier first run's "Name your puppy" screen, so the new
+   first run (onboarding2, on as shipped) is switched off here, as config.js onboarding2: false can; section 2b checks
+   that as shipped the point is not shown and nothing is sent for it. */
+const SHIPPED = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
+const CONFIG = SHIPPED + '\nwindow.TR_CONFIG.flags.onboarding2 = false;';
 const STORE = (c) => c.replace('supabaseUrl: ""', `supabaseUrl: "${SUPA}"`).replace('supabaseAnonKey: ""', 'supabaseAnonKey: "anon"').replace('analytics: false', 'analytics: true');
 const ON = (c) => c.replace('experiments: false', 'experiments: true');
 const EN = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-experiments.json'), 'utf8'));
@@ -181,6 +187,25 @@ const FILE = (experiments, flags = {}) => ({ about: 'Live switches', flags, expe
     check(await p.evaluate(() => localStorage.getItem('trialrun.experiments.v1') === null), 'withdrawing deletes the draw from the phone at once');
     await replay(p);
     check(JSON.stringify(await headline(p)) === JSON.stringify(CONTROL) && (await exposures(p, net)).length === 2, 'and brings back the control, with nothing sent');
+    await ctx.close();
+  }
+
+  /* ---------- 2b. Flag on, agreed, with the first run as shipped (onboarding2): the point is not on its screens ---------- */
+  {
+    const OB2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/strings-onboarding2.json'), 'utf8'));
+    const { ctx, p, net } = await mk({ config: ON(STORE(SHIPPED)), remote: FILE([INTRO]) });
+    await p.goto(URL);
+    await p.waitForSelector('#ob2-pup');
+    await p.click('button[data-act="obskip"]');
+    await p.waitForFunction(() => TR.S.view === 'road');
+    await agree(p);
+    await p.evaluate(() => TR.REMOTE_REFRESH);
+    await setId(p, idFor(INTRO, 'b'));
+    await p.reload();
+    check((await p.evaluate(() => TR.experimentsState())).running.join() === 'intro-headline-1', 'onboarding2 on (as shipped): the experiment on the first run\'s headline is running');
+    await replay(p);
+    check((await headline(p))[0] === plain(OB2['onboarding2.hello.title']) && await p.locator('#ob2-pup').count() === 1, 'onboarding2 on: the replayed first run is Meet, with its own heading (the point is on the earlier first run only)', await headline(p));
+    check((await exposures(p, net)).length === 0, 'onboarding2 on: no experiment_exposure is sent for a point that was not shown');
     await ctx.close();
   }
 

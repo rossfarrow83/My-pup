@@ -15,6 +15,7 @@
      moderators do not get the tab.
    Run with: NODE_PATH=$(npm root -g) node tests/analytics.js   (SHOTS=/some/folder saves screenshots there) */
 const { chromium } = require('playwright');
+const toRoom = require('./lib/firstrun');   /* the first run up to its room, as shipped (onboarding2) or switched off */
 const ME = require('./lib/me');
 const http = require('http'), fs = require('fs'), path = require('path');
 /* The brand's colours as the browser reports them (www/brand.json), so a palette change needs no edit here. */
@@ -184,7 +185,7 @@ const STUB = (who) => `(function () {
   const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
   const firstRun = async (p) => {
     await p.goto(URL);
-    await p.fill('#ob-name', PUP); await p.click('button[data-act="obname"]'); await p.click('button[data-look="0"]');
+    await toRoom(p, { name: PUP, look: 0 });   /* the first run as shipped (onboarding2: Meet, About you), then its room */
     await p.click('button[data-act="obdoor"]'); await p.click('button[data-act="obdone"]');
     await p.waitForFunction(() => TR.S.view === 'road');
   };

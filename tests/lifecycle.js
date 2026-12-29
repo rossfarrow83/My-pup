@@ -135,7 +135,7 @@ const TRACK = () => {
     check(!p.asked.some((u) => /lifecycle/.test(u)), 'no lifecycle module, plan or wording is fetched', p.asked.filter((u) => /lifecycle/.test(u)));
     check(await p.evaluate(() => !document.getElementById('lc-style')), 'no style is added');
     check(await store(p) === null, 'nothing is stored');
-    check(await p.evaluate(() => window.__tracked.length === 0 || !window.__tracked.some(([n]) => n === 'lifecycle_message')), 'no usage event');
+    check(await p.evaluate(() => window.__tracked.length === 0 || !window.__tracked.some(([n, pr]) => n === 'lifecycle_message' && !/^ob2_/.test((pr || {}).step))), 'no usage event');
     await p.context().close();
   }
 
@@ -210,7 +210,8 @@ const TRACK = () => {
     check((await store(p)).dismissed.welcome === '1', 'and it is kept');
     await p.reload(); await settle(p);
     check(await p.locator('#lc-card').count() === 0, 'it does not come back after a reload');
-    const tr = await p.evaluate(() => window.__tracked.filter(([n]) => n === 'lifecycle_message'));
+    /* (the first session's own steps, ob2_*, share the event: onboarding2, on as shipped; docs/onboarding2.md) */
+    const tr = await p.evaluate(() => window.__tracked.filter(([n, pr]) => n === 'lifecycle_message' && !/^ob2_/.test((pr || {}).step)));
     check(JSON.stringify(tr) === JSON.stringify([['lifecycle_message', { step: 'welcome', action: 'shown' }], ['lifecycle_message', { step: 'welcome', action: 'dismissed' }]]), 'usage statistics: the step and what happened, once each, nothing else', tr);
 
     await at(p, plus(T0, 3));

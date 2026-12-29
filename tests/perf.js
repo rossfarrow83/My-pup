@@ -127,9 +127,14 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
   const gated = first.files.filter((f) => GATED.test(f));
   check(!gated.length, 'no flag-gated module is fetched with its flag off', gated);
   /* The flag-gated features' stylesheets (main.js later(..., { css }), core/lazy.js loadCss) load only with them. */
-  const LAZY_CSS = [...new Set([...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\(.*\bcss: "([\w-]+)"/gm)].map((x) => 'css/' + x[1] + '.css'))];
-  const css = first.cssFiles.filter((f) => LAZY_CSS.includes(f));
-  check(LAZY_CSS.length >= 14 && !css.length, `none of the ${LAZY_CSS.length} flag-gated stylesheets is fetched with its flag off (${first.cssFiles.length} stylesheets before the Road)`, css);
+  const CSS_LINES = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\((?:on\("(\w+)"\))?.*\bcss: "([\w-]+)"/gm)].map((x) => ({ flag: x[1], css: 'css/' + x[2] + '.css' }));
+  const LAZY_CSS = [...new Set(CSS_LINES.map((l) => l.css))];
+  /* those whose flag ships on (true in www/config.js; onboarding2: docs/onboarding2.md) load with it, before the Road */
+  const CONFIG_SRC = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
+  const SHIPPED_CSS = [...new Set(CSS_LINES.filter((l) => l.flag && new RegExp('^\\s+' + l.flag + ': true,?\\s*$', 'm').test(CONFIG_SRC)).map((l) => l.css))];
+  const css = first.cssFiles.filter((f) => LAZY_CSS.includes(f) && !SHIPPED_CSS.includes(f));
+  check(LAZY_CSS.length >= 14 && !css.length, `none of the ${LAZY_CSS.length - SHIPPED_CSS.length} flag-gated stylesheets is fetched with its flag off (${first.cssFiles.length} stylesheets before the Road; ${SHIPPED_CSS.length} ship on)`, css);
+  check(SHIPPED_CSS.every((f) => first.cssFiles.includes(f)), `the stylesheets whose flag ships on load with it (${SHIPPED_CSS.join(', ')})`, first.cssFiles);
   check(runs.every((r) => !r.cssFiles.includes('css/sim.css')), 'the simulation\'s stylesheet is not fetched before the Road (it comes with the simulation)', runs.map((r) => r.cssFiles.filter((f) => /sim/.test(f))));
   const early = runs.flatMap((r) => r.files.filter((f) => SCREENS.includes(f)));
   check(SCREENS.length >= 25 && !early.length, `the course's screens (${SCREENS.length} modules: the Puppy tab and the trial, lessons, Test, certificate, Me...) are not fetched before the Road is interactive`, [...new Set(early)]);

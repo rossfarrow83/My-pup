@@ -1,5 +1,12 @@
 # Life events in the puppy simulation (`lifeEvents` flag)
 
+**Status: on by default since December 2026** (the owner's decision): `lifeEvents: true` is set in
+`www/js/app/core/flags.js` DEFAULTS and `www/config.js`; `lifeEvents: false` in `www/config.js` switches it off and the
+simulation plays exactly as before. A remote switch may turn it off but never on (`core/remote-flags.js`). The offline
+investor demo switches every flag on (`scripts/demo.mjs`), so it already shows them. The wording is still a draft for
+the vet and behaviourist review and the native-speaker review (below); the app keeps saying so under the list of life
+events and in "What we learned" (`lifeevents.draft_note`).
+
 Real life gets in the way of the best routine. With the `lifeEvents` flag on, the realistic puppy trial (`sim2`)
 has five **life events**: things that happen to new owners, each built as a life scenario on the simulation's own
 cards, director and scoring. Nothing is a parallel system: every choice goes through the same needs, behaviour,
@@ -42,11 +49,11 @@ chewing, restlessness). Each scenario's `outcome` names the measure good handlin
 
 ## Flag behaviour
 
-- **Off (as shipped).** `main.js` does not load `features/lifeevents/`; no wording file or content is fetched; the
-  simulation's data is the bundled one and every seed plays exactly as before (`tests/sim/life-events.test.mjs`,
-  `tests/life-events.js` section 1). The engine's hooks (pools, packs, a `condition` effect's `label`, the
-  `conditions` outcome, `dropUnknownCards`) do nothing without a pack.
-- **On.** `features/lifeevents/load.js` (small, before the first screen) loads `strings-lifeevents.json` and registers
+- **Switched off** (`lifeEvents: false` in `www/config.js`). `main.js` does not load `features/lifeevents/`; no
+  wording file or content is fetched; the simulation's data is the bundled one and every seed plays exactly as before
+  (`tests/sim/life-events.test.mjs`, `tests/life-events.js` section 1). The engine's hooks (pools, packs, a
+  `condition` effect's `label`, the `conditions` outcome, `dropUnknownCards`) do nothing without a pack.
+- **On (as shipped).** `features/lifeevents/load.js` (small, before the first screen) loads `strings-lifeevents.json` and registers
   a pack in `simui/load.js` `SIM_PACKS`, only if the simulation will be used (`SIM_WANTED`: `sim2`, a puppy, not the
   rescue course). The simulation applies it while it loads, after the first screen: `pack.js` (the bundled English,
   `data.generated.js`, with the translation's text laid over it) and `ui.js` (the screens).
@@ -64,7 +71,9 @@ chewing, restlessness). Each scenario's `outcome` names the measure good handlin
 2. After review, update `www/content/en/lifeevents/scenarios.json`, then `node tools/lifeevents-bundle-data.mjs`
    and `npm run sw`.
 3. Native review of the German and Welsh drafts (`docs/i18n/translation-gaps.md`).
-4. Switch on with `lifeEvents: true` in `www/config.js` when the review is done.
+4. Done (December 2026): switched on for release (`www/config.js` `flags.lifeEvents: true`) before the review, with
+   the draft note showing. To switch it off again: remotely (`flags.json`, off only), or `lifeEvents: false` in
+   `www/config.js` for a release.
 
 ## For the vet and behaviourist
 

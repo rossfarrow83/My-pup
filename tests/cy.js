@@ -136,7 +136,9 @@ async function audit(p, label) {
     await p.goto(URL);
     const r = await audit(p, 'first run 390');
     check(r.lang === 'cy', 'html lang is "cy"', r.lang);
-    check(await p.evaluate(() => TR.S.view === 'intro') && /Rhowch enw i’ch ci bach/.test(await p.textContent('#view')), 'a Welsh browser starts the first run in Welsh ("Rhowch enw i’ch ci bach")');
+    /* the first run as shipped (onboarding2, docs/onboarding2.md) starts with Meet */
+    const meet = read(path.join(CY, 'strings-onboarding2.json'))['onboarding2.hello.title'];
+    check(await p.evaluate(() => TR.S.view === 'intro') && (await p.textContent('#view')).replace(/\u2060/g, '').includes(meet), `a Welsh browser starts the first run in Welsh ("${meet}")`);
     await p.context().close(); }
   { const p = await mk({ locale: 'en-GB' });
     await p.goto(URL);
@@ -161,10 +163,11 @@ async function audit(p, label) {
     };
     const at = (label) => audit(p, `${label} ${W}`);
     await p.goto(URL);
-    // first run: name, look, drag the puppy to the door
+    // first run as shipped (onboarding2): Meet (name and look), About you, then drag the puppy to the door
     await at('first run');
-    await p.fill('#ob-name', 'Bisged'); await p.click('button[data-act="obname"]');
-    await p.click('button[data-look="1"]');
+    await p.fill('#ob2-name', 'Bisged'); await p.click('button[data-ob2look="1"]'); await p.click('button[data-act="ob2next"]');
+    await at('first run about you');
+    await p.click('button[data-act="ob2next"]');
     await p.waitForSelector('#ob-coach:not([hidden])', { timeout: 20000 }); await at('first run coach');
     { const d = await (await p.$('#ob-dog')).boundingBox(), dr = await (await p.$('#ob-door')).boundingBox();
       await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.mouse.move(dr.x + dr.width / 2, dr.y + dr.height / 2, { steps: 12 }); await p.mouse.up(); }
