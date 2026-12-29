@@ -64,11 +64,11 @@ html.wl .sim-objs { inset: 0 14px; }
 html.wl #wl-keys { display: none; }
 @media (any-hover: hover), (any-pointer: fine) {
   html.wl #wl-keys { display: flex; }
-  html.wl .sim-bar .btn[aria-keyshortcuts] { position: relative; }
+  /* The key sits after the label on the same line (it wraps with it), never on top of it. */
   html.wl .sim-bar .btn[aria-keyshortcuts]:not([aria-keyshortcuts^="Control"], [aria-keyshortcuts^="Arrow"], [aria-keyshortcuts="Space"])::after,
   html.wl .sim-bar .btn[aria-keyshortcuts="Space"]::after {
-    position: absolute; top: 2px; right: 3px; font-size: 0.6875rem; font-weight: 700; line-height: 1.2; padding: 0 4px; border-radius: 4px;
-    border: 1px solid currentColor; background: var(--surface); color: var(--ink); pointer-events: none;
+    display: inline-block; margin-inline-start: 0.4em; vertical-align: 0.15em; font-size: 0.6875rem; font-weight: 700; line-height: 1.2;
+    padding: 0 4px; border-radius: 4px; border: 1px solid currentColor; background: var(--surface); color: var(--ink); pointer-events: none;
   }
   html.wl .sim-bar .btn[aria-keyshortcuts]:not([aria-keyshortcuts^="Control"], [aria-keyshortcuts^="Arrow"], [aria-keyshortcuts="Space"])::after { content: attr(aria-keyshortcuts) / ""; }
   html.wl .sim-bar .btn[aria-keyshortcuts="Space"]::after { content: var(--wl-key-space, "Space") / ""; }
