@@ -566,7 +566,9 @@ function drawFrame(now, dt) {
   if (moving) P.flip = target < P.x;
   P.x = nx;
   const w = sc.clientWidth || 360, pw = pup.offsetWidth || 90;
-  const px = Math.round((P.x / 100) * w - pw / 2);
+  /* kept inside the room: by the bed or the door on a narrow room (a phone with large text) the middle of the puppy
+     at 12 % would put its nose or tail past the edge */
+  const px = Math.round(Math.min(Math.max(0, w - pw), Math.max(0, (P.x / 100) * w - pw / 2)));
   const tf = `translate3d(${px}px,0,0)${P.flip ? " scaleX(-1)" : ""}`;
   if (pup.__tf !== tf) { pup.style.transform = tf; pup.__tf = tf; pup.classList.toggle("flipped", P.flip); }
   pup.classList.toggle("moving", moving && !R);
