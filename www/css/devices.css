@@ -82,9 +82,12 @@ html.wl #wl-keys { display: none; }
 }
 html.wl .wl-keys { gap: 8px; }
 html.wl .wl-keys summary { font-family: var(--display); font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-html.wl .wl-keys dl { display: grid; grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr); gap: 6px 12px; margin: 0; align-items: baseline; }
+html.wl .wl-keys dl { display: grid; grid-template-columns: fit-content(14rem) minmax(0, 1fr); gap: 6px 12px; margin: 0; align-items: baseline; }
 html.wl .wl-keys dt { margin: 0; }
 html.wl .wl-keys dd { margin: 0; }
+/* a narrow window with a mouse (a computer's window at 320 px, or large text): each key over what it does, not a
+   column a letter wide beside the keys */
+@media (max-width: 22.5em) { html.wl .wl-keys dl { grid-template-columns: minmax(0, 1fr); row-gap: 2px; } html.wl .wl-keys dd { margin-bottom: 6px; } }
 html.wl .wl-keys kbd { font: inherit; font-size: 0.875rem; font-weight: 700; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: var(--surface); white-space: nowrap; }
 html.wl .wl-keys h4 { margin: 6px 0 0; font-size: 1rem; }
 html.wl .wl-keys .seg { display: flex; flex-wrap: wrap; gap: 6px; }
