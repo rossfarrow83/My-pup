@@ -49,6 +49,10 @@ const ON = { wideLayouts: true, onboarding2: true, lifeEvents: true };
 /* DEVICES_ONLY=2,5 runs only those sections (while working on them); the default runs everything. */
 const want = (n) => !process.env.DEVICES_ONLY || process.env.DEVICES_ONLY.split(',').includes(String(n));
 const ours = (u) => /features\/devices\/|css\/devices\.css|strings-devices/.test(u);
+/* Under tests/a11y.js (its hook) every screen is also drawn at 1280 px and put back: on a phone in portrait that brings
+   the layouts in, as a window widened would, so the checks that a phone in portrait has fetched none of them are this
+   suite's own run's (npm test, CI's device lab step) and are skipped there. */
+const HOOKED = !!process.env.A11Y_OUT;
 /* The lab's viewports: [name, width, height]. */
 const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 800], ['390x844 phone', 390, 844], ['430x932 large phone', 430, 932],
   ['844x390 phone landscape', 844, 390], ['600x960 foldable inner', 600, 960], ['768x1024 iPad portrait', 768, 1024], ['1024x768 iPad landscape', 1024, 768],
@@ -171,8 +175,8 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     for (const [w, h] of [[390, 844], [360, 800]]) {
       const p = await mk({ width: w, height: h, touch: true });
       const g = await geo(p);
-      check(!layouts(p).length && watcher(p), `as shipped, a phone in portrait (${w}x${h}): none of the layouts is fetched, only the watcher`, layouts(p));
-      check(!g.wl && !g.side && g.app.w <= 460 && g.tabs.b >= g.vh - 1 && g.tabs.w > 300, `as shipped, a phone in portrait (${w}x${h}): the phone column as before (the tab bar at the bottom, no side panel)`, g);
+      if (!HOOKED) check(!layouts(p).length && watcher(p), `as shipped, a phone in portrait (${w}x${h}): none of the layouts is fetched, only the watcher`, layouts(p));
+      check((HOOKED || !g.wl) && !g.side && g.app.w <= 460 && g.tabs.b >= g.vh - 1 && g.tabs.w > 300, `as shipped, a phone in portrait (${w}x${h}): the phone column as before (the tab bar at the bottom, no side panel)`, g);
       if (w === 390) {
         /* turned on its side: the layouts come in, the Road is not redrawn, the rail is on the left */
         await p.evaluate(() => { const v = document.getElementById('view'); v.scrollTop = 120; });
@@ -313,7 +317,7 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
     }
     /* a phone in portrait has none of it (features/devices/watch.js brings it in when it turns) */
     if (width >= 600 || width > height) check(p.fetched.some((u) => /css\/devices\.css/.test(u)), `${label}: the stylesheet came with the flag`);
-    else check(!p.fetched.some((u) => /css\/devices\.css|features\/devices\/index\.js/.test(u)), `${label}: a phone in portrait fetches none of the layouts`);
+    else if (!HOOKED) check(!p.fetched.some((u) => /css\/devices\.css|features\/devices\/index\.js/.test(u)), `${label}: a phone in portrait fetches none of the layouts`);
     await close(p);
   }
 

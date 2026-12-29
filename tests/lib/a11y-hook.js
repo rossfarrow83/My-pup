@@ -27,6 +27,16 @@ async function scan(p, why) {
     const sig = await p.evaluate(() => { const s = location.pathname + '|' + document.body.innerHTML.replace(/\d+/g, '#'); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }).catch(() => null);
     if (sig === null || seen.has(sig)) return;
     seen.add(sig);
+    /* A scroll the app has just started (a card brought into view smoothly) ends first: resized in the middle of it,
+       the screen would be left half way (with the tablet layouts, wideLayouts, the place on the screen is kept across
+       a resize), not as the person would see it. A few frames when nothing moves; at most 1.5 s. */
+    await p.evaluate(() => new Promise((done) => {
+      const pos = () => [...document.querySelectorAll('*')].map((e) => e.scrollTop).join();
+      let last = pos(), still = 0; const t0 = performance.now();
+      setTimeout(done, 1600);
+      const tick = () => { const now = pos(); still = now === last ? still + 1 : 0; last = now; if (still >= 3 || performance.now() - t0 > 1500) done(); else requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    })).catch(() => {});
     const vp = p.viewportSize();
     /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
        clamp that (a shorter screen at 1280 px), so it is put back after, as the suite left it. Pages that scroll as a

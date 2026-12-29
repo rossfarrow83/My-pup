@@ -156,7 +156,10 @@ function britishIn(text) {
   };
   const ours = (asked) => asked.filter((u) => /features\/langs\/|strings-langs\.json|us-edition\.json|regional-german\.json/.test(u));
   /* Every wording key this page load has (wording files of features that are off are not loaded), as { key: text }. */
-  const wordsOf = (p) => p.evaluate((keys) => Object.fromEntries(keys.filter((k) => TR.hasT(k)).map((k) => [k, TR.t(k, { count: 2 })])), EN_KEYS);
+  /* The wording loaded on the page. Not the every-screen-size wording (devices.*): a phone in portrait loads it only
+     when its window turns wide, which under tests/a11y.js (its hook draws each screen at 1280 px and back) happens on
+     some pages and not others, so two pages would differ by those keys alone. */
+  const wordsOf = (p) => p.evaluate((keys) => Object.fromEntries(keys.filter((k) => !/^devices\./.test(k) && TR.hasT(k)).map((k) => [k, TR.t(k, { count: 2 })])), EN_KEYS);
   const words = async (p) => Object.values(await wordsOf(p));
   const card = (p) => p.locator('#juris').locator('xpath=ancestor::div[contains(@class,"card")][1]');
   const axe = async (p, label) => {
