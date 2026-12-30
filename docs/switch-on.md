@@ -9,6 +9,11 @@ public site. Each one saves its change on a **new branch** (`switch-on/...`), ne
 merge that branch. Secret keys are never written to a file: when one is needed, Cloudflare's own tool (wrangler) asks
 you to paste it, and our script never sees it. Every command has `--dry-run`, which shows each step and changes nothing.
 
+**Setting up from a machine without psql or wrangler** (HTTPS to the services' APIs only, keys added by a network
+proxy): `npm run provision:all -- --dry-run` and `docs/provision.md` make the Supabase project, DNS, redirects, the
+payments and email Workers, Resend and the Stripe prices in one go. They record migrations in the same table as
+`setup:supabase`, so either route can be used next time.
+
 ## Before you start (once)
 
 Open **Terminal** on the Mac, go to the project folder (`cd` to it) and run `npm ci`. You need Node.js 22 or later and
