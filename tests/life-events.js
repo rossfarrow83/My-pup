@@ -180,8 +180,11 @@ const SHOTS = process.env.SHOTS || '';
   const wd = await playThrough(p, best);
   check(wd.some((x) => /^The rest of the week:rota$/.test(x)), 'the work day plays on to planning the rest of the week', wd);
   await p.waitForSelector('#sc-report');
+  /* the verdict line is part of the report; wait for it rather than read a half-drawn screen */
+  await p.waitForFunction(() => /careful owner/.test((document.querySelector('#sc-report') || {}).innerText || ''), null, { timeout: 10000 }).catch(() => {});
   let rep = await view(p);
-  check(/as well as a careful owner/.test(rep) && /Nothing was left for later/.test(rep), 'work day handled well: as good as a careful owner, nothing left for later');
+  check(/as well as a careful owner/.test(rep) && /Nothing was left for later/.test(rep), 'work day handled well: as good as a careful owner, nothing left for later',
+    { choices: wd, report: (await p.locator('#sc-report').innerText().catch(() => '')).slice(0, 500) });
   check(await p.locator('#le-learned').count() === 1 && (await p.locator('#le-learned').innerText()).includes(EN.items[0].debrief), 'the report has "What we learned"');
   await shot(p, '3-work-day-learned', '#le-learned');
   await axe(p, 'a life event report');
