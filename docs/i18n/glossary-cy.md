@@ -127,3 +127,8 @@ this: **zero** (0), **one** (1), **two** (2), **few** (3), **many** (6) and **ot
 the native-speaker reviewer, not in `www/content` because the app never loads it. "Demo gyda data enghreifftiol.
 Cynnwys drafft, heb ei adolygu gan filfeddyg eto. Nid yw dim a roddwch yn cael ei anfon i unman." Also "Taith y demo",
 "Ailosod y demo", "Porth partneriaid", "Consol gweinyddu", "Holi ac ateb gydag arbenigwyr". To check.
+
+**Invite-only sign-up** (`strings-signup.json`, `config.js` `signupMode: "invite"`, `docs/invite-signup.md`; December
+2026): a draft for the native-speaker reviewer. "Cod gwahoddiad" for the invite code, "Creu fy nghyfrif" for the button
+(nasal mutation after "fy"), "rhestr aros" as elsewhere, "ffôn" for the phone. Formal "chi" as in the rest of the app.
+To check.

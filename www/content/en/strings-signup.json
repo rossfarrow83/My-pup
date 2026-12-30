@@ -1,0 +1,12 @@
+{
+  "cloud.error.signup_invite_required": "There is no account for that email address yet. New accounts need an invite code at the moment.",
+  "signup.note": "New accounts need an invite code at the moment. Everything on this phone works without an account: the lessons, the game and the test.",
+  "signup.code_label": "Invite code",
+  "signup.code_hint": "10 letters and numbers, from the person or organisation who invited you. Signing in to an account you already have needs no code.",
+  "signup.create": "Create my account",
+  "signup.checking": "Checking your code...",
+  "signup.code_needed": "Type your invite code first.",
+  "signup.code_invalid": "That invite code did not work. Check it, or ask the person who gave it to you for a new one.",
+  "signup.no_code": "No code? You can keep using everything on this phone without an account, or {waitlist}.",
+  "signup.waitlist": "join the waitlist"
+}

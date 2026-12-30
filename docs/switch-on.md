@@ -62,7 +62,7 @@ Setting up several in a row: each branch starts from the one you are on, so run 
 and merge the last branch, or merge each when its tests pass.
 
 **The public launch at the domain** is its own command, `npm run launch -- --domain pawprentice.com`, with the GitHub,
-DNS and Supabase steps around it: `docs/launch.md`.
+DNS and Supabase steps around it: `docs/launch.md`. Invite-only sign-up for a soft launch: `docs/invite-signup.md`.
 
 ## After each command
 

@@ -27,6 +27,15 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
 - The staging copy now also marks its top-level pages noindex.
 - A 10-minute phone test for launch morning, in plain English: `docs/launch-phone-test.md`.
 
+### Invite-only sign-up (built, off: `signupMode: "open"`)
+- `signupMode: "invite"` in `www/config.js`, with the database switched by `admin_set_signup_mode` (0054), makes new
+  accounts need a pilot invite code; signing in to an existing account, and everything that works without an account
+  (the free start, the game, the lessons, the test, the waitlist), need none. The database checks the code when the
+  account is made, so it cannot be skipped by calling the sign-up service directly; the account joins the code's pilot
+  group. Accounts an admin invites are let through. Wording in English, German and Welsh (drafts).
+- Open, as shipped: nothing new is fetched and sign-in is exactly as before. The phone's JavaScript before the Road is
+  115 bytes smaller than before (shorter comments paid for the new lines). `docs/invite-signup.md`.
+
 ### Every screen size: on as shipped
 - `wideLayouts` is on by default (December 2026, the owner's decision, with iPad at launch): tablets, foldables,
   computers and phones on their side get their own layouts. A phone in portrait fetches none of it before the Road; a

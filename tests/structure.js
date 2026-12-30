@@ -151,7 +151,7 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     for (const course of ['dog', 'cat', 'rescue']) {
       const species = course === 'cat' ? 'cat' : 'dog';
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});\nwindow.TR_CONFIG.statusText = "A test notice.";` }));   /* the status banner loads only with a notice */
+      await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(all)});\nwindow.TR_CONFIG.statusText = "A test notice.";\nwindow.TR_CONFIG.signupMode = "invite";` }));   /* the status banner loads only with a notice; invite-only sign-up only with accounts too */
       if (species === 'cat') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, species: 'cat', speciesSet: true })); });
       if (course === 'rescue') await ctx.addInitScript(() => { if (!localStorage.getItem('trialrun.v1')) localStorage.setItem('trialrun.v1', JSON.stringify({ v: 1, track: 'rescue' })); });
       const p = await ctx.newPage(); require('./lib/ready')(p);
@@ -174,9 +174,13 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     /* Fallbacks: fetched only when what they stand in for is off or fails, so never with every flag on (the stand-in
        puppy drawing, pupanim/art.js loadStandin, with art2 off or its art failing: tests/artpolish.js). */
     const FALLBACK = ['js/app/features/pupanim/art/standin.js'];
-    const gated = walk(APP, /\.js$/).map(rel).filter(GATED).filter((m) => !FALLBACK.includes(m));
+    /* Gated on a setting and on accounts being set up (www/config.js supabaseUrl), not on a flag: invite-only sign-up
+       (signupMode "invite"; tests/signup.js loads it with a stand-in TRCloud). Not fetched here, where accounts are off. */
+    const NOT_A_FLAG = ['js/app/features/signup/index.js'];
+    const gated = walk(APP, /\.js$/).map(rel).filter(GATED).filter((m) => !FALLBACK.includes(m) && !NOT_A_FLAG.includes(m));
     check(gated.every((m) => loaded.has(m)), `every flag on: all ${gated.length} flag-gated modules are loaded`, gated.filter((m) => !loaded.has(m)));
     check(FALLBACK.every((m) => !loaded.has(m)), `every flag on: the fallbacks (${FALLBACK.length}) are not fetched`, FALLBACK.filter((m) => loaded.has(m)));
+    check(NOT_A_FLAG.every((m) => !loaded.has(m)), `every flag on, accounts off: invite-only sign-up is not fetched`, NOT_A_FLAG.filter((m) => loaded.has(m)));
     check(LAZY_CSS.every((c) => loaded.has(c)), `every flag on: all ${LAZY_CSS.length} flag-gated stylesheets are loaded`, LAZY_CSS.filter((c) => !loaded.has(c)));
   }
 

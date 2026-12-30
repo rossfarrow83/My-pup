@@ -127,3 +127,5 @@ fresh defaults                                # the monthly plan (0052): the end
 check supabase/tests/subscriptions_check.sql
 fresh defaults                                # the research data dictionary's heading (0053): brand-neutral, the export otherwise unchanged, grants unchanged
 check supabase/tests/research_heading_check.sql
+fresh defaults                                # invite-only sign-up (0054): open as shipped; in invite mode a new account needs a valid pilot code and joins its group; admin-added accounts let through; admins only switch it, audited; grants
+check supabase/tests/signup_invite_check.sql

@@ -98,6 +98,7 @@ window.TR_CONFIG = {
   // flags.statusBanner on, as a dismissible banner in the app. Plain text, one string ("The AI helper is down; we're on
   // it.") or one per language ({ en: "...", de: "...", cy: "..." }; missing languages show the English). Empty: no notice.
   statusText: "",
+  signupMode: "open", // "invite": new accounts need a pilot code (docs/invite-signup.md)
   // Feature flags: work that is built but not launched. Defaults and how to add one: www/js/app/core/flags.js.
   flags: {
     payments: false,

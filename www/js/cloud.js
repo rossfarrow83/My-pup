@@ -1,30 +1,16 @@
-/* Pawprentice accounts and sync (Supabase).
+/* Pawprentice accounts and sync (Supabase): optional accounts (email magic link), progress saved online, shared
+   households, certificates anyone can check. OFF until www/config.js has supabaseUrl and supabaseAnonKey: then every
+   function does nothing and the app works offline as before.
 
-   What this file does
-   - Adds optional accounts (email magic link), saves progress online, shares households and issues
-     certificates that anyone can check.
-   - It is OFF until supabaseUrl and supabaseAnonKey are filled in www/config.js. While off, every
-     function below does nothing and the app keeps working offline exactly as before.
+   Load order: config.js, js/cloud.js, the app; init() fetches vendor/supabase.js unless the page has it (index.html
+   does not, so the first screen does not wait). All on window.TRCloud; every function returns a Promise that never
+   rejects: { ok: true, ...data } or { ok: false, error: { code: "offline", message: "A sentence to show people." } }.
+   user() and onChange() are ordinary (not async) and never throw.
 
-   How to use it (for the developer wiring it in)
-   - Load order: config.js, then js/cloud.js, then the app. vendor/supabase.js is fetched by init() when a page has
-     not loaded it already (the app's index.html does not, so the first screen does not wait for it).
-   - Everything hangs off window.TRCloud. Every function returns a Promise that never rejects:
-       success  -> { ok: true, ...data }
-       problem  -> { ok: false, error: { code: "offline", message: "A sentence you can show people." } }
-     So the app can always do:  const r = await TRCloud.x(); if (!r.ok) showMessage(r.error.message);
-   - user() and onChange() are ordinary (not async) and never throw either.
-
-   Privacy
-   - Nothing here writes to the console. Error objects carry a short code and a friendly sentence,
-     never an email address, name or the server's raw message.
-   - Progress is sent with hand-over links removed (any field called "away", and any text that is a
-     "#take=" link), because those links contain a copy of the puppy trial meant for one other phone.
-
-   Puppy prep circles (meet-ups) use supabase/migrations/0002_community.sql. Attendees appear by first
-   name only, and only to people who have joined the same meet-up.
-
-   Database side: supabase/migrations/0001_init.sql. Set-up steps: supabase/README.md. */
+   Privacy: nothing is written to the console; errors carry a code and a friendly sentence, never an email address,
+   name or the server's raw message. Progress is sent without hand-over links (fields called "away", "#take=" text),
+   which hold a copy of the trial meant for one other phone. Meet-ups (0002_community.sql) show attendees by first
+   name only, to people in the same meet-up. Database: supabase/migrations/. Set-up: supabase/README.md. */
 (function () {
   "use strict";
 
@@ -112,6 +98,7 @@
     pilot_code_invalid: "That pilot code did not work. Check it, or ask the person who gave it to you for a new one.",
     pilot_already_joined: "You are already in another pilot group. Leave it in Me first, then try the code again.",
     pilot_too_many_tries: "That is a lot of codes in a short time. Please wait an hour and try again.",
+    signup_invite_required: "There is no account for that email address yet. New accounts need an invite code at the moment.",
     // Meet-ups, second version (0030_meetups2.sql)
     venue_address: "That looks like a home or street address. Use the name of a public place, like a café, library, community hall or park entrance.",
     venue_type_required: "Choose what kind of public place it is.",
@@ -320,11 +307,8 @@
     if (dropped) dropped.waiters.forEach(function (resolve) { resolve(fail("signed_out")); });
   }
 
-  // Removes sign-in leftovers from the address bar (keeping the app's own #route), and reports why a
-  // magic link did not work:
-  // - Supabase adds ?error=...&error_description=... when a link has expired or was already used;
-  // - a ?code=... that is still there after start-up means the link was opened in a different browser
-  //   from the one that asked for it, so it cannot be used here (PKCE sign-in).
+  // Tidies sign-in leftovers from the address (keeping the #route) and says why a magic link failed: Supabase's
+  // ?error=... (expired or used), or a ?code=... left after start-up (opened in another browser; PKCE).
   function tidyAddress(checkCode) {
     var loc = window.location;
     if (!loc || typeof URL === "undefined") return null;
@@ -421,14 +405,16 @@
 
   /* ---------- Sign-in ---------- */
 
-  // Emails a magic link (and, if the email template includes it, a six-digit code).
-  var signIn = guarded(async function (email) {
+  // Emails a magic link (and, if the email template includes it, a six-digit code). docs/invite-signup.md: code.
+  var signIn = guarded(async function (email, code) {
     if (!validEmail(email)) return fail("invalid_email");
+    var inv = cfg.signupMode === "invite", c = inv && normaliseCode(code);
     var res = await client.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: redirectUrl(), shouldCreateUser: true }
+      options: { emailRedirectTo: redirectUrl(), shouldCreateUser: !inv || !!c, data: c ? { invite_code: c } : undefined }
     });
-    if (res && res.error) return fail(classify(res.error, res.status));
+    var e = res && res.error;
+    if (e) return fail(inv && /signups? not allowed|otp_disabled|database error saving new user/i.test(e.message + e.code) ? (c ? "pilot_code_invalid" : "signup_invite_required") : classify(e, res.status));
     return { ok: true };
   });
 

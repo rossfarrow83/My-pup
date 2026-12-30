@@ -459,6 +459,46 @@ test('init restores the session; sign-in links come back to the current page (we
   assert.equal(appClient.calls.find((c) => c.auth === 'signInWithOtp').a.options.emailRedirectTo, ON.siteUrl);
 });
 
+/* config.js signupMode (docs/invite-signup.md). GoTrue answers "Signups not allowed for otp" (422, otp_disabled) when
+   shouldCreateUser is false and the address has no account, and "Database error saving new user" (500) when the
+   database (0054's signup_gate) refuses the new account. */
+test('sign-up mode: open as shipped creates accounts as before; invite needs a code for a new account only', async () => {
+  const sentOf = (client) => client.calls.filter((c) => c.auth === 'signInWithOtp').map((c) => c.a);
+  /* open (and no setting at all): as before, whatever is passed as a code */
+  for (const config of [ON, Object.assign({}, ON, { signupMode: 'open' })]) {
+    const client = mockClient();
+    const { cloud } = load({ client, config });
+    assert.equal((await cloud.signIn('alice@example.com')).ok, true);
+    assert.equal((await cloud.signIn('alice@example.com', 'GOODCODE01')).ok, true);
+    for (const a of sentOf(client)) { assert.equal(a.options.shouldCreateUser, true); assert.equal(a.options.data, undefined, 'no sign-up data in open mode'); }
+  }
+  /* invite: no code, an existing account gets its link; no new account is asked for */
+  const INV = Object.assign({}, ON, { signupMode: 'invite' });
+  const c1 = mockClient();
+  const a = load({ client: c1, config: INV });
+  assert.equal((await a.cloud.signIn('alice@example.com')).ok, true);
+  assert.equal(sentOf(c1)[0].options.shouldCreateUser, false);
+  assert.equal(sentOf(c1)[0].options.data, undefined);
+  /* with a code: the account may be made, and the code goes in the sign-up data, tidied as the database tidies it */
+  assert.equal((await a.cloud.signIn('alice@example.com', ' goodcode-01 ')).ok, true);
+  assert.equal(sentOf(c1)[1].options.shouldCreateUser, true);
+  assert.deepEqual(copy(sentOf(c1)[1].options.data), { invite_code: 'GOODCODE01' });
+  assert.equal(sentOf(c1)[1].options.emailRedirectTo, 'https://site.example/app/');
+  /* no account and no code: the friendly "needs an invite code" answer */
+  const noAccount = mockClient({ auth: { signInWithOtp: async () => ({ data: null, error: { status: 422, code: 'otp_disabled', message: 'Signups not allowed for otp' } }) } });
+  isFriendly(await load({ client: noAccount, config: INV }).cloud.signIn('new@example.com'), 'signup_invite_required');
+  /* a code the database refuses */
+  const refused = mockClient({ auth: { signInWithOtp: async () => ({ data: null, error: { status: 500, message: 'Database error saving new user' } }) } });
+  const r = await load({ client: refused, config: INV }).cloud.signIn('new@example.com', 'ZZZZZZZZZZ');
+  isFriendly(r, 'pilot_code_invalid');
+  assert.ok(!/database/i.test(r.error.message), 'the server text is not passed on');
+  /* the same errors in open mode keep their old meanings */
+  isFriendly(await load({ client: refused }).cloud.signIn('new@example.com'), 'server');
+  /* other errors are unchanged in invite mode */
+  const slow = mockClient({ auth: { signInWithOtp: async () => ({ data: null, error: { status: 429, message: 'For security purposes, you can only request this after 52 seconds.' } }) } });
+  isFriendly(await load({ client: slow, config: INV }).cloud.signIn('new@example.com', 'GOODCODE01'), 'too_many_requests');
+});
+
 test('init reports an expired or wrong-browser magic link and tidies the address', async () => {
   const a = load({ client: mockClient(), href: 'https://site.example/app/?error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid#home' });
   const r = await a.cloud.init();

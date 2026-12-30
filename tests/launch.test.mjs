@@ -106,6 +106,7 @@ test("the real run: every address at the new domain, CNAME, only the public page
   assert.match(cfg, /supportEmail: "support@pawprentice\.com"/);
   assert.match(cfg, /appLinkHosts: \["pawprentice\.com"\]/);
   assert.match(cfg, /seo: \{ publish: true, includeDrafts: false, siteDrafts: false, launched: true,/);
+  assert.match(cfg, /signupMode: "open"/, "sign-up is not changed by the launch (docs/invite-signup.md)");
   assert.match(read("www/.well-known/security.txt"), /Contact: mailto:security@pawprentice\.com/);
   assert.match(read("www/.well-known/security.txt"), /https:\/\/pawprentice\.com\//);
   for (const f of ["www/support.html", "www/delete-account.html"]) assert.match(read(f), /support@pawprentice\.com/, f);

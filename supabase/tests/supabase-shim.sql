@@ -13,7 +13,12 @@ create table auth.users (
   id uuid primary key,
   email text,
   created_at timestamptz not null default now(),
-  last_sign_in_at timestamptz
+  last_sign_in_at timestamptz,
+  -- as on Supabase: the sign-up data a person may send (user), the data only the service role sets (app), and when an
+  -- admin invited them from the dashboard (0054 reads all three)
+  raw_user_meta_data jsonb default '{}'::jsonb,
+  raw_app_meta_data jsonb default '{}'::jsonb,
+  invited_at timestamptz
 );
 -- Supabase reads the signed-in person from the request's JWT. Here the tests set it with
 -- select set_config('request.jwt.claim.sub', '<uuid>', false).

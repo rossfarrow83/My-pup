@@ -299,6 +299,11 @@ These were English at first and are now German, all `draft` for the native speak
   page; and `ask.helper_resting` in `strings.json` („Der Helfer macht gerade eine Pause …", „Tierarztpraxis" as
   elsewhere). du throughout. [confirm „Hinweis zum Dienst" vs „Störungsmeldung" with the native speaker] Draft.
 
+- **Invite-only sign-up** (`strings-signup.json`, `config.js` `signupMode: "invite"`; `docs/invite-signup.md`;
+  December 2026): „Einladungscode" for the invite code (not „Pilot-Code", which is the code typed in „Ich" after
+  signing in, though it is the same code), „Mein Konto anlegen", „Warteliste" as elsewhere; „Handy" as in the rest of
+  the app. du throughout. [confirm „Einladungscode" and „anlegen" vs „erstellen" with the native speaker] Draft.
+
 ## Left in English
 
 - **Email templates**: none now. Every email in `content/de/emails/` is a German draft (December 2026,

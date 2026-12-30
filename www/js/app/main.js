@@ -343,6 +343,8 @@ later(on("lifeEvents"), "lifeEvents", () => import("./features/lifeevents/load.j
    window turns wide or landscape (a rotation, a fold opened). */
 later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"), { css: "devices", media: "(min-width: 37.5em), (orientation: landscape)" });
 later(on("wideLayouts"), "devicesWatch", () => import("./features/devices/watch.js"), { after: true });
+/* docs/invite-signup.md */
+later(() => cfg.signupMode === "invite" && cloudOn(), "signup", () => import("./features/signup/index.js"), { after: true });
 
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).

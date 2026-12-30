@@ -1,0 +1,12 @@
+{
+  "cloud.error.signup_invite_required": "Does dim cyfrif ar gyfer y cyfeiriad e-bost hwnnw eto. Mae angen cod gwahoddiad ar gyfrifon newydd ar hyn o bryd.",
+  "signup.note": "Mae angen cod gwahoddiad ar gyfrifon newydd ar hyn o bryd. Mae popeth ar y ffôn hwn yn gweithio heb gyfrif: y gwersi, y gêm a’r prawf.",
+  "signup.code_label": "Cod gwahoddiad",
+  "signup.code_hint": "10 llythyren a rhif, gan y person neu’r sefydliad a’ch gwahoddodd. Does dim angen cod i fewngofnodi i gyfrif sydd gennych chi’n barod.",
+  "signup.create": "Creu fy nghyfrif",
+  "signup.checking": "Wrthi’n gwirio eich cod...",
+  "signup.code_needed": "Teipiwch eich cod gwahoddiad yn gyntaf.",
+  "signup.code_invalid": "Wnaeth y cod gwahoddiad hwnnw ddim gweithio. Gwiriwch ef, neu gofynnwch i’r person a’i rhoddodd i chi am un newydd.",
+  "signup.no_code": "Dim cod? Gallwch ddal i ddefnyddio popeth ar y ffôn hwn heb gyfrif, neu {waitlist}.",
+  "signup.waitlist": "ymuno â’r rhestr aros"
+}

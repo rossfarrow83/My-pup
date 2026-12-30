@@ -539,11 +539,12 @@ The owner changed the consumer price from one-off passes (£15 Learner, £25 Hou
 | P165 | **Gifts and Kickstarter rewards under a subscription.** Gifts (referrals flag, off) are paused in `prices.json` (`gifts.onSale` false): a gift would become N months of the plan paid once (N = 3 is an assumption), and the database still grants gift and backer passes with no end date. The Kickstarter tiers that promised a one-off pass are being proposed to the owner as months of the subscription (business pack). Before either is used: are the new reward descriptions and any change to rewards already promised acceptable (consumer law on changing a promised reward; Kickstarter's rules)? |
 | P166 | **Pilot survey price questions.** E8 and E9 (`strings-pilotsurveys.json`) now ask about $6.99 a month (cancel any time) and $3 a month more for a second person, instead of £15 and £25 one-off (P142). The "This is a question, not an offer" note is unchanged. Answers given before the change are about the old prices. Is the new wording still clearly not an offer, and may answers be cited as willingness to pay for the subscription? |
 
-## Public launch (`docs/launch.md`)
+## Public launch and invite-only sign-up (`docs/launch.md`, `docs/invite-signup.md`, 0054)
 
-Numbered PL1 and PL2 for now (no P-numbers were assigned to this work); renumber when merging if needed.
+Numbered PL1 to PL3 for now (no P-numbers were assigned to this work); renumber when merging if needed.
 
 | No. | Question for the lawyer |
 |---|---|
 | PL1 | **Pages findable from launch day.** `npm run launch` makes the app, `join.html`, `privacy.html` and `terms.html` indexable by search engines, and lets crawlers reach `support.html`, `security.html`, `security-policy.html`, `delete-account.html` and `provider-apply.html` (until now hidden by `robots.txt`). The privacy notice and terms still carry placeholders and have not been reviewed: should they be final before the pages can be found by search, and is anything needed before the launch (for example the company details in the terms)? |
 | PL2 | **Addresses in the privacy notice and terms after the move.** The command changes the support@ and security@ addresses and the site's address to the new domain everywhere they appear. Do the privacy notice or terms need to say that the service moved from the old GitHub address (people who used it before keep the same account; progress kept only on a phone stays with the old address)? |
+| PL3 | **Invite codes stored with the account.** With invite-only sign-up on, the code a person used is kept in the account's sign-up data at Supabase and in `pilot_members` (which pilot group they joined, as for codes typed in the app since 0018). Does the privacy notice's account section need to mention this, and is "joined a pilot group by signing up with its code" covered by the pilot's existing wording? |

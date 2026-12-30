@@ -195,6 +195,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/life-events.js
       - name: Every screen size - the device lab (wideLayouts flag on as shipped and switched off; a phone in portrait fetches none of it until it turns; 14 viewports from 320 x 568 to 1920 x 1080 with onboarding2 and lifeEvents on - the rail, side panel and columns, no sideways scroll, nothing cut off or overlapping, 24 px targets; text 200 and 300 percent; resizing mid-flow keeps the screen, scroll and game; keyboard shortcuts and their switch; de, cy; axe at 4 widths)
         run: bash scripts/ci-test.sh tests/devices.js
+      - name: Invite-only sign-up (config.js signupMode - open as shipped fetches nothing; invite - existing accounts sign in with no code, a new address needs a valid invite code, the waitlist; keyboard, 320 px, light and dark with axe, de and cy; stand-in accounts service)
+        run: bash scripts/ci-test.sh tests/signup.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)

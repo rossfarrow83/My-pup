@@ -1,0 +1,12 @@
+{
+  "cloud.error.signup_invite_required": "Für diese E-Mail-Adresse gibt es noch kein Konto. Neue Konten brauchen im Moment einen Einladungscode.",
+  "signup.note": "Neue Konten brauchen im Moment einen Einladungscode. Alles auf diesem Handy funktioniert auch ohne Konto: die Lektionen, das Spiel und die Prüfung.",
+  "signup.code_label": "Einladungscode",
+  "signup.code_hint": "10 Buchstaben und Ziffern, von der Person oder Organisation, die dich eingeladen hat. Für die Anmeldung bei einem Konto, das du schon hast, brauchst du keinen Code.",
+  "signup.create": "Mein Konto anlegen",
+  "signup.checking": "Dein Code wird geprüft …",
+  "signup.code_needed": "Gib zuerst deinen Einladungscode ein.",
+  "signup.code_invalid": "Dieser Einladungscode hat nicht funktioniert. Prüf ihn oder bitte die Person, die ihn dir gegeben hat, um einen neuen.",
+  "signup.no_code": "Kein Code? Du kannst alles auf diesem Handy weiter ohne Konto nutzen, oder {waitlist}.",
+  "signup.waitlist": "dich auf die Warteliste setzen"
+}
