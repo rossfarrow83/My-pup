@@ -46,7 +46,12 @@
     "golive:check": "node scripts/golive-check.mjs",
     "setup:supabase": "node scripts/setup-supabase.mjs",
     "setup:worker": "node scripts/setup-worker.mjs",
-    "switch-on": "node scripts/switch-on.mjs"
+    "switch-on": "node scripts/switch-on.mjs",
+    "provision:all": "node scripts/provision/all.mjs",
+    "provision:supabase": "node scripts/provision/supabase.mjs",
+    "provision:cloudflare": "node scripts/provision/cloudflare.mjs",
+    "provision:resend": "node scripts/provision/resend.mjs",
+    "provision:stripe": "node scripts/provision/stripe.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
