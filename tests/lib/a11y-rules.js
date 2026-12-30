@@ -10,11 +10,15 @@
    3. target-size on a thing in the simulation's room (.sim-obj): the puppy walks over them and can partly cover one.
       Every one has an equivalent control on the action bar or in its More menu (feed, water, bin, doors, chew, mat,
       ball, radio, crate, make safe, tidy), which is the "Equivalent" exception of 2.5.8. tests/a11y.js checks those
-      controls are at least 24 by 24 px. */
+      controls are at least 24 by 24 px.
+   4. target-size on the puppy itself (#sim-pup) for the same reason the other way round: it walks behind room
+      things and the action bar, so axe can catch it partly covered. Everything a tap on the puppy does has an
+      equivalent control (the action bar's Stroke and Yes! buttons, Pat under More, and "What is it doing?"), and the puppy
+      is a keyboard button of its own (P), so 2.5.8's "Equivalent" exception applies. */
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function falsePositive(p, rule, node) {
-  if (rule === 'target-size' && /^<button class="sim-obj/.test(node.html)) return true;
+  if (rule === 'target-size' && (/^<button class="sim-obj/.test(node.html) || /^<div class="sim-pup[ "][^>]*id="sim-pup"/.test(node.html))) return true;
   if (rule !== 'target-size' && rule !== 'label-content-name-mismatch') return false;
   if (node.target.length !== 1 || typeof node.target[0] !== 'string') return false;
   return p.evaluate(({ sel, rule }) => {
