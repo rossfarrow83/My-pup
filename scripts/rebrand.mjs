@@ -352,6 +352,8 @@ function trackedFilesOrWalk(root, prefix) {
 export const SCAN_RULES = [
   { id: "tool", reason: "The rebrand tool, its guide and its test name the working name on purpose.",
     when: (x) => /^(scripts\/rebrand\.mjs|tests\/rebrand\.test\.mjs|docs\/rebrand\.md)$/.test(x.path) },
+  { id: "launch-domain", reason: "The domain chosen for the public launch, in the launch command's examples and guides (npm run launch -- --domain pawprentice.com; docs/launch.md, docs/launch-phone-test.md). A rename before the launch means choosing a new domain: then give that one to npm run launch and update these examples by hand.",
+    when: (x) => /^(scripts\/launch\.mjs|docs\/launch(-phone-test)?\.md|docs\/switch-on\.md)$/.test(x.path) && x.match === x.match.toLowerCase() && /^\.com\b/.test(x.after) },
   { id: "history", reason: "Release history: what shipped under the old name stays as it was written.",
     when: (x) => x.path === "CHANGELOG.md" },
   { id: "database-replaced", reason: "Words an applied migration once wrote for people to read, since replaced by a later migration: the research data dictionary's heading (0038) is brand-neutral since 0053_research_heading.sql.",
