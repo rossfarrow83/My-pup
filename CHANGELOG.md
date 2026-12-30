@@ -25,6 +25,8 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
   (browsers keep each address's storage apart); signed-in people get theirs back by signing in.
 - `www/` is unchanged: still hidden from search engines until the command is run on launch day.
 - The staging copy now also marks its top-level pages noindex.
+- `npm run golive:check` counts the site on GitHub Pages at its own domain as healthy (it used to expect Cloudflare's
+  cache rules on any address that is not a github.io one, so it would have failed right after the launch).
 - A 10-minute phone test for launch morning, in plain English: `docs/launch-phone-test.md`.
 
 ### Invite-only sign-up (built, off: `signupMode: "open"`)

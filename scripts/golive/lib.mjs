@@ -333,6 +333,8 @@ export async function checkService(s, cfg, { timeout = 4000 } = {}) {
       const r = await request(new URL("config.js", u).href, { timeout });
       if (!r.reached) Object.assign(row, { state: "unreachable", detail: "No answer from " + u.href + " (" + r.error + ")." });
       else if (r.status !== 200) Object.assign(row, { state: "problem", detail: u.href + "config.js answered HTTP " + r.status + "." });
+      /* GitHub Pages at the product's own domain (npm run launch, docs/launch.md): healthy, with its own caching. */
+      else if (/^github\.com$/i.test(r.headers.get("server") || "")) Object.assign(row, { state: "healthy", detail: "The site answers from GitHub Pages at its own domain. GitHub caches files for up to 10 minutes, so a deploy can take that long to show; deploy/cloudflare/_headers applies only on Cloudflare Pages." });
       else if (!/no-cache/.test(r.headers.get("cache-control") || "")) Object.assign(row, { state: "problem", detail: "The site answers, but config.js is not sent with Cache-Control: no-cache, so deploy/cloudflare/_headers is not in use." });
       else Object.assign(row, { state: "healthy", detail: "The site answers, with the cache rules from deploy/cloudflare/_headers." });
     }

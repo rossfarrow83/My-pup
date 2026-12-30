@@ -1,7 +1,7 @@
 # Launch morning: the 10-minute phone test (iPhone, Safari)
 
 A check, in plain steps, that Pawprentice works on a real iPhone at its new address. No technical knowledge needed.
-Do it once the site is live at **https://pawprentice.com** (`docs/launch.md`, launch day step 11).
+Do it once the site is live at **https://pawprentice.com** (`docs/launch.md`, launch day step 12).
 
 **You need:** an iPhone with Safari, Wi-Fi, an email inbox you can open on the iPhone, and about 10 minutes.
 Have a pen ready, or the Notes app, to write down the number of any step that looks wrong.

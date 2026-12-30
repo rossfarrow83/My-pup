@@ -36,6 +36,9 @@ test.before(async () => {
     const w = /^\/w\/(\w+)\/health$/.exec(u.pathname);
     if (w) return json(200, w[1] === "ask" ? { ok: true, version: "t", configured: mode.askConfigured, helper: "answering", today_pct: 3 } : w[1] === "email" ? { ok: true, version: "t", sending: false, provider: "log" } : { ok: true, version: "t", configured: true });
     if (u.pathname === "/site/config.js") { res.writeHead(200, { "Cache-Control": "no-cache" }); return res.end("window.TR_CONFIG={}"); }
+    /* GitHub Pages at a custom domain answers with Server: GitHub.com and a 10-minute cache; another host without no-cache */
+    if (u.pathname === "/gh/config.js") { res.writeHead(200, { "Cache-Control": "max-age=600", Server: "GitHub.com" }); return res.end("window.TR_CONFIG={}"); }
+    if (u.pathname === "/plain/config.js") { res.writeHead(200, { "Cache-Control": "max-age=600" }); return res.end("window.TR_CONFIG={}"); }
     if (u.pathname === "/ph/") return json(200, {});
     json(404, {});
   });
@@ -241,6 +244,16 @@ test("golive:check: unreachable, not configured, missing tables and a secret key
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /holds the Supabase service_role key/);
   assert.ok(!r.out.includes(SERVICE), "the secret is not printed");
+});
+
+test("golive:check: after npm run launch, the site on GitHub Pages at its own domain is healthy; another host still needs the cache rules", async () => {
+  let r = await runScript("golive-check.mjs", ["--config", tmpConfig({ siteUrl: at("/gh/") }), "--timeout", "2000"]);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /Cloudflare Pages \(website\)\s+Healthy/);
+  assert.match(r.out, /GitHub Pages at its own domain/);
+  r = await runScript("golive-check.mjs", ["--config", tmpConfig({ siteUrl: at("/plain/") }), "--timeout", "2000"]);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /not sent with Cache-Control: no-cache/);
 });
 
 test("golive:check: a mistake in the command exits 2", async () => {

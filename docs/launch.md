@@ -93,7 +93,9 @@ DNS (step 6) can be done the day before: until the custom domain is set in GitHu
    show them are public.
 10. **Google Search Console:** add the domain property, then submit `https://pawprentice.com/sitemap.xml`,
     `/guides/sitemap.xml` and `/site/sitemap.xml`.
-11. **Phone test:** `docs/launch-phone-test.md`, on an iPhone, at `https://pawprentice.com/`.
+11. **Check:** `npm run golive:check` on `main`. Its website row ("Cloudflare Pages (website)") should say Healthy,
+    "The site answers from GitHub Pages at its own domain".
+12. **Phone test:** `docs/launch-phone-test.md`, on an iPhone, at `https://pawprentice.com/`.
 
 ## Undo
 
