@@ -22,6 +22,10 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 const ROOT = path.join(__dirname, '..', 'www');
 const SHOTS = process.env.SITE_SHOTS || path.join(__dirname, 'shots', 'site');
 const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8'));
+/* The launch (npm run launch, docs/launch.md) may index pages with drafts: then they are index, follow. Nothing is
+   approved yet, so otherwise every page stays noindex. */
+const SEO_CFG = (() => { const w = {}; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'), { window: w }); return (w.TR_CONFIG && w.TR_CONFIG.seo) || {}; })();
+const SITE_DRAFTS_OPEN = SEO_CFG.publish === true && (SEO_CFG.includeDrafts === true || SEO_CFG.siteDrafts === true);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.mp3': 'audio/mpeg' };
 /* OVERLAY: a folder whose site/ is served instead of www/'s (the stand-in brand in part 5). */
 let OVERLAY = null;
@@ -97,7 +101,7 @@ const hex = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(c); return m ? 
       }));
       if (width === 390) {
         check(r.h1 === 1 && r.lang === 'en-GB' && r.scripts === 0, `${u}: one h1, English, no script`, r);
-        check(r.robots === 'noindex, nofollow', `${u}: noindex while unpublished`);
+        check(r.robots === (SITE_DRAFTS_OPEN ? 'index, follow' : 'noindex, nofollow'), `${u}: ${SITE_DRAFTS_OPEN ? 'indexable (launched with its drafts)' : 'noindex while unpublished'}`);
         check(r.title.includes(BRAND.name) && /\/site\//.test(r.canonical), `${u}: the brand in the title, canonical address`, [r.title, r.canonical]);
         check(r.lazy, `${u}: images below the fold load lazily`);
         check(r.current.length >= 1, `${u}: the current page is marked in the menu`, r.current);

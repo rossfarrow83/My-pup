@@ -121,8 +121,10 @@ function clipList(www, config) {
 
 /* ---------- Settings ---------- */
 export function settings(config, brand) {
-  const seo = Object.assign({ publish: false, includeDrafts: false, combos: [] }, (config && config.seo) || {});
+  const seo = Object.assign({ publish: false, includeDrafts: false, siteDrafts: false, launched: false, combos: [] }, (config && config.seo) || {});
   seo.publish = seo.publish === true; seo.includeDrafts = seo.includeDrafts === true;
+  seo.siteDrafts = seo.siteDrafts === true; seo.launched = seo.launched === true;
+  if (seo.launched && !seo.publish) throw new Error("seo.launched is on, but seo.publish is off: the launch (npm run launch, docs/launch.md) switches both on.");
   if (!Array.isArray(seo.combos)) seo.combos = [];
   const site = new URL(brand.siteUrl);
   if (!site.pathname.endsWith("/")) site.pathname += "/";
@@ -133,6 +135,38 @@ export function settings(config, brand) {
   }
   return { seo, site: site.href };
 }
+
+/* ---------- The public launch (config.js seo.launched; npm run launch; docs/launch.md) ---------- */
+/* Before the launch the whole site is closed to search engines (robots.txt Disallow: /, every page noindex). Once
+   seo.launched is on (with publish, at the product's own domain), robots.txt lets crawlers in everywhere except PRIVATE,
+   these hand-written pages lose their noindex and get a canonical address, and www/sitemap.xml lists them. The guides
+   (www/guides/) and the website (www/site/) keep their own gate: a page is indexable only once its content is approved
+   (or with seo.includeDrafts, or seo.siteDrafts for the website's six pages). */
+export const PUBLIC_PAGES = ["index.html", "join.html", "privacy.html", "terms.html"];
+/* Never for search engines, before or after the launch: robots.txt disallows them, and each keeps its noindex. */
+export const PRIVATE = [
+  ["admin/", "the admin console (staff only)"],
+  ["partners/", "the partner portal (rescues and breeders, signed in)"],
+  ["staging/", "the staging copy (scripts/stage.mjs, also noindex)"],
+  ["demo/", "the demo with sample data (scripts/demo.mjs, also noindex)"],
+  ["verify.html", "certificate checks: each link carries a certificate's code and shows a first name"],
+  ["email-preferences.html", "one person's email settings, opened from a link with their token"],
+  ["*?", "any address with a query: invite, gift, pilot and check codes (?invite=, ?gift=, ?code=) and campaign tags"]
+];
+/* Pages that keep their noindex after the launch, though crawlers may reach them (so they can see it): the Kickstarter
+   page and the backers' list (until config.js kickstarterUrl is set and they are linked), the service status page (it
+   changes by the hour and says nothing a search should find), and every page of the app's flows that only makes sense
+   from a link (pilot codes, household invites and the like are #fragments of index.html, never crawled). */
+export const KEEP_NOINDEX = ["back.html", "supporters.html", "status.html"];
+const ROBOTS_META = /<meta name="robots" content="[^"]*">(\n<link rel="canonical" href="[^"]*">)?/;
+/* A hand-written public page with its robots line for the state of the launch: noindex as shipped, else indexable with
+   its canonical address (the same page at the old GitHub Pages address, or with an invite in its query, then counts as
+   this one). */
+export function launchPage(html, launched, url) {
+  if (!ROBOTS_META.test(html)) throw new Error("seo-pages: a public page has no <meta name=\"robots\"> line to set");
+  return html.replace(ROBOTS_META, launched ? `<meta name="robots" content="index, follow">\n<link rel="canonical" href="${esc(url)}">` : '<meta name="robots" content="noindex, nofollow">');
+}
+const publicUrl = (site, p) => site + (p === "index.html" ? "" : p);
 
 /* ---------- Paths ---------- */
 const pagePath = (loc, slug) => [DIR + "/", loc === "en" ? "" : loc + "/", slug === "index" ? "index.html" : slug + ".html"].join("");
@@ -219,7 +253,13 @@ export async function build(opts = {}) {
   /* The public website (www/site/, scripts/site-pages.mjs, docs/site.md) follows the same publish switch: robots.txt
      also opens for its pages once one of them may be indexed. */
   const siteOpen = opts.site !== false && seo.publish ? (await (await import("./site-pages.mjs")).indexed({ www, content: contentDir, config, brand })).length > 0 : false;
-  files.set("robots.txt", robots(indexed.length > 0 || siteOpen, site, siteOpen));
+  files.set("robots.txt", seo.launched ? launchRobots(site) : robots(indexed.length > 0 || siteOpen, site, siteOpen));
+  /* The hand-written public pages (PUBLIC_PAGES) and, once launched, www/sitemap.xml listing them. */
+  if (opts.pages !== false) for (const p of PUBLIC_PAGES) {
+    const f = path.join(www, p);
+    if (fs.existsSync(f)) files.set(p, launchPage(fs.readFileSync(f, "utf8"), seo.launched, publicUrl(site, p)));
+  }
+  if (seo.launched) files.set("sitemap.xml", sitemap(PUBLIC_PAGES.map((p) => ({ url: publicUrl(site, p) }))).replace("only pages that may be indexed. Empty while config.js seo.publish is off.", "the app and its public pages, after the launch (seo.launched)."));
   /* The share pictures the pages name (one per guide and language), for scripts/guide-images.mjs. */
   const images = pages.filter((p) => p.og).map((p) => Object.assign({ page: p.path }, p.og));
   return { files, pages, seo, site, images };
@@ -471,6 +511,15 @@ function robots(open, site, siteOpen = false) {
   return head + `User-agent: *\nDisallow: ${base}\nAllow: ${base}${DIR}/\nAllow: ${base}pages.css\nAllow: ${base}fonts/\nAllow: ${base}icons/\n\nSitemap: ${site}${DIR}/sitemap.xml\n`;
 }
 
+/* After the launch: everything may be crawled except the private paths; the three sitemaps. Only at the root of a host
+   (settings() refuses publish anywhere else). */
+export function launchRobots(site) {
+  return "# Written by scripts/seo-pages.mjs from www/config.js seo (docs/seo.md, docs/launch.md). Launched: search engines may crawl\n" +
+    "# everything except the private paths below (PRIVATE in scripts/seo-pages.mjs). Pages with drafts stay noindex.\nUser-agent: *\n" +
+    PRIVATE.map(([p]) => "Disallow: /" + p + "\n").join("") + "Allow: /\n\n" +
+    ["sitemap.xml", DIR + "/sitemap.xml", "site/sitemap.xml"].map((f) => "Sitemap: " + site + f + "\n").join("");
+}
+
 /* ---------- Styles (on top of pages.css) ---------- */
 export const CSS = `/* Search pages (www/guides/). Written by scripts/seo-pages.mjs: edit it there. Loaded after pages.css. */
 .guide h1 { overflow-wrap: break-word; hyphens: auto; }
@@ -510,11 +559,12 @@ async function main() {
   /* guides/og/ (the share pictures) is scripts/guide-images.mjs's, checked below */
   const walk = (d) => { if (!fs.existsSync(d) || d === path.join(out, OG_DIR)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else have.set(path.relative(out, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")); } };
   walk(path.join(out, DIR));
-  const robotsFile = path.join(out, "robots.txt");
-  if (fs.existsSync(robotsFile)) have.set("robots.txt", fs.readFileSync(robotsFile, "utf8"));
+  for (const f of ["robots.txt", "sitemap.xml", ...PUBLIC_PAGES]) if (fs.existsSync(path.join(out, f))) have.set(f, fs.readFileSync(path.join(out, f), "utf8"));
+  /* With --out, a page of the app not copied there is left alone (only the guides and robots.txt are written) */
+  if (out !== WWW) for (const f of PUBLIC_PAGES) if (!have.has(f)) want.delete(f);
   const stale = [...want].filter(([f, t]) => have.get(f) !== t).map(([f]) => f);
   const extra = [...have.keys()].filter((f) => !want.has(f));
-  const summary = `${r.pages.length} pages (${r.pages.filter((p) => p.indexable).length} indexable; publish ${r.seo.publish ? "on" : "off"}${r.seo.includeDrafts ? ", drafts included" : ""})`;
+  const summary = `${r.pages.length} pages (${r.pages.filter((p) => p.indexable).length} indexable; publish ${r.seo.publish ? "on" : "off"}${r.seo.includeDrafts ? ", drafts included" : ""}${r.seo.launched ? "; launched: " + PUBLIC_PAGES.length + " app pages indexable" : ""})`;
   const img = staleImages(r.images, out);
   const imgNote = () => {
     if (img.stale.length) console.error("  share pictures to draw: " + img.stale.slice(0, 10).join(", ") + (img.stale.length > 10 ? ` and ${img.stale.length - 10} more` : ""));

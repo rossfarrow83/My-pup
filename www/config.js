@@ -85,11 +85,10 @@ window.TR_CONFIG = {
   // Launch mode: true for the public launch. Content that needs a vet, behaviourist or lawyer and is not approved
   // is then replaced by a "being checked" placeholder, and CI fails until it is approved (docs/content-review.md).
   launchMode: false,
-  // Search pages (www/guides/, written by scripts/seo-pages.mjs; docs/seo.md). Not read by the app. publish: false keeps
-  // every page noindex, out of the sitemap and out of robots.txt, and nothing in the app links to them. publish: true
-  // makes a page indexable only when every content item on it is approved; includeDrafts: true would also let pages
-  // with draft items be indexed (not advised). publish: true is refused while brand.json siteUrl is a GitHub Pages
-  // address or not the root of its host. combos: the places that get breed-and-place pages. After a change: npm run seo.
+  // Search engines (scripts/seo-pages.mjs, site-pages.mjs; docs/seo.md, docs/launch.md). Not read by the app. publish:
+  // false keeps every page noindex and out of sitemaps; true indexes pages whose content is all approved (includeDrafts:
+  // drafts too, not advised; siteDrafts: www/site/ only). Refused on a GitHub Pages or non-root address. npm run
+  // launch sets it all (and launched: true). combos: places with breed-and-place pages. After a change: npm run seo.
   seo: { publish: false, includeDrafts: false, combos: ["eng", "sco", "wal", "ni"] },
   // The demo (docs/demo.md): npm run demo builds dist/demo/, the app with every feature flag on, sample data and no real
   // services, for showing to investors, partners and reviewers. Not read by the app. publish: true also publishes it at

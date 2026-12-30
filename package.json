@@ -27,6 +27,7 @@
     "site:images": "NODE_PATH=$(npm root -g) node scripts/site-images.mjs",
     "seo:images": "NODE_PATH=$(npm root -g) node scripts/guide-images.mjs",
     "rebrand": "node scripts/rebrand.mjs",
+    "launch": "node scripts/launch.mjs",
     "review:export": "node scripts/content-review.mjs export",
     "review:sent": "node scripts/content-review.mjs mark-in-review",
     "review:import": "node scripts/content-review.mjs import",

@@ -61,6 +61,9 @@ network you trust (your home or office).
 Setting up several in a row: each branch starts from the one you are on, so run them one after another (Supabase first)
 and merge the last branch, or merge each when its tests pass.
 
+**The public launch at the domain** is its own command, `npm run launch -- --domain pawprentice.com`, with the GitHub,
+DNS and Supabase steps around it: `docs/launch.md`.
+
 ## After each command
 
 1. Run the tests it prints, **one at a time** (browser tests use a lot of memory).

@@ -27,7 +27,8 @@
    Switches read from www/config.js: flags.payments (the pricing wording), flags.cats and flags.rescue ("Coming soon"),
    flags.partnerPortal (a link to the portal), kickstarterUrl (the Kickstarter and supporters links), and seo.publish
    (indexing, as for the guides: with publish off every page is noindex and the sitemap is empty; with it on, a page
-   is indexable only when every item it shows is approved, or with seo.includeDrafts).
+   is indexable only when every item it shows is approved, or with seo.includeDrafts, or seo.siteDrafts for these six
+   pages alone: npm run launch -- --index-drafts site, docs/launch.md).
    The pages have no script at all (script-src 'none'), load nothing from another site, and are not in the app's
    offline list (scripts/sw-list.mjs leaves content/<locale>/site.json out; the app never opens them). */
 import crypto from "crypto";
@@ -138,7 +139,7 @@ export async function build(opts = {}) {
   for (const page of PAGES) {
     const r = render(page);
     const approved = r.units.every((u) => u.status === "approved");
-    const indexable = seo.publish && (approved || seo.includeDrafts);
+    const indexable = seo.publish && (approved || seo.includeDrafts || seo.siteDrafts);
     const html = r.html.replace("<!--ROBOTS-->", indexable ? "index, follow" : "noindex, nofollow");
     files.set(pre + page.file, html);
     pages.push({ id: page.id, path: pre + page.file, url: base + (page.file === "index.html" ? "" : page.file), indexable, approved, units: r.units.map((u) => u.ref), figures: r.figures, title: r.title, links: r.links });

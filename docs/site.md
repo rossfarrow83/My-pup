@@ -93,10 +93,15 @@ build the site with a stand-in brand and fail if the working name is left anywhe
 | `false` (as shipped) | every page `noindex, nofollow`; `site/sitemap.xml` empty; `robots.txt` unchanged (`Disallow: /`) |
 | `true` | a page is `index, follow` and in `site/sitemap.xml` only when **every** wording and content item it shows is approved (or with `seo.includeDrafts`); `robots.txt` (written by `npm run seo`) then also allows `/site/` and `css/brand.css` and names `site/sitemap.xml` |
 
-As for the guides, `publish` is refused while `brand.json` `siteUrl` is the GitHub Pages address or a sub-path. Staging
+`seo.siteDrafts: true` lets the site's pages in with drafts while the guides stay strict (`npm run launch --
+--index-drafts site`, `docs/launch.md`). As for the guides, `publish` is refused while `brand.json` `siteUrl` is the
+GitHub Pages address or a sub-path. Staging
 copies (`scripts/stage.mjs`) make every site page `noindex` whatever the setting.
 
 ## Moving the site to the root at launch
+
+The launch itself (`npm run launch`, `docs/launch.md`) keeps the app at the domain's root and the website at `/site/`;
+what follows is a later, optional change.
 
 Today the app owns the root. The launch layout puts the site at the domain's root and the app under `/app/`, and is one
 command that writes it into a separate folder (it never touches `www/`):

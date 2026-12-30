@@ -61,11 +61,15 @@ seo: { publish: false, includeDrafts: false, combos: ["eng", "sco", "wal", "ni"]
 | `includeDrafts` | pages with draft items stay `noindex` | they are indexable too, still showing their draft notices. Not advised: search engines would show unreviewed health and law content |
 | `combos` | | which places get breed-and-place pages. These pages repeat their two parent pages, and many near-identical place-by-product pages are what search engines call doorway pages, so keep the list short |
 
-Whatever the setting, the app (`index.html`) stays `noindex` and disallowed, and nothing in the app links to the pages. The script refuses `publish: true` while `brand.json` `siteUrl` is a GitHub Pages address (`*.github.io`), a sub-path, or not https: `robots.txt` and the sitemap only count at the root of a host, and the GitHub Pages address is not the product's real home.
+`siteDrafts` (default false) lets the website's pages (`www/site/`) be indexed with drafts while the guides stay strict, and `launched` (default false) is the public launch: both are set by `npm run launch` (`docs/launch.md`), and are left out of `config.js` while false.
+
+Until the launch, whatever the setting, the app (`index.html`) stays `noindex` and disallowed, and nothing in the app links to the pages. With `launched: true` (`npm run launch`), the app, `join.html`, `privacy.html` and `terms.html` become indexable with canonical addresses, `robots.txt` allows everything but the private paths and names three sitemaps (`docs/launch.md` has the lists). The script refuses `publish: true` while `brand.json` `siteUrl` is a GitHub Pages address (`*.github.io`), a sub-path, or not https: `robots.txt` and the sitemap only count at the root of a host, and the GitHub Pages address is not the product's real home.
 
 ## Owner steps
 
 0. **The topic guides need the vet and behaviourist review before publishing.** Their cards are the lesson cards (lessons 1 to 12; kitten 1, 4 and 7; rescue 3 and 6): approve them through the usual packs. Look at each guide as a whole too (`www/guides/how-to-…html`): the vet or behaviourist should agree that the cards chosen for each question answer it fairly on their own, read out of the course. Then decide on `guideLinks` (below) and run `npm run seo` and `npm run seo:images`.
+On launch day, steps 1, 4 and 5 are one command: `npm run launch -- --domain <domain>` (`docs/launch.md`).
+
 1. **Choose the name and the domain first.** Set them in `www/brand.json` (`name`, `siteUrl` = `https://the-domain/`), run `npm run brand` and `npm run seo`, and point the domain at the site. Do not let the GitHub Pages address (`rossfarrow83.github.io/My-pup/`) be indexed: links and rankings built there do not move to the real domain cleanly, and its `robots.txt` (inside `/My-pup/`) is not read by crawlers at all.
 2. **Get the content approved.** The pages need the breed notes and lesson 2 (vet), the rules and checklists per place (lawyer), and the page wording (`seo.json`: native speaker; disclaimer: lawyer), through the usual review packs (`docs/content-review.md`). German and Welsh pages also need their native speaker.
 3. **Read the legal items** P91 to P93 (`docs/legal-review-list.md`) with the lawyer.

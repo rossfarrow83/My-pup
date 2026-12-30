@@ -9,6 +9,24 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
 
 ## Unreleased
 
+### The launch switch: `npm run launch -- --domain pawprentice.com` (built, not run)
+- One command for launch day (`docs/launch.md`): points every address at the domain (canonical addresses, `og:url`,
+  sitemaps, `robots.txt`, structured data, share links, support@ and security@, the sign-in emails, the Workers'
+  allowed origins, keeping the old address too during the move), adds `www/CNAME`, and opens the public pages to search
+  engines: the app, the waitlist, privacy and terms become indexable with canonical addresses; the admin console,
+  partner portal, staging, demo, certificate checks, email settings and any address with a query stay private
+  (`robots.txt` `Disallow` and their own noindex); the Kickstarter, supporters and status pages stay noindex. Guides and
+  website pages are indexed only once their content is approved, unless `--index-drafts site|all` says otherwise.
+- Edits files only (never commits, pushes or deploys), `--dry-run` shows the changes first, and a second run changes
+  nothing. It prints what changed, its checks, what is indexable and the steps left by hand (GitHub Pages custom domain
+  and HTTPS, DNS, Supabase sign-in addresses, Workers, mailboxes, Search Console).
+- The app works at both addresses during the move: every path is relative (manifest scope `./`, service worker
+  `sw.js`); GitHub redirects the old address to the domain. Progress kept only on a phone stays with the old address
+  (browsers keep each address's storage apart); signed-in people get theirs back by signing in.
+- `www/` is unchanged: still hidden from search engines until the command is run on launch day.
+- The staging copy now also marks its top-level pages noindex.
+- A 10-minute phone test for launch morning, in plain English: `docs/launch-phone-test.md`.
+
 ### Every screen size: on as shipped
 - `wideLayouts` is on by default (December 2026, the owner's decision, with iPad at launch): tablets, foldables,
   computers and phones on their side get their own layouts. A phone in portrait fetches none of it before the Road; a

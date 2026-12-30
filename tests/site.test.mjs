@@ -30,11 +30,24 @@ const page = (r, id) => r.files.get(r.pages.find((p) => p.id === id).path);
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&quot;/g, "'").replace(/\s+/g, " ");
 const hrefs = (html) => [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]).filter((h) => !/^(https?:|mailto:|#)/.test(h));
 
-test("shipped closed and up to date", async () => {
+/* npm run launch (docs/launch.md) switches config.js seo.launched on; until then the site ships closed. */
+const LAUNCHED = !!(CONFIG.seo && CONFIG.seo.launched === true);
+const CLOSED = Object.assign(JSON.parse(JSON.stringify(CONFIG)), { seo: Object.assign({}, CONFIG.seo, { publish: false, launched: false, includeDrafts: false, siteDrafts: false }) });
+
+test(LAUNCHED ? "launched and up to date: a page is indexable only when approved, or with the drafts the launch allowed" : "shipped closed and up to date", async () => {
   const r = await S.build();
   assert.equal(r.pages.length, 6);
-  assert.ok(r.pages.every((p) => !p.indexable && /<meta name="robots" content="noindex, nofollow">/.test(r.files.get(p.path))), "every page noindex");
-  assert.ok(!/<url>/.test(r.files.get("site/sitemap.xml")), "the sitemap lists nothing");
+  if (!LAUNCHED) {
+    assert.ok(r.pages.every((p) => !p.indexable && /<meta name="robots" content="noindex, nofollow">/.test(r.files.get(p.path))), "every page noindex");
+    assert.ok(!/<url>/.test(r.files.get("site/sitemap.xml")), "the sitemap lists nothing");
+  } else {
+    const drafts = CONFIG.seo.includeDrafts === true || CONFIG.seo.siteDrafts === true;
+    for (const p of r.pages) {
+      assert.equal(p.indexable, p.approved || drafts, p.id);
+      assert.match(r.files.get(p.path), new RegExp(`<meta name="robots" content="${p.indexable ? "index, follow" : "noindex, nofollow"}">`), p.id);
+    }
+    assert.equal([...r.files.get("site/sitemap.xml").matchAll(/<url>/g)].length, r.pages.filter((p) => p.indexable).length, "the sitemap lists the indexable pages");
+  }
   const c = spawnSync(process.execPath, ["scripts/site-pages.mjs", "--check"], { cwd: REPO, encoding: "utf8" });
   assert.equal(c.status, 0, c.stdout + c.stderr);
   for (const [f, html] of r.files) if (f.endsWith(".html")) {
@@ -114,7 +127,7 @@ test("every link points at a file that exists, in both layouts", async () => {
   }
   assert.match(root.files.get("index.html"), /<a class="btn big" href="app\/">/);
   assert.match(root.files.get("site.css"), /url\(app\/fonts\//);
-  assert.match(root.files.get("index.html"), /<link rel="canonical" href="https:\/\/rossfarrow83\.github\.io\/My-pup\/">/);
+  assert.ok(root.files.get("index.html").includes(`<link rel="canonical" href="${BRAND.siteUrl}">`), "the root layout's canonical address is the site's (brand.json siteUrl)");
   /* --root refuses to write over www/ */
   const x = spawnSync(process.execPath, ["scripts/site-pages.mjs", "--root"], { cwd: REPO, encoding: "utf8" });
   assert.equal(x.status, 2);
@@ -156,10 +169,13 @@ test("switches from config.js", async () => {
 
 test("publish: indexable only once approved, on a domain of its own", async () => {
   const brand = Object.assign({}, BRAND, { siteUrl: "https://pets.example.test/" });
-  const pub = (x) => Object.assign(JSON.parse(JSON.stringify(CONFIG)), { seo: Object.assign({}, CONFIG.seo, x) });
+  const pub = (x) => Object.assign(JSON.parse(JSON.stringify(CLOSED)), { seo: Object.assign({}, CLOSED.seo, x) });
   const drafts = await S.build({ brand, config: pub({ publish: true }) });
   assert.ok(drafts.pages.every((p) => !p.indexable), "drafts stay noindex");
-  await assert.rejects(S.build({ config: pub({ publish: true }) }), /GitHub Pages/);
+  await assert.rejects(S.build({ brand: Object.assign({}, BRAND, { siteUrl: "https://rossfarrow83.github.io/My-pup/" }), config: pub({ publish: true }) }), /GitHub Pages/);
+  /* seo.siteDrafts (npm run launch -- --index-drafts site): the six pages with their drafts, the guides still not */
+  const siteOnly = await S.build({ brand, config: pub({ publish: true, siteDrafts: true }) });
+  assert.ok(siteOnly.pages.every((p) => p.indexable), "siteDrafts: every website page indexable");
   /* Every item on the about page approved (in a copy of the content): that page alone becomes indexable. */
   const about = drafts.pages.find((p) => p.id === "about");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-pub-"));
@@ -182,7 +198,7 @@ test("publish: indexable only once approved, on a domain of its own", async () =
   const robots = (await seo.build({ brand, config: pub({ publish: true, includeDrafts: true }) })).files.get("robots.txt");
   assert.match(robots, /^Allow: \/site\/$/m);
   assert.match(robots, /^Sitemap: https:\/\/pets\.example\.test\/site\/sitemap\.xml$/m);
-  const closed = (await seo.build()).files.get("robots.txt");
+  const closed = (await seo.build({ config: CLOSED })).files.get("robots.txt");
   assert.equal(closed.replace(/^#.*\n/gm, ""), "User-agent: *\nDisallow: /\n");
 });
 

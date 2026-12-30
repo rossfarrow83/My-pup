@@ -42,6 +42,10 @@ const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (ext
 
 const SAMPLE = ['guides/', 'guides/labrador-retriever.html', 'guides/scotland.html', 'guides/labrador-retriever-in-wales.html', 'guides/de/', 'guides/de/wales.html', 'guides/cy/', 'guides/cy/labrador-retriever-in-wales.html',
   'guides/how-to-toilet-train-a-puppy.html', 'guides/de/how-to-buy-a-puppy-safely.html', 'guides/cy/puppy-body-language.html'];
+/* The launch (npm run launch, docs/launch.md) may index pages with drafts: then they are index, follow. Nothing is
+   approved yet, so otherwise every page stays noindex. */
+const SEO_CFG = (() => { const w = {}; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'), { window: w }); return (w.TR_CONFIG && w.TR_CONFIG.seo) || {}; })();
+const GUIDE_DRAFTS_OPEN = SEO_CFG.publish === true && SEO_CFG.includeDrafts === true;
 const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ? 'cy-GB' : 'en-GB');
 
 (async () => {
@@ -103,7 +107,7 @@ const LANG = (u) => (/guides\/de\//.test(u) ? 'de-DE' : /guides\/cy\//.test(u) ?
       cta: [...document.querySelectorAll('.cta a.btn')].map((a) => a.textContent)
     }));
     check(r.h1 === 1 && r.lang === LANG(u) && r.scripts === 0, `${u}: one h1, lang ${LANG(u)}, no script`, r);
-    check(r.robots === 'noindex, nofollow', `${u}: noindex while unpublished`);
+    check(r.robots === (GUIDE_DRAFTS_OPEN ? 'index, follow' : 'noindex, nofollow'), `${u}: ${GUIDE_DRAFTS_OPEN ? 'indexable (launched with drafts)' : 'noindex while unpublished'}`);
     check(/\/guides\//.test(r.canonical) && r.title.length > 10, `${u}: canonical and title`, r.canonical);
     check(r.cta.length === 1, `${u}: one main button into the app`, r.cta);
     const bad = [];

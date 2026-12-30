@@ -25,7 +25,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { build, slugify, TOPICS, COURSES, staleImages } from "../scripts/seo-pages.mjs";
+import { build, slugify, TOPICS, COURSES, staleImages, launchRobots, PUBLIC_PAGES } from "../scripts/seo-pages.mjs";
 import * as L from "../scripts/review/lib.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -34,7 +34,14 @@ const BRAND = JSON.parse(fs.readFileSync(path.join(WWW, "brand.json"), "utf8"));
 const REAL = Object.assign({}, BRAND, { siteUrl: "https://puppy.example.test/" });
 const GH = Object.assign({}, BRAND, { siteUrl: "https://rossfarrow83.github.io/My-pup/" });   /* the GitHub Pages address (brand.json's until a domain is chosen) */
 const CONFIG = L.readConfig(path.join(WWW, "config.js"));
-const ON = (seo) => Object.assign({}, CONFIG, { seo: Object.assign({}, CONFIG.seo, { publish: true }, seo || {}) });
+/* Published (not launched, no drafts) whatever config.js holds, so these tests mean the same before and after the launch. */
+const ON = (seo) => Object.assign({}, CONFIG, { seo: Object.assign({}, CONFIG.seo, { publish: true, launched: false, includeDrafts: false, siteDrafts: false }, seo || {}) });
+/* npm run launch (docs/launch.md) switches seo.launched on: the shipped-state test then checks the launched state. */
+const LAUNCHED = CONFIG.seo.launched === true;
+/* config.js as shipped before the launch (the same as CONFIG until then): the tests of the pages themselves use it, so
+   they mean the same on the launch branch. */
+const CLOSED = Object.assign({}, CONFIG, { seo: Object.assign({}, CONFIG.seo, { publish: false, launched: false, includeDrafts: false, siteDrafts: false }) });
+const B = (o = {}) => build(Object.assign({ config: CLOSED }, o));
 const robotsOf = (html) => /<meta name="robots" content="([^"]*)">/.exec(html)[1];
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
@@ -55,21 +62,33 @@ async function contentWith(want, date = "2026-12-20", locales = ["en", "de", "cy
   return dir;
 }
 
-test("as shipped: the committed pages and robots.txt are up to date, all noindex, empty sitemap, robots.txt closed", async () => {
+test(LAUNCHED ? "launched (npm run launch): the committed pages and robots.txt are up to date; drafts noindex; robots.txt open but for the private paths"
+  : "as shipped: the committed pages and robots.txt are up to date, all noindex, empty sitemap, robots.txt closed", async () => {
   const r = spawnSync(process.execPath, [path.join(ROOT, "scripts/seo-pages.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   const { files, pages, seo } = await build();
-  assert.equal(seo.publish, false, "config.js ships with seo.publish off");
-  assert.equal(seo.includeDrafts, false);
   assert.ok(pages.length >= 100, pages.length + " pages");
-  for (const p of pages) {
-    assert.equal(p.indexable, false, p.path);
-    assert.equal(robotsOf(files.get(p.path)), "noindex, nofollow", p.path);
-    assert.doesNotMatch(files.get(p.path), /application\/ld\+json/, p.path + ": no structured data while unpublished");
+  if (!LAUNCHED) {
+    assert.equal(seo.publish, false, "config.js ships with seo.publish off");
+    assert.equal(seo.includeDrafts, false);
+    for (const p of pages) {
+      assert.equal(p.indexable, false, p.path);
+      assert.equal(robotsOf(files.get(p.path)), "noindex, nofollow", p.path);
+      assert.doesNotMatch(files.get(p.path), /application\/ld\+json/, p.path + ": no structured data while unpublished");
+    }
+    assert.doesNotMatch(files.get("guides/sitemap.xml"), /<url>/);
+    assert.equal(fs.readFileSync(path.join(WWW, "robots.txt"), "utf8").replace(/^#.*\n/gm, ""), "User-agent: *\nDisallow: /\n", "robots.txt is as it was");
+    assert.match(fs.readFileSync(path.join(WWW, "index.html"), "utf8"), /<meta name="robots" content="noindex, nofollow">/, "the app stays noindex");
+    assert.ok(!fs.existsSync(path.join(WWW, "sitemap.xml")), "no sitemap of the app's pages before the launch");
+  } else {
+    assert.equal(seo.publish, true);
+    for (const p of pages) {
+      assert.equal(robotsOf(files.get(p.path)), p.indexable ? "index, follow" : "noindex, nofollow", p.path);
+      assert.equal(p.indexable, p.approved || seo.includeDrafts, p.path + ": indexable only when approved (or with drafts)");
+    }
+    assert.equal(fs.readFileSync(path.join(WWW, "robots.txt"), "utf8"), launchRobots(new URL(BRAND.siteUrl).href), "robots.txt open but for the private paths");
+    for (const f of PUBLIC_PAGES) assert.match(fs.readFileSync(path.join(WWW, f), "utf8"), /<meta name="robots" content="index, follow">\n<link rel="canonical" href="https:\/\/[^"]+">/, f + ": indexable, with its address");
   }
-  assert.doesNotMatch(files.get("guides/sitemap.xml"), /<url>/);
-  assert.equal(fs.readFileSync(path.join(WWW, "robots.txt"), "utf8").replace(/^#.*\n/gm, ""), "User-agent: *\nDisallow: /\n", "robots.txt is as it was");
-  assert.match(fs.readFileSync(path.join(WWW, "index.html"), "utf8"), /<meta name="robots" content="noindex, nofollow">/, "the app stays noindex");
   /* the kinds of page: one per breed, one per place with an "in" phrase, breed x combos place, an index per language */
   const en = pages.filter((p) => p.loc === "en");
   const EN = L.readContent(undefined, "en").content;
@@ -92,7 +111,7 @@ test("nothing in the app, its pages or the offline list links to the search page
 });
 
 test("every word on every page comes from the content items recorded for it; no ratings, reviews, FAQ or keywords", async () => {
-  const { files, pages } = await build();
+  const { files, pages } = await B();
   const P = await L.loadPlan();
   const C = {}; for (const loc of ["en", "de", "cy"]) C[loc] = await L.collect(undefined, loc);
   const byRef = {}; for (const loc in C) byRef[loc] = new Map(C[loc].units.map((u) => [u.ref, u]));
@@ -133,7 +152,7 @@ test("every word on every page comes from the content items recorded for it; no 
 });
 
 test("pages: one h1, lang, canonical, valid links between pages, to the app, styles and icon; hreflang both ways", async () => {
-  const { files, pages, site } = await build();
+  const { files, pages, site } = await B();
   const exists = (p) => files.has(p) || fs.existsSync(path.join(WWW, p));
   const byPath = new Map(pages.map((p) => [p.path, p]));
   for (const p of pages) {
@@ -166,15 +185,15 @@ test("pages: one h1, lang, canonical, valid links between pages, to the app, sty
 });
 
 test("the gate: publish is refused on a GitHub Pages address, a sub-path or http", async () => {
-  await assert.rejects(build({ config: ON(), brand: GH }), /GitHub Pages/);
-  await assert.rejects(build({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "https://puppy.example.test/app/" }) }), /root of its host/);
-  await assert.rejects(build({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "http://puppy.example.test/" }) }), /https/);
-  const off = await build({ brand: GH });
+  await assert.rejects(B({ config: ON(), brand: GH }), /GitHub Pages/);
+  await assert.rejects(B({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "https://puppy.example.test/app/" }) }), /root of its host/);
+  await assert.rejects(B({ config: ON(), brand: Object.assign({}, BRAND, { siteUrl: "http://puppy.example.test/" }) }), /https/);
+  const off = await B({ brand: GH });
   assert.equal(off.seo.publish, false, "unpublished on the GitHub Pages address is fine");
 });
 
 test("published with nothing approved: nothing is indexable, the sitemap is empty, robots.txt stays closed", async () => {
-  const { files, pages } = await build({ config: ON(), brand: REAL });
+  const { files, pages } = await B({ config: ON(), brand: REAL });
   assert.equal(pages.filter((p) => p.indexable).length, 0);
   assert.doesNotMatch(files.get("guides/sitemap.xml"), /<url>/);
   assert.equal(files.get("robots.txt").replace(/^#.*\n/gm, ""), "User-agent: *\nDisallow: /\n");
@@ -183,18 +202,18 @@ test("published with nothing approved: nothing is indexable, the sitemap is empt
 
 test("published: only pages whose every item is approved are indexable, with Article data, the review date and the sitemap", async () => {
   /* Approve everything the English Labrador page shows, and nothing else (English only). */
-  const shown = (await build({ brand: REAL })).pages.find((p) => p.path === "guides/labrador-retriever.html").units;
-  const index = (await build({ brand: REAL })).pages.find((p) => p.path === "guides/index.html").units.filter((r) => r.startsWith("seo/"));
+  const shown = (await B({ brand: REAL })).pages.find((p) => p.path === "guides/labrador-retriever.html").units;
+  const index = (await B({ brand: REAL })).pages.find((p) => p.path === "guides/index.html").units.filter((r) => r.startsWith("seo/"));
   const lab = new Set(shown.concat(index));
   const dir = await contentWith((ref, loc) => loc === "en" && lab.has(ref) && ref !== "places/general/vet", "2026-12-18");
   const dir2 = await contentWith((ref, loc) => loc === "en" && lab.has(ref), "2026-12-20");
   /* one item still a draft: not indexable, and its draft notice shows */
-  let r = await build({ config: ON(), brand: REAL, content: dir });
+  let r = await B({ config: ON(), brand: REAL, content: dir });
   let lp = r.pages.find((p) => p.path === "guides/labrador-retriever.html");
   assert.equal(lp.indexable, false);
   assert.match(r.files.get(lp.path), /I have registered with a vet<p class="flag">Draft\. Not yet reviewed by: a lawyer<\/p>/);
   /* all approved */
-  r = await build({ config: ON(), brand: REAL, content: dir2 });
+  r = await B({ config: ON(), brand: REAL, content: dir2 });
   lp = r.pages.find((p) => p.path === "guides/labrador-retriever.html");
   const html = r.files.get(lp.path);
   assert.equal(lp.indexable, true);
@@ -218,7 +237,7 @@ test("published: only pages whose every item is approved are indexable, with Art
   assert.equal(r.files.get("robots.txt").replace(/^#.*\n/gm, ""), "User-agent: *\nDisallow: /\nAllow: /guides/\nAllow: /pages.css\nAllow: /fonts/\nAllow: /icons/\n\nSitemap: https://puppy.example.test/guides/sitemap.xml\n");
   /* a page with drafts stays noindex; includeDrafts opens every page */
   assert.equal(robotsOf(r.files.get("guides/wales.html")), "noindex, nofollow");
-  const all = await build({ config: ON({ includeDrafts: true }), brand: REAL });
+  const all = await B({ config: ON({ includeDrafts: true }), brand: REAL });
   assert.ok(all.pages.every((p) => p.indexable));
   assert.equal([...all.files.get("guides/sitemap.xml").matchAll(/<url>/g)].length, all.pages.length);
   assert.match(all.files.get("guides/wales.html"), /<div class="draft" role="note">/, "drafts still say so when included");
@@ -232,7 +251,7 @@ test("a page is made in a language only when every item it shows is translated",
   const dir = await contentWith(() => false);
   const f = path.join(dir, "de", "breeds.json"), d = JSON.parse(fs.readFileSync(f, "utf8"));
   d.items = d.items.filter((b) => b.id !== "greyhound"); fs.writeFileSync(f, JSON.stringify(d));
-  const { files, pages } = await build({ brand: REAL, content: dir });
+  const { files, pages } = await B({ brand: REAL, content: dir });
   assert.ok(!files.has("guides/de/greyhound.html") && !files.has("guides/de/greyhound-in-wales.html"), "no German Greyhound pages");
   assert.ok(files.has("guides/cy/greyhound.html") && files.has("guides/greyhound.html"));
   assert.doesNotMatch(files.get("guides/greyhound.html"), /hreflang="de"/);
@@ -247,7 +266,7 @@ const topicPages = (pages) => pages.filter((p) => p.kind === "topic");
 const pngSize = (f) => { const b = fs.readFileSync(f); return b.slice(1, 4).toString() === "PNG" ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null; };
 
 test("topic guides: one per topic of a course that is on; the others are only 'Coming soon' on the index", async () => {
-  const { files, pages } = await build();
+  const { files, pages } = await B();
   const EN = L.readContent(undefined, "en").content;
   const dog = TOPICS.filter((t) => t.course === "dog");
   assert.ok(dog.length >= 12, "about twelve dog topics");
@@ -272,7 +291,7 @@ test("topic guides: one per topic of a course that is on; the others are only 'C
 });
 
 test("topic guides: every card paragraph is a lesson card's own text, word for word, recorded with its ref; drafts say so", async () => {
-  const { files, pages } = await build();
+  const { files, pages } = await B();
   const C = {}; for (const loc of ["en", "de", "cy"]) C[loc] = new Map((await L.collect(undefined, loc)).units.map((u) => [u.ref, u]));
   for (const p of topicPages(pages)) {
     const html = files.get(p.path), t = TOPICS.find((x) => "topic:" + x.id === p.key), file = COURSES[t.course].file;
@@ -303,7 +322,7 @@ test("topic guides: every card paragraph is a lesson card's own text, word for w
 });
 
 test("topic guides: the lesson clip (draft, captions, nothing preloaded), only where the app would show it", async () => {
-  const { files, pages } = await build();
+  const { files, pages } = await B();
   const manifest = JSON.parse(fs.readFileSync(path.join(WWW, "video/lessons/manifest.json"), "utf8"));
   for (const p of topicPages(pages)) {
     const html = files.get(p.path), t = TOPICS.find((x) => "topic:" + x.id === p.key);
@@ -316,20 +335,20 @@ test("topic guides: the lesson clip (draft, captions, nothing preloaded), only w
     assert.match(html, new RegExp(`about ${clip.duration} seconds`), "its length, from the manifest");
     assert.match(html, /<\/video>\n<p class="flag">Draft\. Not yet reviewed by: [^<]+<\/p>\n<p><a href="[^"]+clip\.mp4">Watch|<\/video>\n<p class="flag">Draft\. Not yet reviewed by: [^<]+<\/p>\n<p><a href="[^"]+clip\.mp4">Open the clip on its own<\/a><\/p>/, "the clip's own draft notice, and a link to it");
   }
-  const off = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { lessonClips: false }) }) });
+  const off = await B({ config: Object.assign({}, CLOSED, { flags: Object.assign({}, CONFIG.flags, { lessonClips: false }) }) });
   assert.ok(topicPages(off.pages).every((p) => !/<video/.test(off.files.get(p.path))), "lessonClips off: no clip");
-  const launch = await build({ config: Object.assign({}, CONFIG, { launchMode: true }) });
+  const launch = await B({ config: Object.assign({}, CLOSED, { launchMode: true }) });
   assert.ok(topicPages(launch.pages).every((p) => !/<video/.test(launch.files.get(p.path))), "launch mode: no draft clip");
 });
 
 test("topic guides: links into the app (flag off: the Learn screen; guideLinks: the lesson and its game), the matcher, related guides and breeds", async () => {
-  const { files, pages } = await build();
+  const { files, pages } = await B();
   const html = files.get("guides/how-to-buy-a-puppy-safely.html");
   assert.match(html, /<a class="btn ghost" href="\.\.\/#learn">Open lesson 3 in the app<\/a>/, "flag off: the Learn screen");
   assert.doesNotMatch(html, /#lesson=/, "flag off: no #lesson= links");
   assert.match(html, /<a class="btn" href="\.\.\/#match">Try the free breed matcher<\/a>/);
   assert.match(files.get("guides/de/how-to-buy-a-puppy-safely.html"), /<a class="btn" href="\.\.\/\.\.\/#match">/, "two folders up from German");
-  const on = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { guideLinks: true }) }) });
+  const on = await B({ config: Object.assign({}, CLOSED, { flags: Object.assign({}, CONFIG.flags, { guideLinks: true }) }) });
   const h2 = on.files.get("guides/how-to-buy-a-puppy-safely.html");
   assert.match(h2, /<a class="btn ghost" href="\.\.\/#lesson=3">Open lesson 3 in the app<\/a><p><a href="\.\.\/#lesson=ad">Exercise: spot the dodgy advert<\/a><\/p>/);
   assert.match(on.files.get("guides/foods-and-medicines-dangerous-for-dogs.html"), /href="\.\.\/#lesson=snack">Game: safe to eat\?<\/a>/);
@@ -343,7 +362,7 @@ test("topic guides: links into the app (flag off: the Learn screen; guideLinks: 
 });
 
 test("topic guides: share pictures 1200 x 630, drawn from the current inputs; Open Graph and Twitter tags", async () => {
-  const { files, pages, images } = await build();
+  const { files, pages, images } = await B();
   assert.equal(images.length, topicPages(pages).length, "one picture per guide page");
   assert.deepEqual(staleImages(images), { stale: [], extra: [] }, "every picture is drawn from its current inputs (npm run seo:images)");
   for (const p of topicPages(pages)) {
@@ -356,14 +375,14 @@ test("topic guides: share pictures 1200 x 630, drawn from the current inputs; Op
 });
 
 test("topic guides, published: noindex until approved; then Article and BreadcrumbList that parse, no clip, in the sitemap", async () => {
-  const off = await build({ config: ON(), brand: REAL });
+  const off = await B({ config: ON(), brand: REAL });
   assert.ok(topicPages(off.pages).every((p) => !p.indexable && robotsOf(off.files.get(p.path)) === "noindex, nofollow"), "drafts stay noindex when published");
-  const base = await build({ brand: REAL });
+  const base = await B({ brand: REAL });
   const shown = base.pages.find((p) => p.path === "guides/how-to-toilet-train-a-puppy.html").units;
   const idx = base.pages.find((p) => p.path === "guides/index.html").units.filter((r) => r.startsWith("seo/"));
   const want = new Set(shown.concat(idx));
   const dir = await contentWith((ref, loc) => loc === "en" && want.has(ref), "2026-12-21");
-  const r = await build({ config: ON(), brand: REAL, content: dir });
+  const r = await B({ config: ON(), brand: REAL, content: dir });
   const p = r.pages.find((x) => x.path === "guides/how-to-toilet-train-a-puppy.html");
   const html = r.files.get(p.path);
   assert.equal(p.indexable, true);
@@ -385,7 +404,7 @@ test("topic guides, published: noindex until approved; then Article and Breadcru
 });
 
 test("topic guides: a course switched on gets its guides (kitten: its own clip and 'Start the kitten course'); hreflang to de and cy", async () => {
-  const { files, pages } = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { cats: true }) }) });
+  const { files, pages } = await B({ config: Object.assign({}, CLOSED, { flags: Object.assign({}, CONFIG.flags, { cats: true }) }) });
   const k = files.get("guides/kitten-litter-training.html");
   assert.ok(k, "the kitten guides are made with the cats flag on");
   assert.match(k, /data-ref="cat-lessons\/lesson-7\/cards\/l7-c1"/);
@@ -394,17 +413,17 @@ test("topic guides: a course switched on gets its guides (kitten: its own clip a
   assert.doesNotMatch(files.get("guides/index.html"), /<h3>Kitten course<\/h3>/, "no longer coming soon");
   assert.match(files.get("guides/index.html"), /<h3>Rescue dog course<\/h3>/, "rescue still coming soon");
   assert.ok(pages.some((p) => p.path === "guides/de/kitten-litter-training.html"));
-  const html = (await build()).files.get("guides/puppy-body-language.html");
+  const html = (await B()).files.get("guides/puppy-body-language.html");
   for (const l of ["en", "de", "cy"]) assert.match(html, new RegExp(`<link rel="alternate" hreflang="${l}" href="[^"]*guides/${l === "en" ? "" : l + "/"}puppy-body-language\\.html">`), "hreflang " + l);
 });
 
 test("topic guides: the rescue course's share pictures show the adult dog's face; the puppy and kitten ones are unchanged", async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(COURSES).map(([c, x]) => [c, x.face])), { dog: "puppy", cat: "kitten", rescue: "adult" });
-  const { images } = await build({ config: Object.assign({}, CONFIG, { flags: Object.assign({}, CONFIG.flags, { rescue: true, cats: true }) }) });
+  const { images } = await B({ config: Object.assign({}, CLOSED, { flags: Object.assign({}, CONFIG.flags, { rescue: true, cats: true }) }) });
   const courseOf = (i) => TOPICS.find((t) => i.file.endsWith("/" + t.slug + ".png") || i.file.endsWith("-" + t.slug + ".png")).course;
   const rescue = images.filter((i) => courseOf(i) === "rescue");
   assert.equal(rescue.length, 6, "en, de and cy for both rescue guides");
   for (const i of images) assert.equal(i.draw.face, { dog: "puppy", cat: "kitten", rescue: "adult" }[courseOf(i)], i.file);
   /* as shipped (rescue off) there is no rescue picture, and the puppy pictures' hashes are those already drawn */
-  assert.ok(!(await build()).images.some((i) => courseOf(i) === "rescue"));
+  assert.ok(!(await B()).images.some((i) => courseOf(i) === "rescue"));
 });
