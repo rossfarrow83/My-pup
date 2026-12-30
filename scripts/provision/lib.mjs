@@ -8,18 +8,55 @@ import crypto from "crypto";
 import { fileURLToPath } from "url";
 import { BASE, TOKEN_ENV } from "./endpoints.mjs";
 import { Stop, readToml, git } from "../golive/lib.mjs";
+import { slugify } from "../rebrand.mjs";
 
 export { Stop };
 export const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/* What the launch uses. Changing one of these is a decision, so they are named here once. */
-export const DOMAIN = "pawprentice.com";
-export const SITE = "https://" + DOMAIN;
-export const REDIRECT_DOMAINS = ["pawprentice.co.uk", "pawprentice.uk"];
+/* What the launch uses that is not the product's name. The name, its slug and the domain come from www/brand.json
+   (launchBrand below), so a rebrand (npm run rebrand, docs/rebrand.md) changes them in one place. */
 export const GITHUB_USER = "rossfarrow83";
 export const GITHUB_PAGES_URL = "https://" + GITHUB_USER + ".github.io/My-pup/";
-export const PROJECT_NAME = "pawprentice";
 export const REGION = "eu-west-2";
+
+/* ---------- the brand and the domain: one place, www/brand.json ---------- */
+
+const DOMAIN_RX = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+/* Names kept for examples and tests (RFC 2606 and 6761): never a real launch. */
+const RESERVED_RX = /(^|\.)(example|test|invalid|localhost)$|(^|\.)example\.(com|net|org)$/;
+const hostOf = (url) => { try { return new URL(String(url)).hostname.toLowerCase(); } catch (e) { return ""; } };
+/* The domains that only redirect to the site: the same name under .co.uk and .uk (each used only if it is in the
+   Cloudflare account). */
+export function redirectDomains(domain) {
+  const base = domain.replace(/\.(co|org|me|ltd|plc)\.uk$|\.[a-z]+$/, "");
+  return [base + ".co.uk", base + ".uk"].filter((d) => d !== domain);
+}
+/* launchBrand(root, opts, deps) -> { name, slug, domain, site, redirectDomains, projectName }.
+   name: brand.json name. slug: brand.json slug, or made from the name as npm run rebrand makes it. domain: --domain,
+   or brand.json domain, or the host of brand.json siteUrl once that is the product's own domain (npm run rebrand
+   -- --domain sets it); a GitHub Pages address is not one, so until then --domain is needed. Real runs refuse the
+   example domains (the docs' placeholder) unless deps.allowReservedDomain (tests). */
+export function launchBrand(root, opts = {}, deps = {}) {
+  let brand;
+  try { brand = JSON.parse(readText(root, "www/brand.json")); } catch (e) { if (e instanceof Stop) throw e; throw new Stop("www/brand.json is not valid JSON: " + e.message); }
+  const name = String(brand.name || "").trim();
+  if (!name) throw new Stop("www/brand.json has no name.");
+  const slug = String(brand.slug || slugify(name));
+  const site = hostOf(brand.siteUrl);
+  const fromBrand = String(brand.domain || "").trim().toLowerCase() || (site && !/(^|\.)github\.io$/.test(site) ? site : "");
+  const given = String(opts.domain || "").trim().toLowerCase();
+  const domain = given || fromBrand;
+  if (!domain) throw new Stop("Which domain? www/brand.json's site is still the GitHub Pages address (" + brand.siteUrl + "), so give the domain you bought: --domain <your domain> (no https://). Once npm run rebrand -- ... --domain <your domain> has put it in www/brand.json, it is not needed. Nothing was contacted or changed.");
+  if (/^[a-z]+:\/\//.test(domain) || domain.includes("/") || !DOMAIN_RX.test(domain)) throw new Stop("--domain \"" + domain + "\" is not a domain name: give it like the one you bought, without https:// or a path. Nothing was contacted or changed.");
+  if (/(^|\.)github\.io$/.test(domain)) throw new Stop("--domain: a github.io address is not the product's own domain. Nothing was contacted or changed.");
+  if (given && fromBrand && given !== fromBrand) throw new Stop("--domain " + given + " is not the domain in www/brand.json (" + fromBrand + "). Use that one, or rebrand first (npm run rebrand -- ... --domain " + given + "). Nothing was contacted or changed.");
+  if (!opts.dry && RESERVED_RX.test(domain) && !deps.allowReservedDomain) throw new Stop(domain + " is an example domain (the placeholder in the docs), not yours: give the domain you bought with --domain. Nothing was contacted or changed.");
+  return { name, slug, domain, site: "https://" + domain, redirectDomains: redirectDomains(domain), projectName: slug };
+}
+/* A sender address given as just the part before the @ ("hello") is at the domain; "hello" as --email-from also
+   gets the product's name in front ("Name <hello@domain>"). Full addresses are kept as given. */
+export function senderAddress(v, L) { const s = String(v || "").trim(); return !s || s.includes("@") ? s : s + "@" + L.domain; }
+export function senderFrom(v, L) { const s = String(v || "").trim(); return !s || /[@<]/.test(s) ? s : L.name + " <" + s + "@" + L.domain + ">"; }
 
 /* ---------- secrets: remembered for this run only, so output can never show them ---------- */
 
@@ -103,7 +140,7 @@ export function client(service, deps) {
       const q = typeof query === "string" ? query : new URLSearchParams(Object.entries(query).filter(([, v]) => v !== undefined && v !== null)).toString();
       if (q) url += (url.includes("?") ? "&" : "?") + q;
     }
-    const h = Object.assign({ Authorization: "Bearer " + token, Accept: "application/json", "User-Agent": "pawprentice-provision" }, headers);
+    const h = Object.assign({ Authorization: "Bearer " + token, Accept: "application/json", "User-Agent": "launch-provision-script" }, headers);
     let payload = body;
     if (json !== undefined) { payload = JSON.stringify(json); h["Content-Type"] = "application/json"; }
     else if (contentType) h["Content-Type"] = contentType;

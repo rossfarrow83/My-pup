@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-/* npm run provision:cloudflare: DNS for pawprentice.com, the redirect from the .co.uk and .uk domains, and the Workers
-   the launch needs (payments and email), over Cloudflare's API only (docs/provision.md).
-   1. DNS for GitHub Pages: pawprentice.com gets GitHub's four A and four AAAA records and www a CNAME to
+/* npm run provision:cloudflare: DNS for the site's domain, the redirect from the same name's .co.uk and .uk domains,
+   and the Workers the launch needs (payments and email), over Cloudflare's API only (docs/provision.md). The domain
+   is --domain, or www/brand.json's once npm run rebrand -- --domain has put it there.
+   1. DNS for GitHub Pages: the domain gets GitHub's four A and four AAAA records and www a CNAME to
       rossfarrow83.github.io, all "DNS only" (not proxied), so GitHub can issue the site's certificate. A record that
       would get in the way (another A, AAAA or CNAME there) stops the script unless you add --replace.
-   2. pawprentice.co.uk and pawprentice.uk (each only if it is in the account): proxied placeholder records for the
+   2. The same name under .co.uk and .uk (each only if it is in the account): proxied placeholder records for the
       bare name and www (192.0.2.1 and 100::, which Cloudflare answers itself), and one Single Redirect rule sending
-      every address to https://pawprentice.com with the same path (301, query kept). Single Redirects, not Page Rules:
+      every address to https://<domain> with the same path (301, query kept). Single Redirects, not Page Rules:
       Page Rules are being retired by Cloudflare, and the free plan includes Single Redirects.
    3. The Workers (worker/payments, worker/email; the AI helper stays off): bundled here with esbuild, uploaded with
       their [vars] and rate limits from wrangler.toml, cron triggers, on <name>.<subdomain>.workers.dev. Every kill
@@ -18,11 +19,12 @@
       SUPABASE_SERVICE_ROLE_KEY read from Supabase's API, UNSUBSCRIBE_SECRET made here at random, and any of
       STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, RESEND_WEBHOOK_SECRET, REVENUECAT_WEBHOOK_AUTH,
       TURNSTILE_SECRET found in the environment. It lists the ones still missing and who sets them.
-     npm run provision:cloudflare -- --dry-run
-     npm run provision:cloudflare -- --email-from "Pawprentice <hello@pawprentice.com>"
-   Options: --skip-dns, --skip-redirects, --skip-workers, --workers payments,email, --replace, --workers-subdomain NAME
-   (only if the account has no workers.dev subdomain yet; default pawprentice), --site-url URL (default
-   https://pawprentice.com/), --email-from TEXT, --var NAME=VALUE (a [vars] setting; never a kill switch or a secret),
+     npm run provision:cloudflare -- --domain trialrun.example --dry-run
+     npm run provision:cloudflare -- --domain trialrun.example --email-from hello
+   Options: --domain DOMAIN, --skip-dns, --skip-redirects, --skip-workers, --workers payments,email, --replace, --workers-subdomain NAME
+   (only if the account has no workers.dev subdomain yet; default: the brand's slug), --site-url URL (default
+   https://<domain>/), --email-from TEXT (an address, "Name <address>", or just the part before the @: "hello" is
+   "<brand name> <hello@domain>"), --var NAME=VALUE (a [vars] setting; never a kill switch or a secret),
    --github-challenge VALUE (GitHub's domain verification TXT value), --reset-secret NAME, --supabase-ref REF, --root DIR.
    Token: CLOUDFLARE_API_TOKEN, or none through the network proxy. */
 import fs from "fs";
@@ -31,14 +33,16 @@ import { parseArgs } from "util";
 import { spawnSync } from "child_process";
 import { pathToFileURL } from "url";
 import { CLOUDFLARE } from "./endpoints.mjs";
-import { Stop, ApiError, client, defaultDeps, guardBranch, randomSecret, readText, readWorkerToml, realEnv, DOMAIN, SITE, REDIRECT_DOMAINS, GITHUB_USER } from "./lib.mjs";
+import { Stop, ApiError, client, defaultDeps, guardBranch, randomSecret, readText, readWorkerToml, realEnv, launchBrand, senderFrom, GITHUB_USER } from "./lib.mjs";
 import { knownRef, serviceRoleKey } from "./supabase.mjs";
 import { readConfig, setConfig, changedLines, setTomlVar, main, CONFIG_REL } from "../golive/lib.mjs";
 
 export const GITHUB_A = ["185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"];
 export const GITHUB_AAAA = ["2606:50c0:8000::153", "2606:50c0:8001::153", "2606:50c0:8002::153", "2606:50c0:8003::153"];
 const PLACEHOLDER = [["A", "192.0.2.1"], ["AAAA", "100::"]];
-const COMMENT = "pawprentice provision";
+/* On every DNS record made, so they can be found in the dashboard (Undo in docs/provision.md). Not the brand's name:
+   it stays the same after a rebrand. */
+const COMMENT = "made by npm run provision";
 
 /* Each Worker: its config.js key, the switches never changed here, and its secrets with where each can come from. */
 export const WORKERS = {
@@ -100,28 +104,31 @@ const ADDRESS = (r) => ["A", "AAAA", "CNAME"].includes(r.type);
 
 /* ---------- the redirect rule for .co.uk and .uk ---------- */
 
-export function redirectRule(zoneName) {
+/* The rule is found again by its description: "<anything>: send <zone> to ..." (the part before the colon was the
+   product's name in earlier runs), so a new site address or a rebrand updates the rule instead of adding another. */
+const RULE_FOR = (zoneName) => new RegExp("^[^:]*: send " + zoneName.replace(/\./g, "\\.") + " to ");
+export function redirectRule(zoneName, site) {
   return {
-    description: "Pawprentice: send " + zoneName + " to " + SITE,
+    description: "provision: send " + zoneName + " to " + site,
     expression: "(http.host in {\"" + zoneName + "\" \"www." + zoneName + "\"})",
     action: "redirect",
-    action_parameters: { from_value: { status_code: 301, target_url: { expression: "concat(\"" + SITE + "\", http.request.uri.path)" }, preserve_query_string: true } },
+    action_parameters: { from_value: { status_code: 301, target_url: { expression: "concat(\"" + site + "\", http.request.uri.path)" }, preserve_query_string: true } },
     enabled: true
   };
 }
-export async function ensureRedirect(cf, zone, out) {
-  const rule = redirectRule(zone.name);
+export async function ensureRedirect(cf, zone, site, out) {
+  const rule = redirectRule(zone.name, site);
   const r = await cf.request("GET", CLOUDFLARE.redirectEntrypoint(zone.id), { allow: [404] });
   if (r.status === 404 || !r.data) {
     await cf.put(CLOUDFLARE.redirectEntrypoint(zone.id), { json: { rules: [rule] } });
-    out.made("redirect rule: " + zone.name + " and www." + zone.name + " -> " + SITE + "/<same path> (301)");
+    out.made("redirect rule: " + zone.name + " and www." + zone.name + " -> " + site + "/<same path> (301)");
     return;
   }
   const rs = r.data;
-  const hit = (rs.rules || []).find((x) => x.description === rule.description);
+  const hit = (rs.rules || []).find((x) => x.description === rule.description) || (rs.rules || []).find((x) => RULE_FOR(zone.name).test(x.description || ""));
   if (!hit) { await cf.post(CLOUDFLARE.rulesetRules(zone.id, rs.id), { json: rule }); out.made("redirect rule for " + zone.name + " (added to the zone's other redirect rules)"); return; }
   const fv = (hit.action_parameters && hit.action_parameters.from_value) || {}, want = rule.action_parameters.from_value;
-  const fine = hit.expression === rule.expression && hit.enabled !== false && hit.action === "redirect" && fv.status_code === want.status_code &&
+  const fine = hit.description === rule.description && hit.expression === rule.expression && hit.enabled !== false && hit.action === "redirect" && fv.status_code === want.status_code &&
     (fv.target_url || {}).expression === want.target_url.expression && !!fv.preserve_query_string === want.preserve_query_string;
   if (fine) out.ok("redirect rule for " + zone.name);
   else { await cf.patch(CLOUDFLARE.rulesetRule(zone.id, rs.id, hit.id), { json: rule }); out.change("redirect rule for " + zone.name + " (put back as it should be)"); }
@@ -161,7 +168,7 @@ export async function currentSubdomain(cf, acct) {
 export async function workersSubdomain(cf, acct, wanted, out) {
   const have = await currentSubdomain(cf, acct);
   if (have) return have;
-  const sub = wanted || "pawprentice";
+  const sub = wanted;
   try { await cf.put(CLOUDFLARE.workersSubdomain(acct), { json: { subdomain: sub } }); }
   catch (e) { if (e instanceof ApiError) throw new Stop("Could not make the workers.dev subdomain \"" + sub + "\" (" + e.detail + "). It may be taken: run again with --workers-subdomain <another name>."); throw e; }
   out.made("the account's workers.dev subdomain: " + sub + ".workers.dev");
@@ -180,6 +187,7 @@ export const workerUrl = (script, sub) => "https://" + script + "." + sub + ".wo
 
 /* The account, its workers.dev subdomain and a Worker's address, for provision:resend and provision:stripe. */
 export async function workerTarget(cf, root, name, out, opts = {}) {
+  const DOMAIN = opts.domain;
   const zone = await findZone(cf, DOMAIN);
   if (!zone) throw new Stop("The zone " + DOMAIN + " is not in this Cloudflare account (or the token cannot read it: it needs Zone Read).");
   const acct = zone.account && zone.account.id;
@@ -193,13 +201,15 @@ export async function workerTarget(cf, root, name, out, opts = {}) {
 
 export const NEEDS = {
   token: "CLOUDFLARE_API_TOKEN (custom token: Zone Zone Read, Zone DNS Edit, Zone Single Redirect Edit, Account Workers Scripts Edit; zones: all in the account) - or nothing, through the network proxy",
-  makes: ["DNS for GitHub Pages on " + DOMAIN, "redirects from " + REDIRECT_DOMAINS.join(" and "), "the payments and email Workers", "their secrets"]
+  makes: ["DNS for GitHub Pages on the domain", "redirects from its .co.uk and .uk (if in the account)", "the payments and email Workers", "their secrets"]
 };
 
 export async function provisionCloudflare(opts = {}, depsIn = {}) {
   const deps = defaultDeps(depsIn);
   const { out, root, env, secrets } = deps;
   const dry = !!opts.dry;
+  const L = launchBrand(root, opts, deps);
+  const DOMAIN = L.domain, SITE = L.site, REDIRECT_DOMAINS = L.redirectDomains;
   const names = String(opts.workers || "payments,email").split(",").map((s) => s.trim()).filter(Boolean);
   for (const n of names) if (!WORKERS[n]) throw new Stop("--workers: \"" + n + "\" is not one this deploys (payments, email). The AI helper stays off; the others are set up with npm run setup:worker.");
   const siteUrl = (opts.siteUrl || SITE + "/").replace(/\/?$/, "/");
@@ -211,11 +221,11 @@ export async function provisionCloudflare(opts = {}, depsIn = {}) {
     if (names.some((n) => WORKERS[n].kill.includes(m[1]))) throw new Stop(m[1] + " is a switch for what a Worker sends or charges. This never changes it: change it yourself in wrangler.toml when you have decided to.");
     extra[m[1]] = m[2];
   }
-  if (opts.emailFrom) extra.EMAIL_FROM = opts.emailFrom;
+  if (opts.emailFrom) extra.EMAIL_FROM = senderFrom(opts.emailFrom, L);
   const cfgFile = path.join(root, CONFIG_REL);
   const { cfg } = readConfig(cfgFile);
   const supaUrl = String(cfg.supabaseUrl || "").trim() || (env.SUPABASE_URL || "").trim();
-  out("Pawprentice: Cloudflare (DNS, redirects, Workers)" + (dry ? " - DRY RUN: nothing is contacted or changed" : ""));
+  out(L.name + ": Cloudflare (DNS, redirects, Workers) for " + DOMAIN + (dry ? " - DRY RUN: nothing is contacted or changed" : ""));
 
   /* What each Worker gets: its toml, its settings after our changes, and the settings that change. */
   const plans = names.map((n) => {
@@ -254,7 +264,7 @@ export async function provisionCloudflare(opts = {}, depsIn = {}) {
     }
     if (!opts.skipWorkers) {
       out.step("3. Workers (built here with esbuild, uploaded to the account that owns " + DOMAIN + ")");
-      out.plan("use the account's workers.dev subdomain (or make \"" + (opts.workersSubdomain || "pawprentice") + "\")");
+      out.plan("use the account's workers.dev subdomain (or make \"" + (opts.workersSubdomain || L.slug) + "\")");
       for (const p of plans) {
         out.plan(p.toml.name + " (worker/" + p.name + "): " + Object.keys(p.vars).length + " settings, " + p.toml.ratelimits.length + " rate limit, " + (p.toml.crons.length ? "crons " + p.toml.crons.join(" and ") : "no crons") + ", on <subdomain>.workers.dev; " + p.W.key + " into " + CONFIG_REL);
         for (const [k, v] of Object.entries(p.set)) out.plan("    " + k + " = " + JSON.stringify(v) + " (also into " + p.tomlRel + ")");
@@ -303,7 +313,7 @@ export async function provisionCloudflare(opts = {}, depsIn = {}) {
           else for (const r of have.filter((x) => !x.proxied)) { await cf.patch(CLOUDFLARE.dnsRecord(z.id, r.id), { json: { proxied: true } }); out.change(r.type + " " + host + " now proxied (--replace)"); }
         } else out.ok(host + " has proxied records");
       }
-      await ensureRedirect(cf, z, out);
+      await ensureRedirect(cf, z, SITE, out);
     }
   }
 
@@ -311,7 +321,7 @@ export async function provisionCloudflare(opts = {}, depsIn = {}) {
   const result = { workers: {} };
   if (!opts.skipWorkers) {
     out.step("3. Workers");
-    const sub = await workersSubdomain(cf, acct, opts.workersSubdomain, out);
+    const sub = await workersSubdomain(cf, acct, opts.workersSubdomain || L.slug, out);
     let svc = null;
     const missingAll = [];
     for (const p of plans) {
@@ -391,13 +401,13 @@ export async function provisionCloudflare(opts = {}, depsIn = {}) {
 }
 
 export const OPTIONS = {
-  "skip-dns": { type: "boolean" }, "skip-redirects": { type: "boolean" }, "skip-workers": { type: "boolean" }, workers: { type: "string" }, replace: { type: "boolean" },
+  domain: { type: "string" }, "skip-dns": { type: "boolean" }, "skip-redirects": { type: "boolean" }, "skip-workers": { type: "boolean" }, workers: { type: "string" }, replace: { type: "boolean" },
   "workers-subdomain": { type: "string" }, "site-url": { type: "string" }, "email-from": { type: "string" }, var: { type: "string", multiple: true },
   "github-challenge": { type: "string" }, "reset-secret": { type: "string", multiple: true }, "supabase-ref": { type: "string" },
   "dry-run": { type: "boolean" }, root: { type: "string" }, help: { type: "boolean", short: "h" }
 };
 export function optsFrom(v) {
-  return { dry: !!v["dry-run"], skipDns: !!v["skip-dns"], skipRedirects: !!v["skip-redirects"], skipWorkers: !!v["skip-workers"], workers: v.workers, replace: !!v.replace,
+  return { dry: !!v["dry-run"], domain: v.domain, skipDns: !!v["skip-dns"], skipRedirects: !!v["skip-redirects"], skipWorkers: !!v["skip-workers"], workers: v.workers, replace: !!v.replace,
     workersSubdomain: v["workers-subdomain"], siteUrl: v["site-url"], emailFrom: v["email-from"], vars: v.var, githubChallenge: v["github-challenge"],
     resetSecrets: v["reset-secret"], supabaseRef: v["supabase-ref"] };
 }

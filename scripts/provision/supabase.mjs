@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* npm run provision:supabase: make the Supabase project and set it up, over HTTPS only (docs/provision.md).
-   1. Finds the project "pawprentice", or makes it in West EU (London, eu-west-2) in your organisation. The database
+   1. Finds the project (named with the brand's slug from www/brand.json, or the one www/config.js already points
+      at), or makes it in West EU (London, eu-west-2) in your organisation. The database
       password is made here, strong and random, and is never printed or saved: the app never needs it, and it can be
       reset in the dashboard (Project Settings, Database) if you ever do.
    2. Waits until the project is healthy.
@@ -10,11 +11,12 @@
       adds new ones. Then the word filter and the answer key (safe to run again).
    4. Reads the public (anon) key and writes supabaseUrl and supabaseAnonKey into www/config.js (public values; the
       file is changed, not committed).
-   5. Sign-in settings: Site URL https://pawprentice.com, the redirect addresses (pawprentice.com, www, the GitHub
-      Pages address, localhost), email sign-in on with "Confirm email", and the magic link and confirm sign-up emails
+   5. Sign-in settings: Site URL https://<domain>, the redirect addresses (the domain, www, the GitHub Pages address,
+      localhost), email sign-in on with "Confirm email", and the magic link and confirm sign-up emails
       (subjects and wording from worker/email/auth-templates). Custom SMTP through Resend is set by provision:resend.
-     npm run provision:supabase -- --dry-run      every step, contacting nothing
-     npm run provision:supabase
+     npm run provision:supabase -- --domain trialrun.example --dry-run      every step, contacting nothing
+     npm run provision:supabase -- --domain trialrun.example
+   --domain is the site's own domain (not needed once www/brand.json's siteUrl is on it: npm run rebrand -- --domain).
    Options: --ref REF (use this existing project), --org SLUG (when you have more than one organisation), --through 0042,
    --mark-applied-through 0042, --skip-migrations, --skip-auth, --no-templates, --wait-minutes 10, --root DIR.
    Token: SUPABASE_ACCESS_TOKEN (a personal access token), or none through the network proxy, which adds it. */
@@ -24,17 +26,17 @@ import { parseArgs } from "util";
 import { pathToFileURL } from "url";
 import { SUPABASE } from "./endpoints.mjs";
 import { Stop, ApiError, client, defaultDeps, guardBranch, randomSecret, readText, refFromUrl, wait, transactionProblems, withoutOuterTransaction,
-  SITE, GITHUB_PAGES_URL, PROJECT_NAME, REGION } from "./lib.mjs";
+  launchBrand, GITHUB_PAGES_URL, REGION } from "./lib.mjs";
 import { readConfig, setConfig, changedLines, secretKind, jwtPayload, mask, main, CONFIG_REL } from "../golive/lib.mjs";
 
 const TRACK_SQL = "create schema if not exists supabase_migrations; create table if not exists supabase_migrations.schema_migrations (version text not null primary key, statements text[], name text);";
 const sq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const FILTERS = [["supabase/word-filter.sql", "0005"], ["supabase/answer-key.sql", "0017"]];
-export const REDIRECTS = [SITE + "/**", "https://www." + SITE.replace(/^https:\/\//, "") + "/**", GITHUB_PAGES_URL + "**", "http://localhost:5173/**"];
+export const redirects = (L) => [L.site + "/**", "https://www." + L.domain + "/**", GITHUB_PAGES_URL + "**", "http://localhost:5173/**"];
 
 export const NEEDS = {
   token: "SUPABASE_ACCESS_TOKEN (Supabase: Account, Access Tokens) - or nothing, through the network proxy",
-  makes: ["the project \"pawprentice\" in eu-west-2 (if missing)", "the database tables", "sign-in settings and the two sign-in emails", "www/config.js supabaseUrl + supabaseAnonKey"]
+  makes: ["the project (named with the brand's slug) in eu-west-2 (if missing)", "the database tables", "sign-in settings and the two sign-in emails", "www/config.js supabaseUrl + supabaseAnonKey"]
 };
 
 /* Migrations in order: [{ version: "0001", name: "init", rel }]. */
@@ -65,10 +67,10 @@ export function authEmails(root, withTemplates = true) {
   return out;
 }
 /* The sign-in settings we want, given what the project has now (redirect addresses are added to, never removed). */
-export function wantedAuth(current, root, withTemplates = true) {
+export function wantedAuth(current, root, L, withTemplates = true) {
   const have = String(current.uri_allow_list || "").split(",").map((s) => s.trim()).filter(Boolean);
-  const list = have.concat(REDIRECTS.filter((r) => !have.includes(r)));
-  const want = Object.assign({ site_url: SITE, uri_allow_list: list.join(","), external_email_enabled: true, mailer_autoconfirm: false }, authEmails(root, withTemplates));
+  const list = have.concat(redirects(L).filter((r) => !have.includes(r)));
+  const want = Object.assign({ site_url: L.site, uri_allow_list: list.join(","), external_email_enabled: true, mailer_autoconfirm: false }, authEmails(root, withTemplates));
   const patch = {};
   for (const [k, v] of Object.entries(want)) if (current[k] !== v) patch[k] = v;
   return patch;
@@ -99,6 +101,10 @@ export async function serviceRoleKey(sb, ref, secrets) {
   return { key, legacy: !!legacy };
 }
 
+/* The project www/config.js points at (its supabaseUrl), or "". */
+export function configRef(root) {
+  try { return refFromUrl(readConfig(path.join(root, CONFIG_REL)).cfg.supabaseUrl); } catch (e) { return ""; }
+}
 /* The project ref for the other scripts: --supabase-ref, SUPABASE_URL, or www/config.js. */
 export function knownRef(opts, deps) {
   if (opts.supabaseRef) return opts.supabaseRef;
@@ -111,7 +117,11 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
   const deps = defaultDeps(depsIn);
   const { out, root } = deps;
   const dry = !!opts.dry;
-  out("Pawprentice: Supabase over its Management API" + (dry ? " - DRY RUN: nothing is contacted or changed" : ""));
+  const L = launchBrand(root, opts, deps);
+  const PROJECT_NAME = L.projectName;
+  /* The project www/config.js already uses, when there is one: a later rebrand changes the slug, not the project. */
+  const ref0 = opts.ref || configRef(root);
+  out(L.name + ": Supabase over its Management API" + (dry ? " - DRY RUN: nothing is contacted or changed" : ""));
   const all = migrations(root);
   const through = opts.through || all[all.length - 1].version;
   const wanted = all.filter((m) => m.version <= through);
@@ -121,7 +131,7 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
   }
   if (dry) {
     out.step("1. The project");
-    out.plan(opts.ref ? "use the project " + opts.ref : "look for the project \"" + PROJECT_NAME + "\"; if missing, make it in " + REGION + " (London) in " + (opts.org ? "the organisation " + opts.org : "your only organisation") + " with a random database password that is not kept");
+    out.plan(ref0 ? "use the project " + ref0 + (opts.ref ? "" : " (the one in " + CONFIG_REL + ")") : "look for the project \"" + PROJECT_NAME + "\"; if missing, make it in " + REGION + " (London) in " + (opts.org ? "the organisation " + opts.org : "your only organisation") + " with a random database password that is not kept");
     out.plan("wait until it is healthy (up to " + (opts.waitMinutes || 10) + " minutes)");
     out.step("2. The tables (POST /v1/projects/{ref}/database/query, one call = one transaction)");
     out.plan("check that one call really is one transaction (a harmless test table that must vanish)");
@@ -135,7 +145,7 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
     out.step("4. Sign-in settings (PATCH /v1/projects/{ref}/config/auth)");
     if (opts.skipAuth) out.skip("sign-in settings (--skip-auth)");
     else {
-      out.plan("Site URL " + SITE + "; redirect addresses added: " + REDIRECTS.join(", "));
+      out.plan("Site URL " + L.site + "; redirect addresses added: " + redirects(L).join(", "));
       out.plan("email sign-in on, \"Confirm email\" on; subjects: " + Object.values(authEmails(root, false)).map((s) => "\"" + s + "\"").join(", ") + (opts.noTemplates ? "" : "; wording from worker/email/auth-templates"));
     }
     out("\nNeeds: " + NEEDS.token);
@@ -147,9 +157,9 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
   /* 1. The project. */
   out.step("1. The project");
   let project;
-  if (opts.ref) {
-    project = await sb.get(SUPABASE.project(opts.ref));
-    out.ok("using the project " + project.ref + " (" + project.name + ")");
+  if (ref0) {
+    project = await sb.get(SUPABASE.project(ref0));
+    out.ok("using the project " + project.ref + " (" + project.name + ")" + (opts.ref ? "" : ", the one " + CONFIG_REL + " points at"));
   } else {
     const projects = (await sb.get(SUPABASE.projects())) || [];
     const mine = projects.filter((p) => p.name === PROJECT_NAME && (!opts.org || (p.organization_slug || p.organization_id) === opts.org) && p.status !== "REMOVED");
@@ -283,7 +293,7 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
   if (opts.skipAuth) out.skip("sign-in settings (--skip-auth)");
   else {
     const current = (await sb.get(SUPABASE.authConfig(ref))) || {};
-    const patch = wantedAuth(current, root, !opts.noTemplates);
+    const patch = wantedAuth(current, root, L, !opts.noTemplates);
     if (!Object.keys(patch).length) out.ok("already as wanted");
     else {
       await sb.patch(SUPABASE.authConfig(ref), { json: patch });
@@ -297,12 +307,12 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
 }
 
 export const OPTIONS = {
-  ref: { type: "string" }, org: { type: "string" }, through: { type: "string" }, "mark-applied-through": { type: "string" },
+  domain: { type: "string" }, ref: { type: "string" }, org: { type: "string" }, through: { type: "string" }, "mark-applied-through": { type: "string" },
   "skip-migrations": { type: "boolean" }, "skip-auth": { type: "boolean" }, "no-templates": { type: "boolean" }, "wait-minutes": { type: "string" },
   "dry-run": { type: "boolean" }, root: { type: "string" }, help: { type: "boolean", short: "h" }
 };
 export function optsFrom(v) {
-  return { dry: !!v["dry-run"], ref: v.ref, org: v.org, through: v.through, markAppliedThrough: v["mark-applied-through"], skipMigrations: !!v["skip-migrations"],
+  return { dry: !!v["dry-run"], domain: v.domain, ref: v.ref, org: v.org, through: v.through, markAppliedThrough: v["mark-applied-through"], skipMigrations: !!v["skip-migrations"],
     skipAuth: !!v["skip-auth"], noTemplates: !!v["no-templates"], waitMinutes: v["wait-minutes"] };
 }
 
