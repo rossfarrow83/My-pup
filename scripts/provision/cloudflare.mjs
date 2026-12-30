@@ -120,7 +120,9 @@ export async function ensureRedirect(cf, zone, out) {
   const rs = r.data;
   const hit = (rs.rules || []).find((x) => x.description === rule.description);
   if (!hit) { await cf.post(CLOUDFLARE.rulesetRules(zone.id, rs.id), { json: rule }); out.made("redirect rule for " + zone.name + " (added to the zone's other redirect rules)"); return; }
-  const fine = hit.expression === rule.expression && hit.enabled !== false && JSON.stringify(hit.action_parameters) === JSON.stringify(rule.action_parameters);
+  const fv = (hit.action_parameters && hit.action_parameters.from_value) || {}, want = rule.action_parameters.from_value;
+  const fine = hit.expression === rule.expression && hit.enabled !== false && hit.action === "redirect" && fv.status_code === want.status_code &&
+    (fv.target_url || {}).expression === want.target_url.expression && !!fv.preserve_query_string === want.preserve_query_string;
   if (fine) out.ok("redirect rule for " + zone.name);
   else { await cf.patch(CLOUDFLARE.rulesetRule(zone.id, rs.id, hit.id), { json: rule }); out.change("redirect rule for " + zone.name + " (put back as it should be)"); }
 }

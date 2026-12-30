@@ -195,7 +195,13 @@ export async function provisionSupabase(opts = {}, depsIn = {}) {
     if (/^(INACTIVE|PAUSED)$/.test(p.status)) throw new Stop("The project is paused. Restore it in the dashboard (it shows a Restore button), then run this again.");
     if (/^(INIT_FAILED|REMOVED|GOING_DOWN)$/.test(p.status)) throw new Stop("The project's status is " + p.status + ". Look at it in the dashboard; nothing more was changed.");
     if (p.status === "ACTIVE_HEALTHY") {
-      const h = await sb.get(SUPABASE.health(ref), { query: { services: "auth,db,rest" } }).catch(() => null);
+      let h = null;
+      try { h = await sb.get(SUPABASE.health(ref), { query: { services: "auth,db,rest" } }); }
+      catch (e) {
+        if (!(e instanceof ApiError)) throw e;
+        /* The project says ACTIVE_HEALTHY but the health endpoint refuses (not a 5xx): go by the project's status. */
+        if (e.status >= 400 && e.status < 500) { out.warn("the health endpoint said " + e.status + "; going by the project's status (ACTIVE_HEALTHY)"); healthy = true; break; }
+      }
       const bad = Array.isArray(h) ? h.filter((s) => !(s.status === "ACTIVE_HEALTHY" || s.healthy === true)) : [{ name: "health" }];
       if (!bad.length) { healthy = true; break; }
       last = "starting: " + bad.map((s) => s.name).join(", ");
