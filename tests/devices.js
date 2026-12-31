@@ -28,6 +28,8 @@
       they are hidden).
    6. German and Welsh: the side panel, the lesson list and the shortcut list in the language, no wording key left.
    7. axe (WCAG 2.2 AA) at 320, 768, 1024 and 1440 px, light and dark, on the Road, a lesson, a key day and Me.
+   8. The game's bigger room (bigRoom on, off as shipped): a key day at each of the lab's tablet and computer sizes, the
+      same checks, a screenshot of each (bigroom-<size>-game.png; tests/bigroom.js has the rest).
    Run with: NODE_PATH=$(npm root -g) node tests/devices.js */
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -470,6 +472,21 @@ const LAB = [['320x568 small phone', 320, 568], ['360x800 small Android', 360, 8
       await tab(p, 'me'); await axe(p, `Me, ${w}x${h} ${scheme}`);
       await close(p);
     }
+  }
+
+  /* ---------- 8. The game's bigger room (bigRoom flag, off as shipped; docs/bigroom.md, tests/bigroom.js) ----------
+     The tablet and computer sizes of the lab with it on: a key day drawn with your room and the room next door side by
+     side and the needs and actions beside them (900 px and wider), or as before (narrower); the same checks as the
+     lab's; a screenshot of each (bigroom-<size>-game.png). */
+  if (want(8)) for (const [label, width, height] of LAB.filter(([, w]) => w >= 768)) {
+    const p = await mk({ flags: Object.assign({}, ON, { bigRoom: true }), width, height });
+    await startDay(p); await pause(p);
+    const two = await p.evaluate(() => { const s = document.getElementById('sim-stage'), n = document.getElementById('br-next'); return { mark: s.dataset.br || '', pane: !!n && !n.hidden && !!n.getClientRects().length }; });
+    if (width / 16 >= 56.25) check(two.mark === 'two' && two.pane, `${label}, bigRoom on: a key day with the room next door beside yours`, two);
+    else check(!two.pane, `${label}, bigRoom on: narrower than 900 px, the game as before`, two);
+    await healthy(p, `${label}, bigRoom on, a key day`);
+    await shot(p, `bigroom-${width}x${height}-game`);
+    await close(p);
   }
 
   await b.close(); server.close();

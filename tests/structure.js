@@ -161,8 +161,10 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
       p.on('request', (r) => { const u = r.url(); if (u.startsWith(URL)) loaded.add(u.slice(URL.length).split('?')[0]); });
       await p.goto(URL);
       check(await p.evaluate((sp) => window.TR && window.TR.ready === true && TR.speciesNow() === sp && TR.catMode === (sp === 'cat'), species), `every flag on (${Object.keys(all).length}), ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: the app starts`);
-      /* the puppy course turned on its side, so the layouts for wide windows come in too (features/devices/watch.js) */
+      /* the puppy course turned on its side, so the layouts for wide windows come in too (features/devices/watch.js),
+         then opened out to a tablet's width, so the game's bigger room does (features/bigroom/watch.js) */
       if (course === 'dog') { await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => !!TR.wideLoaded, null, { timeout: 10000 }); await p.evaluate(() => TR.wideLoaded); }
+      if (course === 'dog') { await p.setViewportSize({ width: 1024, height: 768 }); await p.waitForFunction(() => !!TR.bigRoomLoaded, null, { timeout: 10000 }); await p.evaluate(() => TR.bigRoomLoaded); await p.setViewportSize({ width: 844, height: 390 }); }
       const views = await p.evaluate(() => Object.keys(TR.VIEWS));
       for (const v of views) await p.evaluate((v) => { TR.S.view = v; TR.render(); }, v);
       check(logs.length === 0, `every flag on, ${course === 'cat' ? 'a kitten' : course === 'rescue' ? 'the rescue course' : 'a puppy'}: no console errors or warnings across ${views.length} views`, logs);
