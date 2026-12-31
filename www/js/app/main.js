@@ -345,8 +345,9 @@ later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"),
 later(on("wideLayouts"), "devicesWatch", () => import("./features/devices/watch.js"), { after: true });
 /* docs/invite-signup.md */
 later(() => cfg.signupMode === "invite" && cloudOn(), "signup", () => import("./features/signup/index.js"), { after: true });
-/* docs/life-events.md (three more, with lifeEvents) */
+/* docs/life-events.md (three more, with lifeEvents), docs/weekend-challenge.md */
 later(() => on("lifeEvents2")() && on("lifeEvents")(), "lifeEvents2", () => import("./features/lifeevents/more.js"), { after: true });
+later(on("weekendChallenge"), "weekendChallenge", () => import("./features/challenge/index.js"), { after: true });
 
 /* the EU withdrawal function (withdrawalButton flag, with payments; docs/withdrawal.md): the two steps behind "Withdraw from
    contract here" instead of the placeholder, and the link on the paywall and in Me for EU markets. Before the first screen

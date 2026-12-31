@@ -161,6 +161,7 @@ window.TR_CONFIG = {
     onboarding2: true,
     lifeEvents: true,
     wideLayouts: true,
-    lifeEvents2: false
+    lifeEvents2: false,
+    weekendChallenge: false
   }
 };
