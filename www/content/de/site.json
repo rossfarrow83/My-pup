@@ -1,0 +1,1533 @@
+{
+  "type": "site",
+  "version": 1,
+  "about": "Entwurf (maschinengestützte Übersetzung, Dezember 2026; muss von einer Muttersprachlerin oder einem Muttersprachler geprüft werden; docs/i18n/glossary-de.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. The pages are still built in English only (scripts/site-pages.mjs writes no German pages yet; docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Zum Inhalt springen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-label",
+      "text": "Hauptnavigation",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "menu",
+      "text": "Menü",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-home",
+      "text": "Startseite",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-how",
+      "text": "So funktioniert’s",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-partners",
+      "text": "Tierschutz und Zucht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-pricing",
+      "text": "Preise",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-about",
+      "text": "Über uns",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-faq",
+      "text": "Fragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "logo-label",
+      "text": "{brand}: Startseite",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-try",
+      "text": "Kostenlos ausprobieren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-waitlist",
+      "text": "Auf die Warteliste",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "Diese Website ist ein Entwurf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "Sie ist noch nicht gestartet. Ihr Wortlaut wird noch geprüft, ebenso alles im Kurs zu Gesundheit, Verhalten und Recht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-final",
+      "text": "Noch nicht endgültig",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "coming-soon",
+      "text": "Bald verfügbar",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "todo",
+      "text": "Wird vor dem Start geschrieben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-course",
+      "text": "Der Kurs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-help",
+      "text": "Hilfe",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-small",
+      "text": "Das Kleingedruckte",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-guides",
+      "text": "Ratgeber und Checklisten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-verify",
+      "text": "Zertifikat prüfen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-apply",
+      "text": "Deinen Dienst vor Ort eintragen lassen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-support",
+      "text": "Hilfe und Kontakt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-status",
+      "text": "Dienststatus",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-security",
+      "text": "Sicherheit",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-privacy",
+      "text": "Datenschutz",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-terms",
+      "text": "Nutzungsbedingungen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-back",
+      "text": "Unterstütze uns auf Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-supporters",
+      "text": "Unsere Unterstützer:innen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-disclaimer",
+      "text": "Allgemeine Informationen, keine tierärztliche oder rechtliche Beratung. Wenn du dir Sorgen um die Gesundheit eines Tieres machst, ruf eine Tierarztpraxis an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-languages",
+      "text": "Diese Website ist auf Englisch. Deutsche und walisische Fassungen folgen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-heading",
+      "text": "Woher die Zahlen kommen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-text",
+      "text": "Jede Zahl auf dieser Seite wird beim Erstellen der Website aus den eigenen Dateien des Kurses oder den Einstellungen der Website gelesen, und hier steht bei jeder, woher sie kommt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-lessons",
+      "text": "Lektionen im Welpenkurs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-seconds",
+      "text": "Sekunden: so lang ist eine Lektion, laut App",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-stops",
+      "text": "Stationen auf dem Weg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-days",
+      "text": "Schlüsseltage im Schnell-Probelauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcTotal",
+      "text": "Theoriefragen im Test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcPass",
+      "text": "richtige Antworten, um den Theorieteil zu bestehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-breeds",
+      "text": "Rassen im Rassen-Check",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-places",
+      "text": "Orte, deren Regeln der Kurs behandelt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-freeLessons",
+      "text": "Lektionen, kostenlos für alle",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-plans",
+      "text": "Preise und Grenzen der Abos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-price",
+      "text": "im Monat: das Abo zum Start",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-addon",
+      "text": "im Monat für eine zweite Person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-title",
+      "text": "{brand}: {tagline}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-desc",
+      "text": "{brand} ist ein Kurs für angehende Hundehalter:innen, für alle, die überlegen, einen Welpen zu holen: kurze Lektionen, ein virtueller Welpe, der sich wie ein echter verhält, und ein Test. Kostenlos ausprobieren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-kicker",
+      "text": "Ein Kurs für angehende Hundehalter:innen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-lede",
+      "text": "Bevor du einen Welpen holst, probier aus, wie das Leben mit einem ist. Lern die Grundlagen in kurzen Lektionen, kümmere dich um einen virtuellen Welpen, der sich wie ein echter verhält, und besteh dann einen Test, um dein P-Schild zu bekommen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-free-note",
+      "text": "Kostenlos im Browser ausprobieren. Kein Konto nötig.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why-heading",
+      "text": "Warum erst üben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-title",
+      "text": "Fehler kosten hier nichts",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-text",
+      "text": "Probier die schwierigen Teile wie Stubenreinheit und die ersten Nächte zuerst mit einem virtuellen Welpen aus. Niemand urteilt. Es ist Übung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-title",
+      "text": "Finde einen Hund, der zu deinem Leben passt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-text",
+      "text": "Beantworte ein paar Fragen zu deinem Leben und sieh, welche der {breeds} Rassen zu dir passen könnten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-title",
+      "text": "Zeig, dass du bereit bist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-text",
+      "text": "Besteh den Test, um dein P-Schild zu bekommen. Mit einem Konto bekommst du außerdem einen Zertifikatscode, den Züchter:innen und Tierschutzvereine prüfen können.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-heading",
+      "text": "So funktioniert’s, in drei Schritten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-title",
+      "text": "Lernen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-text",
+      "text": "{lessons} kurze Lektionen von je etwa {seconds} Sekunden: ein paar Karten, etwas zum Ausprobieren und eine Frage.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-title",
+      "text": "Mit einem virtuellen Welpen leben",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-text",
+      "text": "Ein Welpe, der sich wie ein echter verhält, Minute für Minute. Du entscheidest an {days} Schlüsseltagen, was du tust, und siehst, was er lernt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-title",
+      "text": "Test bestehen, Zertifikat bekommen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-text",
+      "text": "Drei Teile, nach dem Vorbild der Theorieprüfung beim Führerschein. Besteh alle drei, um dein P-Schild zu bekommen, und ein Zertifikat, das Züchter:innen und Tierschutzvereine prüfen können.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-more",
+      "text": "Mehr dazu, wie es funktioniert",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-heading",
+      "text": "Das Welpenspiel",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-lede",
+      "text": "Im Mittelpunkt von {brand} steht ein virtueller Welpe mit eigenen Bedürfnissen und Stimmungen. Niemand urteilt. Es ist Übung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-note",
+      "text": "Bilder aus der App, wie sie heute ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-setup",
+      "text": "Den Probelauf einrichten: Schlüsseltage oder echtes Leben, und wie schwer er sein soll.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-day",
+      "text": "Ein Schlüsseltag: der Welpe in seinem Zimmer, und er braucht dich.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-card",
+      "text": "Etwas passiert. Du entscheidest, was du tust.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-debrief",
+      "text": "Wie der Tag lief: jede Entscheidung, und was gut lief.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-road",
+      "text": "Der Weg: jede Station, von der Wahl deines Hundes bis zu deinem P-Schild.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-learn",
+      "text": "Kurze Lektionen, ein paar Karten auf einmal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-test",
+      "text": "Der Test, in drei Teilen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-heading",
+      "text": "Für wen es ist",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-title",
+      "text": "Du überlegst, einen Welpen zu holen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-text",
+      "text": "Finde heraus, wie die ersten Wochen wirklich sind, bevor du dich festlegst, und welche der {breeds} Rassen zu deinem Leben passen könnten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-title",
+      "text": "Du überlegst, ein Kätzchen zu holen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-text",
+      "text": "Ein Kätzchen-Kurs mit eigenen Lektionen und einem Kätzchen, um das du dich kümmerst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-title",
+      "text": "Einen erwachsenen Hund aus dem Tierschutz adoptieren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-text",
+      "text": "Ein Kurs dafür, einem erwachsenen Hund ein Zuhause zu geben: einen Tierschutzverein wählen, die ersten Wochen und Vertrauen aufbauen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-title",
+      "text": "Familien und Haushalte",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-text",
+      "text": "Macht es zusammen, damit alle den Plan kennen, bevor der Welpe einzieht.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-heading",
+      "text": "Für Tierschutzvereine und Züchter:innen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser",
+      "text": "Lade die Menschen ein, an die du vermittelst oder verkaufst. Sie machen den Kurs auf ihrem Handy. Wenn sie zustimmen, siehst du, wie weit sie sind, und kannst ihr Zertifikat prüfen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-link",
+      "text": "So nutzen Partner es",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-heading",
+      "text": "Kostenlos ausprobieren",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-free",
+      "text": "Der Kurs ist kostenlos, solange wir ihn testen. Zum Start kostet er {price} im Monat, plus {addon} im Monat für eine zweite Person. Du kannst jederzeit kündigen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-on",
+      "text": "Starte kostenlos. Für {price} im Monat schaltest du den Rest des Kurses frei, plus {addon} im Monat für eine zweite Person. Du kannst jederzeit kündigen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-link",
+      "text": "Preise ansehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-heading",
+      "text": "Kostenlose Ratgeber",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-lede",
+      "text": "Ratgeber und Checklisten aus dem Kurs, für alle, die einen Hund holen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-all",
+      "text": "Alle Ratgeber und Checklisten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-heading",
+      "text": "Häufige Fragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-link",
+      "text": "Alle Fragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-heading",
+      "text": "Ehrlich darüber, wo wir stehen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-title",
+      "text": "In fachlicher Prüfung",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-text",
+      "text": "Tierärzt:innen, Fachleute für Tierverhalten und eine Juristin oder ein Jurist prüfen den Kurs vor dem Start. Bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine Organisation empfiehlt {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-title",
+      "text": "Tierwohl zuerst",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-text",
+      "text": "{brand} verkauft keine Welpen und zeigt keine Anzeigen dafür. Eines der Spiele bringt dir bei, eine unseriöse Anzeige zu erkennen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-title",
+      "text": "Sicherheit bleibt kostenlos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-text",
+      "text": "Wann du die Tierarztpraxis anrufen solltest, welche Lebensmittel und Medikamente gefährlich sind, die Regeln, wo du wohnst, und wie du eine unseriöse Anzeige erkennst: Das ist für alle kostenlos, immer.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-title",
+      "text": "Kein Tracking hier",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-text",
+      "text": "Diese Seiten haben keine Skripte, keine Cookies und kein Tracking. In der App braucht Analyse deine Einwilligung.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-title",
+      "text": "So funktioniert {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-desc",
+      "text": "Kurze Lektionen, ein virtueller Welpe und ein Test in drei Teilen: So bereitet dich {brand} auf einen Welpen vor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-lede",
+      "text": "Ein Weg mit {stops} Stationen, von der Wahl deines Hundes bis zu deinem P-Schild.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-heading",
+      "text": "Der Weg",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-text",
+      "text": "Der Kurs ist ein Weg mit {stops} Stationen. Du gehst in deinem eigenen Tempo und kannst zu jeder Station zurückkehren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-heading",
+      "text": "Die Lektionen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-text",
+      "text": "{lessons} kurze Lektionen von je etwa {seconds} Sekunden: ein paar Karten, etwas zum Ausprobieren und eine Frage.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health-note",
+      "text": "Gesundheitsinformationen im Kurs sind allgemeine Informationen. Sie werden von Tierärzt:innen geprüft und ersetzen nicht deine eigene Tierarztpraxis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-heading",
+      "text": "Der Probelauf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-text",
+      "text": "Ein Welpe, der sich wie ein echter verhält, Minute für Minute. Im Schnell-Probelauf spielst du {days} Schlüsseltage. Dazwischen entscheidest du, wie du dich um deinen Welpen kümmerst, und dein Plan läuft weiter, während du weg bist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-heading",
+      "text": "Der Test",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-text",
+      "text": "Drei Teile, nach dem Vorbild der Theorieprüfung beim Führerschein. Besteh alle drei, um dein P-Schild zu bekommen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-theory",
+      "text": "Theoriefragen: {mcTotal} Fragen, jedes Mal ein anderer Bogen. Bestanden mit {mcPass}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-hazards",
+      "text": "Gefahren erkennen: Tipp auf alles im Raum, was für einen Welpen gefährlich ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-reading",
+      "text": "Deinen Hund lesen: Sieh dir kurze Clips an und greif beim ersten Warnzeichen ein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-heading",
+      "text": "Dein P-Schild und Zertifikat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-text",
+      "text": "Besteh den Test, und dein L-Schild wird zum P-Schild. Mit einem Konto bekommst du außerdem einen Zertifikatscode, den Züchter:innen und Tierschutzvereine prüfen können.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-note",
+      "text": "Ein Zertifikat zeigt, dass jemand den Kurs abgeschlossen und den Test bestanden hat. Es ist keine Qualifikation und keine Erlaubnis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "Der Rassen-Check",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Beantworte ein paar Fragen zu deinem Leben und sieh, welche der {breeds} Rassen zu dir passen könnten. Er ist kostenlos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-title",
+      "text": "{brand} für Tierschutzvereine und Züchter:innen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-desc",
+      "text": "Lade die Menschen ein, an die du vermittelst oder verkaufst, sieh mit ihrer Erlaubnis, wer bereit ist, und prüf ihr Zertifikat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-lede",
+      "text": "Für Tierschutzvereine, Tierheime, Züchter:innen und Zuchtvereine. Lade die Menschen ein, an die du bald vermittelst oder verkaufst, und sieh, wer bereit ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-heading",
+      "text": "So funktioniert’s",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-1",
+      "text": "Du lädst jemanden mit einem Link oder einem QR-Code ein: bei einer Vorkontrolle, in deiner eigenen E-Mail oder gedruckt in einer Adoptionsmappe.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-2",
+      "text": "Sie machen den Kurs auf ihrem Handy. Ihre Einladung zeigt den Namen, die Farbe und die Willkommensnachricht deiner Organisation.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-3",
+      "text": "Wenn sie zustimmen, siehst du, wie weit sie sind und welche Testteile sie bestanden haben, und du kannst ihr Zertifikat prüfen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-heading",
+      "text": "Was du siehst und was nicht",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-text",
+      "text": "Mit ihrer Erlaubnis siehst du nur, wie viele der {stops} Stationen auf dem Weg sie geschafft haben, welche Testteile sie bestanden haben und ihren Zertifikatscode. Du siehst nie ihre Antworten, ihr Tagebuch, die Namen der Menschen in ihrem Haushalt oder wo sie wohnen. Sie können das Teilen jederzeit beenden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-heading",
+      "text": "Von Hand geprüft",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-text",
+      "text": "Wir prüfen jede Organisation von Hand, bevor ihre Einladungslinks funktionieren. Züchter:innen müssen bei ihrer Kommune registriert sein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-heading",
+      "text": "Tarife",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-note",
+      "text": "Das sind die Preise, die wir im Pilotprojekt testen wollen. Sie sind nicht vereinbart und können sich ändern.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-plan",
+      "text": "Tarif",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-price",
+      "text": "Preis pro Jahr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-seats",
+      "text": "Konten für Mitarbeitende",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-invites",
+      "text": "Einladungen pro Jahr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "free",
+      "text": "Kostenlos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-heading",
+      "text": "Mitmachen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-text",
+      "text": "Das Partnerportal öffnet mit dem Pilotprojekt. Wenn du mitmachen möchtest, melde dich über die Support-Seite.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-on",
+      "text": "Das Partnerportal ist geöffnet. Melde dich mit deiner beruflichen E-Mail-Adresse an: Es gibt kein Passwort.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-contact",
+      "text": "Kontakt aufnehmen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-portal",
+      "text": "Partnerportal öffnen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-heading",
+      "text": "Zertifikat prüfen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-text",
+      "text": "Gib den Code auf einem Zertifikat ein oder scanne seinen QR-Code, um zu sehen, ob es echt ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-heading",
+      "text": "Du bietest einen Dienst vor Ort an?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-text",
+      "text": "Tierarztpraxen, Hundetrainer:innen und Fachleute für Tierverhalten, Hundefriseur:innen, Gassi-Services und Tiersitter:innen, Tierpensionen und Tierschutzvereine im Vereinigten Königreich können sich für das Verzeichnis der App bewerben. Wir prüfen jeden Eintrag von Hand.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-link",
+      "text": "Aufnahme beantragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-title",
+      "text": "Preise",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-desc",
+      "text": "{brand} kannst du kostenlos ausprobieren. Unsere Preise zum Start, und was immer kostenlos ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-lede",
+      "text": "Kostenlos ausprobieren. Hier sind unsere Preise zum Start, und was immer kostenlos bleibt.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-heading",
+      "text": "Gerade jetzt",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-free",
+      "text": "Der ganze Kurs ist kostenlos, solange wir ihn testen. Du brauchst kein Konto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-on",
+      "text": "Starte kostenlos. Ein Abo schaltet den Rest des Kurses frei.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-heading",
+      "text": "Zum Start",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-note",
+      "text": "Preise zum Start; die endgültigen Bedingungen siehst du beim Bezahlen. Die Preise sind in US-Dollar.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "launch-pricing",
+      "text": "Preise zum Start",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name",
+      "text": "Monatsabo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-price",
+      "text": "{price}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "per-month",
+      "text": "im Monat",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-who",
+      "text": "Der ganze Kurs für eine Person: jede Lektion, die Spiele, der Live-Probelauf, der Test und das Zertifikat.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-name",
+      "text": "Eine zweite Person hinzufügen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-price",
+      "text": "+{addon}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-who",
+      "text": "Deine Partnerin, dein Partner oder jemand, mit dem du zusammenlebst, macht beim selben Welpen und Kurs mit.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cancel",
+      "text": "Du kannst jederzeit kündigen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preorder",
+      "text": "Vorbestellen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-heading",
+      "text": "Immer kostenlos",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-start",
+      "text": "Für alle: der Rassen-Check, die ersten {freeLessons} Lektionen und der Schnell-Probelauf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-safety",
+      "text": "Sicherheit, immer: wann du die Tierarztpraxis anrufen solltest („{l11}“), Lebensmittel und Medikamente, die gefährlich sind („{l6}“), wie du eine unseriöse Anzeige erkennst, und die Regeln, wo du wohnst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-partners",
+      "text": "Tarife für Tierschutzvereine und Züchter:innen findest du auf der [Seite für Tierschutz und Zucht](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-title",
+      "text": "Über {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-desc",
+      "text": "Warum es {brand} gibt und wie wir arbeiten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-lede",
+      "text": "Wir möchten, dass jeder Welpe in ein Zuhause kommt, das bereit für ihn ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-heading",
+      "text": "Warum wir es bauen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-text",
+      "text": "Einen Hund zu holen ist eine große Entscheidung, und es ist schwer zu wissen, wie die ersten Monate wirklich sind, bis man mittendrin steckt. Mit {brand} findest du es vorher heraus, sicher und ohne viel aufs Spiel zu setzen, und es hilft den Menschen, die Hunde vermitteln und züchten, zu sehen, wer bereit ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principles-heading",
+      "text": "Wie wir arbeiten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-welfare",
+      "text": "Das Tier kommt zuerst. Uns ist es lieber, du entscheidest dich gegen einen Hund, als dass du einen holst, um den du dich nicht kümmern kannst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-honest",
+      "text": "Ehrlich bei Entwürfen. Nichts zu Gesundheit, Verhalten oder Recht ist endgültig, bevor eine Fachperson es geprüft hat, und der Kurs sagt das auch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-plain",
+      "text": "Einfache Sprache, für alle. Wir wollen WCAG 2.2 AA erfüllen, damit der Kurs mit Screenreader, Tastatur und großer Schrift funktioniert.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-privacy",
+      "text": "Deine Daten gehören dir. Wir erheben so wenig wie möglich und erklären es im [Datenschutzhinweis](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-heading",
+      "text": "Wer wir sind",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-todo",
+      "text": "Wer hinter {brand} steht, wie es angefangen hat und wo es zu Hause ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-heading",
+      "text": "Kontakt aufnehmen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-text",
+      "text": "Fragen, Ideen, oder du möchtest beim Testen helfen? Nutze die [Support-Seite](support), oder komm [auf die Warteliste](join), um vom Start zu erfahren.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-title",
+      "text": "Fragen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-desc",
+      "text": "Antworten auf häufige Fragen zu {brand}: Preis, Konten, fachliche Prüfung, Zertifikate und mehr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-lede",
+      "text": "Antworten auf die Fragen, die am häufigsten gestellt werden.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-free",
+      "text": "Ist es kostenlos?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free",
+      "text": "Ja, solange wir es testen. Zum Start bleiben der Rassen-Check, die ersten Lektionen, der Schnell-Probelauf und alle Sicherheitsinhalte kostenlos, und ein Monatsabo schaltet den Rest frei. Siehe [Preise](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free-on",
+      "text": "Du kannst kostenlos starten: der Rassen-Check, die ersten Lektionen, der Schnell-Probelauf und alle Sicherheitsinhalte. Ein Monatsabo schaltet den Rest frei. Siehe [Preise](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-account",
+      "text": "Brauche ich ein Konto?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-account",
+      "text": "Nein. Der Kurs funktioniert ohne Konto im Browser. Mit einem Konto bekommst du einen Zertifikatscode, den Züchter:innen und Tierschutzvereine prüfen können.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-vets",
+      "text": "Wird der Rat von Tierärzt:innen geprüft?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-vets",
+      "text": "Er wird gerade geprüft. Tierärzt:innen, Fachleute für Tierverhalten und eine Juristin oder ein Jurist prüfen den Kurs vor dem Start, und bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine tierärztliche Organisation empfiehlt {brand}. Es sind allgemeine Informationen, keine tierärztliche Beratung: Wenn du dir Sorgen um ein Tier machst, ruf eine Tierarztpraxis an.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-cert",
+      "text": "Ist das Zertifikat eine Qualifikation?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-cert",
+      "text": "Nein. Ein Zertifikat zeigt, dass jemand den Kurs abgeschlossen und den Test bestanden hat. Es ist keine Qualifikation und keine Erlaubnis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-where",
+      "text": "Behandelt der Kurs die Regeln, wo ich wohne?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-where",
+      "text": "Der Kurs behandelt die Regeln an {places} Orten, darunter England, Schottland, Wales und Nordirland.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-family",
+      "text": "Können wir es als Familie machen?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-family",
+      "text": "Ja. Alle, die sich ein Handy teilen, können denselben Kurs nutzen, und zum Start kannst du für {addon} im Monat eine zweite Person zum selben Welpen und Kurs hinzufügen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-species",
+      "text": "Und Kätzchen und Hunde aus dem Tierschutz?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-species",
+      "text": "Ein Kätzchen-Kurs und ein Kurs für die Adoption eines erwachsenen Hundes aus dem Tierschutz sind unterwegs. [Komm auf die Warteliste](join), um zu erfahren, wann sie starten.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-offline",
+      "text": "Funktioniert es ohne Verbindung?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-offline",
+      "text": "Ja. Sobald er geladen ist, funktioniert der Kurs auch offline.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-apps",
+      "text": "Gibt es eine App für iPhone und Android?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-apps",
+      "text": "Noch nicht. Der Kurs läuft im Browser deines Handys, und du kannst ihn zu deinem Startbildschirm hinzufügen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-data",
+      "text": "Was macht ihr mit meinen Daten?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-data",
+      "text": "So wenig wie möglich. Lies den [Datenschutzhinweis](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-partner",
+      "text": "Ich bin ein Tierschutzverein oder züchte. Wie kann ich es nutzen?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-partner",
+      "text": "Lies, [wie Partner es nutzen](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-who",
+      "text": "Wer steckt dahinter?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-who",
+      "text": "Siehe [Über uns](about).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

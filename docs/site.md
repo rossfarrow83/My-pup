@@ -141,10 +141,12 @@ the real domain:
 
 ## Languages
 
-English only. `site.json` has no German or Welsh copy yet: `tests/structure.js` (`NOT_YET`), `tests/cy.js` (`EN_ONLY`) and
-`scripts/content-lint.mjs` allow that for this one file. To add German or Welsh: translate `content/<locale>/site.json`,
-take the locale out of `NOT_YET`, and extend `scripts/site-pages.mjs` to write `site/de/` and `site/cy/` with
-`hreflang`, as `seo-pages.mjs` does.
+The pages are English only. Since December 2026 `site.json` has German and Welsh **drafts**
+(`content/de/site.json`, `content/cy/site.json`; machine-assisted, every item `status: "draft"`, for the native-speaker
+reviewers and, as advertising copy, the lawyer: `docs/i18n/translation-gaps.md`), checked like every other translation
+(`tests/structure.js`, `tests/cy.js`, the content lint, `npm run i18n:gaps`). To publish German or Welsh pages: have the
+drafts reviewed, then extend `scripts/site-pages.mjs` to write `site/de/` and `site/cy/` with `hreflang`, as
+`seo-pages.mjs` does, and change `foot-languages`.
 
 ## Tests
 

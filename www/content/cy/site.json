@@ -1,0 +1,1533 @@
+{
+  "type": "site",
+  "version": 1,
+  "about": "Drafft (cyfieithiad gyda chymorth peiriant, Rhagfyr 2026; i’w wirio gan siaradwr Cymraeg; docs/i18n/welsh.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. The pages are still built in English only (scripts/site-pages.mjs writes no Welsh pages yet; docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "items": [
+    {
+      "id": "skip",
+      "text": "Neidio i’r cynnwys",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-label",
+      "text": "Prif lywio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "menu",
+      "text": "Dewislen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-home",
+      "text": "Hafan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-how",
+      "text": "Sut mae’n gweithio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-partners",
+      "text": "Canolfannau achub a bridwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-pricing",
+      "text": "Prisiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-about",
+      "text": "Amdanom ni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "nav-faq",
+      "text": "Cwestiynau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "logo-label",
+      "text": "{brand}: hafan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-try",
+      "text": "Rhowch gynnig arni am ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cta-waitlist",
+      "text": "Ymuno â’r rhestr aros",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page",
+      "text": "Drafft yw’r wefan hon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "draft-page-more",
+      "text": "Nid yw wedi’i lansio eto. Mae ei geiriad yn dal i gael ei wirio, a phopeth yn y cwrs am iechyd, ymddygiad a’r gyfraith hefyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "not-final",
+      "text": "Ddim yn derfynol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "coming-soon",
+      "text": "Yn dod cyn bo hir",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "todo",
+      "text": "I’w ysgrifennu cyn y lansiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-course",
+      "text": "Y cwrs",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-help",
+      "text": "Cymorth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-small",
+      "text": "Y print mân",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-guides",
+      "text": "Canllawiau a rhestrau gwirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-verify",
+      "text": "Gwirio tystysgrif",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-apply",
+      "text": "Rhestru eich gwasanaeth lleol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-support",
+      "text": "Tudalen gymorth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-status",
+      "text": "Statws y gwasanaeth",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-security",
+      "text": "Diogelwch",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-privacy",
+      "text": "Preifatrwydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-terms",
+      "text": "Telerau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-back",
+      "text": "Cefnogwch ni ar Kickstarter",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-supporters",
+      "text": "Ein cefnogwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-disclaimer",
+      "text": "Gwybodaeth gyffredinol, nid cyngor milfeddygol na chyfreithiol. Os ydych chi’n poeni am iechyd anifail, ffoniwch filfeddyg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "foot-languages",
+      "text": "Mae’r wefan hon yn Saesneg. Bydd fersiynau Almaeneg a Chymraeg yn dilyn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-heading",
+      "text": "O ble mae’r rhifau’n dod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "figures-text",
+      "text": "Mae pob rhif ar y dudalen hon yn cael ei ddarllen pan fydd y wefan yn cael ei hadeiladu, o ffeiliau’r cwrs ei hun neu o osodiadau’r wefan, ac mae pob un yn enwi ei ffynhonnell yma.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-lessons",
+      "text": "gwers yn y cwrs ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-seconds",
+      "text": "eiliad: hyd gwers, fel mae’r ap yn ei ddweud",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-stops",
+      "text": "arhosfan ar y ffordd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-days",
+      "text": "diwrnod allweddol yn y treial cyflym",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcTotal",
+      "text": "cwestiwn theori yn y prawf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-mcPass",
+      "text": "ateb cywir i basio’r rhan theori",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-breeds",
+      "text": "brîd yn y paru bridiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-places",
+      "text": "lle y mae’r cwrs yn trafod ei reolau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-freeLessons",
+      "text": "gwers am ddim i bawb",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-plans",
+      "text": "Prisiau a therfynau’r cynlluniau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-price",
+      "text": "y mis: y tanysgrifiad adeg y lansiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "fig-addon",
+      "text": "y mis i ychwanegu ail berson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-title",
+      "text": "{brand}: {tagline}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-desc",
+      "text": "Cwrs i berchnogion sy’n dysgu yw {brand}, i bobl sy’n meddwl am gael ci bach: gwersi byr, ci bach rhithwir sy’n ymddwyn fel un go iawn, a phrawf. Am ddim i roi cynnig arni.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-kicker",
+      "text": "Cwrs i berchnogion sy’n dysgu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-lede",
+      "text": "Cyn i chi gael ci bach, rhowch gynnig ar fyw gydag un. Dysgwch y pethau sylfaenol mewn gwersi byr, gofalwch am gi bach rhithwir sy’n ymddwyn fel un go iawn, yna pasiwch brawf i ennill eich plât P.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "home-free-note",
+      "text": "Am ddim i roi cynnig arni yn eich porwr. Does dim angen cyfrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why-heading",
+      "text": "Pam ymarfer yn gyntaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-title",
+      "text": "Dydy camgymeriadau ddim yn costio dim yma",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why1-text",
+      "text": "Rhowch gynnig ar y darnau anodd, fel hyfforddiant tŷ bach a’r nosweithiau cyntaf, gyda chi bach rhithwir yn gyntaf. Does neb yn eich barnu. Ymarfer yw e.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-title",
+      "text": "Dod o hyd i gi sy’n gweddu i’ch bywyd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why2-text",
+      "text": "Atebwch ychydig o gwestiynau am eich bywyd a gweld pa rai o’r {breeds} brîd allai fod yn addas i chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-title",
+      "text": "Dangos eich bod chi’n barod",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "why3-text",
+      "text": "Pasiwch y prawf i ennill eich plât P. Gyda chyfrif, byddwch chi hefyd yn cael cod tystysgrif y gall bridwyr a chanolfannau achub ei wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-heading",
+      "text": "Sut mae’n gweithio, mewn tri cham",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-title",
+      "text": "Dysgu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step1-text",
+      "text": "{lessons} gwers fer o tua {seconds} eiliad yr un: ychydig o gardiau, rhywbeth i roi cynnig arno, ac un cwestiwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-title",
+      "text": "Byw gyda chi bach rhithwir",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step2-text",
+      "text": "Ci bach sy’n ymddwyn fel un go iawn, funud wrth funud. Chi sy’n penderfynu beth i’w wneud drwy {days} diwrnod allweddol, ac yn gweld beth mae’n ei ddysgu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-title",
+      "text": "Pasio’r prawf, cael y dystysgrif",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "step3-text",
+      "text": "Tair rhan, wedi’u seilio ar y prawf theori gyrru. Pasiwch bob un o’r tair i ennill eich plât P, a thystysgrif y gall bridwyr a chanolfannau achub ei gwirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "steps-more",
+      "text": "Rhagor am sut mae’n gweithio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-heading",
+      "text": "Gêm y ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-lede",
+      "text": "Wrth galon {brand} mae ci bach rhithwir gyda’i anghenion a’i hwyliau ei hun. Does neb yn eich barnu. Ymarfer yw e.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "game-note",
+      "text": "Lluniau o’r ap fel y mae heddiw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-setup",
+      "text": "Gosod y treial: diwrnodau allweddol neu fywyd go iawn, a pha mor anodd ddylai fod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-day",
+      "text": "Diwrnod allweddol: y ci bach yn ei ystafell, ac angen chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-card",
+      "text": "Mae rhywbeth yn digwydd. Chi sy’n dewis beth i’w wneud.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-debrief",
+      "text": "Sut aeth y diwrnod: pob penderfyniad, a beth aeth yn dda.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-road",
+      "text": "Y ffordd: pob arhosfan o ddewis eich ci i’ch plât P.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-learn",
+      "text": "Gwersi byr, ychydig o gardiau ar y tro.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "shot-test",
+      "text": "Y prawf, mewn tair rhan.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-heading",
+      "text": "I bwy mae e",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-title",
+      "text": "Meddwl am gael ci bach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-puppy-text",
+      "text": "Dewch i wybod sut beth yw’r wythnosau cyntaf go iawn cyn i chi ymrwymo, a pha rai o’r {breeds} brîd allai weddu i’ch bywyd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-title",
+      "text": "Meddwl am gael cath fach",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-kitten-text",
+      "text": "Cwrs cath fach gyda’i wersi ei hun a chath fach i ofalu amdani.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-title",
+      "text": "Mabwysiadu ci achub sy’n oedolyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-rescue-text",
+      "text": "Cwrs ar gyfer rhoi cartref i gi sy’n oedolyn: dewis canolfan achub, yr wythnosau cyntaf a meithrin ymddiriedaeth.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-title",
+      "text": "Teuluoedd ac aelwydydd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "who-family-text",
+      "text": "Gwnewch e gyda’ch gilydd, fel bod pawb yn gwybod y cynllun cyn i’r ci bach ddod adref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-heading",
+      "text": "I ganolfannau achub a bridwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser",
+      "text": "Gwahoddwch y bobl rydych chi’n ailgartrefu iddyn nhw neu’n gwerthu iddyn nhw. Maen nhw’n gwneud y cwrs ar eu ffôn. Os ydyn nhw’n cytuno, byddwch chi’n gweld pa mor bell maen nhw wedi mynd, a gallwch chi wirio eu tystysgrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-teaser-link",
+      "text": "Sut mae partneriaid yn ei ddefnyddio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-heading",
+      "text": "Am ddim i roi cynnig arni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-free",
+      "text": "Mae’r cwrs am ddim tra byddwn ni’n ei brofi. Adeg y lansiad bydd yn {price} y mis, a {addon} y mis i ychwanegu ail berson. Gallwch chi ganslo unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-on",
+      "text": "Dechreuwch am ddim. Mae {price} y mis yn datgloi gweddill y cwrs, a {addon} y mis i ychwanegu ail berson. Gallwch chi ganslo unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-teaser-link",
+      "text": "Gweld y prisiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-heading",
+      "text": "Canllawiau am ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-lede",
+      "text": "Canllawiau a rhestrau gwirio o’r cwrs, i unrhyw un sy’n cael ci.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "guides-all",
+      "text": "Pob canllaw a rhestr wirio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-heading",
+      "text": "Cwestiynau mae pobl yn eu gofyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-teaser-link",
+      "text": "Pob cwestiwn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-heading",
+      "text": "Yn onest am ble rydyn ni arni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-title",
+      "text": "Yn cael ei adolygu gan arbenigwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-review-text",
+      "text": "Mae milfeddygon, ymddygiadwyr anifeiliaid a chyfreithiwr yn gwirio’r cwrs cyn y lansiad. Hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad yn cymeradwyo {brand}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-title",
+      "text": "Lles yn gyntaf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-welfare-text",
+      "text": "Nid yw {brand} yn gwerthu cŵn bach nac yn dangos hysbysebion ar eu cyfer. Mae un o’i gemau’n eich dysgu i adnabod hysbyseb amheus.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-title",
+      "text": "Mae diogelwch yn aros am ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-safety-text",
+      "text": "Pryd i ffonio’r milfeddyg, y bwydydd a’r meddyginiaethau sy’n beryglus, y rheolau lle rydych chi’n byw a sut i adnabod hysbyseb amheus: maen nhw am ddim i bawb, bob amser.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-title",
+      "text": "Dim tracio yma",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trust-privacy-text",
+      "text": "Does dim sgriptiau, dim cwcis a dim tracio ar y tudalennau hyn. Yn yr ap, mae angen eich caniatâd ar gyfer dadansoddeg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-title",
+      "text": "Sut mae {brand} yn gweithio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-desc",
+      "text": "Gwersi byr, ci bach rhithwir a phrawf tair rhan: sut mae {brand} yn eich paratoi am gi bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "how-lede",
+      "text": "Ffordd o {stops} arhosfan, o ddewis eich ci i’ch plât P.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-heading",
+      "text": "Y ffordd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "road-text",
+      "text": "Ffordd o {stops} arhosfan yw’r cwrs. Gallwch chi fynd ar eich cyflymder eich hun a dod yn ôl at unrhyw arhosfan.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-heading",
+      "text": "Y gwersi",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lessons-text",
+      "text": "{lessons} gwers fer o tua {seconds} eiliad yr un: ychydig o gardiau, rhywbeth i roi cynnig arno, ac un cwestiwn.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "health-note",
+      "text": "Gwybodaeth gyffredinol yw’r wybodaeth iechyd yn y cwrs. Mae milfeddygon yn ei hadolygu, ac nid yw’n cymryd lle eich milfeddyg eich hun.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-heading",
+      "text": "Y treial",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "trial-text",
+      "text": "Ci bach sy’n ymddwyn fel un go iawn, funud wrth funud. Yn y treial cyflym, rydych chi’n chwarae {days} diwrnod allweddol. Yn y canol, chi sy’n dewis sut byddwch chi’n gofalu am eich ci bach, ac mae eich cynllun yn rhedeg tra byddwch chi i ffwrdd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-heading",
+      "text": "Y prawf",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-text",
+      "text": "Tair rhan, wedi’u seilio ar y prawf theori gyrru. Pasiwch bob un o’r tair i ennill eich plât P.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-theory",
+      "text": "Cwestiynau theori: {mcTotal} cwestiwn, papur gwahanol bob tro. Pasio gyda {mcPass}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-hazards",
+      "text": "Gweld y peryglon: tapiwch bopeth yn yr ystafell sy’n beryglus i gi bach.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "test-reading",
+      "text": "Deall eich ci: gwyliwch glipiau byr ac ymyrrwch ar yr arwydd rhybudd cyntaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-heading",
+      "text": "Eich plât P a’ch tystysgrif",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-text",
+      "text": "Pasiwch y prawf ac mae eich plât D yn troi’n blât P. Gyda chyfrif, byddwch chi hefyd yn cael cod tystysgrif y gall bridwyr a chanolfannau achub ei wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cert-note",
+      "text": "Mae tystysgrif yn dangos bod rhywun wedi gorffen y cwrs ac wedi pasio’r prawf. Nid cymhwyster na thrwydded yw hi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-heading",
+      "text": "Paru bridiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "match-text",
+      "text": "Atebwch ychydig o gwestiynau am eich bywyd a gweld pa rai o’r {breeds} brîd allai fod yn addas i chi. Mae am ddim.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-title",
+      "text": "{brand} i ganolfannau achub a bridwyr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-desc",
+      "text": "Gwahoddwch y bobl rydych chi’n ailgartrefu iddyn nhw neu’n gwerthu iddyn nhw, gweld pwy sy’n barod gyda’u caniatâd, a gwirio eu tystysgrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "partners-lede",
+      "text": "I ganolfannau achub, canolfannau ailgartrefu, bridwyr a chlybiau bridiau. Gwahoddwch y bobl rydych chi ar fin ailgartrefu iddyn nhw neu werthu iddyn nhw, a gweld pwy sy’n barod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-heading",
+      "text": "Sut mae’n gweithio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-1",
+      "text": "Rydych chi’n gwahodd rhywun gyda dolen neu god QR: ar ymweliad cartref, yn eich e-bost eich hun, neu wedi’i argraffu mewn pecyn mabwysiadu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-2",
+      "text": "Maen nhw’n gwneud y cwrs ar eu ffôn. Mae eu gwahoddiad yn dangos enw, lliw a neges groeso eich sefydliad.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-how-3",
+      "text": "Os ydyn nhw’n cytuno, byddwch chi’n gweld pa mor bell maen nhw wedi mynd a pha rannau o’r prawf maen nhw wedi’u pasio, a gallwch chi wirio eu tystysgrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-heading",
+      "text": "Beth rydych chi’n ei weld, a beth dydych chi ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-see-text",
+      "text": "Gyda’u caniatâd, dim ond faint o’r {stops} arhosfan ar y ffordd maen nhw wedi’u gwneud, pa rannau o’r prawf maen nhw wedi’u pasio, a’u cod tystysgrif rydych chi’n eu gweld. Dydych chi byth yn gweld eu hatebion, eu dyddiadur, enwau’r bobl ar eu haelwyd, na ble maen nhw’n byw. Gallan nhw roi’r gorau i rannu unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-heading",
+      "text": "Wedi’u gwirio â llaw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-checked-text",
+      "text": "Rydyn ni’n gwirio pob sefydliad â llaw cyn i’w dolenni gwahodd weithio. Mae angen i fridiwr fod wedi’i gofrestru gyda’i gyngor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-heading",
+      "text": "Cynlluniau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-plans-note",
+      "text": "Dyma’r prisiau rydyn ni’n bwriadu eu profi yn y peilot. Nid ydyn nhw’n brisiau y cytunwyd arnyn nhw, a gallen nhw newid.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-plan",
+      "text": "Cynllun",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-price",
+      "text": "Pris y flwyddyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-seats",
+      "text": "Cyfrifon staff",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "col-invites",
+      "text": "Gwahoddiadau y flwyddyn",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "free",
+      "text": "Am ddim",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-heading",
+      "text": "Cymryd rhan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-text",
+      "text": "Mae’r porth partneriaid yn agor gyda’r peilot. I gymryd rhan, cysylltwch â ni drwy’r dudalen gymorth.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-start-on",
+      "text": "Mae’r porth partneriaid ar agor. Mewngofnodwch gyda’ch e-bost gwaith: does dim cyfrinair.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-contact",
+      "text": "Cysylltu â ni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-portal",
+      "text": "Agor y porth partneriaid",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-heading",
+      "text": "Gwirio tystysgrif",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-verify-text",
+      "text": "Rhowch y cod sydd ar dystysgrif, neu sganiwch ei god QR, i weld a yw’n ddilys.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-heading",
+      "text": "Yn rhedeg gwasanaeth lleol?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-text",
+      "text": "Gall milfeddygon, hyfforddwyr ac ymddygiadwyr, trinwyr cŵn, cerddwyr cŵn a gwarchodwyr anifeiliaid, llety cŵn a chanolfannau achub yn y DU wneud cais i gael eu rhestru yng nghyfeiriadur yr ap. Rydyn ni’n gwirio pob rhestriad â llaw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p-directory-link",
+      "text": "Gwneud cais i gael eich rhestru",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-title",
+      "text": "Prisiau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-desc",
+      "text": "Mae {brand} am ddim i roi cynnig arno. Ein prisiau adeg y lansiad, a beth sydd am ddim bob amser.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-lede",
+      "text": "Am ddim i roi cynnig arno. Dyma ein prisiau adeg y lansiad, a beth fydd am ddim bob amser.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-heading",
+      "text": "Ar hyn o bryd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-free",
+      "text": "Mae’r cwrs cyfan am ddim tra byddwn ni’n ei brofi. Does dim angen cyfrif arnoch chi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "now-on",
+      "text": "Dechreuwch am ddim. Mae tanysgrifiad yn datgloi gweddill y cwrs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-heading",
+      "text": "Adeg y lansiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "passes-note",
+      "text": "Prisiau’r lansiad; y telerau terfynol wrth dalu. Mae’r prisiau mewn doleri UDA.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "launch-pricing",
+      "text": "Prisiau’r lansiad",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name",
+      "text": "Misol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-price",
+      "text": "{price}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "per-month",
+      "text": "y mis",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-who",
+      "text": "Y cwrs cyfan i un person: pob gwers, y gemau, y treial byw, y prawf a’r dystysgrif.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-name",
+      "text": "Ychwanegu ail berson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-price",
+      "text": "+{addon}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "addon-who",
+      "text": "Mae partner neu rywun rydych chi’n byw gydag e’n ymuno â’r un ci bach a’r un cwrs.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "cancel",
+      "text": "Gallwch chi ganslo unrhyw bryd.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preorder",
+      "text": "Archebu ymlaen llaw",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-heading",
+      "text": "Am ddim bob amser",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-start",
+      "text": "I bawb: y paru bridiau, y {freeLessons} gwers gyntaf a’r treial cyflym.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "always-free-safety",
+      "text": "Diogelwch, bob amser: pryd i ffonio’r milfeddyg (“{l11}”), bwydydd a meddyginiaethau sy’n beryglus (“{l6}”), sut i adnabod hysbyseb amheus, a’r rheolau lle rydych chi’n byw.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "pricing-partners",
+      "text": "Mae cynlluniau i ganolfannau achub a bridwyr ar y [dudalen canolfannau achub a bridwyr](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-title",
+      "text": "Am {brand}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-desc",
+      "text": "Pam mae {brand} yn bodoli a sut rydyn ni’n gweithio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "about-lede",
+      "text": "Rydyn ni eisiau i bob ci bach fynd i gartref sy’n barod amdano.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-heading",
+      "text": "Pam rydyn ni’n ei adeiladu",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "mission-text",
+      "text": "Mae cael ci yn benderfyniad mawr, ac mae’n anodd gwybod sut beth yw’r misoedd cyntaf go iawn nes eich bod chi ynddyn nhw. Mae {brand} yn gadael i chi ddod i wybod yn gyntaf, mewn ffordd ddiogel heb lawer yn y fantol, ac yn helpu’r bobl sy’n ailgartrefu ac yn bridio cŵn i weld pwy sy’n barod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principles-heading",
+      "text": "Sut rydyn ni’n gweithio",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-welfare",
+      "text": "Yr anifail sy’n dod gyntaf. Byddai’n well gennym i chi benderfynu peidio â chael ci na chael un na allwch chi ofalu amdano.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-honest",
+      "text": "Yn onest am ddrafftiau. Does dim byd am iechyd, ymddygiad na’r gyfraith yn derfynol nes bod arbenigwr wedi’i adolygu, ac mae’r cwrs yn dweud hynny.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-plain",
+      "text": "Iaith glir, i bawb. Ein nod yw bodloni WCAG 2.2 AA, fel bod y cwrs yn gweithio gyda darllenydd sgrin, bysellfwrdd a thestun mawr.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "principle-privacy",
+      "text": "Eich data chi yw eich data. Rydyn ni’n casglu cyn lleied ag y gallwn ni ac yn ei esbonio yn yr [hysbysiad preifatrwydd](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-heading",
+      "text": "Pwy ydyn ni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "team-todo",
+      "text": "Pwy sydd y tu ôl i {brand}, pam y dechreuodd, a ble mae wedi’i leoli.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-heading",
+      "text": "Cysylltu â ni",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "contact-text",
+      "text": "Cwestiynau, syniadau, neu eisiau helpu i’w brofi? Defnyddiwch y [dudalen gymorth](support), neu [ymunwch â’r rhestr aros](join) i glywed pan fyddwn ni’n lansio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-title",
+      "text": "Cwestiynau",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-desc",
+      "text": "Atebion i gwestiynau cyffredin am {brand}: pris, cyfrifon, adolygu gan arbenigwyr, tystysgrifau a rhagor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "faq-lede",
+      "text": "Atebion i’r cwestiynau mae pobl yn eu gofyn fwyaf.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-free",
+      "text": "Ydy e am ddim?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free",
+      "text": "Ydy, tra byddwn ni’n ei brofi. Adeg y lansiad, bydd y paru bridiau, y gwersi cyntaf, y treial cyflym a’r holl gynnwys diogelwch yn aros am ddim, ac mae tanysgrifiad misol yn datgloi’r gweddill. Gweler [prisiau](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-free-on",
+      "text": "Gallwch chi ddechrau am ddim: y paru bridiau, y gwersi cyntaf, y treial cyflym a’r holl gynnwys diogelwch. Mae tanysgrifiad misol yn datgloi’r gweddill. Gweler [prisiau](pricing).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-account",
+      "text": "Oes angen cyfrif arna i?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-account",
+      "text": "Nac oes. Mae’r cwrs yn gweithio yn eich porwr heb un. Mae cyfrif yn gadael i chi gael cod tystysgrif y gall bridwyr a chanolfannau achub ei wirio.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-vets",
+      "text": "Ydy’r cyngor yn cael ei wirio gan filfeddygon?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-vets",
+      "text": "Mae’n cael ei wirio. Mae milfeddygon, ymddygiadwyr anifeiliaid a chyfreithiwr yn adolygu’r cwrs cyn y lansiad, a hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad milfeddygol yn cymeradwyo {brand}. Gwybodaeth gyffredinol yw hi, nid cyngor milfeddygol: os ydych chi’n poeni am anifail, ffoniwch filfeddyg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-cert",
+      "text": "Ydy’r dystysgrif yn gymhwyster?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-cert",
+      "text": "Nac ydy. Mae tystysgrif yn dangos bod rhywun wedi gorffen y cwrs ac wedi pasio’r prawf. Nid cymhwyster na thrwydded yw hi.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-where",
+      "text": "Ydy e’n trafod y rheolau lle rydw i’n byw?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-where",
+      "text": "Mae’r cwrs yn trafod y rheolau mewn {places} lle, gan gynnwys Lloegr, yr Alban, Cymru a Gogledd Iwerddon.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-family",
+      "text": "Allwn ni ei wneud fel teulu?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-family",
+      "text": "Gallwch. Gall pawb sy’n rhannu ffôn ddefnyddio’r un cwrs, ac adeg y lansiad gallwch chi ychwanegu ail berson at yr un ci bach a’r un cwrs am {addon} y mis.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-species",
+      "text": "Beth am gathod bach a chŵn achub?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-species",
+      "text": "Mae cwrs cath fach a chwrs ar gyfer mabwysiadu ci achub sy’n oedolyn ar y ffordd. [Ymunwch â’r rhestr aros](join) i glywed pan fyddan nhw’n agor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-offline",
+      "text": "Ydy e’n gweithio heb gysylltiad?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-offline",
+      "text": "Ydy. Unwaith y bydd wedi llwytho, mae’r cwrs yn dal i weithio all-lein.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-apps",
+      "text": "Oes ap ar gyfer iPhone ac Android?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-apps",
+      "text": "Ddim eto. Mae’n rhedeg ym mhorwr eich ffôn, a gallwch chi ei ychwanegu at eich sgrin gartref.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-data",
+      "text": "Beth rydych chi’n ei wneud gyda fy nata?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-data",
+      "text": "Cyn lleied ag y gallwn ni. Darllenwch yr [hysbysiad preifatrwydd](privacy).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-partner",
+      "text": "Rwy’n ganolfan achub neu’n fridiwr. Sut galla i ei ddefnyddio?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-partner",
+      "text": "Darllenwch [sut mae partneriaid yn ei ddefnyddio](partners).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "q-who",
+      "text": "Pwy sydd y tu ôl iddo?",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "a-who",
+      "text": "Gweler [amdanom ni](about).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

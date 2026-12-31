@@ -283,9 +283,10 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
   // ends (pieces are joined), the plural forms the language needs, and the same item ids (core/content.js overlay).
   // Pages outside the app that load English wording only are not translated: the partner portal (www/partners/).
   const ENGLISH_ONLY = /^portal\./;
-  // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md): the
-  // public website's wording (site.json, docs/site.md), English first; its pages are made in English only.
-  const NOT_YET = { de: /^site\.json$/, cy: /^site\.json$/ };
+  // Content not translated yet, per locale (listed in the check's output, and in docs/i18n/glossary-<locale>.md). None
+  // since December 2026: the public website's wording (site.json) has German and Welsh drafts, though its pages are
+  // still made in English only (docs/site.md). Missing texts inside files: npm run i18n:gaps (docs/i18n/translation-gaps.md).
+  const NOT_YET = {};
   const locales = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'en').map((e) => e.name).sort();
   const holes = (v) => new Set([...String(v).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   const ends = (v) => [/^\s*/.exec(v)[0], /\s*$/.exec(v)[0]].join('|');

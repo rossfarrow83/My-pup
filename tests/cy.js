@@ -45,11 +45,11 @@ for (const f of fs.readdirSync(EN).filter((n) => /^strings.*\.json$/.test(n))) {
   console.log(`   cy/${f}: ${same.length} values identical to the English`, same.slice(0, 20));
 }
 const enFiles = fs.readdirSync(EN).filter((n) => n.endsWith('.json')), cyFiles = fs.readdirSync(CY).filter((n) => n.endsWith('.json'));
-// English-only for now, on purpose: the marketing website's wording (www/site/, docs/site.md) has no Welsh or German
-// version yet. Take a file off this list when its Welsh copy is added.
-const EN_ONLY = ['site.json'];
+// English-only content files, on purpose (none since December 2026: the marketing website's wording, site.json, has a
+// Welsh draft, docs/i18n/translation-gaps.md). Put a file here only while its Welsh copy is still to be written.
+const EN_ONLY = [];
 const needCy = enFiles.filter((n) => !EN_ONLY.includes(n));
-check(needCy.every((n) => cyFiles.includes(n)), 'every English content file has a Welsh file (except the English-only ' + EN_ONLY.join(', ') + ')', needCy.filter((n) => !cyFiles.includes(n)));
+check(needCy.every((n) => cyFiles.includes(n)), 'every English content file has a Welsh file' + (EN_ONLY.length ? ' (except the English-only ' + EN_ONLY.join(', ') + ')' : ''), needCy.filter((n) => !cyFiles.includes(n)));
 check(EN_ONLY.every((n) => !cyFiles.includes(n)), 'no English-only file has a Welsh copy yet (if one does, take it off EN_ONLY)', EN_ONLY.filter((n) => cyFiles.includes(n)));
 check(read(path.join(CY, 'meta.json')).id === 'cy' && read(path.join(CY, 'meta.json')).intl === 'cy-GB', 'meta.json: id cy, intl cy-GB');
 { const notDraft = [];

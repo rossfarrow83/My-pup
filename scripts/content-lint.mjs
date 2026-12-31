@@ -67,9 +67,10 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const REVIEW_FIELDS = new Set(["status", "reviewer", "reviewedAt"]);
 /* Wording only shown in English (the partner portal), as tm.mjs and tests/structure.js. */
 const ENGLISH_ONLY = /^portal\./;
-/* Files written in English first, not translated yet (tests/structure.js NOT_YET): the public website's wording
-   (docs/site.md). Their German and Welsh copies are not asked for until the site is translated. */
-const NOT_YET = /^site\.json$/;
+/* Files written in English first, not translated yet (tests/structure.js NOT_YET): none since December 2026 (the public
+   website's wording, site.json, has German and Welsh drafts). A file listed here has its German and Welsh copies not
+   asked for until it is translated. */
+const NOT_YET = /^$/;
 const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
 const isPlural = (v) => isObj(v) && Object.keys(v).length > 0 && Object.keys(v).every((k) => PLURAL_FORMS.includes(k));
 /* Fields that hold the main text of an item: never empty when present. Other fields may be "" to mean "none"

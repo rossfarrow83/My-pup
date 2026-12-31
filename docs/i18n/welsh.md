@@ -369,4 +369,13 @@ partners2: the portal is English only.
 disclosures. Draft, for a native speaker. **To check:** the counts after a number ("{count} math o nodyn atgoffa",
 "{count} fath" for two; "{got} o {total} bathodyn"), and "Heb fewngofnodi" / "Wedi mewngofnodi" for the account status.
 
-**Public website** (`site.json`, `www/site/`, `docs/site.md`): English only for now; no Welsh copy yet (`tests/structure.js` `NOT_YET`). Translate it as a draft when the site goes multilingual.
+**Public website** (`site.json`, `www/site/`, `docs/site.md`; December 2026): a machine-assisted Welsh **draft** of all
+218 texts, for the native-speaker reviewer (and the lawyer, as advertising copy, as for the English). The pages are still
+written in English only (`scripts/site-pages.mjs` writes no `site/cy/` yet), so nobody sees the Welsh until that is
+built. Formal "chi" as in the app; "cwrs i berchnogion sy’n dysgu" for the learner-owner course, "ci bach rhithwir"
+for the virtual puppy, "canolfannau achub a bridwyr" for rescues and breeders, "ymweliad cartref" for a home-check
+visit, "pecyn mabwysiadu" for an adoption pack, "hysbyseb amheus" as in the game, "Hafan", "Amdanom ni", "Cymorth"
+and "Tudalen gymorth" in the footer, "plât D" turning into "plât P" as in the app. Numbers come in through
+placeholders, so the noun after them is singular and unmutated ("{lessons} gwers fer", "{days} diwrnod allweddol");
+**confirm** these read well with the real figures. **Confirm** "foot-languages" (the site is in English, German and
+Welsh versions will follow): change it when the Welsh pages are built. Full list: `docs/i18n/translation-gaps.md`.

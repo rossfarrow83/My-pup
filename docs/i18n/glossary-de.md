@@ -446,4 +446,13 @@ Entwurfsinhalte, noch nicht von einer Tierärztin oder einem Tierarzt geprüft. 
 gesendet.“ Also „Demo-Rundgang“, „Demo zurücksetzen“, „Partnerportal“, „Verwaltungskonsole“, „Fragen an Fachleute“.
 [confirm]
 
-- **Public website** (`site.json`, `www/site/`, `docs/site.md`): English only for now; no German copy yet (`tests/structure.js` `NOT_YET`). Translate it as a draft when the site goes multilingual.
+- **Public website** (`site.json`, `www/site/`, `docs/site.md`; December 2026): a machine-assisted German **draft** of
+  all 218 texts, for the native-speaker reviewer and, as advertising copy, a German lawyer (the English is checked
+  against the UK CAP Code; German advertising law is not the same). The pages are still written in English only
+  (`scripts/site-pages.mjs` writes no `site/de/` yet), so nobody sees the German until that is built. du, as the app;
+  „Kurs für angehende Hundehalter:innen“ for "learner-owner course", „Tierschutz und Zucht“ in the menu and
+  „Tierschutzvereine und Züchter:innen“ in text for "rescues and breeders", „Vorkontrolle“ for a home-check visit,
+  „Adoptionsmappe“ for an adoption pack, „unseriöse Anzeige“ for a dodgy advert, „Monatsabo“ for the plan, „Tarif“
+  for a partner plan, „Startseite“, „Über uns“, „Hilfe und Kontakt“ in the footer. Never „Hundeführerschein“ (see
+  above). [confirm] „foot-languages“ says the site is in English and German and Welsh versions will follow: change
+  it when the German pages are built. Full list: `docs/i18n/translation-gaps.md`.
