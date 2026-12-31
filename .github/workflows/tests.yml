@@ -112,6 +112,8 @@ jobs:
         run: node --test tests/launch.test.mjs
       - name: Security review 2 regression checks (campaign tags with an email address dropped; changed file names printed with workflow commands paused; no pull_request_target; docs/security-review-2.md)
         run: node --test tests/secreview2.test.mjs
+      - name: Launch by hand, the scripts, without a browser or any service (connect:supabase refuses secret keys and writes only the two public values; the SQL Editor bundle; the guide from www/brand.json; docs/launch-by-hand.md)
+        run: node --test tests/byhand.test.mjs
 
   app:
     name: App, pages and accounts (part 1 of 6)
@@ -452,8 +454,6 @@ jobs:
         run: bash scripts/ci-test.sh tests/adultdog.js
       - name: Stripe Payment Links (paymentLinks flag off and on, with payments; byte for byte as before with it off; sign in first; the tick, then the plan's or the add-on's link with client_reference_id only; links that are not Stripe's ignored; back with ?paylink=done; Me's billing page link; keyboard, 320 px light and dark, axe, de and cy; docs/launch-by-hand.md)
         run: bash scripts/ci-test.sh tests/paylinks.js
-      - name: Launch by hand, the scripts (connect:supabase refuses secret keys and writes only the two public values; the SQL Editor bundle; the guide from www/brand.json; docs/launch-by-hand.md)
-        run: node --test tests/byhand.test.mjs
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)
