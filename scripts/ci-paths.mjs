@@ -18,7 +18,8 @@
                   privacy page names every outside service the Workers' code uses).
      integration  the integration job: as browser, or anything under supabase/, worker/ or tests/integration/.
      database     the database rules job: anything under supabase/, or scripts/loadtest/ (supabase/tests/
-                  launch_scale_check.sql seeds with scripts/loadtest/seed.sql).
+                  launch_scale_check.sql seeds with scripts/loadtest/seed.sql), or scripts/byhand/bundle.mjs and the
+                  provisioning helpers it uses (supabase/tests/bundle.sh builds the SQL Editor bundle with them).
      worker_<w>   each Worker job: anything under worker/<w>/ or worker/shared/, or any file its code imports or reads
                   outside its folder (found by following its relative paths, e.g. www/brand.json, www/content/en/
                   prices.json, www/js/app/features/qa/screen.js and what that imports).
@@ -166,7 +167,7 @@ export function classify(files, ctx) {
   const browserFile = list.find((f) => !BROWSER_INERT.some((re) => re.test(f)) || named(f));
   const out = {
     browser: !!browserFile,
-    database: list.some((f) => f.startsWith('supabase/') || f.startsWith('scripts/loadtest/')),
+    database: list.some((f) => f.startsWith('supabase/') || f.startsWith('scripts/loadtest/') || /^scripts\/(byhand\/bundle|provision\/(lib|supabase))\.mjs$/.test(f)),
   };
   out.integration = out.browser || list.some((f) => /^(supabase|worker|tests\/integration)\//.test(f));
   for (const w of WORKERS) {

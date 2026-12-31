@@ -52,7 +52,10 @@
     "provision:supabase": "node scripts/provision/supabase.mjs",
     "provision:cloudflare": "node scripts/provision/cloudflare.mjs",
     "provision:resend": "node scripts/provision/resend.mjs",
-    "provision:stripe": "node scripts/provision/stripe.mjs"
+    "provision:stripe": "node scripts/provision/stripe.mjs",
+    "supabase:bundle": "node scripts/byhand/bundle.mjs",
+    "connect:supabase": "node scripts/byhand/connect.mjs",
+    "byhand:guide": "node scripts/byhand/guide.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

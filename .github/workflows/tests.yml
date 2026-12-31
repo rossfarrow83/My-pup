@@ -540,6 +540,8 @@ jobs:
           persist-credentials: false
       - name: Migrations and every RLS check (community, payments, partners, admin, emails, insurer, store, live households, usage statistics, server-side marking, pilot kit, backer rewards, outcome check-ins, security)
         run: bash supabase/tests/run.sh
+      - name: The SQL Editor bundle (npm run supabase:bundle) - the same schema, grants and rows as the migrations, a second paste changes nothing, one transaction or statement by statement, the parts in order, mistakes stop cleanly (docs/launch-by-hand.md)
+        run: bash supabase/tests/bundle.sh
 
   ask:
     name: AI question service
