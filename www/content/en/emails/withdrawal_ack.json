@@ -1,0 +1,208 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The acknowledgement of an EU withdrawal (0056_withdrawal.sql; docs/withdrawal.md). Queued by the payments Worker's POST /withdraw when someone uses the withdrawal function; the address, name and details are read from the statement when it is sent. It repeats what the person sent and when it was received (date and time, UTC). Service email: required by law (Consumer Rights Directive Article 11a as amended by Directive (EU) 2023/2673), so no offers. DRAFT FOR LEGAL REVIEW (P173). The label items are not shown on their own: the email Worker picks the plan's name, what happened and the refund line from them.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "We received your withdrawal ({reference})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Your withdrawal from the {planName} was received on {when}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "We received your withdrawal",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hi {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "This confirms that we received your withdrawal from your contract for the {planName}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_received",
+      "kind": "text",
+      "text": "Received: {when}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_name",
+      "kind": "text",
+      "text": "Name: {fullName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_email",
+      "kind": "text",
+      "text": "Email address: {email}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_plan",
+      "kind": "text",
+      "text": "Plan: {planName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_ref",
+      "kind": "text",
+      "text": "Reference: {reference}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{outcomeText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "text",
+      "text": "{refundText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Keep this email: it is your record that we received your withdrawal. If you did not send it, reply to this email and tell us.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "You are getting this because someone used the withdrawal function on {brand} with this email address. We send it even if you have turned off other emails.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_learner",
+      "kind": "label",
+      "text": "Monthly plan",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_household",
+      "kind": "label",
+      "text": "Monthly plan + second person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_received",
+      "kind": "label",
+      "text": "We will now find your subscription from these details and end it.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancelled",
+      "kind": "label",
+      "text": "Your subscription has ended. You will not be charged for it again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_at_period_end",
+      "kind": "label",
+      "text": "Your subscription will end at the end of the month you have paid for. You will not be charged for it again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_already_ended",
+      "kind": "label",
+      "text": "Your subscription had already ended, so you will not be charged for it again.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_not_found",
+      "kind": "label",
+      "text": "We could not tell from these details which subscription is yours, so a person will look for it and end it. We may reply to this email if we need anything else.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_failed",
+      "kind": "label",
+      "text": "We could not end your subscription automatically, so a person will end it. Your withdrawal still counts from the time above.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_review",
+      "kind": "label",
+      "text": "A person will look at the payment you made and tell you by email what is refunded.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refunded",
+      "kind": "label",
+      "text": "We have refunded your last payment to the card you paid with. It can take a few days to show.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refund_failed",
+      "kind": "label",
+      "text": "A person will refund your last payment by hand and tell you by email.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

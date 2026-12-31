@@ -43,6 +43,7 @@ provider webhooks --> email_events; hard bounces and complaints --> email_suppre
 | Certificate issued | `certificate` | service | After issuing (js/cloud.js), with the verify.html check link |
 | Partner invite | `partner_invite` | invite | Only for invites where the partner ticked the email consent box (0005) |
 | Household invite | `household_invite` | invite | When an owner types an address for an invite code (Me, account card) |
+| Withdrawal acknowledgement | `withdrawal_ack` | service | When someone uses the EU withdrawal function (payments Worker `/withdraw`, 0056): what they sent and when it was received (UTC). Required by law; sent unless the address is suppressed (`docs/withdrawal.md`) |
 | Magic link, confirm sign-up | `auth_*` | auth | Sent by Supabase via custom SMTP; `npm run auth-templates` makes the HTML |
 
 ## Set-up

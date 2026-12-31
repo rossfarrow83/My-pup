@@ -31,7 +31,7 @@ import { emailHash, signPref, verifyPref, type Fetch } from "./crypto";
 import { pickProvider, type EmailProvider, type OutMessage } from "./providers";
 import { decide, type Claimed } from "./policy";
 import { planReminders, type Candidate } from "./plan";
-import { render, isTemplate, CATEGORY, LIFECYCLE_MARKETING } from "./render";
+import { render, isTemplate, items, CATEGORY, LIFECYCLE_MARKETING } from "./render";
 import { rest, rpc, userFromToken, type Db } from "./supabase";
 import { basicAuthOk, postmarkEvent, resendEvent, verifySvix, type HookEvent } from "./webhooks";
 import { concernForm, directoryForm, reviewSignIn, waitlistForm, type StoreEnv } from "./store";
@@ -187,6 +187,17 @@ async function applyHook(d: Db, e: HookEvent): Promise<void> {
 
 /* ---------- Sending ---------- */
 
+/* The withdrawal acknowledgement (0056): what can have happened, and the date and time it was received, in the person's
+   language, in UTC (said so in the text), with seconds left out. */
+const WD_OUTCOMES = ["received", "cancelled", "cancel_at_period_end", "already_ended", "not_found", "cancel_failed"];
+const WD_REFUNDS = ["none", "review", "refunded", "refund_failed"];
+const INTL_LOCALE: Record<string, string> = { en: "en-GB", de: "de-DE", cy: "cy-GB" };
+export function whenText(iso: string, locale: string): string {
+  const base = String(locale || "en").toLowerCase(), l = INTL_LOCALE[base] || INTL_LOCALE[base.split("-")[0]] || "en-GB";
+  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC", timeZoneName: "short" };
+  try { return new Intl.DateTimeFormat(l, opts).format(new Date(iso)); } catch { return new Intl.DateTimeFormat("en-GB", opts).format(new Date(iso)); }
+}
+
 const validAddress = (a?: string) => { const v = (a || "").trim(); return /^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(v) && v.length <= 254 ? v : null; };
 const configured = (env: Env) => !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 const sendingOn = (env: Env) => env.SENDING === "on" && configured(env) && !!env.EMAIL_FROM && !!env.SITE_URL;
@@ -224,6 +235,22 @@ export async function compose(row: Claimed, env: Env): Promise<OutMessage> {
     if (!vars.org || !/^[^<>{}]{1,80}$/.test(String(vars.org))) throw new Error("bad_org");
     vars.inviteUrl = site + "#partner=" + encodeURIComponent(row.ref);
     for (const k of Object.keys(vars)) if (!["org", "inviteUrl", "siteUrl"].includes(k)) delete vars[k];
+  }
+  /* The acknowledgement of an EU withdrawal (0056_withdrawal.sql; docs/withdrawal.md): what the person sent and when it
+     was received, in their language, with the date and time in UTC. Every value is checked for its shape, and the plan's
+     name, what happened and the refund line are the template's own wording (its "label" items), never the row's text. */
+  if (row.template === "withdrawal_ack") {
+    const ok = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(String(vars.receivedAt ?? "")) && ["learner", "household"].includes(String(vars.plan))
+      && /^W-[0-9A-F]{8}$/.test(String(vars.reference ?? "")) && WD_OUTCOMES.includes(String(vars.outcome)) && WD_REFUNDS.includes(String(vars.refund));
+    if (!ok || !row.ref) throw new Error("bad_withdrawal");
+    const L = Object.fromEntries(items("withdrawal_ack", row.locale).filter((x) => x.kind === "label").map((x) => [x.id, x.text]));
+    const full = /^[\p{L}\p{M}' .,-]{1,80}$/u.test(String(vars.fullName ?? "")) ? String(vars.fullName) : "";
+    const out: Record<string, string> = { siteUrl: vars.siteUrl, reference: String(vars.reference), when: whenText(String(vars.receivedAt), row.locale), email: String(row.email || ""),
+      planName: L["plan_" + vars.plan], outcomeText: L["outcome_" + vars.outcome] || "", refundText: vars.refund === "none" ? "" : L["refund_" + vars.refund] || "" };
+    out.fullName = full || "-";   /* only if the row was changed by hand: the database keeps letters and punctuation only */
+    if (vars.name) out.name = vars.name;
+    for (const k of Object.keys(vars)) delete vars[k];
+    Object.assign(vars, out);
   }
   /* "We are live on Kickstarter" (0028): the campaign's https address, and the first name if the sign-up gave one. */
   if (row.template === "campaign_live") {

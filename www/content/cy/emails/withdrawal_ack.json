@@ -1,0 +1,208 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The acknowledgement of an EU withdrawal (0056_withdrawal.sql; docs/withdrawal.md). Queued by the payments Worker's POST /withdraw when someone uses the withdrawal function; the address, name and details are read from the statement when it is sent. It repeats what the person sent and when it was received (date and time, UTC). Service email: required by law (Consumer Rights Directive Article 11a as amended by Directive (EU) 2023/2673), so no offers. DRAFT FOR LEGAL REVIEW (P173). The label items are not shown on their own: the email Worker picks the plan's name, what happened and the refund line from them. Welsh draft: needs a native speaker.",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Rydym wedi cael eich tynnu'n ôl ({reference})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Daeth eich tynnu'n ôl o'r {planName} i law ar {when}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Rydym wedi cael eich tynnu'n ôl",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Helo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Mae hyn yn cadarnhau ein bod wedi cael eich tynnu'n ôl o'ch contract ar gyfer y {planName}.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_received",
+      "kind": "text",
+      "text": "Daeth i law: {when}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_name",
+      "kind": "text",
+      "text": "Enw: {fullName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_email",
+      "kind": "text",
+      "text": "Cyfeiriad e-bost: {email}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_plan",
+      "kind": "text",
+      "text": "Cynllun: {planName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_ref",
+      "kind": "text",
+      "text": "Cyfeirnod: {reference}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{outcomeText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "text",
+      "text": "{refundText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Cadwch yr e-bost hwn: dyma'ch cofnod ein bod wedi cael eich tynnu'n ôl. Os nad chi a'i anfonodd, atebwch yr e-bost hwn a dywedwch wrthym.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Rydych yn cael hwn oherwydd i rywun ddefnyddio'r swyddogaeth tynnu'n ôl ar {brand} gyda'r cyfeiriad e-bost hwn. Rydym yn ei anfon hyd yn oed os ydych wedi diffodd e-byst eraill.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_learner",
+      "kind": "label",
+      "text": "Cynllun misol",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_household",
+      "kind": "label",
+      "text": "Cynllun misol + ail berson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_received",
+      "kind": "label",
+      "text": "Byddwn nawr yn dod o hyd i'ch tanysgrifiad o'r manylion hyn ac yn dod ag ef i ben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancelled",
+      "kind": "label",
+      "text": "Mae eich tanysgrifiad wedi dod i ben. Ni fyddwch yn talu amdano eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_at_period_end",
+      "kind": "label",
+      "text": "Bydd eich tanysgrifiad yn dod i ben ar ddiwedd y mis rydych wedi talu amdano. Ni fyddwch yn talu amdano eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_already_ended",
+      "kind": "label",
+      "text": "Roedd eich tanysgrifiad eisoes wedi dod i ben, felly ni fyddwch yn talu amdano eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_not_found",
+      "kind": "label",
+      "text": "Ni allem ddweud o'r manylion hyn pa danysgrifiad sy'n eiddo i chi, felly bydd person yn chwilio amdano ac yn dod ag ef i ben. Efallai y byddwn yn ateb yr e-bost hwn os oes angen unrhyw beth arall arnom.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_failed",
+      "kind": "label",
+      "text": "Ni allem ddod â'ch tanysgrifiad i ben yn awtomatig, felly bydd person yn dod ag ef i ben. Mae eich tynnu'n ôl yn dal i gyfrif o'r amser uchod.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_review",
+      "kind": "label",
+      "text": "Bydd person yn edrych ar y taliad a wnaethoch ac yn dweud wrthych drwy e-bost beth sy'n cael ei ad-dalu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refunded",
+      "kind": "label",
+      "text": "Rydym wedi ad-dalu eich taliad diwethaf i'r cerdyn y gwnaethoch dalu ag ef. Gall gymryd ychydig ddyddiau i ymddangos.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refund_failed",
+      "kind": "label",
+      "text": "Bydd person yn ad-dalu eich taliad diwethaf â llaw ac yn dweud wrthych drwy e-bost.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

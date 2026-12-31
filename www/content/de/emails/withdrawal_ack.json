@@ -1,0 +1,208 @@
+{
+  "type": "email",
+  "version": 1,
+  "about": "The acknowledgement of an EU withdrawal (0056_withdrawal.sql; docs/withdrawal.md). Queued by the payments Worker's POST /withdraw when someone uses the withdrawal function; the address, name and details are read from the statement when it is sent. It repeats what the person sent and when it was received (date and time, UTC). Service email: required by law (Consumer Rights Directive Article 11a as amended by Directive (EU) 2023/2673), so no offers. DRAFT FOR LEGAL REVIEW (P173). The label items are not shown on their own: the email Worker picks the plan's name, what happened and the refund line from them. German draft: needs the lawyer and a native speaker (the legal wording especially).",
+  "category": "service",
+  "items": [
+    {
+      "id": "subject",
+      "kind": "subject",
+      "text": "Wir haben deinen Widerruf erhalten ({reference})",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "preheader",
+      "kind": "preheader",
+      "text": "Dein Widerruf für das {planName} ist am {when} bei uns eingegangen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "Wir haben deinen Widerruf erhalten",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "greeting",
+      "kind": "greeting",
+      "text": "Hallo {name},",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p1",
+      "kind": "text",
+      "text": "Hiermit bestätigen wir, dass dein Widerruf deines Vertrags über das {planName} bei uns eingegangen ist.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_received",
+      "kind": "text",
+      "text": "Eingegangen: {when}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_name",
+      "kind": "text",
+      "text": "Name: {fullName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_email",
+      "kind": "text",
+      "text": "E-Mail-Adresse: {email}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_plan",
+      "kind": "text",
+      "text": "Abo: {planName}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "d_ref",
+      "kind": "text",
+      "text": "Referenz: {reference}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p2",
+      "kind": "text",
+      "text": "{outcomeText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p3",
+      "kind": "text",
+      "text": "{refundText}",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "p4",
+      "kind": "small",
+      "text": "Bitte bewahre diese E-Mail auf: Sie belegt, dass dein Widerruf bei uns eingegangen ist. Wenn du ihn nicht geschickt hast, antworte auf diese E-Mail und sag uns Bescheid.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "footer",
+      "kind": "footer",
+      "text": "Du bekommst diese E-Mail, weil jemand mit dieser E-Mail-Adresse die Widerrufsfunktion von {brand} benutzt hat. Wir schicken sie auch, wenn du andere E-Mails abbestellt hast.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_learner",
+      "kind": "label",
+      "text": "Monatsabo",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan_household",
+      "kind": "label",
+      "text": "Monatsabo + zweite Person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_received",
+      "kind": "label",
+      "text": "Wir suchen jetzt anhand dieser Angaben dein Abo und beenden es.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancelled",
+      "kind": "label",
+      "text": "Dein Abo ist beendet. Es wird dir nicht noch einmal berechnet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_at_period_end",
+      "kind": "label",
+      "text": "Dein Abo endet am Ende des Monats, den du bezahlt hast. Es wird dir nicht noch einmal berechnet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_already_ended",
+      "kind": "label",
+      "text": "Dein Abo war schon beendet. Es wird dir nicht noch einmal berechnet.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_not_found",
+      "kind": "label",
+      "text": "Anhand dieser Angaben konnten wir nicht erkennen, welches Abo deins ist. Ein Mensch sucht es und beendet es. Wenn wir noch etwas brauchen, antworten wir auf diese E-Mail.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "outcome_cancel_failed",
+      "kind": "label",
+      "text": "Wir konnten dein Abo nicht automatisch beenden. Ein Mensch beendet es. Dein Widerruf gilt trotzdem ab dem Zeitpunkt oben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_review",
+      "kind": "label",
+      "text": "Ein Mensch prüft deine Zahlung und sagt dir per E-Mail, was erstattet wird.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refunded",
+      "kind": "label",
+      "text": "Wir haben deine letzte Zahlung auf die Karte erstattet, mit der du bezahlt hast. Es kann ein paar Tage dauern, bis du sie siehst.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "refund_refund_failed",
+      "kind": "label",
+      "text": "Ein Mensch erstattet deine letzte Zahlung von Hand und sagt dir per E-Mail Bescheid.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

@@ -11,9 +11,9 @@
 import GEN from "./templates.gen.json";
 
 export type Category = "service" | "reminders" | "marketing" | "invite" | "staff" | "checkins" | "lifecycle" | "auth";
-export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert", "checkin_due", "backer_code", "campaign_live", "lifecycle_first_stop", "lifecycle_test_ready", "lifecycle_week", "lifecycle_tomorrow", "lifecycle_arrival", "partner_bulk_invite"] as const;
+export const TEMPLATES = ["waitlist_confirm", "welcome", "stalled_1", "stalled_2", "stalled_3", "reengage", "pass_receipt", "certificate", "partner_invite", "household_invite", "moderator_alert", "checkin_due", "backer_code", "campaign_live", "lifecycle_first_stop", "lifecycle_test_ready", "lifecycle_week", "lifecycle_tomorrow", "lifecycle_arrival", "partner_bulk_invite", "withdrawal_ack"] as const;
 export type Template = (typeof TEMPLATES)[number];
-/** Must match public.email_category() in supabase/migrations/0006_email.sql (and 0010, 0024, 0028, 0031, 0034). */
+/** Must match public.email_category() in supabase/migrations/0006_email.sql (and 0010, 0024, 0028, 0031, 0034, 0056). */
 export const CATEGORY: Record<Template, Category> = {
   waitlist_confirm: "service", welcome: "service", pass_receipt: "service", certificate: "service",
   stalled_1: "reminders", stalled_2: "reminders", stalled_3: "reminders",
@@ -24,7 +24,8 @@ export const CATEGORY: Record<Template, Category> = {
   backer_code: "service", campaign_live: "marketing",   // 0028_kickops.sql: a Kickstarter reward code; "we are live on Kickstarter"
   /* 0031_lifecycle.sql: the lifecycle emails, only for people who turned them on in the app (docs/lifecycle.md) */
   lifecycle_first_stop: "lifecycle", lifecycle_test_ready: "lifecycle", lifecycle_week: "lifecycle", lifecycle_tomorrow: "lifecycle", lifecycle_arrival: "lifecycle",
-  partner_bulk_invite: "service"   // 0034_partners2.sql: one invitation from a partner's bulk list, with the person's agreement
+  partner_bulk_invite: "service",  // 0034_partners2.sql: one invitation from a partner's bulk list, with the person's agreement
+  withdrawal_ack: "service"        // 0056_withdrawal.sql: the acknowledgement of an EU withdrawal, required by law (docs/withdrawal.md)
 };
 /** The lifecycle emails that are marketing in kind (the plan's "type"): they also need recorded marketing consent, and
     go from the marketing sender and stream. Must match lifecycle_email_plan() in 0031_lifecycle.sql. */
@@ -103,7 +104,11 @@ export function render(input: RenderInput): Rendered {
 
   const html: string[] = [], text: string[] = [];
   for (const it of its) {
-    if (it.kind === "subject" || it.kind === "preheader" || it.kind === "footer") continue;
+    /* "label" items are wording the Worker picks from (index.ts compose), never shown on their own. */
+    if (it.kind === "subject" || it.kind === "preheader" || it.kind === "footer" || it.kind === "label") continue;
+    /* An item that is only a placeholder with nothing to fill it (a refund line when there is none) is left out. */
+    const only = /^\{(\w+)\}$/.exec(it.text.trim());
+    if (only && only[1] !== "brand" && !v[only[1]]) continue;
     if (it.kind === "greeting") {
       const g = v.name ? f(it.text) : L.greeting_fallback;
       html.push(`<p style="margin:0 0 16px">${esc(g)}</p>`); text.push(g); continue;
