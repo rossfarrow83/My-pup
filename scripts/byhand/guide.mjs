@@ -7,7 +7,7 @@
    addresses, the sign-in email subjects (worker/email/auth-templates) and the monthly prices (www/content/en/
    prices.json). So after a rename or a new domain, run it again.
      npm run byhand:guide                               docs/launch-by-hand.md for the brand's domain
-     npm run byhand:guide -- --domain pawprentice.com   for this domain
+     npm run byhand:guide -- --domain <domain>          for this domain
      npm run byhand:guide -- --domain X --out FILE      a copy somewhere else
      npm run byhand:guide -- --check                    exit 1 if docs/launch-by-hand.md is not what this makes
    Plain Node; contacts nothing. */

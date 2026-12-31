@@ -9,7 +9,7 @@
    for the site's domain: the Site URL and redirect addresses, email sign-in with "Confirm email", and the two sign-in
    emails' subjects and wording (from worker/email/auth-templates).
      npm run connect:supabase -- --url https://abcdefghijklmnopqrst.supabase.co --key <the anon or publishable key>
-     npm run connect:supabase -- --url ... --key ... --domain pawprentice.com     (until www/brand.json has the domain)
+     npm run connect:supabase -- --url ... --key ... --domain <your domain>   (until www/brand.json has the domain)
      npm run connect:supabase -- --url ... --key ... --dry-run                    checks and prints, changes nothing
    It contacts nothing (no network at all), never prints the key in full, does not commit, and stops on main.
    The public key is made to ship to every browser: row-level security (supabase/migrations) protects the data. */
