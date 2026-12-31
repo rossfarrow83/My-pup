@@ -3,15 +3,26 @@ name: iOS build
 on:
   push:
     branches: [main]
-    paths: ["www/**", "ios/**", "package.json", "package-lock.json", "capacitor.config.json", "scripts/build-ios.sh", ".github/workflows/ios.yml"]
+    paths: ["www/**", "ios/**", "package.json", "package-lock.json", "capacitor.config.json", "scripts/build-ios.sh", "scripts/ci-ios-queue.sh", ".github/workflows/ios.yml"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      queue_retry:
+        description: "Set by the queue check when it starts this run again after GitHub's Mac queue gave up (it then starts no other)"
+        required: false
+        default: "0"
 permissions:
   contents: read
+# One build per branch or pull request at a time: a newer push replaces a run still waiting for a Mac, and on a pull
+# request also one already building (GitHub's macOS queue is the slow part; docs/ci.md, "Flaky checks").
+concurrency:
+  group: ios-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   simulator-build:
     runs-on: macos-latest
-    timeout-minutes: 30
+    # The build itself takes 2 to 5 minutes; a stuck one stops at 20. Time spent waiting for a Mac does not count.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -27,3 +38,33 @@ jobs:
         with:
           name: build-ios-log
           path: build-ios.log
+
+  # When the build job alone is cancelled (not the whole run: a newer push or a cancel by hand skips this): says whether
+  # it never got a Mac (GitHub's queue gave up, not the code) and then starts the workflow once more, or whether it was
+  # cancelled after it started, a timeout (scripts/ci-ios-queue.sh).
+  queue-check:
+    name: Mac queue check (runs only when the build was cancelled)
+    needs: simulator-build
+    if: ${{ !cancelled() && needs.simulator-build.result == 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci-ios-queue.sh
+          sparse-checkout-cone-mode: false
+      - name: Queue or code - report it, and start the build again once if it never got a Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+          REF: ${{ github.head_ref || github.ref_name }}
+          JOB: simulator-build
+          RETRY: ${{ github.event.inputs.queue_retry || '0' }}
+          FORK: ${{ github.event.pull_request.head.repo.fork || false }}
+        run: bash scripts/ci-ios-queue.sh
