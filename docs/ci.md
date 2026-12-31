@@ -229,6 +229,113 @@ requests, whose browser jobs report as skipped.
   untranslated English; generated codes are now left out. The same kind of chance match was found in the Launch tab
   database check (above) and the pilot test's "07700" search (now the number as typed).
 
+## Flaky checks (review of 31 December 2026)
+
+What made the GitHub checks red when the code was not at fault, from the public API without signing in (job logs
+need a token, so the evidence is each failed job's step and its check-run annotations, which hold the FAIL lines that
+`scripts/ci-test.sh` posts):
+
+```sh
+curl -s https://api.github.com/repos/<owner>/<repo>/actions/workflows/tests.yml/runs?per_page=60   # and ios.yml
+curl -s https://api.github.com/repos/<owner>/<repo>/actions/runs/<run>/jobs                       # failed jobs and steps
+curl -s https://api.github.com/repos/<owner>/<repo>/check-runs/<job>/annotations                  # FAIL lines, GitHub's own messages
+```
+
+### The tally
+
+**Tests**, the last 60 runs (19 to 31 December): 38 passed, 2 still running, 20 red (19 failed, 1 cancelled). Of the
+20, 10 were the code (a check not updated with a change, fixed by the next commit: missing stand-in answers for the
+pilot snapshots, a missing Welsh file, a flag's shipped state, the monthly pricing change, stale generated email
+templates, the rebrand tool, the privacy page's tables, the demo tour once the first run changed), 8 were flaky (some
+with two flaky checks), 1 was the runner (the install step) and 1 cannot be read (an accessibility part that printed
+no FAIL line; `tests/a11y.js` now prefixes its axe results with FAIL so they become annotations):
+
+| Check | Times | Cause | Now |
+| --- | --- | --- | --- |
+| Speed budget, everything on (`tests/perf.js`) | 1 | ready 7,565 of 7,500 ms, loaded 12,024 of 12,000: a slow host, and almost no headroom left (below) | second batch of loads, headroom warning |
+| Life events, "work day handled well" (`tests/life-events.js`) | 1 | not a race: an app bug, on about 1 random seed in 40 (below) | fixed in the app, unit test |
+| Accessibility, target-size on `#sim-pup` | 1 | the walking puppy over room things | already a documented exception; the hook now also waits for moving targets (below) |
+| Accessibility, puppy art "relaxed: neutral brows" (`tests/art2.js` under the hook) | 2 | the live puppy in a wide-eyed mood (see "Known timing flakes") | not reproduced here; open |
+| Database, psql exit 3 | 1 | across midnight UTC | fixed 23 December (above) |
+| Welsh, a generated code counted as English | 1 | random code | fixed 23 December (above) |
+| Robustness, paused card under the action bar | 1 | layout not settled | fixed the next commit (2ef4a2d) |
+| sim-ui and smoke, a 30 s wait timed out | 1 each | no log readable without a token | open; not seen again |
+| Checks, the install step | 1 | apt/Chromium download over the 20-minute job limit (a pull request) | infrastructure |
+
+**iOS build**, the last 60 runs: 35 passed, 1 running, 24 red. **20 never ran a step**: the job waited about 15
+minutes for a macOS runner and GitHub cancelled it ("The job was not acquired by Runner of type hosted even after
+multiple attempts"; "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue
+times"; all 20 carry that annotation). The other 4 were real: Dependabot's Capacitor major-version pull request,
+which does not build.
+
+### What changed
+
+- **Speed test, everything on** (`tests/perf.js`, `tests/lib/perf-load.js`). Measured on the dev container: the loads
+  are bound by Slow 4G and vary by about 1% on a quiet machine (26 loads: Road 7,209 to 7,423 ms, median 7,288); the
+  CPU throttling rate moves them little (3x 7.14 s, 4x 7.29 s, 5x 7.39 s); there is no warm-cache effect (the first
+  load is not slower: a set-up load before them fills the server's gzip copies). A busy host moves one load by 400 ms
+  or more (four busy processes on four CPUs: 7,704 against 7,307), so two slow loads in three tip the median. Now a
+  time over the budget takes `PERF_RUNS` (3) more loads and is judged on the median of all six, with both medians
+  printed and a `::warning`. A real slowdown is over in every load and still fails (with the budget lowered to 7,000
+  ms: six loads, failed); bytes and files are never retried; the shipped-flags phone budget has no second batch and
+  is unchanged. Under sustained load (four busy processes all through) it still fails, at 7,556 ms: the second batch
+  helps with a spike, not with a host that is slow all along.
+  The bigger finding is the headroom: with everything on, the Road is now 7.3 s of 7.5 s, everything 11.6 of 12 s,
+  JavaScript 1,268 of 1,300 KB and 141 of 145 files (the budget was set at 5.9 s and 1,178 KB in 131). That is the
+  features added since, not noise. Every run now prints a `::warning` when a number is within 3% of its budget. The
+  budget is not raised here: loading less before the Road with every flag on, or re-measuring the budget on purpose,
+  is a decision for the app. (Calibrating the CPU throttling to each runner's speed, as Lighthouse's benchmark index
+  does, would take out the rest of the runner-to-runner spread; not done, since it would also move the shipped budget.)
+- **Life events, "work day handled well".** Waiting for the verdict (ec5a13f) could not help: the report is drawn in
+  one go. The practice room (`features/simui/scenarios.js`) started a new carer routine at every card, while the
+  careful carer it is compared with keeps one, so a player who chose the best answer every time was told a careful
+  owner would have done better on about 1 seed in 40 (work day and family party; the room's seed is random). Fixed in
+  the app (one routine per run, as the weekend challenge already had); `tests/sim/life-events.test.mjs` plays each
+  life event card by card for 160 seeds and checks the best answers always match the carer. `tests/life-events.js`:
+  40 of 40 runs pass, 38 of 40 on the old code.
+- **Accessibility hook** (`tests/lib/a11y-hook.js`). Before axe looks, it already waited for a smooth scroll to end;
+  it now also waits until nothing that can be tapped has moved for 150 ms and no one-off animation that ends within
+  the wait is playing (a card sliding or fading in, a button's bounce), at most 1.5 s, timed from Node so a stopped
+  page clock cannot hang it. Caught half way, target-size measures a target where it never rests and color-contrast a
+  colour half faded. Endless decorative loops and longer animations are left (the motion checks cover them) and so is
+  the simulation's puppy, which walks as long as the day runs (its documented exception stays). Reduced-motion
+  emulation was not used: it would hide some feedback (`.fx` is not drawn with reduced motion) and change the
+  simulation, so axe would no longer check the screen most people see. On the Welsh suite, 97 of its 445 scans started
+  with something moving or a short animation playing and 18 did not settle within 1.5 s (mostly the Road after a tab
+  change), which the cap bounds; the suite under the hook took 623 s against 549 s before (about an eighth longer), 0
+  violations either way.
+- **iOS build** (`.github/workflows/ios.yml`, `scripts/ci-ios-queue.sh`). One run per branch or pull request at a
+  time (a newer push replaces a run still waiting for a Mac; on a pull request also one already building), the job
+  limit 20 minutes (the build takes 2 to 5; waiting for a Mac does not count), and a **Mac queue check** job on
+  Ubuntu that runs only when the build job alone was cancelled. It reads the job and its annotation from the API:
+  when GitHub's queue gave up, it says so (a warning and the job summary: nothing built, nothing failed) and starts
+  the workflow once more for the same branch (`workflow_dispatch` with `queue_retry=1`, which never starts another;
+  not for forks, and Dependabot's read-only token cannot, which it reports). Cancelled while waiting or after it
+  started (a timeout) is reported as that, with no new run. The run that GitHub's queue cancelled still shows red;
+  the new run beside it is the one to look at.
+
+### Repeat runs (dev container, one suite at a time)
+
+| Suite | Runs | Result |
+| --- | --- | --- |
+| `tests/perf.js` | 6 (and one with the budget lowered to 7,000 ms, one with four busy processes) | 6 passed, no second batch needed; everything-on medians 7,255 to 7,358 ms; shipped 3,995 to 4,117 ms of 5,300. Lowered budget and busy host: second batch taken, still failed (as they should) |
+| `tests/life-events.js` | 45 | 45 passed (38 of 40 on the old code) |
+| `tests/sim/life-events.test.mjs` (with the other simulation unit tests) | 1 | 109 of 109 |
+| `tests/life-events.js` under the accessibility hook | 5 | 5 passed, 0 violations |
+| `tests/art2.js` under the accessibility hook | 5 | 5 passed, 0 violations (the open "relaxed" flake did not show) |
+| `tests/cy.js` under the accessibility hook | 1 (and 1 on the old hook) | passed, 0 violations, 623 s (549 s on the old hook) |
+| iOS queue check (`scripts/ci-ios-queue.sh`, a stand-in `gh` reading the public API) | 3 past runs | queue give-up: one new run, none on the retry; a job that ran: reported as cancelled after starting |
+
+Also run once after the changes, all passed: structure, smoke, sim-scenarios, life-events2, seasons, sim-ui, de, cy,
+pages, the simulation unit tests (109) and the CI tools' tests (22). `.github/workflows/ios.yml` parses as YAML.
+
+### Open
+
+- The everything-on headroom (above): it will fail for real as soon as one more module loads before the Road.
+- `tests/art2.js` "relaxed: neutral brows" under the hook (twice in 60 runs, both after the 23 December fix) and the
+  single sim-ui and smoke timeouts: no readable log; look at the job log (it needs signing in) the next time.
+- `release.yml` also runs on `macos-latest` and has no queue check (it is run by hand, so a re-run is the remedy).
+
 ## Manual step: the database load test (not in CI)
 
 `npm run loadtest` (`scripts/loadtest/`, docs/loadtest.md) builds a throwaway local database with every migration,

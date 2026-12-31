@@ -2,7 +2,7 @@
 # Runs on GitHub after the iOS build job (.github/workflows/ios.yml) when that job was cancelled, to tell GitHub's
 # Mac queue apart from a real problem (docs/ci.md, "Flaky checks").
 #
-# In December 2026, 17 of the last 60 iOS runs "failed" with no step run at all: GitHub gave up after about 15
+# In December 2026, 20 of the last 60 iOS runs "failed" with no step run at all: GitHub gave up after about 15
 # minutes with "The job was not acquired by Runner of type hosted even after multiple attempts" (macOS arm64 runners
 # were short). That is not the code. This script reads the cancelled job from GitHub's API: if it never started a
 # step (no runner) and GitHub's annotation on it says it was not acquired by a runner, it says so plainly (a ::warning

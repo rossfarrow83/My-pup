@@ -19,7 +19,7 @@ const BUDGET = { fcp: 2500, ready: 5300, loaded: 9000, jsBytes: 500 * 1024, jsFi
 /* Road with every flag on: 7,500 ms. Measured (median of 3) 5.9 s in the dev container and 6.7 s on GitHub's runners
    (December 2026); the load is bound by about 650 KB over Slow 4G, so runner speed moves it. The shipped flags keep
    the 6,300 ms target; this one guards against modules sliding back before the first screen. By 31 December 2026 the
-   features added since had brought it to 7.3 s (7,209 to 7,423 ms over 26 loads, median 7,288) and 1,269 KB in 141
+   features added since had brought it to 7.3 s (7,209 to 7,423 ms over 26 loads, median 7,288) and 1,268 KB in 141
    files on the dev container, under 3% from both budgets, and one GitHub run went 65 ms over: tests/perf.js now takes
    a second batch of loads when a time is over and warns when within 3% (docs/ci.md, "Flaky checks"). Not raised. */
 const ALL_BUDGET = { fcp: 2500, ready: 7500, loaded: 12000, jsBytes: 1300 * 1024, jsFiles: 145 };

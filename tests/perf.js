@@ -346,7 +346,7 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     console.log(`everything on, median of ${all.length} loads`, JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
     if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(ALL_BUDGET)) check(am[k] <= ALL_BUDGET[k], `everything on: ${k} ${am[k]} within the budget of ${ALL_BUDGET[k]}`);
     /* Little headroom left is said on every run (a warning on GitHub), so the trend shows before it fails: in December
-       2026 the Road with everything on was 7.3 s of 7.5 s on the dev container and its JavaScript 1,269 of 1,300 KB. */
+       2026 the Road with everything on was 7.3 s of 7.5 s on the dev container and its JavaScript 1,268 of 1,300 KB. */
     const close = Object.keys(ALL_BUDGET).filter((k) => am[k] <= ALL_BUDGET[k] && am[k] > ALL_BUDGET[k] * 0.97);
     if (close.length) console.log(`::warning title=perf everything on::within 3% of the budget on ${close.map((k) => `${k} (${am[k]} of ${ALL_BUDGET[k]})`).join(', ')}: load less before the Road with every flag on, or re-measure the budget on purpose (tests/lib/perf-load.js)`);
   }
