@@ -83,7 +83,11 @@ export function tryScenario(id) {
   if (!unlocked(id)) return;
   const st = simS();
   const m = startScenario({ id, seed: 1 + Math.floor(Math.random() * 1e6), difficulty: st.difficulty === "gentle" ? "gentle" : "realistic", words: simWords });
-  SC.run = { id, sim: m, line: "", lesson: null, choice: null, report: null };
+  /* One carer's routine for the whole run, as the careful carer it is compared with has (sim/scenarios.js
+     scenarioCarer) and as the weekend challenge keeps (challenge/weekend.js): a new routine at each card started its
+     day plan again, so on about 1 seed in 40 a player who chose the best answer every time was told a careful owner
+     would have done better (December 2026, docs/ci.md "Flaky checks"). */
+  SC.run = { id, sim: m, policy: carerPolicy(), line: "", lesson: null, choice: null, report: null };
   advance();
 }
 
@@ -91,7 +95,7 @@ export function tryScenario(id) {
    stops after two days at the most, and the report is shown then. */
 function advance() {
   const R = SC.run; if (!R) return;
-  const r = runScenario(R.sim, carerPolicy(), { stopOnCard: true });
+  const r = runScenario(R.sim, R.policy, { stopOnCard: true });
   if (r.stoppedBy !== "decision" && (scenarioFinished(R.sim) || r.stoppedBy === "time")) finish();
   else if (r.minutes > 1 && !R.line) R.line = t("sim.ui.sc.later", { n: r.minutes });
 }

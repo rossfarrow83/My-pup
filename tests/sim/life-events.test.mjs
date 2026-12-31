@@ -209,6 +209,30 @@ test(`good handling beats poor handling on each life event's own outcome, and on
   report("life-events-good-vs-poor", { seeds: N, rows });
 });
 
+/* The practice room (features/simui/scenarios.js) plays card by card: the carer's routine up to each card, the player's
+   answer, then on. With the best answer on every card it must come out "as well as a careful owner" with nothing left
+   for later, every time. It did not on about 1 seed in 40 (work day 31, 83, 96...; family party 74, 94...) while the
+   room started a new routine at each card, so the browser suite's "work day handled well" failed now and then (its
+   seed is random). The room now keeps one routine for the run; this plays it the same way. */
+const PRACTICE_SEEDS = 160;
+test(`the best answer on every card, played card by card as the practice room does, is as good as the careful carer (${PRACTICE_SEEDS} seeds)`, () => {
+  const ui = readFileSync(root + "www/js/app/features/simui/scenarios.js", "utf8");
+  assert.match(ui, /runScenario\(R\.sim, R\.policy, \{ stopOnCard: true \}\)/, "the practice room plays on with the run's own routine (SC.run.policy), not a new one each time");
+  for (const id of IDS) for (const seed of seeds(PRACTICE_SEEDS)) {
+    const sim = startScenario({ id, seed, data: RAW }), policy = carerPolicy();
+    let rep = null;
+    for (let i = 0; i < 50 && !rep; i++) {
+      const r = runScenario(sim, policy, { stopOnCard: true });
+      if (r.stoppedBy !== "decision") { rep = scenarioReport(sim); break; }
+      const card = sim.s.events.pending.card;
+      sim.act({ type: "decide", option: sim.D.cards[card].card.options.find((o) => o.grade === "best").id });
+    }
+    assert.ok(rep, `${id} seed ${seed}: the scenario ends`);
+    assert.ok(rep.asGood, `${id} seed ${seed}: as good as the careful carer ${JSON.stringify(rep.measures.filter((m) => !m.asGood))}`);
+    assert.equal(rep.carry.length, 0, `${id} seed ${seed}: nothing left for later`);
+  }
+});
+
 test(`the careful carer handles each life event well and in time; poor handling is never "as good" (${Math.min(N, 15)} seeds)`, () => {
   for (const id of IDS) for (const seed of seeds(Math.min(N, 15))) {
     const g = play(id, seed, carerPolicy());
