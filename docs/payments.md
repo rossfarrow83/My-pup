@@ -127,7 +127,7 @@ With `flags.priceTest` on (and `payments`), each website install gets one plan p
 
 Cancelling at Stripe returns them to the paywall: "No payment was taken."
 
-EU customers get a **"Withdraw from contract"** link on the paywall and the "Your pass" card. It opens a placeholder page; the real withdrawal function (required in the EU since 19 June 2026) is still to build.
+EU customers get a **"Withdraw from contract here"** link on the paywall and the "Your plan" card. With the `withdrawalButton` flag (off as shipped) it opens the EU withdrawal function: two steps ("Withdraw from contract here", then "Confirm withdrawal here"), no sign-in needed, the statement recorded with the time received (`POST /withdraw`, 0056), the subscription ended where it can be found, and an acknowledgement emailed. See `docs/withdrawal.md` (legal items P173 to P175). With the flag off it still opens the placeholder page.
 
 See `worker/payments/README.md` for the Worker, its endpoints and deployment.
 
@@ -200,7 +200,7 @@ goes on) unless `cancel_reason` is `CUSTOMER_SUPPORT` (a refund: ends it now); `
 
 - The cancellation waiver wording (UK, EU and the German § 356(5) BGB form), in `strings-payments.json` and `worker/payments/src/consent.ts`. Both are marked as drafts. For the subscription: P161 to P166 (renewal and cancelling wording, the 14-day right on renewals, the DMCC Act 2024 subscription rules, deleting an account does not cancel a subscription, gifts and Kickstarter rewards).
 - Whether the Swiss checkout should keep UK-style wording (Switzerland has no general withdrawal right for online purchases).
-- The EU withdrawal function: the page behind "Withdraw from contract" is a placeholder.
+- The EU withdrawal function (`withdrawalButton` flag, off): P173 to P175 in `docs/legal-review-list.md`, `docs/withdrawal.md`.
 - Whether partner or rescue codes redeemed on the website and then used in the iOS app are safe under Apple 3.1.1 and 3.1.3(b).
 - The terms of sale and the free-versus-paid line, including that safety content stays free.
 - The confirmation email: the Stripe receipt repeats the consent in its description; check that this is enough.

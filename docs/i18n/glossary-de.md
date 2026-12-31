@@ -86,6 +86,7 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 | Monthly plan / Monthly plan + second person (payments, December 2026) | Monatsabo / Monatsabo + zweite Person | Draft, **needs native review**: „{price} im Monat“, „+{price} im Monat für eine zweite Person“, „Jederzeit kündbar“, the subscription waiver (`waiver_uk`, `waiver_eu`, `cancel_right_*`) and „Abo verwalten“ in `strings-payments.json`; also `strings-referrals.json` gift wording and the pilot survey's E8 and E9. |
 | Restore purchases | Käufe wiederherstellen | |
 | Withdraw from contract | Vertrag hier widerrufen | [confirm: legal], see below |
+| Confirm withdrawal here (the withdrawal function's second step) | Widerruf bestätigen | [confirm: legal] The German wording of Art. 11a's labels (Directive (EU) 2023/2673, as transposed in the BGB) must be checked by a German lawyer against the transposed text; `strings-withdrawal.json`, `docs/withdrawal.md`, P173 |
 | vet, vet practice | Tierärztin oder Tierarzt, Tierarztpraxis | |
 | behaviourist | Fachperson für Tierverhalten; Tierärztin/Tierarzt mit Zusatzbezeichnung Verhaltenstherapie | |
 | breeder, seller | Züchter:in, verkaufende Person | |
@@ -303,6 +304,12 @@ These were English at first and are now German, all `draft` for the native speak
   December 2026): „Einladungscode" for the invite code (not „Pilot-Code", which is the code typed in „Ich" after
   signing in, though it is the same code), „Mein Konto anlegen", „Warteliste" as elsewhere; „Handy" as in the rest of
   the app. du throughout. [confirm „Einladungscode" and „anlegen" vs „erstellen" with the native speaker] Draft.
+
+- **The EU withdrawal function** (`strings-withdrawal.json`, `emails/withdrawal_ack.json`, the `withdrawalButton`
+  flag; `docs/withdrawal.md`; December 2026): „Vertrag widerrufen“ for the screen, „Widerruf bestätigen“ for the
+  confirmation button, „Widerruf eingegangen“, „Referenz“, „Abo“ as in `strings-payments.json`; du throughout.
+  **Needs a German lawyer as well as the native speaker**: the labels and the acknowledgement are legal wording
+  (P173). [confirm: legal] Draft.
 
 ## Left in English
 

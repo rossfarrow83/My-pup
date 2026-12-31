@@ -132,3 +132,10 @@ Cynnwys drafft, heb ei adolygu gan filfeddyg eto. Nid yw dim a roddwch yn cael e
 2026): a draft for the native-speaker reviewer. "Cod gwahoddiad" for the invite code, "Creu fy nghyfrif" for the button
 (nasal mutation after "fy"), "rhestr aros" as elsewhere, "ffôn" for the phone. Formal "chi" as in the rest of the app.
 To check.
+
+**The EU withdrawal function** (`strings-withdrawal.json`, `emails/withdrawal_ack.json`, the `withdrawalButton` flag,
+`docs/withdrawal.md`; December 2026): a draft for the native-speaker reviewer. "Tynnu’n ôl o’r contract" as in
+`strings-payments.json`, "Cadarnhau tynnu’n ôl yma" for the confirmation button, "Tynnu’n ôl wedi dod i law" for the
+result, "cyfeirnod" for the reference, "cydnabyddiaeth" for the acknowledgement. Formal "chi" as in the rest of the app.
+The function is an EU rule, so Welsh is shown only to someone in an EU market who chose Welsh; the English wording is
+the one the lawyer reviews (P173). To check.
