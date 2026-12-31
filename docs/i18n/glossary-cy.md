@@ -139,3 +139,7 @@ To check.
 result, "cyfeirnod" for the reference, "cydnabyddiaeth" for the acknowledgement. Formal "chi" as in the rest of the app.
 The function is an EU rule, so Welsh is shown only to someone in an EU market who chose Welsh; the English wording is
 the one the lawyer reviews (P173). To check.
+**Payment Links** (`strings-paylinks.json`, `paymentLinks` flag, `docs/launch-by-hand.md`; December 2026): a draft for
+the native-speaker reviewer. "Cynllun" for the plan as in `strings-payments.json`, "ei droi ymlaen â llaw" for switched
+on by hand, "Adfer pryniannau" and "Fi" as the button and tab are named, "tudalen filio Stripe" (soft mutation after the
+feminine "tudalen") for Stripe's billing page. Formal "chi". To check.

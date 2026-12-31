@@ -131,6 +131,26 @@ EU customers get a **"Withdraw from contract here"** link on the paywall and the
 
 See `worker/payments/README.md` for the Worker, its endpoints and deployment.
 
+### Payment Links, without the Worker (website only; `paymentLinks` flag, off)
+
+For launching with no Stripe secret key anywhere (`docs/launch-by-hand.md`, section 4). With `flags.payments` **and**
+`flags.paymentLinks` on, `features/payments/links.js` replaces the Worker's checkout on the website's paywall: the same
+two choices at the plain prices (no price test, no code box), and, for a **signed-in** person, the same waiver tick,
+then "Continue to secure payment" opens the Stripe Payment Link from `config.js` (`paymentLinkPlan`, or
+`paymentLinkSecondPerson` for the plan with the add-on) with `?client_reference_id=<account id>` added (Stripe's
+documented Payment Link parameter, to check; no email or name in the address). Only `https://buy.stripe.com/<id>`
+addresses are used; anything else counts as not set. Signed out: "Sign in first". Accounts off: subscribing is not
+offered. Never in a store build. A link's "after payment" address of `<site>/?paylink=done#paywall` shows "switched on
+by hand". In Me, a plan on the account gets **Manage subscription** to `paymentLinkPortal` (Stripe's customer portal
+login link, `https://billing.stripe.com/p/login/<id>`).
+
+**What it cannot do:** no webhook and no secret, so nothing unlocks by itself and nothing ends by itself. An admin
+grants the pass in the admin console (Purchases, Grant; `admin_grant_pass`, 0005, recorded with a reason in the audit
+log) after each payment, and revokes it when Stripe shows the subscription ended. Until the owner is ready to sell,
+the pilot stays free (`payments` off) with invite codes (`docs/pilot.md`, `docs/invite-signup.md`). Legal items
+P167 to P169. With `paymentLinks` off (as shipped) nothing here is fetched and the paywall is byte for byte as before
+(`tests/paylinks.js`).
+
 ### Pilot and partner codes (website only)
 
 - **Pilot codes** are Stripe promotion codes (for example `PILOT50`, 50% off). People enter them in the paywall's code box or on Stripe's page.

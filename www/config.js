@@ -21,6 +21,10 @@ window.TR_CONFIG = {
   paymentsUrl: "",
   revenuecatIosKey: "",
   revenuecatAndroidKey: "",
+  // With flags.paymentLinks: Stripe Payment Links instead of paymentsUrl (docs/launch-by-hand.md).
+  paymentLinkPlan: "",
+  paymentLinkSecondPerson: "",
+  paymentLinkPortal: "",
   // Published contact (Apple 1.2): shown on support.html and delete-account.html. A placeholder until the support inbox is live.
   supportEmail: "support@trialrun.example",
   // Optional: a Worker or Edge Function that checks the Cloudflare Turnstile token on support.html's "Report a concern" form
@@ -162,6 +166,7 @@ window.TR_CONFIG = {
     lifeEvents: true,
     wideLayouts: true,
     lifeEvents2: false,
-    weekendChallenge: false
+    weekendChallenge: false,
+    paymentLinks: false
   }
 };

@@ -31,6 +31,9 @@ registerMeCard("pay-me", "account");   /* which part of Me the card belongs to (
 const ON = flag("payments");
 if (ON) addStrings("payments");
 export const payOn = () => ON;
+/* Another way to pay on the website (features/payments/links.js, paymentLinks flag): cards(m) draws the choices instead
+   of the Worker's checkout, manage(access) the Me card's cancel line. Empty unless that module is loaded. */
+export const webAlt = { cards: null, manage: null };
 
 /* Is this gate open for this person? Always true with the flag off. */
 export const unlocked = (g) => !ON || !gateNeedsPass(g) || hasPass();
@@ -78,11 +81,11 @@ function stepsHtml() {
   const J = jur(), btn = ([k, l]) => `<button class="btn opt ${S.jsteps[k] ? "sel" : ""}" data-jstep="${k}" role="checkbox" aria-checked="${!!S.jsteps[k]}">${S.jsteps[k] ? "✓ " : ""}${esc(l)}</button>`;
   return `<div class="card"><h3>${t("payments.steps_heading")}</h3><p class="small">${t("payments.steps_free")}</p><div class="stack">${GEN_STEPS.map(([k, l]) => btn(["g:" + k, l])).join("")}</div>${J.steps ? `<h3>${esc(J.name)}</h3><div class="stack">${J.steps.map(([k, l]) => btn([J.id + ":" + k, l])).join("")}</div>` : ""}</div>`;
 }
-function passCard(p, priceHtml, button, total) {
+export function passCard(p, priceHtml, button, total) {
   return `<div class="card pay-pass ${PW.pass === p ? "sel" : ""}" data-pass-card="${p}"><h3>${passName(p)}</h3><p class="pay-price">${priceHtml}</p><p class="small">${p === "household" ? t("payments.household_who", { total: esc(total || "") }) : t("payments.learner_who")}</p>${button}</div>`;
 }
 /* How the subscription renews, how to cancel, and (web) the 14-day right to cancel. DRAFT FOR LEGAL REVIEW (P161). */
-function renewHtml(kind) {
+export function renewHtml(kind) {
   const right = kind === "store" ? "" : `<p class="small">${kind === "eu" ? t("payments.cancel_right_eu") : t("payments.cancel_right_uk")}</p>`;
   return `<div class="pay-once"><p><b>${t("payments.renews")}</b> ${t("payments.renews_how")}</p><p class="small">${kind === "store" ? t("payments.cancel_store") : t("payments.cancel_web")}</p>${right}<p class="small"><a class="linkrow" href="terms.html">${t("payments.terms")}</a> · <a class="linkrow" href="privacy.html">${t("payments.privacy")}</a></p></div>`;
 }
@@ -126,7 +129,7 @@ export function vPaywall() {
   const head = have.pass ? `<h1 class="sr-only">${t("payments.passes")}</h1><div class="ok"><p><b>${t("payments.you_have", { name: passName(have.pass) })}</b> ${t("payments.everything_open")}</p></div>`
     : `<h1 class="h2">${g ? t("payments.needs_a_pass") : t("payments.passes")}</h1><p class="lede">${st ? t("payments.reached_stop", { n: st.id, title: esc(st.t) }) : t("payments.lede")}</p>`;
   const m = payMarket();
-  const buy = have.pass ? "" : storeBuild() ? storeCards() : m ? webCards(m) : `<div class="alert"><p>${t("payments.not_on_sale", { place: esc(jur().name) })}</p></div>`;
+  const buy = have.pass ? "" : storeBuild() ? storeCards() : m ? (webAlt.cards || webCards)(m) : `<div class="alert"><p>${t("payments.not_on_sale", { place: esc(jur().name) })}</p></div>`;
   /* Where "Always free" sits: an experiment point (features/experiments/points.js), order only, read only when shown. */
   const freeFirst = !have.pass && PAYWALL_POINT.value() === "free_first";
   return `<button class="btn ghost" data-go="${esc(PW.from || "road")}" style="align-self:flex-start">${t("payments.back")}</button>
@@ -170,6 +173,8 @@ export function vWithdraw() {
 function manageHtml(a) {
   if (a.source === "household") return "";
   if (storeBuild()) return IAP.manageUrl && a.source === "store" ? `<button class="btn ghost" data-act="paymanage">${t("payments.manage")}</button>` : `<p class="small">${t("payments.cancel_store")}</p>`;
+  const alt = webAlt.manage && webAlt.manage(a);
+  if (alt) return alt;
   if (a.source === "web" && webPayOn()) return `<p class="small">${t("payments.manage_web")}</p><button class="btn ghost" data-act="paymanage">${t("payments.manage")}</button>`;
   return `<p class="small">${t("payments.manage_elsewhere")}</p>`;
 }

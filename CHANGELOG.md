@@ -9,6 +9,16 @@ is switched on in `www/config.js` (or remotely, where docs/release.md allows it)
 
 ## Unreleased
 
+### Launching by hand, with no keys for any script (`docs/launch-by-hand.md`)
+- `npm run supabase:bundle`: the whole database as one paste for the Supabase SQL Editor (or numbered parts), each
+  migration skipped once recorded, so pasting again is safe; proved against PostgreSQL by `supabase/tests/bundle.sh`.
+- `npm run connect:supabase -- --url ... --key ...`: the Project URL and public key into `config.js`, refusing any
+  secret key, and the dashboard clicks left for the domain.
+- `npm run byhand:guide`: the click-by-click guide (domain, DNS for GitHub Pages, .co.uk/.uk redirects, Supabase,
+  sign-in emails, Stripe Payment Links, GitHub Pages, then `npm run launch`), written from `www/brand.json`.
+- Stripe Payment Links on the website's paywall (`paymentLinks` flag with `payments`; built, off): no Worker and no
+  secret key; plans are switched on by hand in the admin console.
+
 ### The launch switch: `npm run launch -- --domain pawprentice.com` (built, not run)
 - One command for launch day (`docs/launch.md`): points every address at the domain (canonical addresses, `og:url`,
   sitemaps, `robots.txt`, structured data, share links, support@ and security@, the sign-in emails, the Workers'

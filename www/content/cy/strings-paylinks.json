@@ -1,0 +1,8 @@
+{
+  "paylinks.needs_accounts": "Mae tanysgrifio yma angen cyfrif, ac nid yw cyfrifon wedi'u troi ymlaen yn y fersiwn hon eto. Mae popeth am ddim yn dal ar agor.",
+  "paylinks.sign_in_first": "Mewngofnodwch yn gyntaf, fel bod modd ychwanegu eich cynllun at eich cyfrif ar ôl i chi dalu.",
+  "paylinks.sign_in": "Mewngofnodi",
+  "paylinks.by_hand": "Caiff eich cynllun ei droi ymlaen â llaw ar ôl i chi dalu, felly nid yw'n syth. Tan hynny, mae popeth am ddim yn dal ar agor. Defnyddiwch Adfer pryniannau ar y dudalen hon, neu yn Fi, i wirio.",
+  "paylinks.thanks": "Diolch. Caiff eich cynllun ei droi ymlaen â llaw, felly gall gymryd ychydig. Defnyddiwch Adfer pryniannau i wirio.",
+  "paylinks.manage": "I ganslo, neu newid eich cerdyn, defnyddiwch dudalen filio Stripe. Mae'n gofyn am y cyfeiriad e-bost y gwnaethoch dalu ag ef."
+}

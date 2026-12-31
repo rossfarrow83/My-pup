@@ -80,6 +80,7 @@ const DEFAULTS = {
                          // default since December 2026 (the owner's decision); set lifeEvents: false in config.js to switch off; remotely only off
   lifeEvents2: false,    // 3 more draft life events, with lifeEvents (docs/life-events.md)
   weekendChallenge: false, // docs/weekend-challenge.md
+  paymentLinks: false,   // with payments, web only: Stripe Payment Links, plans granted by hand (docs/launch-by-hand.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

@@ -89,6 +89,7 @@ jobs:
           node scripts/seo-pages.mjs --check   # search pages (www/guides/) and robots.txt match content and config.js seo (docs/seo.md)
           node scripts/site-pages.mjs --check   # the public website (www/site/) matches brand.json, content and config.js, and its pictures are current (docs/site.md)
           node scripts/podcast-feed.mjs --check   # the podcast feed: valid, current, and absent while unpublished
+          node scripts/byhand/guide.mjs --check   # docs/launch-by-hand.md matches brand.json, prices and the sign-in emails
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
         run: |
           node scripts/content-review.mjs check
@@ -449,6 +450,10 @@ jobs:
         run: bash scripts/ci-test.sh tests/robust.js
       - name: The adult dog (art2 with the rescue flag; nothing fetched with either off or on a kitten page; every puppy and kitten drawing byte for byte as before; every pose in every size and coat as an adult on the ground, every signal and face, with names; the grey muzzle for an older dog; poses on the way reused; the rescue Road, dog tab, quick trial, Me and share card, the course choice; dark mode, reduced motion, de and cy; axe at 320 px; a contact sheet; docs/adult-dog-art.md)
         run: bash scripts/ci-test.sh tests/adultdog.js
+      - name: Stripe Payment Links (paymentLinks flag off and on, with payments; byte for byte as before with it off; sign in first; the tick, then the plan's or the add-on's link with client_reference_id only; links that are not Stripe's ignored; back with ?paylink=done; Me's billing page link; keyboard, 320 px light and dark, axe, de and cy; docs/launch-by-hand.md)
+        run: bash scripts/ci-test.sh tests/paylinks.js
+      - name: Launch by hand, the scripts (connect:supabase refuses secret keys and writes only the two public values; the SQL Editor bundle; the guide from www/brand.json; docs/launch-by-hand.md)
+        run: node --test tests/byhand.test.mjs
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)

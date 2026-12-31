@@ -354,6 +354,9 @@ later(on("weekendChallenge"), "weekendChallenge", () => import("./features/chall
    (a #withdraw link opens it). Nothing fetched unless both flags are on. */
 later(() => flags.flag("withdrawalButton") === true && flags.flag("payments") === true, "withdrawal", () => import("./features/withdrawal/index.js"), { css: "withdrawal" });
 
+/* docs/launch-by-hand.md */
+later(() => flags.flag("payments") === true && flags.flag("paymentLinks") === true, "paymentLinks", () => import("./features/payments/links.js"));
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

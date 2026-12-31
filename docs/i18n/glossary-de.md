@@ -310,6 +310,10 @@ These were English at first and are now German, all `draft` for the native speak
   confirmation button, „Widerruf eingegangen“, „Referenz“, „Abo“ as in `strings-payments.json`; du throughout.
   **Needs a German lawyer as well as the native speaker**: the labels and the acknowledgement are legal wording
   (P173). [confirm: legal] Draft.
+- **Payment Links** (`strings-paylinks.json`, `paymentLinks` flag; `docs/launch-by-hand.md`; December 2026): „Abo" as
+  in `strings-payments.json`, „von Hand freigeschaltet" for switched on by hand, „Käufe wiederherstellen" and „Ich"
+  quoted as the buttons and tab are named, „Abrechnungsseite von Stripe" for Stripe's billing page. du throughout.
+  [confirm „freigeschaltet" with the native speaker] Draft.
 
 ## Left in English
 

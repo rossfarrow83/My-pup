@@ -1,0 +1,8 @@
+{
+  "paylinks.needs_accounts": "Für ein Abo hier brauchst du ein Konto, und Konten sind in dieser Version noch nicht eingeschaltet. Alles Kostenlose bleibt offen.",
+  "paylinks.sign_in_first": "Melde dich zuerst an, damit dein Abo nach der Zahlung deinem Konto hinzugefügt werden kann.",
+  "paylinks.sign_in": "Anmelden",
+  "paylinks.by_hand": "Dein Abo wird nach der Zahlung von Hand freigeschaltet, also nicht sofort. Bis dahin bleibt alles Kostenlose offen. Prüfe es mit „Käufe wiederherstellen“ auf dieser Seite oder unter „Ich“.",
+  "paylinks.thanks": "Danke. Dein Abo wird von Hand freigeschaltet, das kann etwas dauern. Prüfe es mit „Käufe wiederherstellen“.",
+  "paylinks.manage": "Kündigen oder die Karte ändern kannst du auf der Abrechnungsseite von Stripe. Sie fragt nach der E-Mail-Adresse, mit der du bezahlt hast."
+}

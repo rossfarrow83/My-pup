@@ -1,0 +1,8 @@
+{
+  "paylinks.needs_accounts": "Subscribing here needs an account, and accounts are not switched on in this version yet. Everything free stays open.",
+  "paylinks.sign_in_first": "Sign in first, so your plan can be added to your account after you pay.",
+  "paylinks.sign_in": "Sign in",
+  "paylinks.by_hand": "Your plan is switched on by hand after you pay, so it is not instant. Until then, everything free stays open. Use Restore purchases on this page, or in Me, to check.",
+  "paylinks.thanks": "Thank you. Your plan is switched on by hand, so it may take a while. Use Restore purchases to check.",
+  "paylinks.manage": "To cancel, or change your card, use Stripe's billing page. It asks for the email address you paid with."
+}
