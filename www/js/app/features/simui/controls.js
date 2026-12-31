@@ -143,7 +143,7 @@ function pupGestures(pup) {
       if (st.stroke >= UI().strokeSeconds * 1000) { st.stroke = 0; command("stroke"); }
     }
     if (st.mode === "carry") {
-      const sc = document.getElementById("sim-scene"), r = sc.getBoundingClientRect(), pw = pup.offsetWidth;
+      const sc = pup.parentElement, r = sc.getBoundingClientRect(), pw = pup.offsetWidth;
       pup.style.transform = `translate3d(${Math.round(e.clientX - r.left - pw / 2)}px,${Math.round(e.clientY - r.bottom + 40)}px,0)`; pup.__tf = "";
       document.querySelectorAll(".sim-drop").forEach((n) => n.classList.remove("sim-drop"));
       const tg = dropTarget(e.clientX, e.clientY); if (tg) tg.classList.add("sim-drop");

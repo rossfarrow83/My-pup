@@ -81,6 +81,7 @@ const DEFAULTS = {
   lifeEvents2: false,    // 3 more draft life events, with lifeEvents (docs/life-events.md)
   weekendChallenge: false, // docs/weekend-challenge.md
   paymentLinks: false,   // with payments, web only: Stripe Payment Links, plans granted by hand (docs/launch-by-hand.md)
+  bigRoom: false,        // with wideLayouts: the game's bigger room from 900 px (docs/bigroom.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

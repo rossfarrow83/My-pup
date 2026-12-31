@@ -357,6 +357,10 @@ later(() => flags.flag("withdrawalButton") === true && flags.flag("payments") ==
 /* docs/launch-by-hand.md */
 later(() => flags.flag("payments") === true && flags.flag("paymentLinks") === true, "paymentLinks", () => import("./features/payments/links.js"));
 
+/* docs/bigroom.md: the game's bigger room, with wideLayouts, from 900 px only; the watcher for a window widened later */
+later(() => on("bigRoom")() && on("wideLayouts")(), "bigRoom", () => import("./features/bigroom/index.js"), { after: true, css: "bigroom", media: "(min-width: 56.25em)" });
+later(() => on("bigRoom")() && on("wideLayouts")(), "bigRoomWatch", () => import("./features/bigroom/watch.js"), { after: true, media: "not all and (min-width: 56.25em)" });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

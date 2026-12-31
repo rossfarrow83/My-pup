@@ -1,0 +1,10 @@
+{
+  "bigroom.next_door": "{room}, nebenan",
+  "bigroom.keytip": "Taste {key}: {what}",
+  "bigroom.keytip_idle": "Zeig auf eine Schaltfläche oder geh mit der Tabulatortaste hin, um ihre Taste zu sehen.",
+  "bigroom.key.space": "Leertaste",
+  "bigroom.key.escape": "Esc",
+  "bigroom.key.undo": "Strg+Z (⌘Z auf dem Mac)",
+  "bigroom.key.arrows": "Pfeiltasten nach oben und unten",
+  "bigroom.pup": "Zum Welpen gehen und hören, wie es ihm geht"
+}

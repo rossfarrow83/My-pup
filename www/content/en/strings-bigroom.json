@@ -1,0 +1,10 @@
+{
+  "bigroom.next_door": "{room}, next door",
+  "bigroom.keytip": "Key {key}: {what}",
+  "bigroom.keytip_idle": "Point at a button, or move to it with Tab, to see its key.",
+  "bigroom.key.space": "Space",
+  "bigroom.key.escape": "Esc",
+  "bigroom.key.undo": "Ctrl+Z (⌘Z on a Mac)",
+  "bigroom.key.arrows": "Up and down arrows",
+  "bigroom.pup": "Go to the puppy and hear how it is"
+}

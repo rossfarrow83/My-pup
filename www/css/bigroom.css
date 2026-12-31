@@ -1,0 +1,65 @@
+/* The game's bigger room on tablets and computers (bigRoom flag, with wideLayouts; features/bigroom/index.js,
+   docs/bigroom.md). Loaded only with both flags on and a window 900 px wide or more (or once it becomes that wide:
+   features/bigroom/watch.js), after css/devices.css, whose layout of the game it builds on. Every rule hangs from
+   html.wl.br (both modules set their class as they load) and the game's stage marked by the module
+   (#sim-stage[data-br]: "two" with the room next door, "one" at night or while you are out).
+   From 900 px (56.25 em, so larger text gets the narrower layout as everywhere else):
+     - the stage takes two thirds of the game's width, the needs and actions the third beside it;
+     - your room and the room next door side by side, the rooms bar and the keys line under both;
+     - larger targets: the actions, the rooms bar and the tools at 56 px, the room's things at 56 px once a room is
+       wide enough for them not to crowd (360 px of room).
+   Narrower (a window made smaller) the room next door and the keys line are hidden and css/devices.css lays the game
+   out as before. Nothing moves in the reading or focus order: your room, the room next door, the rooms bar, then the
+   panel. */
+html.wl.br #br-next, html.wl.br #br-keytip { display: none; }
+
+@media (min-width: 56.25em) {
+  @container wlview (min-width: 40em) {
+    html.wl.br .sim-play:has(> #sim-stage[data-br]) { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); }
+    html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-bar .big-yes { grid-column: span 2; }
+  }
+  html.wl.br #sim-stage[data-br="two"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html.wl.br #sim-stage[data-br] > :is(#sim-rooms, #br-keytip) { grid-column: 1 / -1; }
+  html.wl.br #sim-stage[data-br="two"] > #br-next:not([hidden]) { display: block; }
+  /* the two rooms as tall as the screen allows: the stage, its rooms bar and the keys line still fit a 768 px tall screen */
+  html.wl.br .sim-play #sim-stage[data-br] .sim-scene:not(.practice) { height: clamp(220px, min(34cqw, 100dvh - 300px), 460px); container: brroom / inline-size; }
+
+  /* The room next door: drawn as your room is; its "Go to the..." button across the top, the rooms bar's own command. */
+  html.wl.br .br-pane { position: relative; }
+  html.wl.br .br-art { position: absolute; inset: 0; pointer-events: none; }
+  html.wl.br .br-art .sim-obj { cursor: default; }
+  html.wl.br .br-go { position: absolute; z-index: 3; top: 8px; left: 8px; right: 8px; min-height: 48px; font: inherit; font-size: 0.9375rem; font-weight: 700;
+    border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; padding: 6px 10px; }
+  html.wl.br .br-go.sim-drop { border-color: var(--green); background: var(--green-soft); }
+  html.wl.br .br-go:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  /* the puppy's description over the room starts under that button when the puppy is next door */
+  html.wl.br .br-pane .sim-bubble { top: -14px; }
+
+  /* The keys line: one line kept for it, so nothing moves as it changes; shown with a keyboard or a mouse or trackpad */
+  @media (any-hover: hover), (any-pointer: fine) {
+    html.wl.br #sim-stage[data-br] > #br-keytip { display: block; margin: 0; min-height: 1.5em; color: var(--muted); }
+  }
+
+  /* Larger targets */
+  html.wl.br #sim-stage[data-br] .sim-room { min-height: 56px; font-size: 0.9375rem; }
+  html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-acts .btn { min-height: 56px; font-size: 0.9375rem; }
+  html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-bar .vet { min-height: 56px; }
+  html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-tools .btn.sq { min-width: 56px; min-height: 56px; }
+  @container brroom (min-width: 22.5em) {
+    html.wl.br .sim-obj { width: 56px; height: 56px; }
+    html.wl.br .sim-obj.wide { width: 88px; }
+    html.wl.br .sim-obj.door { width: 56px; height: 96px; }
+  }
+}
+
+@media (hover: hover) {
+  html.wl.br .br-go:hover { border-color: var(--ink); }
+}
+@media (forced-colors: active) {
+  html.wl.br .br-go { border-color: ButtonText; }
+  html.wl.br .br-pane { border-color: CanvasText; }
+  /* the room next door's things are pictures, not buttons: no button border drawn round them */
+  html.wl.br .br-art .sim-obj { border: 0; }
+}

@@ -89,6 +89,7 @@ export const REMOTE_POLICY = {
   lifeEvents2:    { off: true,  on: false },
   weekendChallenge: { off: true, on: false },
   paymentLinks:   { off: true,  on: false },                      // docs/launch-by-hand.md
+  bigRoom:        { off: true,  on: false },                      // docs/bigroom.md
   pilotSurveys:   { off: true,  on: false },                      // pilot surveys: a release decides, after the legal review (docs/pilot-surveys.md); remotely only off                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 

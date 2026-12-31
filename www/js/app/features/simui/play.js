@@ -6,7 +6,7 @@
    Every input method ends in doAct(), which calls sim.act() with the same commands, so the score never depends
    on how the player played (spec 7.2). */
 import { midSentence, t } from "../../core/i18n.js";
-import { soundCue, whyLink } from "../../core/registry.js";
+import { registerScreenPart, screenPart, soundCue, whyLink } from "../../core/registry.js";
 import { S } from "../../core/state.js";
 import { esc, focusKey, restoreFocus } from "../../core/ui.js";
 import { puppyRig } from "../puppy/drawing.js";
@@ -389,6 +389,12 @@ function mountRig() {
 }
 /* After every simulated minute and every action: the parts of the page that follow the sim. */
 export function refresh(force) { keepFocus(() => refreshNow(force)); }
+/* More of the house beside your room (bigRoom flag, features/bigroom; docs/bigroom.md): that module registers the screen
+   part "simHouse", is called on every refresh with the view and what the room is drawn with, and returns the element
+   the puppy is drawn in when the puppy is in the room it shows (else ""). Drawing only: nothing reaches the simulation.
+   "simRefresh" lets it ask for a refresh when the window changes size. With nothing registered, nothing changes. */
+const HOUSE = { roomBg, objectsHtml, weatherHtml, sceneKey, roomName };
+registerScreenPart("simRefresh", (force) => { if (document.getElementById("sim-play")) refresh(force); });
 function refreshNow(force) {
   const m = sim(); if (!m) return;
   const v = (P.v = view()), st = S.sim;
@@ -404,15 +410,17 @@ function refreshNow(force) {
   if (force || !P.v0 || P.v0.decision !== !!v.decision || barKey(v) !== P.barKey) { P.barKey = barKey(v); const bar = document.getElementById("sim-bar"); if (bar) patchBar(bar, barInner(v)); }
   P.v0 = { decision: !!v.decision };
   set("sim-help", coachHtml(v) + hintHtml());
-  const pup = document.getElementById("sim-pup");
+  const pup = document.getElementById("sim-pup"), near = screenPart("simHouse", v, room, HOUSE) || null;
   if (pup) {
-    const visible = v.puppy.room === room || v.clock.isNight;
+    const visible = v.puppy.room === room || v.clock.isNight || !!near;
+    const box = near || document.getElementById("sim-scene");
+    if (box && pup.parentElement !== box) box.insertBefore(pup, near ? null : document.getElementById("sim-room").nextSibling);
     pup.hidden = !visible;
     const bub = document.getElementById("sim-bubble"), b = v.indicators.bubbles[0];
     pup.setAttribute("aria-label", pupLabel(v) + (b ? " " + b.text : ""));
     if (bub) { bub.hidden = !b && !(v.puppy.asleep && v.indicators.level !== "off"); bub.dataset.say = b ? b.text : v.puppy.asleep ? "z z" : ""; }   /* drawn by CSS (css/a11y.css): the label says what the puppy needs */
     if (P.rig) P.rig.update(Object.assign({}, v.puppy, P.rigOverride ? { pose: P.rigOverride, signals: [] } : {}, P.rigLayers ? { layers: Object.assign({}, v.puppy.layers, P.rigLayers) } : {}), performance.now(), UI().signalRepeatSeconds);
-    P.xTarget = visible ? pupX(v.clock.isNight ? "bedroom" : room, v) : P.x;
+    P.xTarget = visible ? pupX(near ? v.puppy.room : v.clock.isNight ? "bedroom" : room, v) : P.x;
   }
   const away = document.getElementById("sim-away");
   if (away) { away.hidden = !v.player.away; if (v.player.away) away.textContent = t("sim.ui.you_are_out", { min: v.player.awayFor }); }
@@ -555,7 +563,7 @@ export function yes() {
 /* Every frame: the puppy's parts and where it stands. Transforms only. */
 function drawFrame(now, dt) {
   const pup = document.getElementById("sim-pup"); if (!pup || pup.hidden) return;
-  const sc = document.getElementById("sim-scene"); if (!sc) return;
+  const sc = pup.parentElement; if (!sc) return;   /* the room it is in: #sim-scene, or the one beside it (bigRoom) */
   const R = reducedMotion();
   if (P.rig) { P.rig.setReduced(R); P.rig.frame(now, dt); }
   if (P.pick) return;

@@ -167,6 +167,7 @@ window.TR_CONFIG = {
     wideLayouts: true,
     lifeEvents2: false,
     weekendChallenge: false,
-    paymentLinks: false
+    paymentLinks: false,
+    bigRoom: false
   }
 };
