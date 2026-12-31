@@ -25,6 +25,7 @@ Every key lives in the Worker as a Cloudflare secret. None is ever in the app, i
 | `POST /code` | the website | `{code}` → `{ok, kind, percentOff?, amountOff?}` for a pilot (Stripe promotion) code or a partner code |
 | `POST /redeem` | the website, signed in | partner free-pass codes (none exist until the partner portal does) |
 | `POST /gift` | the website, signed in (only with `GIFTS = "on"`) | `{gift, market, consent: true, requestId}`: a Stripe Checkout page for a gift the buyer started in the database (`gift_create`, 0033). The pass comes from the database, the price from `prices.json` (never a price test or a code). The message and send date never reach Stripe. See `docs/referrals.md` |
+| `POST /withdraw` | the website, signed in or not (only with `WITHDRAWAL = "on"`) | The EU withdrawal function (`docs/withdrawal.md`, `src/withdrawal.ts`, `supabase/migrations/0056_withdrawal.sql`): `{name, email, pass, ref?, locale?, requestId}`. Records the statement first (the database stamps the time and queues the acknowledgement email), then ends the subscription bought on that device (`ref`, a Checkout session id) or the signed-in account's own plan: at once within 14 days of it starting, otherwise at the end of the month paid for. An email address alone never ends a subscription. Refunds only as `WITHDRAWAL_REFUND` says (off as shipped). Returns `{ok, reference, receivedAt, outcome, refund}`. `requestId` makes a double tap one statement |
 | `POST /claim` | the website and the apps, signed in | `{refs: [...]}`: Checkout session ids or RevenueCat anonymous ids held on the device. Attaches those passes to the account if they have no account yet |
 | `POST /webhooks/stripe` | Stripe | signature checked with `STRIPE_WEBHOOK_SECRET` (HMAC-SHA256, 5-minute tolerance) |
 | `POST /webhooks/revenuecat` | RevenueCat | `Authorization` header checked against `REVENUECAT_WEBHOOK_AUTH` |
@@ -93,7 +94,7 @@ npx vitest run
 npx tsc --noEmit
 ```
 
-Stripe and Supabase are replaced by one fake `fetch` with an in-memory entitlements table: no network and no keys. The tests cover the monthly prices per market and the price test (stand-in variants), the subscription Checkout (one or two monthly lines), `/session` from the subscription, `/portal`, subscription endings, the consent rule, idempotent checkout, pilot and partner codes, signature checks (missing, wrong, tampered, stale), grants, repeats, refunds, chargebacks, claims, and the RevenueCat events.
+Stripe and Supabase are replaced by one fake `fetch` with an in-memory entitlements table: no network and no keys. The tests cover the monthly prices per market and the price test (stand-in variants), the subscription Checkout (one or two monthly lines), `/session` from the subscription, `/portal`, subscription endings, the consent rule, idempotent checkout, pilot and partner codes, signature checks (missing, wrong, tampered, stale), grants, repeats, refunds, chargebacks, claims, and the RevenueCat events. `test/withdrawal.test.ts` covers `/withdraw`: off unless switched on, the field checks, matching only by device or account, within and after 14 days, already ended, Stripe or the database failing, repeats, the refund settings and the logs.
 
 ## Gifts and partner codes from the admin console (referrals flag)
 
@@ -106,6 +107,16 @@ Both are off until you set them in `wrangler.toml` and have run `supabase/migrat
 - `PARTNER_CODES = "on"`: the `PartnerCodes` provider becomes `databasePartnerCodes` (`src/codes.ts`), so codes an admin
   issued in the console's "Codes and referrals" tab also work in the website's code box. The database checks the
   limit, the expiry and once per account, and writes the pass itself.
+
+## The EU withdrawal function (withdrawalButton flag)
+
+Off until you set `WITHDRAWAL = "on"` in `wrangler.toml` and have run `supabase/migrations/0056_withdrawal.sql`. The
+acknowledgement email goes through the email Worker (`worker/email`), so it is only sent once that Worker's `SENDING` is
+on. `WITHDRAWAL_REFUND` stays `"off"` until the lawyer has answered P174: a withdrawal in time is then marked `review`
+and a person decides about the refund in Stripe. `"full"` refunds the latest paid invoice in full through Stripe's
+invoice payments; check that call against Stripe's current API in test mode before using it. Statements the Worker could
+not finish (`outcome` `not_found` or `cancel_failed`, or `refund` `review` or `refund_failed`) are for a person: Supabase,
+Table Editor, `withdrawal_requests`, then set `handled_at` and `handled_note`. See `docs/withdrawal.md`.
 
 ## Partner codes (later)
 

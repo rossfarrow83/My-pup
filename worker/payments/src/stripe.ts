@@ -1,5 +1,5 @@
 /* Stripe over its REST API (no SDK, so the Worker stays small and the tests mock one fetch function).
-   - createCheckoutSession: a hosted Checkout page for one pass.
+   - stripe(): one call (GET, POST, or DELETE to cancel a subscription at once for the withdrawal function).
    - verifyStripeSignature: checks the Stripe-Signature header of a webhook (HMAC-SHA256, 5-minute tolerance). */
 
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
@@ -22,10 +22,10 @@ export class StripeError extends Error {
   constructor(public status: number, public code: string) { super(`stripe_${status}_${code}`); }
 }
 
-export async function stripe(fetchFn: Fetch, key: string, method: "GET" | "POST", path: string, params?: Record<string, unknown>, idempotencyKey?: string): Promise<Record<string, any>> {
+export async function stripe(fetchFn: Fetch, key: string, method: "GET" | "POST" | "DELETE", path: string, params?: Record<string, unknown>, idempotencyKey?: string): Promise<Record<string, any>> {
   const headers: Record<string, string> = { Authorization: `Bearer ${key}`, "Stripe-Version": "2026-11-17" };
   let url = API + path, body: string | undefined;
-  if (params && method === "GET") url += (url.includes("?") ? "&" : "?") + formEncode(params);
+  if (params && (method === "GET" || method === "DELETE")) url += (url.includes("?") ? "&" : "?") + formEncode(params);
   if (params && method === "POST") { body = formEncode(params); headers["Content-Type"] = "application/x-www-form-urlencoded"; }
   if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
   const res = await fetchFn(url, { method, headers, body });

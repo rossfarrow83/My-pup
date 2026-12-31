@@ -34,8 +34,15 @@ STRIPE_TERMS_CONSENT = "off"
 GIFTS = "off"
 # "on" makes partner codes issued in the admin console (0033) work in the website's code box (/code, /redeem).
 PARTNER_CODES = "off"
+# "on" turns on POST /withdraw, the EU withdrawal function (the app's withdrawalButton flag; docs/withdrawal.md). Needs
+# supabase/migrations/0056_withdrawal.sql, and the email Worker for the acknowledgement email. Try it in test mode first.
+WITHDRAWAL = "off"
+# What /withdraw refunds. DRAFT FOR LEGAL REVIEW (P174). "off": nothing here; a withdrawal in time is marked "review" for
+# a person to decide. "full": the latest paid invoice in full. "no_waiver": the same, only when the checkout recorded no
+# consent to start at once. Choose only once the lawyer has answered P174.
+WITHDRAWAL_REFUND = "off"
 
-# Limits /code, /redeem and /checkout to 20 a minute per IP address (Cloudflare Workers rate limiting), so codes
+# Limits /code, /redeem, /checkout, /gift and /withdraw to 20 a minute per IP address (Cloudflare Workers rate limiting), so codes
 # cannot be tried in bulk. Remove the block to turn it off. namespace_id is any number unique to this account.
 [[ratelimits]]
 name = "CODE_LIMITER"

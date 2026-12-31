@@ -11,6 +11,8 @@
      POST /redeem    {code}                    (signed in)                      -> {ok, pass}   partner free passes
      POST /claim     {refs: [...]}             (signed in)                      -> {ok, claimed}
      POST /gift      {gift, market, consent: true, requestId}  (signed in)      -> {url, id}   a gift (GIFTS = "on"; 0033_referrals.sql)
+     POST /withdraw  {name, email, pass, ref?, locale?, requestId}  (signed in or not) -> {ok, reference, receivedAt, outcome, refund}
+                     the EU withdrawal function (WITHDRAWAL = "on"; 0056_withdrawal.sql; src/withdrawal.ts)
      GET  /health                                                              -> {ok, version, configured}   admin console Service health
    From Stripe and RevenueCat (no browser):
      POST /webhooks/stripe        Stripe-Signature checked; writes or ends entitlements (subscription started, ended)
@@ -24,6 +26,7 @@ import { giftPrice, INTERVAL, isPass, PRODUCTS, priceFor } from "./prices";
 import { rcAction, type RcEvent } from "./revenuecat";
 import { safeEqual, stripe, StripeError, verifyStripeSignature, type Fetch } from "./stripe";
 import { claim, eventSeen, grant, isUuid, recordEvent, revoke, rpc, supersede, userFromToken, type Db } from "./supabase";
+import { withdraw } from "./withdrawal";
 import { withSecurityHeaders } from "../../shared/security-headers";
 import { version as VERSION } from "../package.json";
 
@@ -46,6 +49,12 @@ export interface Env {
   GIFTS?: string;
   /** "on": partner codes issued in the admin console (0033) work in /code and /redeem. Off by default. */
   PARTNER_CODES?: string;
+  /** "on": POST /withdraw, the EU withdrawal function (needs 0056_withdrawal.sql). Off by default. */
+  WITHDRAWAL?: string;
+  /** What /withdraw refunds (DRAFT FOR LEGAL REVIEW, P174): "off" (default: nothing here, a person decides), "full"
+      (the latest paid invoice, for a withdrawal in time) or "no_waiver" (the same, only when the checkout recorded no
+      consent to start at once). */
+  WITHDRAWAL_REFUND?: string;
   /** Optional Cloudflare rate limiting binding (wrangler.toml): limits /code, /redeem and /checkout per IP address, so
       codes cannot be tried in bulk and Stripe's API limits are not used up. */
   CODE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -227,6 +236,14 @@ async function claimRefs(req: Request, env: Env, deps: Deps, h: Record<string, s
   return json({ ok: true, claimed: n }, 200, h);
 }
 
+/* The EU withdrawal function (src/withdrawal.ts). Works signed in or not; signed in, the account's own plan counts. */
+async function withdrawal(req: Request, env: Env, deps: Deps, h: Record<string, string>): Promise<Response> {
+  const r = await readJson(req, MAX_BODY); if (!r.ok) return r.res;
+  const user = await userFromToken(db(env, deps), bearer(req));
+  const out = await withdraw(r.body, { env, fetch: deps.fetch, now: deps.now, db: db(env, deps), user });
+  return json(out.body, out.status, h);
+}
+
 /* ---------- Webhooks ---------- */
 
 async function stripeWebhook(req: Request, env: Env, deps: Deps): Promise<Response> {
@@ -318,12 +335,13 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
     }
     const routes: Record<string, string> = { "/checkout": "POST", "/session": "GET", "/portal": "POST", "/code": "POST", "/redeem": "POST", "/claim": "POST" };
     if (env.GIFTS === "on") routes["/gift"] = "POST";
+    if (env.WITHDRAWAL === "on") routes["/withdraw"] = "POST";
     if (!routes[path]) return json({ error: "not_found" }, 404);
     if (req.method === "OPTIONS") return new Response(null, { status: allowed ? 204 : 403, headers: h });
     if (!allowed) return json({ error: "origin" }, 403, h);
     if (req.method !== routes[path]) return json({ error: "method" }, 405, { ...h, Allow: routes[path] + ", OPTIONS" });
     if (!configured) return json({ error: "not_configured" }, 503, h);
-    if (env.CODE_LIMITER && (path === "/code" || path === "/redeem" || path === "/checkout" || path === "/gift")) {
+    if (env.CODE_LIMITER && (path === "/code" || path === "/redeem" || path === "/checkout" || path === "/gift" || path === "/withdraw")) {
       /* Keyed by the IP address, which is used for nothing else and never logged. A limiter error lets the request on. */
       const r = await env.CODE_LIMITER.limit({ key: req.headers.get("CF-Connecting-IP") || "unknown" }).catch(() => ({ success: true }));
       if (!r.success) { log({ event: "rate_limited", path }); return json({ ok: false, error: "too_many_requests" }, 429, h); }
@@ -334,6 +352,7 @@ async function route(req: Request, env: Env, deps: Deps): Promise<Response> {
     if (path === "/code") return await code(req, env, deps, h);
     if (path === "/redeem") return await redeem(req, env, deps, h);
     if (path === "/gift") return await gift(req, env, deps, h);
+    if (path === "/withdraw") return await withdrawal(req, env, deps, h);
     return await claimRefs(req, env, deps, h);
   } catch (e) {
     const kind = e instanceof StripeError ? e.message : e instanceof Error && e.message.startsWith("db_") ? e.message : "internal";

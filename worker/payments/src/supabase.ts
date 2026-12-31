@@ -94,3 +94,10 @@ export async function userFromToken(db: Db, token: string): Promise<string | nul
 export async function rpc<T = unknown>(db: Db, name: string, args: Record<string, unknown>): Promise<T> {
   return (await rest(db, "POST", `rpc/${name}`, args)) as T;
 }
+
+/** The Stripe subscriptions behind a signed-in person's active website plans (payment_ref is the sub_... id since the
+    monthly plan, 0052). For the withdrawal function: a signed-in person's statement names their own subscription. */
+export async function stripeSubscriptionsOf(db: Db, userId: string): Promise<string[]> {
+  const rows = await rest(db, "GET", `entitlements?user_id=eq.${encodeURIComponent(userId)}&source=eq.stripe&revoked_at=is.null&select=payment_ref`);
+  return (Array.isArray(rows) ? rows : []).map((r: { payment_ref?: unknown }) => r.payment_ref).filter((x): x is string => typeof x === "string" && /^sub_[A-Za-z0-9]{6,250}$/.test(x));
+}
