@@ -1,0 +1,275 @@
+{
+  "type": "sim-life-events",
+  "about": "Drafft Cymraeg ar gyfer tri digwyddiad bywyd arall (content/en/lifeevents/scenarios2.json): testun yn unig, wedi'i osod dros y Saesneg (features/lifeevents/pack2.js). Mae angen adolygiad gan siaradwr brodorol (docs/i18n/translation-gaps.md) ac adolygiad o'r Saesneg gan filfeddyg ac ymddygiadwr (HOLD-FOR-REVIEW).",
+  "status": "draft",
+  "items": [
+    {
+      "id": "newHome",
+      "status": "draft",
+      "title": "Symud tŷ",
+      "body": "Diwrnod symud: bocsys, pobl symud a drysau ar agor, yna noson gyntaf mewn cartref newydd.",
+      "text": "Cynlluniwch y diwrnod symud o gwmpas eich ci bach. Cadwch e rywle tawel a diogel gyda rhywun mae'n ei adnabod tra bo'r drysau ar agor, yna setlwch e mewn un ystafell ddiogel i gŵn bach yn y cartref newydd, gyda'i wely, ei bowlenni a'i deganau ei hun. Gwiriwch ffensys a gatiau'r ardd newydd, cadwch at ei drefn, a diweddarwch y manylion cyswllt ar gofnod ei ficrosglodyn ac ar ei dag.",
+      "debrief": "Mae symud yn newid mawr i gi bach. Cadwch e'n ddiogel ac yn dawel ar y diwrnod, dewch â'i bethau ei hun, cadwch at ei drefn a'i wely yn agos atoch chi ar y dechrau, a gwiriwch fod yr ardd newydd yn ddiogel.",
+      "beats": [
+        {
+          "id": "leMovePlan",
+          "status": "draft",
+          "card": {
+            "title": "Diwrnod symud",
+            "body": "Mae'r fan symud yn dod y bore 'ma. Bydd dieithriaid, sŵn a drysau ar agor am oriau.",
+            "options": [
+              {
+                "id": "friendMinds",
+                "status": "draft",
+                "label": "Gofynnwch i rywun mae'n ei adnabod ofalu amdano rywle tawel, i ffwrdd o'r bocsys a'r drysau agored, gyda'i wely a rhywbeth i'w gnoi; yna setlwch e mewn un ystafell ddiogel i gŵn bach yn y cartref newydd",
+                "why": "Mae lle tawel gyda rhywun mae'n ei adnabod yn cadw diwrnod prysur, swnllyd yn dawel, ac mae drws agored yn ffordd hawdd allan. Gwnewch yr ystafell newydd yn ddiogel cyn iddo grwydro (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "oneRoom",
+                "status": "draft",
+                "label": "Cadwch e mewn un ystafell dawel gyda'i wely, dŵr a rhywbeth i'w gnoi, arwydd ar y drws i'w gadw ar gau, a chadwch olwg arno'n aml",
+                "why": "Mae ystafell gaeedig gyda'i bethau ei hun yn ei gadw'n ddiogel rhag drysau agored. Bydd yn dal i glywed y prysurdeb, felly mae rhywun cyfarwydd gerllaw yn well fyth (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "followAbout",
+                "status": "draft",
+                "label": "Gadewch iddo eich dilyn chi tra bo'r bocsys yn mynd allan; bydd yn dod i arfer â'r prysurdeb",
+                "why": "Mae dieithriaid, sŵn a drysau agored drwy'r bore yn llawer i gi bach ifanc, ac mae drws agored yn ffordd hawdd allan. Cadwch e rywle tawel a diogel (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leMoveNight",
+          "status": "draft",
+          "card": {
+            "title": "Noson gyntaf yn y cartref newydd",
+            "body": "Amser gwely yn y tŷ newydd. Mae popeth yn arogli ac yn swnio'n wahanol.",
+            "options": [
+              {
+                "id": "sameRoutine",
+                "status": "draft",
+                "label": "Cadwch at ei drefn: ei wely a'i flanced ei hun o'r hen gartref, yn agos atoch chi, taith olaf at ei fan tŷ bach newydd, a chysur tawel, byr os yw'n deffro",
+                "why": "Mae blanced gyfarwydd, ei drefn arferol a chi gerllaw yn ei helpu i setlo mewn lle dieithr. Symudwch ei wely ymhellach yn araf unwaith y bydd wedi setlo (S61, S63).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "newPlace",
+                "status": "draft",
+                "label": "Dechrau fel rydych chi'n bwriadu mynd ymlaen: gwely newydd mewn ystafell bell oddi wrthych o heno ymlaen",
+                "why": "Mae tŷ newydd a gwely newydd pell ar yr un noson yn llawer o newid ar unwaith. Cadwch e'n agos atoch chi ar y dechrau a symudwch y gwely fesul cam bach (S61, S63).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Caewch y drws, a rhowch row iddo os yw'n crio; mae'n rhaid iddo ddysgu rheolau'r tŷ newydd",
+                "why": "Pryder yw crio mewn lle dieithr, nid drygioni. Mae rhoi row yn ychwanegu ofn at y noson. Mae cysur tawel, byr yn helpu (S62, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toddlerVisit",
+      "status": "draft",
+      "title": "Plentyn bach yn dod i ymweld",
+      "body": "Mae plentyn dwyflwydd yn dod am y prynhawn, ac mae plant bach yn symud yn gyflym ac yn cydio.",
+      "text": "Peidiwch byth â gadael ci bach a phlentyn ifanc gyda'i gilydd, hyd yn oed am eiliad. Defnyddiwch giât babi fel bod gan bob un ei le ei hun, cadwch wely, bwyd a theganau'r ci bach o afael y plentyn, a chadwch gyfarfodydd yn fyr ac yn dawel gydag oedolyn yno. Camwch i mewn ar yr arwydd cyntaf o bryder, fel rhewi, llyfu gwefusau neu droi i ffwrdd.",
+      "debrief": "Mae angen oedolyn gyda phlant bach a chŵn bach bob eiliad. Rhowch ei le ei hun i bob un, cadwch blant i ffwrdd o gi bach sy'n bwyta, yn cnoi neu'n gorffwys, a chamwch i mewn ar yr arwyddion cyntaf o bryder. Peidiwch byth â rhoi row i gi bach am rybudd.",
+      "beats": [
+        {
+          "id": "leToddlerPlan",
+          "status": "draft",
+          "card": {
+            "title": "Plentyn bach ar ei ffordd",
+            "body": "Mae eich cefnder yn dod â'i blentyn dwyflwydd draw am y prynhawn.",
+            "options": [
+              {
+                "id": "gateWatch",
+                "status": "draft",
+                "label": "Rhowch giât babi i fyny fel bod gan bob un ei le ei hun, cadwch wely, bwyd a theganau'r ci bach o afael, ac arhoswch gyda nhw bob eiliad maen nhw gyda'i gilydd, gyda chyfarchion byr, tawel",
+                "why": "Mae giât yn rhoi lle i'r ci bach encilio, ac mae oedolyn yno'n cadw cyfarfodydd yn dawel ac yn fyr. Ddylai plant ifanc a chŵn bach byth gael eu gadael gyda'i gilydd (S13, S21, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "apart",
+                "status": "draft",
+                "label": "Cadwch nhw ar wahân y tro hwn: mae'r ci bach yn gorffwys y tu ôl i giât babi gyda rhywbeth i'w gnoi, gyda chi gerllaw, ac yn gwylio'n unig",
+                "why": "Mae gwylio o le diogel gyda rhywbeth i'w gnoi yn gam cyntaf tyner. Gall cyfarfodydd byr, tawel gydag oedolyn yno ddod nesaf (S13, S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "floorPlay",
+                "status": "draft",
+                "label": "Gadewch iddyn nhw chwarae gyda'i gilydd ar y llawr tra bo'r oedolion yn sgwrsio yn y gegin",
+                "why": "Gall plentyn bach a chi bach sy'n chwarae ar eu pennau eu hunain ddychryn ei gilydd yn fuan: cydio, sgrechian a chnoi. Dylai oedolyn fod gyda nhw bob eiliad (S13, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leToddlerChew",
+          "status": "draft",
+          "card": {
+            "title": "Rhy agos",
+            "body": "Mae'r plentyn bach yn cropian draw at y ci bach tra mae'n cnoi yn ei wely. Mae'r ci bach yn mynd yn llonydd ac yn stiff.",
+            "options": [
+              {
+                "id": "stepIn",
+                "status": "draft",
+                "label": "Codwch neu arweiniwch y plentyn bach i ffwrdd yn dawel, gadewch i'r ci bach gnoi mewn heddwch, a rhowch y giât yn ôl rhyngddyn nhw",
+                "why": "Mae mynd yn llonydd yn rhybudd ei fod yn poeni. Mae camu i mewn yn gynnar, cyn bod angen iddo chwyrnu, yn cadw'r ddau'n ddiogel. Cadwch blant i ffwrdd o gi bach sy'n bwyta, yn cnoi neu'n gorffwys (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "takeChew",
+                "status": "draft",
+                "label": "Cymerwch y peth cnoi oddi ar y ci bach fel ei fod yn dysgu rhannu",
+                "why": "Mae colli ei beth cnoi yn union pan ddaw plentyn yn agos yn ei ddysgu bod plant yn golygu colli pethau, a gallai eu gwarchod yn fwy. Symudwch y plentyn i ffwrdd yn lle hynny (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "leaveThem",
+                "status": "draft",
+                "label": "Gadewch iddyn nhw fod; mae angen iddyn nhw ddysgu cyd-dynnu",
+                "why": "Mae ci bach stiff, llonydd yn gofyn am le. O'i adael, gallai'r cam nesaf ar yr ysgol fod yn chwyrnu neu'n snapio. Camwch i mewn yn gynnar (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Rhowch row i'r ci bach am fynd yn stiff",
+                "why": "Gall rhoi row am rybudd ei ddysgu i hepgor y rhybudd y tro nesaf, ac mae'n gwneud plant yn fwy pryderus. Symudwch y plentyn i ffwrdd yn lle hynny (S35, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "firstCarTrip",
+      "status": "draft",
+      "title": "Taith gyntaf yn y car",
+      "body": "Mae'r teulu eisiau cwrdd â'r ci bach, taith car i ffwrdd, a dyw e ddim wedi bod yn y car ers iddo ddod adref.",
+      "text": "Adeiladwch at deithiau car: ychydig funudau yn y car llonydd gyda danteithion, yna teithiau byr, araf. Cadwch e wedi'i ddiogelu bob amser, mewn crât wedi'i sicrhau neu gyda harnais wedi'i glipio i wregys diogelwch, byth yn rhydd nac ar lin. Osgowch bryd mawr yn union cyn mynd, cymerwch seibiannau, arhoswch yn dawel os yw'n teimlo'n sâl, a pheidiwch byth â'i adael ar ei ben ei hun mewn car wedi'i barcio.",
+      "debrief": "Dechreuwch deithio yn y car yn fach: y car llonydd, yna teithiau byr, araf, wedi'i ddiogelu bob amser. Os yw'n glafoerio, yn dylyfu gên neu'n llyfu ei wefusau, efallai ei fod yn teimlo'n sâl: stopiwch pan fydd yn ddiogel, arhoswch yn dawel a gwnewch y teithiau nesaf yn fyrrach. Siaradwch â'ch milfeddyg os yw salwch teithio'n parhau.",
+      "beats": [
+        {
+          "id": "leCarPlan",
+          "status": "draft",
+          "card": {
+            "title": "I ffwrdd i weld y teulu",
+            "body": "Mae eich teulu wedi gofyn i chi ddod â'r ci bach draw y prynhawn 'ma, taith car i ffwrdd.",
+            "options": [
+              {
+                "id": "practiseFirst",
+                "status": "draft",
+                "label": "Ymarfer yn gyntaf: ychydig funudau yn y car llonydd gyda danteithion, yna taith fer, araf mewn crât wedi'i sicrhau; gofynnwch i'ch teulu ddod atoch chi y tro hwn",
+                "why": "Mae teithiau byr, araf, tyner, wedi'u hadeiladu o'r car llonydd, yn helpu ci bach i deimlo'n ddiogel ac yn llai sâl yn y car. Cadwch e wedi'i ddiogelu bob amser (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "crateBreaks",
+                "status": "draft",
+                "label": "Ewch, gydag e wedi'i ddiogelu mewn crât wedi'i sicrhau, dim pryd mawr yn union cyn mynd, tywel, a seibiant ar y ffordd",
+                "why": "Wedi'i ddiogelu, gyda bol eithaf gwag a seibiant, mae'n ffordd deg o deithio. Gall taith gyntaf mor hir â hyn wneud iddo deimlo'n sâl o hyd, felly mae teithiau ymarfer byr yn gyntaf yn well fyth (S64, S65, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "onLap",
+                "status": "draft",
+                "label": "Daliwch e ar lin rhywun yn y blaen fel ei fod yn teimlo'n ddiogel",
+                "why": "Dyw ci bach ar lin ddim wedi'i ddiogelu a gall dynnu sylw'r gyrrwr; dyw e ddim yn ddiogel os oes rhaid i chi frecio'n galed. Defnyddiwch grât wedi'i sicrhau neu harnais car wedi'i glipio i wregys diogelwch (S64, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "looseMeal",
+                "status": "draft",
+                "label": "Rhowch bryd mawr iddo yn gyntaf fel ei fod yn setlo, a gadewch iddo grwydro'n rhydd ar y sedd gefn ar hyd y daith",
+                "why": "Yn rhydd yn y car dyw e ddim yn ddiogel a gallai fod yn ofnus, ac mae bol llawn yn gwneud salwch teithio'n fwy tebygol. Cadwch e wedi'i ddiogelu, heb bryd mawr yn union cyn mynd (S64, S65, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leCarQueasy",
+          "status": "draft",
+          "card": {
+            "title": "Glafoerio ar y daith",
+            "body": "Ar y daith, mae'r ci bach yn dechrau glafoerio, dylyfu gên a llyfu ei wefusau.",
+            "options": [
+              {
+                "id": "stopCalm",
+                "status": "draft",
+                "label": "Dewch o hyd i le diogel i stopio, agorwch ffenest ychydig am awyr iach, arhoswch yn dawel ac yn llonydd, a chadwch weddill y daith yn fyr ac yn araf",
+                "why": "Gall glafoerio, dylyfu gên a llyfu gwefusau olygu ei fod yn teimlo'n sâl neu'n poeni. Mae seibiant tawel a thaith fer, araf yn helpu, a theithiau byrrach y tro nesaf (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "pressOn",
+                "status": "draft",
+                "label": "Daliwch ati a gyrru'n gyflymach, fel bod y daith drosodd yn gynt",
+                "why": "Mae taith gyflymach, fwy anwastad yn gwneud salwch teithio'n fwy tebygol, a gallai ci bach sâl, pryderus ofni'r car y tro nesaf. Arafwch a chymerwch seibiant (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Rhowch row iddo am lafoerio a ffwdanu",
+                "why": "Nid drygioni yw teimlo'n sâl. Mae rhoi row yn ychwanegu ofn, a gallai gysylltu'r car â chael row. Arhoswch yn dawel a stopiwch pan fydd yn ddiogel (S54, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

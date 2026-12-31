@@ -1,0 +1,275 @@
+{
+  "type": "sim-life-events",
+  "about": "Deutscher Entwurf für drei weitere Ereignisse aus dem Leben (content/en/lifeevents/scenarios2.json): nur Text, über das Englische gelegt (features/lifeevents/pack2.js). Braucht die Prüfung durch Muttersprachler (docs/i18n/translation-gaps.md) und die Prüfung des Englischen durch Tierarzt und Verhaltensberatung (HOLD-FOR-REVIEW).",
+  "status": "draft",
+  "items": [
+    {
+      "id": "newHome",
+      "status": "draft",
+      "title": "Umzug",
+      "body": "Umzugstag: Kisten, Umzugsleute und offene Türen, dann eine erste Nacht im neuen Zuhause.",
+      "text": "Plane den Umzugstag rund um deinen Welpen. Lass ihn an einem ruhigen, sicheren Ort bei jemandem, den er kennt, solange Türen offen stehen, und richte ihm dann im neuen Zuhause ein welpensicheres Zimmer mit eigenem Bett, Näpfen und Spielzeug ein. Prüfe Zäune und Tore im neuen Garten, behalte seinen Tagesablauf bei und aktualisiere die Kontaktdaten in seinem Mikrochip-Eintrag und auf seiner Marke.",
+      "debrief": "Ein Umzug ist eine große Veränderung für einen Welpen. Halte ihn am Umzugstag sicher und ruhig, nimm seine eigenen Sachen mit, behalte seinen Tagesablauf bei, lass sein Bett zuerst in deiner Nähe und prüfe, ob der neue Garten sicher ist.",
+      "beats": [
+        {
+          "id": "leMovePlan",
+          "status": "draft",
+          "card": {
+            "title": "Umzugstag",
+            "body": "Heute Vormittag kommt der Umzugswagen. Stundenlang gibt es Fremde, Lärm und offene Türen.",
+            "options": [
+              {
+                "id": "friendMinds",
+                "status": "draft",
+                "label": "Bitte jemanden, den er kennt, auf ihn aufzupassen, an einem ruhigen Ort weg von Kisten und offenen Türen, mit seinem Bett und etwas zum Kauen; richte ihm dann im neuen Zuhause ein welpensicheres Zimmer ein",
+                "why": "Ein ruhiger Ort mit jemandem, den er kennt, hält einen vollen, lauten Tag ruhig, und offene Türen sind ein leichter Weg nach draußen. Mach das neue Zimmer welpensicher, bevor er es erkundet (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "oneRoom",
+                "status": "draft",
+                "label": "Lass ihn in einem ruhigen Zimmer mit Bett, Wasser und etwas zum Kauen, häng ein Schild an die Tür, damit sie zu bleibt, und schau oft nach ihm",
+                "why": "Ein geschlossenes Zimmer mit seinen eigenen Sachen schützt ihn vor offenen Türen. Den Trubel hört er trotzdem; jemand Vertrautes in der Nähe ist noch besser (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "followAbout",
+                "status": "draft",
+                "label": "Lass ihn dir folgen, während die Kisten hinausgetragen werden; er gewöhnt sich an den Trubel",
+                "why": "Fremde, Lärm und offene Türen den ganzen Vormittag sind viel für einen jungen Welpen, und eine offene Tür ist ein leichter Weg nach draußen. Lass ihn an einem ruhigen, sicheren Ort (S13, S50).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leMoveNight",
+          "status": "draft",
+          "card": {
+            "title": "Erste Nacht im neuen Zuhause",
+            "body": "Schlafenszeit im neuen Haus. Alles riecht und klingt anders.",
+            "options": [
+              {
+                "id": "sameRoutine",
+                "status": "draft",
+                "label": "Behalte seinen Ablauf bei: sein eigenes Bett und seine Decke aus dem alten Zuhause in deiner Nähe, ein letzter Gang zu seinem neuen Löseplatz und ruhiger, kurzer Trost, wenn er aufwacht",
+                "why": "Vertraute Decken, sein gewohnter Ablauf und du in der Nähe helfen ihm, an einem fremden Ort zur Ruhe zu kommen. Stell sein Bett erst nach und nach weiter weg, wenn er sich eingewöhnt hat (S61, S63).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "newPlace",
+                "status": "draft",
+                "label": "Gleich richtig anfangen: ab heute Nacht ein neues Bett in einem Zimmer weit weg von dir",
+                "why": "Ein neues Haus und ein neues Bett weit weg in derselben Nacht sind sehr viel Veränderung auf einmal. Lass ihn zuerst in deiner Nähe und stell das Bett in kleinen Schritten weiter weg (S61, S63).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Mach die Tür zu und schimpf mit ihm, wenn er weint; er muss die Regeln im neuen Haus lernen",
+                "why": "Weinen an einem fremden Ort ist Sorge, kein Unfug. Schimpfen bringt Angst in die Nacht. Ruhiger, kurzer Trost hilft (S62, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "toddlerVisit",
+      "status": "draft",
+      "title": "Ein Kleinkind kommt zu Besuch",
+      "body": "Ein Zweijähriges kommt für den Nachmittag, und Kleinkinder sind schnell und greifen zu.",
+      "text": "Lass einen Welpen und ein kleines Kind nie allein zusammen, auch nicht für einen Moment. Nutze ein Kinderschutzgitter, damit jedes seinen eigenen Bereich hat, halte Bett, Futter und Spielzeug des Welpen außer Reichweite des Kindes und halte Begegnungen kurz und ruhig, mit einer erwachsenen Person direkt dabei. Greif beim ersten Anzeichen von Unbehagen ein, etwa Erstarren, Lippenlecken oder Wegdrehen.",
+      "debrief": "Kleinkinder und Welpen brauchen jeden Moment eine erwachsene Person dabei. Gib jedem einen eigenen Bereich, halte Kinder von einem Welpen fern, der frisst, kaut oder ruht, und greif bei den ersten Anzeichen von Unbehagen ein. Schimpf einen Welpen nie für eine Warnung.",
+      "beats": [
+        {
+          "id": "leToddlerPlan",
+          "status": "draft",
+          "card": {
+            "title": "Ein Kleinkind kommt",
+            "body": "Deine Cousine bringt ihr zweijähriges Kind für den Nachmittag mit.",
+            "options": [
+              {
+                "id": "gateWatch",
+                "status": "draft",
+                "label": "Stell ein Kinderschutzgitter auf, damit jedes seinen eigenen Bereich hat, räum Bett, Futter und Spielzeug des Welpen außer Reichweite und bleib jeden Moment dabei, wenn sie zusammen sind, mit kurzen, ruhigen Begrüßungen",
+                "why": "Ein Gitter gibt dem Welpen einen Rückzugsort, und eine erwachsene Person direkt dabei hält Begegnungen ruhig und kurz. Kleine Kinder und Welpen sollten nie allein zusammen sein (S13, S21, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "apart",
+                "status": "draft",
+                "label": "Halte sie diesmal getrennt: Der Welpe ruht hinter einem Kinderschutzgitter mit etwas zum Kauen, du bist in der Nähe, und er schaut nur zu",
+                "why": "Aus einem sicheren Bereich mit etwas zum Kauen zuzuschauen ist ein sanfter erster Schritt. Kurze, ruhige Begegnungen mit einer erwachsenen Person direkt dabei können später folgen (S13, S21).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "floorPlay",
+                "status": "draft",
+                "label": "Lass sie zusammen auf dem Boden spielen, während die Erwachsenen in der Küche plaudern",
+                "why": "Ein Kleinkind und ein Welpe, die allein spielen, können sich schnell gegenseitig erschrecken: Greifen, Quietschen und Zwicken. Eine erwachsene Person sollte jeden Moment dabei sein (S13, S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leToddlerChew",
+          "status": "draft",
+          "card": {
+            "title": "Zu nah",
+            "body": "Das Kleinkind krabbelt zum Welpen, während er in seinem Bett kaut. Der Welpe wird still und steif.",
+            "options": [
+              {
+                "id": "stepIn",
+                "status": "draft",
+                "label": "Heb oder führ das Kleinkind ruhig weg, lass den Welpen in Ruhe kauen und stell das Gitter wieder zwischen die beiden",
+                "why": "Erstarren ist eine Warnung, dass er sich unwohl fühlt. Früh einzugreifen, bevor er knurren muss, schützt beide. Halte Kinder von einem Welpen fern, der frisst, kaut oder ruht (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "takeChew",
+                "status": "draft",
+                "label": "Nimm dem Welpen das Kauteil weg, damit er teilen lernt",
+                "why": "Wenn er sein Kauteil genau dann verliert, wenn ein Kind näher kommt, lernt er, dass Kinder Verlust bedeuten, und er verteidigt Dinge vielleicht stärker. Bring lieber das Kind weg (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "leaveThem",
+                "status": "draft",
+                "label": "Lass sie machen; sie müssen lernen, miteinander auszukommen",
+                "why": "Ein steifer, stiller Welpe bittet um Abstand. Allein gelassen kann die nächste Stufe auf der Leiter ein Knurren oder Schnappen sein. Greif früh ein (S35).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Schimpf mit dem Welpen, weil er steif wird",
+                "why": "Für eine Warnung zu schimpfen kann ihm beibringen, die Warnung nächstes Mal wegzulassen, und macht Kinder beunruhigender. Bring lieber das Kind weg (S35, S54).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "firstCarTrip",
+      "status": "draft",
+      "title": "Eine erste Autofahrt",
+      "body": "Die Familie möchte den Welpen kennenlernen, eine Autofahrt entfernt, und er war seit dem Einzug nicht mehr im Auto.",
+      "text": "Gewöhne ihn nach und nach ans Autofahren: ein paar Minuten im stehenden Auto mit Leckerchen, dann kurze, langsame Fahrten. Sichere ihn immer gut, in einer befestigten Box oder mit einem Geschirr am Sicherheitsgurt, nie lose oder auf dem Schoß. Keine große Mahlzeit direkt davor, mach Pausen, bleib ruhig, wenn ihm übel wird, und lass ihn nie allein in einem geparkten Auto.",
+      "debrief": "Fang beim Autofahren klein an: erst das stehende Auto, dann kurze, langsame Fahrten, immer gut gesichert. Wenn er sabbert, gähnt oder sich die Lippen leckt, ist ihm vielleicht übel: Halte an, wenn es sicher ist, bleib ruhig und mach die nächsten Fahrten kürzer. Sprich mit deiner Tierarztpraxis, wenn die Reiseübelkeit anhält.",
+      "beats": [
+        {
+          "id": "leCarPlan",
+          "status": "draft",
+          "card": {
+            "title": "Besuch bei der Familie",
+            "body": "Deine Familie hat gefragt, ob du den Welpen heute Nachmittag mitbringst, eine Autofahrt entfernt.",
+            "options": [
+              {
+                "id": "practiseFirst",
+                "status": "draft",
+                "label": "Erst üben: ein paar Minuten im stehenden Auto mit Leckerchen, dann eine kurze, langsame Fahrt in einer befestigten Box; bitte deine Familie, diesmal zu dir zu kommen",
+                "why": "Kurze, langsame, sanfte Fahrten, aufgebaut vom stehenden Auto aus, helfen einem Welpen, sich im Auto sicher und weniger übel zu fühlen. Sichere ihn immer gut (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "crateBreaks",
+                "status": "draft",
+                "label": "Fahr los, mit ihm gut gesichert in einer befestigten Box, ohne große Mahlzeit direkt davor, mit einem Handtuch und einer Pause unterwegs",
+                "why": "Gut gesichert, mit eher leerem Magen und einer Pause, ist eine vernünftige Art zu reisen. Eine so lange erste Fahrt kann ihm trotzdem übel machen, daher sind kurze Übungsfahrten vorher noch besser (S64, S65, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "onLap",
+                "status": "draft",
+                "label": "Lass ihn vorne auf jemandes Schoß sitzen, damit er sich sicher fühlt",
+                "why": "Ein Welpe auf dem Schoß ist nicht gut gesichert und kann die fahrende Person ablenken; wenn du stark bremsen musst, ist er nicht sicher. Nutze eine befestigte Box oder ein Autogeschirr am Sicherheitsgurt (S64, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "looseMeal",
+                "status": "draft",
+                "label": "Gib ihm vorher eine große Mahlzeit, damit er ruhig ist, und lass ihn die ganze Fahrt frei auf dem Rücksitz herumlaufen",
+                "why": "Lose im Auto ist er nicht sicher und hat vielleicht Angst, und ein voller Magen macht Reiseübelkeit wahrscheinlicher. Sichere ihn und gib direkt davor keine große Mahlzeit (S64, S65, S66).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        },
+        {
+          "id": "leCarQueasy",
+          "status": "draft",
+          "card": {
+            "title": "Sabbern während der Fahrt",
+            "body": "Während der Fahrt fängt der Welpe an zu sabbern, zu gähnen und sich die Lippen zu lecken.",
+            "options": [
+              {
+                "id": "stopCalm",
+                "status": "draft",
+                "label": "Such eine sichere Stelle zum Anhalten, öffne ein Fenster einen Spalt für frische Luft, bleib ruhig und leise und halte den Rest der Fahrt kurz und langsam",
+                "why": "Sabbern, Gähnen und Lippenlecken können heißen, dass ihm übel ist oder er sich sorgt. Eine ruhige Pause und eine kurze, langsame Fahrt helfen, und nächstes Mal kürzere Fahrten (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "pressOn",
+                "status": "draft",
+                "label": "Weiterfahren und schneller fahren, damit die Fahrt früher vorbei ist",
+                "why": "Eine schnellere, holprigere Fahrt macht Reiseübelkeit wahrscheinlicher, und ein Welpe, dem übel ist und der sich sorgt, fürchtet das Auto vielleicht nächstes Mal. Fahr langsamer und mach eine Pause (S64, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              },
+              {
+                "id": "tellOff",
+                "status": "draft",
+                "label": "Schimpf mit ihm, weil er sabbert und unruhig ist",
+                "why": "Übelkeit ist kein Unfug. Schimpfen bringt Angst dazu, und er verbindet das Auto vielleicht mit Ärger. Bleib ruhig und halte an, wenn es sicher ist (S54, S65).",
+                "reviewer": "",
+                "reviewedAt": ""
+              }
+            ]
+          },
+          "reviewer": "",
+          "reviewedAt": ""
+        }
+      ],
+      "reviewer": "",
+      "reviewedAt": ""
+    }
+  ]
+}

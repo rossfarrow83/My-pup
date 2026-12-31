@@ -78,6 +78,7 @@ const DEFAULTS = {
                          // default since December 2026 (the owner's decision); set wideLayouts: false in config.js to switch off; remotely only off
   lifeEvents: true,      // life events in the puppy simulation (work day, family party, thunderstorm night, something it ate, weekend away) on the later key days and in the practice room; wording still a draft for the vet and behaviourist review (docs/life-events.md); on by
                          // default since December 2026 (the owner's decision); set lifeEvents: false in config.js to switch off; remotely only off
+  lifeEvents2: false,    // 3 more draft life events, with lifeEvents (docs/life-events.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

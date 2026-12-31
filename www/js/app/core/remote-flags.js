@@ -86,6 +86,7 @@ export const REMOTE_POLICY = {
   onboarding2:    { off: true,  on: false },                      // the first run, second version: a release decides; remotely only off (docs/onboarding2.md)
   lifeEvents:     { off: true,  on: false },                      // draft life events in the simulation: a release decides, after the vet and behaviourist review (docs/life-events.md); remotely only off
   wideLayouts:    { off: true,  on: false },                      // layouts for every screen size: a release decides; remotely only off (docs/devices.md)
+  lifeEvents2:    { off: true,  on: false },
   pilotSurveys:   { off: true,  on: false },                      // pilot surveys: a release decides, after the legal review (docs/pilot-surveys.md); remotely only off                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 

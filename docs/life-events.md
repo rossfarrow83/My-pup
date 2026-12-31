@@ -98,6 +98,79 @@ statistic, price, organisation or contact is given.
 - **Numbers.** Every carry-forward amount, the 6-in-10 chance after "watch and wait", the visit lengths and times of
   day are game numbers, listed in each event's `assumptions`.
 
+## Three more life events (`lifeEvents2` flag, off)
+
+**Status: off by default** (`lifeEvents2: false` in `core/flags.js` DEFAULTS and `www/config.js`; a remote switch may
+turn it off but never on). It works only with `lifeEvents` on. **HOLD-FOR-REVIEW:** everything below is a draft for
+the vet and behaviourist, exactly like the first five (status `draft`, empty `reviewer` and `reviewedAt`, area
+`lifeevents` in the review plan, `npm run review:export`); do not switch it on before that review.
+
+Three more events in the same format, on the same engine and in the same pool as the first five
+(`content/en/lifeevents/scenarios2.json`, bundled into `features/lifeevents/data2.generated.js`):
+
+| Event | Key day (trial) | Cards | What it teaches |
+|---|---|---|---|
+| Moving house (`newHome`) | 3 (13 weeks), about 09:30 | "Moving day": someone it knows looks after it somewhere quiet, then one puppy-proofed room in the new home (best); one quiet shut room with its bed, water and a chew (good); let it follow you about (poor). Then, at bedtime, "First night in the new home": its own bed and bedding near you, a last trip out, calm brief comfort (best); a new bed far away from tonight (poor); shut the door and tell it off (harmful). | Keep it safe and calm on the day; bring its own things; keep its routine; check the new garden is secure; update its microchip record and tag (general guidance, no legal claim). |
+| A toddler comes to visit (`toddlerVisit`) | 3, about 11:00 | "A toddler on the way": a baby gate, its things out of reach, an adult with them every moment, short calm hellos (best); keep them apart, the puppy watching from behind a gate with a chew (good); let them play on the floor while the grown-ups chat elsewhere (poor). About 30 minutes later, "Too close" (it goes still and stiff while chewing): calmly move the child away and put the gate back (best); take the chew away (poor); leave them to it (poor); tell the puppy off (harmful). | Never leave a puppy and a young child together; give each their own space; keep children away from a puppy that is eating, chewing or resting; going still and stiff is a warning, never punish it. |
+| A first trip in the car (`firstCarTrip`) | 2 (10 weeks), about 15:00 | "Off to see family": practise first in the parked car, then a short slow drive in a secured crate, and ask the family to visit this time (best); go, crated, no big meal, a towel and a break (good; 2 in 10 queasy); on a lap in the front (poor); a big meal and loose on the back seat (harmful). Then "Drooling on the drive": stop somewhere safe, fresh air, calm, keep it short (best); drive on faster (poor); tell it off (harmful). A queasy puppy meets the simulation's own "Sick in the car" card. | Build up car travel in small steps; always safely restrained (a secured crate or a harness clipped to a seat belt), never loose or on a lap; no big meal just before; never leave it alone in a parked car. |
+
+Consequences are the simulation's own, as for the five: exposures (delivery people, children, the car), visitors
+(calm and briefed or lively children), `giveChew`, `puppyProof`, `comfort`, `stepIn`, `giveSpace`, `tellOff`, the
+`carSick` condition and carry-forward effects (crate worry, restlessness, separation distress, child wariness, travel
+worry; mouthing). Outcomes: `newHome` crate worry and restlessness lower; `toddlerVisit` child wariness and mean stress
+lower; `firstCarTrip` travel worry lower and confidence in the car higher. Money is 0 on every option: no prices.
+
+**How they come up.** Their first cards are in the first pack's `lifeEvents` pool (one life event at most per later
+key day, a seeded pick from all eight): the car trip on key day 2 with the storm and the wrapper; the move and the
+toddler on key day 3 with the work day, the party and the weekend away. They are listed on the set-up screen after the
+five ("Practise"), in the practice room, the reports' "What we learned" and the day's debrief, through the same
+`ui.js`. Placed to avoid the puppy's own `carTravel` (key day 3) and `visitorsAndChild` (key day 2) on the same day.
+
+**Flag behaviour.**
+- **Off (as shipped).** `main.js` never loads `features/lifeevents/more.js`; `pack2.js`, `data2.generated.js` and
+  `scenarios2.json` are never fetched; the simulation is exactly as before with the five (`tests/life-events2.js`
+  section 1, `tests/sim/life-events2.test.mjs` "flag off").
+- **`lifeEvents2` on, `lifeEvents` off.** Nothing of either is loaded: `main.js` loads `more.js` only with both on,
+  and `withMoreLifeEvents` adds nothing without the first pack's pool.
+- **On.** `more.js` (about 2 KB, after the first screen, `later(..., { after: true })`, so nothing before the Road)
+  registers a second pack after the first in `simui/load.js` `SIM_PACKS`, only if the simulation will be used.
+- **Switched off remotely.** A save with one of their cards open loads without that card and plays on
+  (`dropUnknownCards`). No new analytics event: their cards report through `sim_decision`, like every card.
+
+**Tests.** `tests/sim/life-events2.test.mjs`: content rules, graded options, kind wording (no doses, laws, prices,
+numbers), flag off, determinism and save and load, the careful carer never failing over `SIM_SEEDS` seeds (200:
+finished, every choice careful, as good, nothing left for later), good beating poor on each event's own outcome over
+`SIM_LIFE_SEEDS` seeds, random choices always finishing with the state sound, quick trials with both packs.
+`tests/life-events2.js` in the browser. Measured while building (150 seeds each): the careful carer never failed;
+poor handling always left something for later; the second outcome was no worse in 100% (move, restlessness), 98%
+(toddler, mean stress) and 100% (car, confidence in the car) of seeds.
+
+**Owner steps.** 1. Send the `lifeevents` area for review (`npm run review:export`); the three new events have an
+`assumptions` list with a question each. 2. After review, update `scenarios2.json`, run
+`node tools/lifeevents-bundle-data.mjs` and `npm run sw`. 3. Native review of `de` and `cy` `scenarios2.json`.
+4. Switch on with `lifeEvents2: true` in `www/config.js` (and DEFAULTS) only after 1 to 3, and legal items P170 and
+P171 (`docs/legal-review-list.md`).
+
+**For the vet and behaviourist (HOLD-FOR-REVIEW).**
+- **Move.** Is keeping it with someone it knows, away from the house on moving day, the best advice, or is one shut
+  room enough at 13 weeks? Should a move show a short setback in toilet training? Is the microchip and tag wording
+  right, and should it say more for Wales and Scotland? (General guidance only; no law or database is named.)
+- **Toddler.** A baby gate with short, calm hellos at 13 weeks, or apart altogether? Is "take the chew away so it
+  learns to share" fairly graded poor rather than harmful? The game has no toddler of its own: the existing calm and
+  lively children categories play one.
+- **Car.** Is half an hour too long for a first trip at 10 weeks, even crated with a break? Are drooling, yawning and
+  lip licking the right early signs of car sickness? Is the restraint wording right ("a secured crate or a harness
+  clipped to a seat belt", "never loose or on a lap", "never leave it alone in a parked car"), and should it mention a
+  dog guard for the boot? The puppy's own `carTravel` scenario (key day 3) says it "has not been in the car since the
+  day it came home": if the car trip came up on key day 2 of the same trial that line is not quite true; is that worth
+  rewording?
+- **Numbers.** Every carry-forward amount, the 2, 5 and 6 in 10 chances of car sickness, visit lengths and times of
+  day are game numbers, listed in each event's `assumptions`; none is a statistic.
+
+Files: `content/{en,de,cy}/lifeevents/scenarios2.json`, `features/lifeevents/more.js`, `pack2.js`,
+`data2.generated.js`, `pack.js` (`addLifeIds`), `tools/lifeevents-bundle-data.mjs` (both bundles),
+`tests/sim/life-events2.test.mjs`, `tests/life-events2.js`.
+
 ## Files
 
 `www/content/en/lifeevents/scenarios.json` (the pack), `www/content/{de,cy}/lifeevents/scenarios.json` (text only),

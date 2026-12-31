@@ -1,0 +1,957 @@
+{
+ "type": "sim-life-events",
+ "version": 1,
+ "about": "More life events for the puppy simulation (lifeEvents2 flag, with lifeEvents; docs/life-events.md): moving house, a toddler visiting and a first trip in the car. Same shape as lifeevents/scenarios.json (beats with graded options, a why and a lesson, practice set-up, outcome measures, carry-forward effects) and laid onto the simulation's data after the first five, only when both flags are on. Each first beat names the pool 'lifeEvents' (defined in lifeevents/scenarios.json), so on a key day one life event at most comes up, from the eight. 'debrief' is the 'What we learned' line. Every number not from a source is a game assumption (tag GA). Draft: HOLD-FOR-REVIEW, needs vet and behaviourist review.",
+ "status": "draft",
+ "items": [
+  {
+   "id": "newHome",
+   "status": "draft",
+   "lifeEvent": true,
+   "tag": "S",
+   "sourceIds": [
+    "S13",
+    "S50",
+    "S61",
+    "S62",
+    "S63"
+   ],
+   "lesson": "L2-first-days",
+   "title": "Moving house",
+   "body": "Moving day: boxes, removal people and open doors, then a first night in a new home.",
+   "text": "Plan moving day around your puppy. Keep it somewhere quiet and safe with someone it knows while doors stand open, then settle it into one puppy-proofed room in the new home with its own bed, bowls and toys. Check the new garden's fences and gates, keep its routine, and update the contact details on its microchip record and its tag.",
+   "debrief": "A move is a big change for a puppy. Keep it safe and calm on the day, bring its own things, keep its routine and its bed near you at first, and check the new garden is secure.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 555,
+    "leadMinutes": 15,
+    "tailMinutes": 60
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "crateWorry",
+     "better": "lower"
+    },
+    {
+     "kind": "carry",
+     "key": "restless",
+     "better": "lower"
+    }
+   ],
+   "beats": [
+    {
+     "id": "leMovePlan",
+     "status": "draft",
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 570,
+      "minuteTo": 600,
+      "pool": "lifeEvents"
+     },
+     "tag": "S",
+     "sourceIds": [
+      "S13",
+      "S50"
+     ],
+     "card": {
+      "title": "Moving day",
+      "body": "The removal van comes this morning. There will be strangers, noise and open doors for hours.",
+      "options": [
+       {
+        "id": "friendMinds",
+        "status": "draft",
+        "label": "Ask someone it knows to look after it somewhere quiet, away from the boxes and open doors, with its bed and a chew; then settle it into one puppy-proofed room in the new home",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "giveChew"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "puppyProof"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "restless",
+          "value": -0.02
+         }
+        ],
+        "why": "A quiet place with someone it knows keeps a busy, noisy day calm, and open doors are an easy way out. Puppy-proof the new room before it explores (S13, S50).",
+        "lesson": "L3-puppy-proofing",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "oneRoom",
+        "status": "draft",
+        "label": "Keep it in one quiet room with its bed, water and a chew, a sign on the door to keep it shut, and check on it often",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "giveChew"
+          }
+         },
+         {
+          "op": "expose",
+          "category": "delivery",
+          "intensity": 1,
+          "minutes": 10,
+          "canRetreat": true,
+          "paired": false,
+          "forced": false
+         }
+        ],
+        "why": "A shut room with its own things keeps it safe from open doors. It will still hear the bustle, so someone it knows nearby is even better (S13, S50).",
+        "lesson": "L3-puppy-proofing",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "followAbout",
+        "status": "draft",
+        "label": "Let it follow you about while the boxes go out; it will get used to the bustle",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "delivery",
+          "intensity": 3,
+          "minutes": 30,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "restless",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Strangers, noise and open doors all morning are a lot for a young puppy, and an open door is an easy way out. Keep it somewhere quiet and safe (S13, S50).",
+        "lesson": "L8-socialisation",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leMoveNight",
+     "status": "draft",
+     "afterMinutes": 705,
+     "tag": "S",
+     "sourceIds": [
+      "S61",
+      "S62",
+      "S63"
+     ],
+     "card": {
+      "title": "First night in the new home",
+      "body": "Bedtime in the new house. Everything smells and sounds different.",
+      "options": [
+       {
+        "id": "sameRoutine",
+        "status": "draft",
+        "label": "Keep its routine: its own bed and bedding from the old home, near you, a last trip to its new toilet spot, and calm, brief comfort if it wakes",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "comfort",
+           "brief": true
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": -0.03
+         }
+        ],
+        "why": "Familiar bedding, its usual routine and you nearby help it settle in a strange place. Move its bed further away slowly once it is settled (S61, S63).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "newPlace",
+        "status": "draft",
+        "label": "Start as you mean to go on: a new bed in a room far from you from tonight",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         },
+         {
+          "op": "carry",
+          "carry": "separationDistress",
+          "value": 0.05,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A new house and a far-off new bed on the same night is a lot of change at once. Keep it near you at first and move the bed in small steps (S61, S63).",
+        "lesson": "L4-sleep",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Shut the door, and tell it off if it cries; it has to learn the new house rules",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "crateWorry",
+          "value": 0.25,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Crying in a strange place is worry, not naughtiness. Telling it off adds fear to the night. Calm, brief comfort helps (S62, S54).",
+        "lesson": "L4-sleep",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "nh-day",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Moving day is played in the same rooms: the new home's layout is not modelled. The removal people are played as an exposure to delivery people (1 for hearing them from a shut room, 3 for following you about with no way to retreat). The first night is a bedtime card at about 21:15.",
+     "ask": "Is keeping it with someone it knows, away from the house on moving day, the best advice, or is one shut room enough at 13 weeks?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "nh-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Following you about +0.2 restlessness; a far new bed +0.2 crate worry and +0.05 separation distress; told off +0.25 crate worry (each scaled by sensitivity). A quiet day and its routine lower them a little.",
+     "ask": "Should a move also show a short setback in toilet training in the new home?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "nh-chip",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The advice to update its microchip record and tag after a move is general guidance; the game does not say what the law requires or name any database.",
+     "ask": "Is the wording about the microchip record and tag right, and should it say more for owners in Wales and Scotland?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "toddlerVisit",
+   "status": "draft",
+   "lifeEvent": true,
+   "tag": "S",
+   "sourceIds": [
+    "S13",
+    "S21",
+    "S35",
+    "S54"
+   ],
+   "lesson": "L9-children",
+   "title": "A toddler comes to visit",
+   "body": "A two-year-old is coming for the afternoon, and toddlers move fast and grab.",
+   "text": "Never leave a puppy and a young child together, even for a moment. Use a baby gate so each has their own space, keep the puppy's bed, food and toys out of the child's reach, and keep meetings short and calm with an adult right there. Step in at the first sign of worry, such as freezing, lip licking or turning away.",
+   "debrief": "Toddlers and puppies need an adult with them every moment. Give each their own space, keep children away from a puppy that is eating, chewing or resting, and step in at the first signs of worry. Never tell a puppy off for a warning.",
+   "practice": {
+    "ageDays": 91,
+    "startMinute": 645,
+    "leadMinutes": 15,
+    "tailMinutes": 60
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "childWariness",
+     "better": "lower"
+    },
+    {
+     "kind": "meanStress",
+     "key": "stress",
+     "better": "lower"
+    }
+   ],
+   "beats": [
+    {
+     "id": "leToddlerPlan",
+     "status": "draft",
+     "when": {
+      "keyDay": 3,
+      "minuteFrom": 660,
+      "minuteTo": 690,
+      "pool": "lifeEvents"
+     },
+     "tag": "S",
+     "sourceIds": [
+      "S13",
+      "S21",
+      "S35"
+     ],
+     "card": {
+      "title": "A toddler on the way",
+      "body": "Your cousin is bringing their two-year-old round for the afternoon.",
+      "options": [
+       {
+        "id": "gateWatch",
+        "status": "draft",
+        "label": "Put up a baby gate so each has their own space, keep the puppy's bed, food and toys out of reach, and stay with them every moment they are together, with short, calm hellos",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 15
+        },
+        "effects": [
+         {
+          "op": "visitor",
+          "category": "childrenCalm",
+          "style": "calm",
+          "minutes": 120,
+          "briefed": true,
+          "childJob": true
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": -0.03
+         }
+        ],
+        "why": "A gate gives the puppy a place to retreat, and an adult right there keeps meetings calm and short. Young children and puppies should never be left alone together (S13, S21, S35).",
+        "lesson": "L9-children",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "apart",
+        "status": "draft",
+        "label": "Keep them apart this time: the puppy rests behind a baby gate with a chew, with you nearby, and only watches",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "giveChew"
+          }
+         },
+         {
+          "op": "expose",
+          "category": "childrenCalm",
+          "intensity": 1,
+          "minutes": 10,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         }
+        ],
+        "why": "Watching from a safe place with a chew is a gentle first step. Short, calm meetings with an adult right there can come next (S13, S21).",
+        "lesson": "L9-children",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "floorPlay",
+        "status": "draft",
+        "label": "Let them play together on the floor while the grown-ups chat in the kitchen",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "visitor",
+          "category": "childrenLively",
+          "style": "excited",
+          "minutes": 120,
+          "briefed": false,
+          "childJob": false
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         },
+         {
+          "op": "habit",
+          "key": "mouth",
+          "value": 0.03
+         }
+        ],
+        "why": "A toddler and a puppy left to play on their own can soon frighten each other: grabbing, squealing and nipping. An adult should be with them every moment (S13, S35).",
+        "lesson": "L9-children",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leToddlerChew",
+     "status": "draft",
+     "afterMinutes": 30,
+     "tag": "S",
+     "sourceIds": [
+      "S35",
+      "S54"
+     ],
+     "card": {
+      "title": "Too close",
+      "body": "The toddler crawls over to the puppy while it is chewing in its bed. The puppy goes still and stiff.",
+      "options": [
+       {
+        "id": "stepIn",
+        "status": "draft",
+        "label": "Calmly lift or lead the toddler away, leave the puppy to chew in peace, and put the gate back between them",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 5
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "stepIn"
+          }
+         },
+         {
+          "op": "action",
+          "action": {
+           "type": "giveSpace"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": -0.02
+         }
+        ],
+        "why": "Going still is a warning that it is worried. Stepping in early, before it needs to growl, keeps both safe. Keep children away from a puppy that is eating, chewing or resting (S35).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "takeChew",
+        "status": "draft",
+        "label": "Take the chew away from the puppy so it learns to share",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         },
+         {
+          "op": "add",
+          "path": "needs.stress",
+          "value": 10
+         }
+        ],
+        "why": "Losing its chew just as a child comes close teaches it that children mean losing things, and it may guard them more. Move the child away instead (S35).",
+        "lesson": "L9-reading",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "leaveThem",
+        "status": "draft",
+        "label": "Leave them to it; they need to learn to get along",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A stiff, still puppy is asking for space. Left alone, the next step up the ladder may be a growl or a snap. Step in early (S35).",
+        "lesson": "L9-reading",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell the puppy off for going stiff",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "childWariness",
+          "value": 0.25,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Telling it off for a warning can teach it to skip the warning next time, and makes children more worrying. Move the child away instead (S35, S54).",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "tv-visit",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The visit is played as one visit from a calm, briefed child with a job for the gate plan, or a lively, excited child otherwise, lasting two hours unless you end it. A toddler is played with the existing children categories: the game has no toddler of its own.",
+     "ask": "Is a baby gate with short, calm hellos right at 13 weeks, or should a puppy and a toddler stay apart altogether?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "tv-carry",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Floor play with no adult +0.2 child wariness, the chew taken +0.15, left to it +0.2, told off +0.25 (each scaled by sensitivity). Stepping in and the gate plan lower it a little.",
+     "ask": "Is 'take the chew away so it learns to share' fairly graded as poor rather than harmful?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "firstCarTrip",
+   "status": "draft",
+   "lifeEvent": true,
+   "tag": "S",
+   "sourceIds": [
+    "S64",
+    "S65",
+    "S66"
+   ],
+   "lesson": "L10-travel",
+   "title": "A first trip in the car",
+   "body": "Family want to meet the puppy, a drive away, and it has not been in the car since it came home.",
+   "text": "Build up to car journeys: a few minutes in the parked car with treats, then short, slow drives. Always keep it safely restrained, in a secured crate or with a harness clipped to a seat belt, never loose or on a lap. Avoid a big meal just before, take breaks, stay calm if it feels sick, and never leave it alone in a parked car.",
+   "debrief": "Start car travel small: the parked car, then short, slow trips, always safely restrained. If it drools, yawns or licks its lips, it may feel sick: stop when it is safe, stay calm and keep the next trips shorter. Talk to your vet if car sickness carries on.",
+   "practice": {
+    "ageDays": 70,
+    "startMinute": 885,
+    "leadMinutes": 15,
+    "tailMinutes": 90
+   },
+   "outcome": [
+    {
+     "kind": "carry",
+     "key": "travelWorry",
+     "better": "lower"
+    },
+    {
+     "kind": "social",
+     "key": "car",
+     "better": "higher"
+    }
+   ],
+   "beats": [
+    {
+     "id": "leCarPlan",
+     "status": "draft",
+     "when": {
+      "keyDay": 2,
+      "minuteFrom": 900,
+      "minuteTo": 930,
+      "pool": "lifeEvents"
+     },
+     "tag": "S",
+     "sourceIds": [
+      "S64",
+      "S65",
+      "S66"
+     ],
+     "card": {
+      "title": "Off to see family",
+      "body": "Your family have asked you to bring the puppy over this afternoon, a drive away.",
+      "options": [
+       {
+        "id": "practiseFirst",
+        "status": "draft",
+        "label": "Practise first: a few minutes in the parked car with treats, then a short, slow drive in a secured crate; ask your family to visit you this time",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 20
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 1,
+          "minutes": 5,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": -0.05
+         }
+        ],
+        "why": "Short, slow, gentle trips, built up from the parked car, help a puppy feel safe and less sick in the car. Always keep it safely restrained (S64, S65).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "crateBreaks",
+        "status": "draft",
+        "label": "Go, with it safely restrained in a secured crate, no big meal just before, a towel, and a break on the way",
+        "grade": "good",
+        "costs": {
+         "money": 0,
+         "timeMin": 45
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 2,
+          "minutes": 30,
+          "canRetreat": true,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "condition",
+          "condition": "carSick",
+          "chance": 0.2
+         }
+        ],
+        "why": "Safely restrained, with an empty-ish tummy and a break, is a fair way to travel. A first trip this long may still make it queasy, so short practice trips first are even better (S64, S65, S66).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "onLap",
+        "status": "draft",
+        "label": "Hold it on someone's lap in the front so it feels safe",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 45
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 3,
+          "minutes": 30,
+          "canRetreat": false,
+          "paired": true,
+          "forced": false
+         },
+         {
+          "op": "condition",
+          "condition": "carSick",
+          "chance": 0.5,
+          "carryChance": {
+           "carry": "travelWorry",
+           "mul": 0.3
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A puppy on a lap is not safely restrained and can distract the driver; it is not safe if you have to brake hard. Use a secured crate or a car harness clipped to a seat belt (S64, S66).",
+        "lesson": "L10-travel",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "looseMeal",
+        "status": "draft",
+        "label": "Give it a big meal first so it is settled, and let it roam loose on the back seat for the whole drive",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 45
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 4,
+          "minutes": 30,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "condition",
+          "condition": "carSick",
+          "chance": 1
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": 0.25,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Loose in the car it is not safe and may be frightened, and a full tummy makes car sickness more likely. Keep it restrained, with no big meal just before (S64, S65, S66).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leCarQueasy",
+     "status": "draft",
+     "afterMinutes": 20,
+     "tag": "S",
+     "sourceIds": [
+      "S64",
+      "S65"
+     ],
+     "card": {
+      "title": "Drooling on the drive",
+      "body": "On the drive, the puppy starts drooling, yawning and licking its lips.",
+      "options": [
+       {
+        "id": "stopCalm",
+        "status": "draft",
+        "label": "Find a safe place to stop, open a window a little for fresh air, stay calm and quiet, and keep the rest of the drive short and slow",
+        "grade": "best",
+        "costs": {
+         "money": 0,
+         "timeMin": 10
+        },
+        "effects": [
+         {
+          "op": "add",
+          "path": "needs.stress",
+          "value": -10
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": -0.03
+         }
+        ],
+        "why": "Drooling, yawning and lip licking can mean it feels sick or worried. A calm break and a short, slow drive help, and shorter trips next time (S64, S65).",
+        "lesson": "L10-travel",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "pressOn",
+        "status": "draft",
+        "label": "Keep going and drive faster, so the trip is over sooner",
+        "grade": "poor",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "expose",
+          "category": "car",
+          "intensity": 3,
+          "minutes": 20,
+          "canRetreat": false,
+          "paired": false,
+          "forced": false
+         },
+         {
+          "op": "condition",
+          "condition": "carSick",
+          "chance": 0.6,
+          "carryChance": {
+           "carry": "travelWorry",
+           "mul": 0.3
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": 0.15,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "A faster, bumpier drive makes car sickness more likely, and a sick, worried puppy may dread the car next time. Slow down and take a break (S64, S65).",
+        "lesson": "L10-travel",
+        "onExpire": true,
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Tell it off for drooling and fussing",
+        "grade": "harmful",
+        "costs": {
+         "money": 0,
+         "timeMin": 0
+        },
+        "effects": [
+         {
+          "op": "action",
+          "action": {
+           "type": "tellOff"
+          }
+         },
+         {
+          "op": "carry",
+          "carry": "travelWorry",
+          "value": 0.2,
+          "scaleBy": "sensitivity"
+         }
+        ],
+        "why": "Feeling sick is not naughtiness. Telling it off adds fear, and it may link the car with being scolded. Stay calm and stop when it is safe (S54, S65).",
+        "lesson": "L8-rewards",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "ct2-exposure",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "Practice in the parked car then five minutes is intensity 1; a crated 30-minute trip is 2; on a lap 3 with no way to retreat; loose on the back seat 4. The drive itself is played as an exposure at home: the journey, the family visit and the way back are not modelled.",
+     "ask": "Is half an hour too long for a first trip at 10 weeks, even in a crate with a break?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "ct2-sick",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The chance of the 'Sick in the car' health card: 2 in 10 crated with a break, 5 in 10 on a lap, always loose after a big meal, 6 in 10 when driving on faster (raised by travel worry, as for the existing car journey). These are game numbers, not statistics.",
+     "ask": "Are drooling, yawning and lip licking the right early signs to show for car sickness in a puppy?",
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "ct2-restraint",
+     "status": "draft",
+     "tag": "GA",
+     "sourceIds": [],
+     "note": "The game says 'safely restrained, in a secured crate or with a harness clipped to a seat belt' and 'never loose or on a lap', and 'never leave it alone in a parked car', as general guidance; it does not say what the law requires.",
+     "ask": "Is the restraint wording right, and should the card mention a dog guard for the boot as well?",
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}
