@@ -10,12 +10,17 @@
    and the day's debrief (ui.js). With the flag off none of this is fetched and the simulation is exactly as before. */
 import { varyText } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
+import { preloadModule } from "../../core/lazy.js";
 import { SIM_PACK_FILES, SIM_PACKS, SIM_WANTED } from "../simui/load.js";
 
 export const LIFE2_WANTED = SIM_WANTED && flag("lifeEvents") === true && flag("lifeEvents2") === true;
 
 if (LIFE2_WANTED) {
-  SIM_PACK_FILES.push("./features/lifeevents/pack2.js", "./features/lifeevents/data2.generated.js");
+  const files = ["./features/lifeevents/pack2.js", "./features/lifeevents/data2.generated.js"];
+  SIM_PACK_FILES.push(...files);
+  /* This module runs after the first screen, and the simulation may have started fetching its files already (loadSim
+     preloads SIM_PACK_FILES once): fetch these now too, so the pack adds no wait of its own. */
+  files.forEach(preloadModule);
   SIM_PACKS.push(async (raw, locale) => {
     const [pack, pack2, ui] = await Promise.all([import("./pack.js"), import("./pack2.js"), import("./ui.js")]);
     /* Only on top of the first five (their pool): without them these would never be picked, so nothing is added. */
