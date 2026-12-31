@@ -29,12 +29,25 @@ async function scan(p, why) {
     seen.add(sig);
     /* A scroll the app has just started (a card brought into view smoothly) ends first: resized in the middle of it,
        the screen would be left half way (with the tablet layouts, wideLayouts, the place on the screen is kept across
-       a resize), not as the person would see it. Until nothing has moved for 150 ms; at most 1.5 s. */
+       a resize), not as the person would see it. Until nothing has moved for 150 ms; at most 1.5 s.
+       The same for anything that can be tapped and is still moving, and for a one-off animation still playing (a card
+       sliding or fading in, a button's bounce): axe measures where a target is and how far it is from the next one
+       (target-size) and the colours as drawn (color-contrast), so caught half way it reports a screen nobody sees at
+       rest (docs/ci.md, "Flaky checks"). Endless decorative loops, and animations that would outlast the wait, are left
+       alone (the motion checks in tests/a11y.js cover them), and so is the simulation's puppy, which walks for as long as the day runs: what it can overlap is
+       the documented exception in tests/lib/a11y-rules.js. */
     {
       /* read from here, not timed in the page: a suite may have the page's clock stopped (page.clock) */
-      const pos = () => p.evaluate(() => [...document.querySelectorAll('*')].map((e) => e.scrollTop).join()).catch(() => null);
+      const pos = () => p.evaluate(() => {
+        const scroll = [...document.querySelectorAll('*')].map((e) => e.scrollTop).join();
+        const TAP = 'a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [tabindex]:not([tabindex="-1"])';
+        const boxes = [...document.querySelectorAll(TAP)].filter((e) => !e.closest('.sim-pup')).map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(','); }).join(';');
+        /* one-off animations that end within the wait; a longer one (the Me puppy's zoomies, 5.8 s) counts as a loop */
+        const playing = document.getAnimations().filter((a) => { if (a.playState !== 'running' || !a.effect || (a.effect.target && a.effect.target.closest && a.effect.target.closest('.sim-pup'))) return false; const t = a.effect.getComputedTiming(); return Number.isFinite(t.endTime) && t.endTime - (t.localTime || 0) <= 1500; }).length;
+        return { at: scroll + '|' + boxes, playing };
+      }).catch(() => null);
       let last = await pos(), still = 0;
-      for (let i = 0; i < 20 && still < 2; i++) { await new Promise((r) => setTimeout(r, 75)); const now = await pos(); still = now === last ? still + 1 : 0; last = now; }
+      for (let i = 0; i < 20 && still < 2; i++) { await new Promise((r) => setTimeout(r, 75)); const now = await pos(); if (!now) break; still = last && now.at === last.at && !now.playing ? still + 1 : 0; last = now; }
     }
     const vp = p.viewportSize();
     /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
