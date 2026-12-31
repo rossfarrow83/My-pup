@@ -129,3 +129,5 @@ fresh defaults                                # the research data dictionary's h
 check supabase/tests/research_heading_check.sql
 fresh defaults                                # invite-only sign-up (0054): open as shipped; in invite mode a new account needs a valid pilot code and joins its group; admin-added accounts let through; admins only switch it, audited; grants
 check supabase/tests/signup_invite_check.sql
+fresh defaults                                # the EU withdrawal function (0056): statements only through the Worker's two calls, once per request, settled once; the acknowledgement as a service email read at sending time; RLS, grants, retention inventory
+check supabase/tests/withdrawal_check.sql
