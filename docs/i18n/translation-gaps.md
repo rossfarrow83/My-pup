@@ -542,6 +542,22 @@ options, grades and "why" lines may still change):
 asks); „Hundepension“ for boarding; „Verhaltensberatung“ for a qualified behaviourist; Welsh "ymddygiadwr" for
 behaviourist (as in `glossary-cy.md`) and "papur lapio" for a wrapper; "Digwyddiadau bywyd" for "Life events".
 
+### Three more life events (`lifeEvents2` flag, off; HOLD-FOR-REVIEW)
+
+New, all **drafts that need native review** (after the vet and behaviourist review of the English):
+`lifeevents/scenarios2.json` (64 texts each in `de` and `cy`): moving house, a toddler visiting and a first trip in the
+car: titles, cards, options, "why" lines and "What we learned". Text only, laid over the English like
+`lifeevents/scenarios.json`. **Confirm:** „Umzug“ / "Symud tŷ"; „Kleinkind“ / "plentyn bach" for toddler; „Kinderschutzgitter“ for a baby gate
+/ "giât babi"; the restraint wording („gut gesichert in einer befestigten Box“ and its Welsh) and "Sick in the car" signs (drooling, yawning, lip licking) in both languages.
+
+### The weekend challenge (`weekendChallenge` flag, off; docs/weekend-challenge.md)
+
+New, **drafts that need native review**: `strings-challenge.json` (43 keys): the challenge screen, the code box, days
+(Samstag, Sonntag / Dydd Sadwrn, Dydd Sul), the result, Share and its messages, and the share text
+(`challenge.share_text`, with `{brand}`, `{code}` and `{verdict}`; the verdict comes from the simulation's own
+translated grade bands). **Confirm:** „Challenge“ (kept as the common loan word) or „Herausforderung“; Welsh "her" for
+challenge; that the share text reads naturally with each verdict in place, since the verdict is inserted as is.
+
 ### Every screen size (`wideLayouts` flag, December 2026)
 
 New wording for the tablet and computer layouts behind the `wideLayouts` flag (on as shipped; `docs/devices.md`), in
