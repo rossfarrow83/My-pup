@@ -42,16 +42,22 @@ const tree = (start, stop) => {
    flag on; or the module's own when() (catMode, for the kitten course's modules). Asks under any other condition (the
    native app, for features/widgets/index.js) are left to the module, so no page load fetches wording it does not use. */
 const flagOf = (expr) => { const m = /^(?:\(\) => )?(?:flag\("(\w+)"\)|FLAGS\.(\w+))(?: === true)?$/.exec(expr.trim()); return m ? m[1] || m[2] : null; };
-/* "" when the condition holds whenever the module runs, a flag's name when it is that flag, else null. */
-function guardFlag(guard, file, when) {
+/* "" when the condition holds whenever the module runs, a flag's name when it is that flag, else null. One exception:
+   the simulation's own condition, SIM_WANTED (features/simui/load.js: sim2 on a puppy page load that is not the rescue
+   course), counts as its flag, sim2, so the life events' wording is fetched with their module, not a round trip after
+   the others have run (tests/perf.js). On a kitten or rescue page load with sim2 and lifeEvents on, that one small file
+   (strings-lifeevents) is then fetched and not used; the module still adds it only when the simulation is wanted. A
+   name defined as another name (LIFE_WANTED = SIM_WANTED) is followed. */
+function guardFlag(guard, file, when, depth = 0) {
   const g = guard.trim();
   if (when === "() => " + g || when.endsWith("." + g)) return "";
   if (flagOf(g)) return flagOf(g);
   const name = /^(\w+)(?:\(\))?$/.exec(g);
   if (!name) return null;
+  if (name[1] === "SIM_WANTED") return "sim2";
   for (const f of [file, ...importsOf(file)]) {
     const d = new RegExp(`(?:^(?:export )?const|,) ${name[1]} = ([^,;\\n]+)[,;]`, "m").exec(source(f));
-    if (d) return flagOf(d[1]);
+    if (d) return flagOf(d[1]) || (depth < 2 && /^\w+$/.test(d[1].trim()) ? guardFlag(d[1], file, when, depth + 1) : null);
   }
   return null;
 }
