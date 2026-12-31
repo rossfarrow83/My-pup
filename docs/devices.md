@@ -148,6 +148,9 @@ accessibility suite's list). `DEVICES_ONLY=2,5` runs only those sections while w
 6. **German and Welsh**: the side panel, lesson list, shortcut list and the Space key's name in each language, no
    wording key left on screen, and every English key translated.
 7. **axe** (WCAG 2.2 AA) on the Road, a lesson, the game and Me at 320, 768, 1024 and 1440 px.
+8. **The game's bigger room** (`bigRoom` flag, off as shipped; `docs/bigroom.md`): a key day at each of the lab's sizes
+   from 768 px with it on (two rooms side by side and the panel beside from 900 px, as before below), the same checks
+   as section 2, and a screenshot of each (`bigroom-<size>-game.png`).
 
 Screenshots go to `tests/shots/devices/` (gitignored); delete them after looking.
 

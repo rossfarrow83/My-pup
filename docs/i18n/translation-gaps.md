@@ -589,3 +589,27 @@ the tip that the tabs are on the left, which must say the same as `onboarding2.n
 | `devices.keys.walk` | On a walk | Beim Spaziergang | Ar dro |
 | `devices.keys.night` | at night: {what} | nachts: {what} | yn y nos: {what} |
 | `devices.ob2.tour_rail` | Tip: the tabs on the left hold your puppy, the lessons and your progress. Have a look round whenever you like. | Tipp: Links findest du deinen Welpen, die Lektionen und deinen Fortschritt. Schau dich um, wann immer du magst. | Awgrym: mae’r tabiau ar y chwith yn dal eich ci bach, y gwersi a’ch cynnydd. Edrychwch o gwmpas pryd bynnag y mynnwch. |
+
+### The game's bigger room (`bigRoom` flag, December 2026)
+
+New wording for the game's bigger room on tablets and computers behind the `bigRoom` flag (off as shipped;
+`docs/bigroom.md`), in `strings-bigroom.json`: the name of the room shown beside yours and the line that shows a
+control's key as you point at it or move to it. All German and Welsh texts are **drafts that need native review**;
+German uses du, Welsh uses chi, as the rest of the app. The key names repeat those of `strings-devices.json` (German
+„Leertaste“, „Strg+Z“; Welsh "Bylchwr"). The room's "Go to the..." button reuses `sim.ui.room_button`. None of these
+texts gives health, behaviour, money or legal advice.
+
+**Confirm** in particular: „Taste {key}: {what}“ / "Bysell {key}: {what}" (a control's name follows the colon, for
+example „Taste O: Nach draußen bringen“); „{room}, nebenan“ / "{room}, drws nesaf" (the room's name comes first, with
+its capital: „Wohnzimmer, nebenan“).
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `bigroom.next_door` | {room}, next door | {room}, nebenan | {room}, drws nesaf |
+| `bigroom.keytip` | Key {key}: {what} | Taste {key}: {what} | Bysell {key}: {what} |
+| `bigroom.keytip_idle` | Point at a button, or move to it with Tab, to see its key. | Zeig auf eine Schaltfläche oder geh mit der Tabulatortaste hin, um ihre Taste zu sehen. | Pwyntiwch at fotwm, neu symudwch ato gyda Tab, i weld ei fysell. |
+| `bigroom.key.space` | Space | Leertaste | Bylchwr |
+| `bigroom.key.escape` | Esc | Esc | Esc |
+| `bigroom.key.undo` | Ctrl+Z (⌘Z on a Mac) | Strg+Z (⌘Z auf dem Mac) | Ctrl+Z (⌘Z ar Mac) |
+| `bigroom.key.arrows` | Up and down arrows | Pfeiltasten nach oben und unten | Saethau i fyny ac i lawr |
+| `bigroom.pup` | Go to the puppy and hear how it is | Zum Welpen gehen und hören, wie es ihm geht | Mynd at y ci bach a chlywed sut mae e |
