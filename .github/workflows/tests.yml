@@ -96,6 +96,8 @@ jobs:
           node scripts/content-review.mjs check --locale de
           node scripts/content-sources.mjs --summary
           node scripts/tm.mjs check   # translation memory: fails only on structural problems, never on drafts (docs/langs.md)
+          npm run -s i18n:gaps   # no German or Welsh text missing beyond docs/i18n/gaps-allowlist.json (docs/i18n/translation-gaps.md)
+          node --test tests/i18n-gaps.test.mjs
       - name: Content lint (key parity, placeholders, numbers, empty text, broken references, duplicate ids, markup, the consistency rules of docs/content-consistency.md, and hard-coded English in www/js/app; warnings for the reviewers are counted, never failures)
         run: |
           npm run -s content:lint   # docs/content-lint.md; the full list: npm run content:lint -- --report; hard-coded English: node scripts/js-english.mjs --all

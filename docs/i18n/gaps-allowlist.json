@@ -1,0 +1,44 @@
+{
+ "about": "Texts that German (de) and Welsh (cy) leave to English on purpose, with the reason for each. scripts/i18n-gaps.mjs (npm run i18n:gaps, tests/i18n-gaps.test.mjs) fails on any missing text not listed here, and on an entry here that no longer matches a missing text. key is a translation-memory key (<file>#<path>, scripts/tm.mjs), * matches anything; locales defaults to both. 'excluded' documents what the checker never counts as a text in the first place (the translation memory's rules); it is not read by the checker. docs/i18n/translation-gaps.md.",
+ "version": 1,
+ "items": [
+  {
+   "key": "lifecycle.json#items[countdown].device.days",
+   "reason": "Data, not wording: the days before the test a device reminder fires (\"7 1 0\"). It looks like text because it has spaces. A copy in a translation would override the English if the days change, so the app takes it from the English."
+  },
+  {
+   "key": "prices.json#billing.note",
+   "reason": "Developer note about billing (prices.json is data: prices, currencies, products and notes always come from content/en/prices.json; the translations hold only the market names). Never shown in the app."
+  },
+  {
+   "key": "prices.json#gifts.note",
+   "reason": "Developer note about gift passes, never shown in the app; prices.json notes always come from the English."
+  },
+  {
+   "key": "prices.json#items[*].note",
+   "reason": "Developer notes per price market (currency, VAT, the owner's decisions), never shown in the app; they always come from content/en/prices.json, so a pricing note never needs a German or Welsh edit."
+  },
+  {
+   "key": "prices.json#items[*].country",
+   "reason": "ISO country codes (GB, DE, AT, CH), data rather than text; the translation memory reads them as text only because they are not lower case."
+  }
+ ],
+ "excluded": [
+  {
+   "what": "portal.* in strings-partners.json, strings-partners2.json and strings-council.json",
+   "reason": "The partner, council and examiner portal (www/partners/) loads content/en/ only: it is English only (tests/structure.js and scripts/tm.mjs ENGLISH_ONLY). German leaves these keys out; Welsh has the English copied, on purpose (docs/i18n/welsh.md). Translate them only if the portal is ever offered in another language."
+  },
+  {
+   "what": "sim/ and kitsim/ files that are not in SIM_TEXT_FILES or KITSIM_TEXT_FILES (ages, breeds-traits, learning, needs, scenarios, sources, species, tuning, world)",
+   "reason": "Numbers and rules of the simulations, the same in every language: content/<locale>/sim/ and kitsim/ hold only the text fields (features/sim/data.js SIM_TEXT_KEYS), and tests/structure.js fails if a translation copies a number or a rule."
+  },
+  {
+   "what": "note, about, sources and the other developer fields (sim/, kitsim/, lifeevents/; every file's about)",
+   "reason": "Notes for developers and reviewers about the model and its assumptions, never shown to a learner. The review packs show them in English."
+  },
+  {
+   "what": "Data fields inside translated items (ids, kind, pose, mood, card, skill, answer, points, numbers, true/false and the rest of features/langs/text.js NOT_TEXT)",
+   "reason": "core/content.js overlay lays a translation over the English item by item, so a field the translation leaves out comes from the English. Copying them would make a change to the English need a change in every language. This is why a plain key-by-key comparison shows hundreds of 'missing' keys in lessons.json, games2.json, the cat files and others: none of them is text."
+  }
+ ]
+}

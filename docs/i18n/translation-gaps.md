@@ -613,3 +613,75 @@ its capital: „Wohnzimmer, nebenan“).
 | `bigroom.key.undo` | Ctrl+Z (⌘Z on a Mac) | Strg+Z (⌘Z auf dem Mac) | Ctrl+Z (⌘Z ar Mac) |
 | `bigroom.key.arrows` | Up and down arrows | Pfeiltasten nach oben und unten | Saethau i fyny ac i lawr |
 | `bigroom.pup` | Go to the puppy and hear how it is | Zum Welpen gehen und hören, wie es ihm geht | Mynd at y ci bach a chlywed sut mae e |
+
+## Every gap checked, and a checker so they cannot grow (branch `feat/i18n-gaps`, December 2026)
+
+A plain key-by-key comparison of `content/en/` with `content/de/` and `content/cy/` lists thousands of "missing"
+keys. Checked one by one, almost all of them are not text at all, and the rest are either on purpose or were the public
+website's wording, now drafted.
+
+**How to run the check.** `npm run i18n:gaps` (`scripts/i18n-gaps.mjs`) lists, per language and file, every English
+text that German or Welsh does not have (no value, or an empty one), less the ones in `docs/i18n/gaps-allowlist.json`,
+which gives the reason for each. It fails on any other missing text, and on an allow-list entry that no longer matches
+one (take it out). `--all` also lists the allowed ones with their reasons; `--json` gives the result as JSON. What
+counts as a text is the translation memory's rule (`scripts/tm.mjs`, `docs/langs.md`). It runs in CI (the content review
+step of `tests.yml`) with `tests/i18n-gaps.test.mjs`, which also checks the checker on a throwaway content folder.
+
+When it fails: translate the new text in `content/de/` and `content/cy/` as a draft (glossaries:
+`glossary-de.md`, `glossary-cy.md`), or, only if it is data, a developer note or UK-only on purpose, add an entry to the
+allow-list with the reason. Then `node scripts/tm.mjs record` (or record just the new keys) so the translation memory
+knows what the translation was made from.
+
+**Result.** Before: 230 missing texts in each language (218 `site.json`, 11 `prices.json`, 1 `lifecycle.json`). After:
+0 missing; 12 in each language missing on purpose (below).
+
+### Filled now: the public website's wording (`site.json`, 218 texts in each language)
+
+Every item of `content/de/site.json` and `content/cy/site.json` is new: **all 218 are machine-assisted drafts** for the
+native-speaker reviewer (`status: "draft"`, empty reviewer; the file's `about` says so too). They are in the review
+packs' `site` area (`npm run review:export -- --locale de` or `--locale cy`), which also asks the lawyer, as for the
+English: the site is advertising copy, checked against the UK CAP Code, and German advertising law is not the same
+(`glossary-de.md`, "Public website"). Health and behaviour claims in it ("No vet endorses", the health note) follow the
+English word for word and get the vet and behaviourist through the review plan's keywords, as the English does.
+
+The site's pages are still written in English only (`scripts/site-pages.mjs`, `docs/site.md`): no German or Welsh page
+exists, so these drafts are not shown to anyone until the pages are built. Placeholders (`{brand}`, `{price}`,
+`{lessons}`...) and links (`[text](page)`, the page names unchanged) are the English's; there are no figures of
+their own (the site test's rule). `tests/structure.js` (`NOT_YET`), `tests/cy.js` (`EN_ONLY`) and the content lint
+no longer treat `site.json` as English-only. The 218 translations are recorded in `tm-baseline.json`.
+
+**Confirm**, German: „Kurs für angehende Hundehalter:innen“ (learner-owner course); „Tierschutz und Zucht“ (menu) and
+„Tierschutzvereine und Züchter:innen“ (rescues and breeders); „Vorkontrolle“ (home-check visit); „Adoptionsmappe“
+(adoption pack); „Tarif“ for a partner plan beside „Monatsabo“ for the learner's plan; „Hilfe und Kontakt“ for the
+Support link; „Unsere Unterstützer:innen“; `foot-languages` (says German and Welsh versions will follow).
+Welsh: "Cwrs i berchnogion sy’n dysgu"; "ci bach rhithwir"; "Cymorth" (Help) and "Tudalen gymorth" (Support);
+"Misol" as the plan's name; the singular noun after a number placeholder ("{lessons} gwers fer", "{days} diwrnod
+allweddol", "{breeds} brîd"); `foot-languages`.
+
+### Missing on purpose (`docs/i18n/gaps-allowlist.json`)
+
+| Texts | Both languages | Why |
+|---|---|---|
+| `prices.json` `billing.note`, `gifts.note`, `items[*].note` | 7 | Developer notes about pricing, VAT and the owner's decisions, never shown. `prices.json` is data: prices, currencies and notes always come from the English; the translations hold only the market names. |
+| `prices.json` `items[*].country` | 4 | ISO country codes (GB, DE, AT, CH), not words. |
+| `lifecycle.json` `countdown.device.days` | 1 | "7 1 0", the days a device reminder fires: data that looks like text. A copy would override the English if the days change. |
+
+### Never text, so never a gap (the allow-list's `excluded`)
+
+- **Data fields in translated items** (ids, `kind`, `pose`, `mood`, `card`, `skill`, `answer`, `points`, numbers,
+  true/false: `features/langs/text.js` `NOT_TEXT`). `core/content.js` `overlay` lays a translation over the English
+  item by item, so a field the translation leaves out comes from the English. These are all of the "missing" keys a
+  plain comparison finds in `lessons.json`, `cat-lessons.json`, `games2.json`, `game-*.json`, `cat-game-*.json`,
+  `check-questions.json`, `cat-check-questions.json`, `question-bank.json`, `cat-question-bank.json`, `hazards.json`,
+  `cat-hazards.json`, `reading-clips.json`, `cat-reading-clips.json`, `cat-games.json`, `lifecycle.json` (apart from the
+  one above) and `prices.json` (the amounts).
+- **The partner, council and examiner portal** (`portal.*` in `strings-partners.json`, `strings-partners2.json`,
+  `strings-council.json`: 215, 245 and 82 keys): the portal loads English only. German leaves them out; Welsh has the
+  English copied, on purpose (`welsh.md`).
+- **The simulations' numbers and rules** (`sim/` and `kitsim/` files with no text: ages, breeds-traits, learning, needs,
+  scenarios, sources, species, tuning, world) and **developer notes** (`note`, `about`, `sources` in `sim/`, `kitsim/`,
+  `lifeevents/`): the same in every language; `tests/structure.js` fails if a translation copies a number or a rule.
+- **UK-only content stays translated, not removed**: where the existing translations already carry UK content (the UK
+  places' rules, the UK directory and councils in the app, UK sources) it is translated and named as UK, as before
+  (`glossary-de.md`, "Left in English"). `www/data/local-links.json` (UK and Irish registers) is not in `content/` and
+  stays UK only.

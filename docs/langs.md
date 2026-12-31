@@ -81,6 +81,9 @@ node scripts/tm.mjs check                                 CI
   unrecorded texts are counted, never failures. Today: de 9,911 texts (1 untranslated, 104 the same as English),
   cy 10,159 (10 untranslated, 60 the same as English); none stale, all recorded. What is left is data or names, on
   purpose: `docs/i18n/translation-gaps.md`.
+- **Gaps** (`npm run i18n:gaps`, `scripts/i18n-gaps.mjs`): the same texts, but it fails on any that German or Welsh
+  does not have, unless `docs/i18n/gaps-allowlist.json` lists it with the reason (since December 2026: only pricing data
+  and developer notes, and one data field). `docs/i18n/translation-gaps.md`.
 
 ## Owner steps
 
