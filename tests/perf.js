@@ -16,9 +16,10 @@
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
    marks { after: true } is fetched before the Road is interactive.
    Run with: NODE_PATH=$(npm root -g) node tests/perf.js
-   PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall. */
+   PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall,
+   PERF_NO_RETRY=1 fails the everything-on times on the first batch (no second batch; see below). */
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), os = require('os'), path = require('path');
 const { BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
 const SI = require('./lib/standins');
 const PORT = 5217;
@@ -307,10 +308,31 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     }
     check(!!allSave, 'everything on: a saved returning visitor on the puppy course');
     const all = [];
-    for (let i = 0; i < RUNS; i++) {
-      const r = await measureLoad(b, srv.url, allSave, { prepare }); all.push(r);
-      if (process.env.PERF_DEBUG) { console.log(r.proto, JSON.stringify(r.lt)); for (const w of r.waterfall) console.log(w.join('\t')); }
-      console.log(`everything on, load ${i + 1}: ${describe(r)}`);
+    const loads = async (n) => {
+      for (let i = 0; i < n; i++) {
+        const r = await measureLoad(b, srv.url, allSave, { prepare }); all.push(r);
+        if (process.env.PERF_DEBUG) { console.log(r.proto, JSON.stringify(r.lt)); for (const w of r.waterfall) console.log(w.join('\t')); }
+        console.log(`everything on, load ${all.length}: ${describe(r)} (host load average ${os.loadavg()[0].toFixed(2)} on ${os.cpus().length} CPUs)`);
+      }
+    };
+    await loads(RUNS);
+    /* One more batch when a time is over (December 2026, docs/ci.md "Flaky checks"): these loads are bound by Slow 4G
+       and vary by about 1% on a quiet machine (7,242 to 7,315 ms over five), but a busy host moves a single load by
+       400 ms or more (the dev container with four busy processes: 7,704 against 7,307), and on GitHub two such loads
+       out of three once put the median 65 ms over (ready 7,565, loaded 12,024). So a time over the budget takes RUNS
+       more loads and is judged on the median of all of them, both medians printed. Not a best-of-two: a real slowdown
+       is over in every load and still fails, and bytes and files (the same in every load) are never retried. The
+       shipped-flags budget above has no second batch. PERF_NO_RETRY=1 turns it off. */
+    const TIMES = ['fcp', 'ready', 'loaded'];
+    const overTime = (m) => TIMES.filter((k) => m[k] > ALL_BUDGET[k]);
+    let am = medians(all);
+    if (!process.env.PERF_NO_BUDGET && !process.env.PERF_NO_RETRY && overTime(am).length && Object.keys(ALL_BUDGET).every((k) => TIMES.includes(k) || am[k] <= ALL_BUDGET[k])) {
+      const first = am;
+      console.log(`everything on: the median of ${all.length} loads is over the budget on ${overTime(first).join(', ')} (${TIMES.map((k) => `${k} ${first[k]}/${ALL_BUDGET[k]}`).join(', ')}); ${RUNS} more loads, judged on the median of all ${all.length + RUNS}`);
+      await loads(RUNS);
+      am = medians(all);
+      console.log(`everything on: median of the first ${RUNS} loads ${JSON.stringify(first)}; of all ${all.length} ${JSON.stringify(am)}`);
+      console.log(`::warning title=perf everything on::over the budget on the first ${RUNS} loads (${TIMES.map((k) => `${k} ${first[k]}`).join(', ')}), ${overTime(am).length ? 'still over' : 'within'} on all ${all.length} (${TIMES.map((k) => `${k} ${am[k]}`).join(', ')}); budget ${TIMES.map((k) => `${k} ${ALL_BUDGET[k]}`).join(', ')}`);
     }
     srv.close();
     check(all.every((r) => r.view === 'road' && r.road), 'everything on: each load ends on the Road', all.map((r) => r.view));
@@ -321,9 +343,12 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (main.js { after: true })`);
     const early = all[0].files.filter((f) => AFTER.includes(f));
     check(!early.length, 'everything on: none of them is fetched before the Road is interactive', early);
-    const am = medians(all);
-    console.log('everything on, median', JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
+    console.log(`everything on, median of ${all.length} loads`, JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
     if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(ALL_BUDGET)) check(am[k] <= ALL_BUDGET[k], `everything on: ${k} ${am[k]} within the budget of ${ALL_BUDGET[k]}`);
+    /* Little headroom left is said on every run (a warning on GitHub), so the trend shows before it fails: in December
+       2026 the Road with everything on was 7.3 s of 7.5 s on the dev container and its JavaScript 1,269 of 1,300 KB. */
+    const close = Object.keys(ALL_BUDGET).filter((k) => am[k] <= ALL_BUDGET[k] && am[k] > ALL_BUDGET[k] * 0.97);
+    if (close.length) console.log(`::warning title=perf everything on::within 3% of the budget on ${close.map((k) => `${k} (${am[k]} of ${ALL_BUDGET[k]})`).join(', ')}: load less before the Road with every flag on, or re-measure the budget on purpose (tests/lib/perf-load.js)`);
   }
 
   await b.close();
