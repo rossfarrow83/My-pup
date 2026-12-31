@@ -184,9 +184,10 @@ alter table public.withdrawal_requests enable row level security;
 revoke all on public.withdrawal_requests from public, anon, authenticated;
 revoke execute on function public.withdrawal_record(text, text, text, text, text, boolean, text),
   public.withdrawal_settle(uuid, text, text, boolean, boolean, text, text, text, boolean),
-  public.email_category(text), public.email_category_before_withdrawal(text),
   public.email_claim_due(integer), public.email_claim_due_before_withdrawal(integer)
   from public, anon, authenticated;
+-- The category check keeps the access it had (0024, 0028): the outbox's table check calls it for whoever inserts.
+revoke execute on function public.email_category_before_withdrawal(text) from public, anon;
 grant execute on function public.email_category(text) to anon, authenticated;   -- used by a table check, as before
 grant execute on function public.email_category_before_withdrawal(text) to authenticated;
 -- The payments Worker (service role): the two calls, and reading rows back; staff may mark a row handled. No insert,
@@ -198,6 +199,6 @@ do $$ begin
     grant update (handled_at, handled_note) on public.withdrawal_requests to service_role;
     grant execute on function public.withdrawal_record(text, text, text, text, text, boolean, text),
       public.withdrawal_settle(uuid, text, text, boolean, boolean, text, text, text, boolean),
-      public.email_claim_due(integer) to service_role;
+      public.email_claim_due(integer), public.email_category_before_withdrawal(text) to service_role;
   end if;
 end $$;
