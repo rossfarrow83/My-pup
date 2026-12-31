@@ -346,6 +346,11 @@ later(on("wideLayouts"), "devicesWatch", () => import("./features/devices/watch.
 /* docs/invite-signup.md */
 later(() => cfg.signupMode === "invite" && cloudOn(), "signup", () => import("./features/signup/index.js"), { after: true });
 
+/* the EU withdrawal function (withdrawalButton flag, with payments; docs/withdrawal.md): the two steps behind "Withdraw from
+   contract here" instead of the placeholder, and the link on the paywall and in Me for EU markets. Before the first screen
+   (a #withdraw link opens it). Nothing fetched unless both flags are on. */
+later(() => flags.flag("withdrawalButton") === true && flags.flag("payments") === true, "withdrawal", () => import("./features/withdrawal/index.js"), { css: "withdrawal" });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

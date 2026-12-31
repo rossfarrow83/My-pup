@@ -197,6 +197,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/devices.js
       - name: Invite-only sign-up (config.js signupMode - open as shipped fetches nothing; invite - existing accounts sign in with no code, a new address needs a valid invite code, the waitlist; keyboard, 320 px, light and dark with axe, de and cy; stand-in accounts service)
         run: bash scripts/ci-test.sh tests/signup.js
+      - name: EU withdrawal function (withdrawalButton flag with payments - off as shipped fetches nothing; Withdraw from contract here, Confirm withdrawal here, the result; device subscription, signed in, failures; keyboard, 320 px, light and dark with axe, de and cy; stand-in payments Worker)
+        run: bash scripts/ci-test.sh tests/withdrawal.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)

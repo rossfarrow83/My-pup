@@ -109,6 +109,7 @@ window.TR_CONFIG = {
     realtime: false,
     insurer: false,
     priceTest: false,
+    withdrawalButton: false,
     meetups: false,
     emails: false,
     sim2: true,

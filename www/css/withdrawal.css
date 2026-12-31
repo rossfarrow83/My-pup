@@ -1,0 +1,11 @@
+/* The EU withdrawal function (withdrawalButton flag; features/withdrawal, docs/withdrawal.md). Loaded with it only. */
+#wd-form label:not(.check) { display: block; margin-top: 8px; }
+#wd-form input[type="text"] { margin: 4px 0 8px; }
+.wd-err { color: var(--red); font-weight: 700; }
+.wd-plans { border: 0; padding: 0; margin: 12px 0 8px; min-width: 0; }
+.wd-plans legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.wd-plans label.check { font-weight: 400; }
+.wd-sum { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 6px 12px; margin: 0 0 16px; }
+.wd-sum dt { color: var(--muted); }
+.wd-sum dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+#wd-summary .btn + .btn { margin-top: 8px; }

@@ -35,6 +35,7 @@ export const REMOTE_POLICY = {
   realtime:       { off: true,  on: false },                      // superseded by liveHouseholds
   insurer:        { off: true,  on: false },                      // needs the legal review in docs/insurer-handoff.md
   priceTest:      { off: true,  on: { config: ["paymentsUrl"], flags: ["payments"] } },
+  withdrawalButton: { off: true, on: false },                     // the EU withdrawal function: a release decides, after the legal review (docs/withdrawal.md); remotely only off
   meetups:        { off: true,  on: false },                      // needs the moderation readiness in docs/moderation-policy.md
   emails:         { off: true,  on: { config: ["emailUrl"].concat(SUPABASE) } },
   sim2:           { off: true,  on: {} },

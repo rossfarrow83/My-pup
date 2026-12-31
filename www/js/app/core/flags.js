@@ -20,6 +20,7 @@ const DEFAULTS = {
   realtime: false,       // live household sync, instead of hand-over links
   insurer: false,        // "Thinking about pet insurance?": neutral guide, then a partner offer only with explicit consent
   priceTest: false,      // web only, with payments: try different Learner pass prices (content/en/prices.json, priceTest)
+  withdrawalButton: false, // with payments, website: the EU withdrawal function, "Withdraw from contract here" then "Confirm withdrawal here" and an emailed acknowledgement (worker/payments /withdraw, 0056; docs/withdrawal.md); remotely only off
   meetups: false,        // puppy prep circles (meet-ups) in Local help; they also need accounts. Off for store v1 (docs/moderation-policy.md)
   emails: false,         // lifecycle emails: waitlist double opt-in, email preferences in Me, household invites by email
   sim2: true,            // the realistic minute-by-minute puppy simulation for new trials (features/sim, features/simui); on by
