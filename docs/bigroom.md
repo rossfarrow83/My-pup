@@ -127,9 +127,21 @@ Screenshots: `tests/shots/bigroom/` and `tests/shots/devices/bigroom-*.png` (git
 
 ## Speed
 
-See the table in the report of the build that added it; measured with `tests/perf.js` as shipped (flag off: no change
-but the two `later(...)` lines). Its own files: `index.js` about 7 KB, `watch.js` about 2 KB, `bigroom.css` about 4 KB,
-the wording under 1 KB, all after the Road.
+Measured with `tests/perf.js` (December 2026, the shipped flags, so `bigRoom` off; 4x CPU throttling and Slow 4G,
+median of three):
+
+| | Road interactive | JavaScript before the Road | Budget (`tests/lib/perf-load.js`) |
+|---|---|---|---|
+| Phone 390 x 844 (shipped profile) | 4.2 s | 510,601 bytes in 58 files | 512,000 bytes in 64 (1,399 left) |
+| Low-end Android 360 x 800 | 4.1 s | 510,601 bytes in 58 files | the same |
+| Tablet 1024 x 768 | 4.2 s | 522,363 bytes in 59 files | 552,960 in 66 |
+| Every flag on (390 x 844; all JavaScript, not only before the Road) | 7.3 s | 1,299,516 bytes in 141 files | `ALL_BUDGET` 1,331,200 in 145 |
+
+What this added before the Road, on every device: 736 bytes (`main.js` 470: the two `later(...)` lines and their
+comment; `core/flags.js` 99; `core/remote-flags.js` 85; `core/lazy-files.js` 62; `config.js` 20), and 105 bytes of
+`index.html` (the stylesheet's slot). No budget was raised. Its own files, all after the Road and only with the flag on:
+`index.js` 6.7 KB and `bigroom.css` 4.6 KB on a window 900 px wide (or once one is), `watch.js` 2 KB on a narrower
+one, the wording 0.4 KB. Every flag on, it is the watcher at 390 x 844 (the module comes in when the window widens).
 
 ## Judgement calls
 
