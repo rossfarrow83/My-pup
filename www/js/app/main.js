@@ -166,7 +166,8 @@ later(on("serverMarking"), "testMarkingOnline", () => import("./features/test/ma
 /* store readiness (native.js also in every native app build: Android reminders are always inexact) */
 const nativeApp = () => { try { const C = window.Capacitor; return !!(C && typeof C.isNativePlatform === "function" && C.isNativePlatform()); } catch (e) { return false; } };
 later(on("aiConsent"), "storeAi", () => import("./features/store/ai.js"), { css: "store" });
-later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.js"));
+/* the App Review demo sign-in (reviewerDemo): after the first screen, as the account card it serves is only in Me, which waits for those modules */
+later(on("reviewerDemo"), "storeReview", () => import("./features/store/review.js"), { after: true });
 later(() => flags.flag("nativeShare") === true || nativeApp(), "storeNative", () => import("./features/store/native.js"));
 /* the share sheet (nativeShare): after the first screen, with the share card it replaces the action of (share.js, one of the course's screens) */
 later(on("nativeShare"), "storeNativeShare", () => import("./features/store/native-share.js"), { after: true });
