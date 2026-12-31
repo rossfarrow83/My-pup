@@ -7,6 +7,9 @@ service's key to the request, so **no key needs to be on the machine**: each scr
 and the proxy puts the real key in its place. On an ordinary computer, put the keys in the environment variables
 named below instead.
 
+Without giving any token to a script, the same set-up by hand in the dashboards: `docs/launch-by-hand.md` (the
+database as one SQL Editor paste, `npm run supabase:bundle`).
+
 These are a second route next to `docs/switch-on.md` (psql and wrangler on your own Mac). Both record the database
 migrations in the same table, so either can be used next time.
 

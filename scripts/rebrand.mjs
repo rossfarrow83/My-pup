@@ -24,7 +24,7 @@
    2. Makes the branch rebrand/<slug> (or stays on it when run again).
    3. Rewrites the name (and app id, domain, notification icon, download file names) in every text file it may change,
       sets the home-screen names in the native projects, moves the Android Java package, and writes www/brand.json.
-   4. Runs the generators that copy the brand: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, app-links.mjs, the email Worker's
+   4. Runs the generators that copy the brand: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, byhand/guide.mjs, app-links.mjs, the email Worker's
       templates, sw-list.mjs, and app-icons.mjs when --logo is given.
    5. Checks the Android and iOS ids agree, then scans for every remaining old name (SCAN_RULES below says which are
       allowed and why). Any one a person could see fails the run: nothing is committed, and the list says where.
@@ -353,7 +353,8 @@ export const SCAN_RULES = [
   { id: "tool", reason: "The rebrand tool, its guide and its test name the working name on purpose.",
     when: (x) => /^(scripts\/rebrand\.mjs|tests\/rebrand\.test\.mjs|docs\/rebrand\.md)$/.test(x.path) },
   { id: "launch-domain", reason: "The domain chosen for the public launch, in the launch command's examples and guides (npm run launch -- --domain pawprentice.com; docs/launch.md, docs/launch-phone-test.md). A rename before the launch means choosing a new domain: then give that one to npm run launch and update these examples by hand.",
-    when: (x) => /^(scripts\/launch\.mjs|docs\/launch(-phone-test)?\.md|docs\/switch-on\.md)$/.test(x.path) && x.match === x.match.toLowerCase() && /^\.com\b/.test(x.after) },
+    when: (x) => /^(scripts\/launch\.mjs|docs\/launch(-phone-test)?\.md|docs\/switch-on\.md)$/.test(x.path) && x.match === x.match.toLowerCase() && /^\.com\b/.test(x.after)
+      || x.path === "docs/launch-by-hand.md" && x.match === x.match.toLowerCase() && /^\.(com|co\.uk|uk)\b/.test(x.after) },
   { id: "history", reason: "Release history: what shipped under the old name stays as it was written.",
     when: (x) => x.path === "CHANGELOG.md" },
   { id: "database-replaced", reason: "Words an applied migration once wrote for people to read, since replaced by a later migration: the research data dictionary's heading (0038) is brand-neutral since 0053_research_heading.sql.",
@@ -526,7 +527,7 @@ function main(argv) {
   if (v.dryRun) {
     for (const [rel, { counts }] of [...p.files].sort()) console.log(`  ${rel}  ${Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(", ")}`);
     for (const [a, b] of p.renames) console.log(`  move ${a} -> ${b}`);
-    console.log(`Then it would run: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, app-links.mjs, worker/email/scripts/build-templates.mjs, sw-list.mjs${ctx.logo ? ", app-icons.mjs --master " + ctx.logo : ""}; and commit on ${branch === target ? branch : "a new branch " + target}.`);
+    console.log(`Then it would run: scripts/brand.mjs, seo-pages.mjs, site-pages.mjs, byhand/guide.mjs, app-links.mjs, worker/email/scripts/build-templates.mjs, sw-list.mjs${ctx.logo ? ", app-icons.mjs --master " + ctx.logo : ""}; and commit on ${branch === target ? branch : "a new branch " + target}.`);
     const r = scan(repoEntries(ROOT, p), scanOpts(ctx));
     console.log("Scan of the result:"); printScan(r);
     console.log("Dry run: nothing was changed.");
@@ -550,6 +551,7 @@ function main(argv) {
     run(process.execPath, ["scripts/brand.mjs"]);
     run(process.execPath, ["scripts/seo-pages.mjs"]);
     run(process.execPath, ["scripts/site-pages.mjs"]);
+    run(process.execPath, ["scripts/byhand/guide.mjs"]);
     run(process.execPath, ["scripts/app-links.mjs"]);
     run(process.execPath, ["worker/email/scripts/build-templates.mjs"]);
     if (ctx.logo) {

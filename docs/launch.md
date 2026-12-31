@@ -13,6 +13,9 @@ It **only edits files** in your working copy. It never commits, pushes, merges, 
 safe to run twice (the second run says "Nothing changed"). It was **not** run on the branch it was built on: `www/` is
 still hidden from search engines until someone runs it on launch day.
 
+Doing the dashboards yourself, with no keys or tokens for any script: `docs/launch-by-hand.md` (it ends with this
+command).
+
 Code: `scripts/launch.mjs`, with the public and private page lists in `scripts/seo-pages.mjs` (`PUBLIC_PAGES`,
 `PRIVATE`, `KEEP_NOINDEX`). Tests: `tests/launch.test.mjs` (runs it on a throwaway copy of the repository).
 
