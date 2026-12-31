@@ -1,10 +1,4 @@
-/* Entry point: loads every module, wires the shared event listeners and starts the app.
-   A new feature is one more import line below (in its own slot, so parallel branches do not touch the same
-   lines). Everything else it needs, it registers itself: see core/registry.js and docs/ARCHITECTURE.md.
-   A feature behind a flag that is off by default is a later(...) line instead, so it is only fetched when switched on
-   (core/lazy.js, and "Lazy loading" in docs/ARCHITECTURE.md). One that draws nothing on the Road or in the first run,
-   and does not need to hear the start-up, ends with { after: true }: it loads after the first screen.  Its stylesheet, if any:
-   { css: "name" } on one of its lines (core/lazy.js loadCss). */
+/* Entry point: loads every module, wires the shared listeners and starts the app (docs/code-notes.md). */
 import { loadContent, prefetchContent } from "./core/content.js";
 import { exposeDebug } from "./core/debug.js";
 import { installEvents } from "./core/events.js";
@@ -61,14 +55,7 @@ import * as screens from "./features/screens.js"; M.screens = screens;
 import * as skills from "./features/skills.js"; M.skills = skills;
 import * as testTheory from "./features/test/theory.js"; M.testTheory = testTheory;
 
-/* ---------- The course's screens ----------
-   The Puppy tab and the hour-by-hour trial, the Learn tab's lessons and games, the Test, the certificate, Me, the
-   household and the hand-over (docs/ARCHITECTURE.md, "Screens after the Road"). Neither the Road nor the first run draws
-   them, so they load once the Road is on screen (core/lazy.js): until then their screens show the loading state
-   (core/router.js) and a tap on one of their buttons waits for them (core/events.js). They load before the first screen
-   instead when this page load needs them there (screensNow(), below), or when a flag-gated module wanted before it
-   imports one of them (core/lazy-files.js). What the Road and the rest read from them is in features/screens.js.
-   In the order they ran in when main.js imported them, and before every other later(...) line. */
+/* ---------- The course's screens (docs/ARCHITECTURE.md, "Screens after the Road"; docs/code-notes.md) ---------- */
 const course = () => true;
 later(course, "gamesAdvert", () => import("./features/games/advert.js"), { screen: true });
 later(course, "gamesFood", () => import("./features/games/food.js"), { screen: true });
@@ -337,10 +324,7 @@ later(on("onboarding2"), "onboarding2Home", () => import("./features/onboarding2
    registers them with the simulation, which fetches the rest with itself, after the first screen (docs/life-events.md). */
 later(on("lifeEvents"), "lifeEvents", () => import("./features/lifeevents/load.js"));
 
-/* every screen size (wideLayouts flag; features/devices, docs/devices.md): tablet and desktop layouts, landscape phones,
-   hover and focus, the game's keyboard shortcuts. Before the first screen on a wide or landscape window (it lays out the
-   Road); a phone in portrait fetches none of it before the Road, only the watcher after it, which brings it in once the
-   window turns wide or landscape (a rotation, a fold opened). */
+/* every screen size (wideLayouts flag; docs/devices.md, notes: docs/code-notes.md) */
 later(on("wideLayouts"), "devices", () => import("./features/devices/index.js"), { css: "devices", media: "(min-width: 37.5em), (orientation: landscape)" });
 later(on("wideLayouts"), "devicesWatch", () => import("./features/devices/watch.js"), { after: true });
 /* docs/invite-signup.md */
@@ -419,10 +403,7 @@ function installPwa() {
 }
 
 exposeDebug(M);
-/* Start-up: content first (core/content.js), then state, events and every feature's boot hook, then the first
-   render. window.TR.interactive turns true once the app is on screen and answers taps (tests/perf.js times it);
-   window.TR.ready once everything this page load wants has loaded too, the simulation included, which comes after
-   the first screen (features/simui/load.js). The browser tests wait for TR.ready. */
+/* Start-up: content, state, events, boot hooks, the first render; TR.interactive and TR.ready (docs/code-notes.md). */
 function boot() {
   initState();
   installEvents();
@@ -439,11 +420,7 @@ function boot() {
   Promise.all([simuiLoad.simLoaded, laterLoaded]).then(() => { if (window.TR.ready !== "failed") window.TR.ready = true; });
 }
 
-/* After the first screen: the flag-gated modules marked { after: true } (core/lazy.js) run, in order; then the content
-   and wording they asked for load, and their boot hooks run (core/registry.js runHooksSince), as the simulation's do.
-   Then the screen catches up: one that waited for them (core/router.js, the loading state) is drawn again, with focus
-   moved to its heading if it was on that screen; the Road or the first run is not redrawn under the person,
-   only their after-render hooks run once on it. If some cannot be loaded, the app carries on without them. */
+/* After the first screen: the modules marked { after: true }, then the screen catches up (docs/code-notes.md). */
 function afterFirstScreen() {
   if (!laterPending()) return;
   const mark = hookMark();
@@ -469,13 +446,7 @@ function loadFailed(err) {
 }
 
 installPwa();
-/* The flag-gated modules that are switched on and needed for the first screen run first (core/lazy.js): they ask for
-   content and wording as they load (fetched with them, core/lazy-files.js; those the modules loaded up front asked
-   for meanwhile). Then the
-   content, and the simulation's skills evidence (which waits for them too);
-   the rest of the simulation, and the flag-gated modules marked { after: true }, load after the first screen. Opening
-   on a link (#name=value) or on a screen none of the modules so far has, they all run first: the link or screen may be
-   one of theirs. */
+/* Start: the modules wanted before the first screen, then the content (docs/code-notes.md). */
 const linkFirst = () => { const v = location.hash.slice(1); return /^[a-z][\w-]*=/.test(v) || (!!v && v !== "home" && !VIEWS[v]); };
 /* The course's screens before the first screen: when a live trial is under way (start() resumes it, and the Road shows
    it), or the page opens on a screen other than the Road and the first run that it last showed (a link to one is

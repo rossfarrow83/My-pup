@@ -1,17 +1,4 @@
-/* Accessibility helpers that belong to no single feature (docs/accessibility.md).
-   - Wording for the accessibility fixes: strings-a11y.json (German and Welsh drafts in content/de and content/cy).
-   - Focus not obscured (WCAG 2.4.11): the Road's Next step bar and the simulation's action bar stick to the bottom
-     of #view. When the keyboard moves focus to something underneath one of them, #view scrolls just enough to show it.
-     A toast (core/ui.js) that covers the newly focused control goes early: it has been read out already.
-   - Toasts sit at the foot of the screen, above the tab bar and the bars stuck to the bottom (core/ui.js placeToast),
-     and move under the top bar when they would cover the focused field; placed again whenever the screen, its size,
-     its scroll or the focus changes.
-   - English inside a German or Welsh page (3.1.2): text a translation does not have yet shows in English, and the
-     content loader notes it (core/content.js, core/i18n.js ENGLISH_SHOWN). Whatever draws it, markEnglish() marks it
-     lang="en" where it appears on the page (wrapped in a span, which goes when that text is replaced), so screen readers
-     say it in English and it is hyphenated as English. It watches
-     the page for changes (a MutationObserver), and only does anything in a page that is not in English. English-only
-     data (Local's official links) is marked where it is drawn (core/i18n.js langEn, inEnglish). */
+/* Accessibility helpers that belong to no single feature (docs/accessibility.md, notes: docs/code-notes.md). */
 import { addStrings } from "../core/content.js";
 import { ENGLISH_SHOWN, LOCALE } from "../core/i18n.js";
 import { onAfterRender, onBoot } from "../core/registry.js";

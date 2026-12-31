@@ -26,11 +26,7 @@ export function drawTest() {
   });
   return qs;
 }
-/* ---------- Leaving the test part-way (docs/ux-ideas.md idea 5) ----------
-   keepBefore(mc), called as an attempt starts, notes the theory part as it was (an earlier result, or not taken). "Leave
-   the test", after a confirmation, puts that back: the attempt is not marked (no score, no points, nothing noted for
-   review), exactly as if it had not been started. Scoring is unchanged. LEAVE is what the screen shows meanwhile (not
-   kept): the confirmation, and after leaving a line saying nothing was marked. */
+/* ---------- Leaving the test part-way (docs/ux-ideas.md idea 5; docs/code-notes.md) ---------- */
 export const LEAVE = { asking: false, left: false };
 export function keepBefore(mc) {
   LEAVE.asking = false; LEAVE.left = false;

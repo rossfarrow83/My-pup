@@ -14,11 +14,7 @@ export const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1
 export function seeded(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
 export const b64u = (bytes) => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 export const unb64u = (str) => { const s = atob(str.replace(/-/g, "+").replace(/_/g, "/")); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
-/* ---------- Live trial: the same puppy, on the real clock ----------
-   The person picks 3 or 7 days. Moments (meals, toilet trips, training, a walk and one night trip) open at real times,
-   each with a short window to respond. Nothing runs while the app is closed: when it opens, liveAdvance() replays
-   every hour (with tick()) and every window that closed since the last update, in time order, and stops at the
-   planned end, so a phone left for weeks catches up in one short loop. Routine and wording are a draft for vet review. */
+/* ---------- Live trial: the same puppy, on the real clock (docs/code-notes.md) ---------- */
 export const MIN = 60000;
 export const HOUR = 3600000;
 export const hm = (ms) => { const d = new Date(ms); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); };

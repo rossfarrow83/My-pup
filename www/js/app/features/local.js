@@ -11,10 +11,7 @@ import { jur } from "./places.js";
 registerMeCard("me-local", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* ---------- Local and community ---------- */
-/* Near you: official registers and directories for where you live (www/data/local-links.json), "How to choose" cards
-   built from the lessons, puppy prep circles (meet-ups, only when accounts are on) and partners (www/data/partners.json,
-   hidden while empty). The area someone types stays on this phone. It only leaves it as a search term in a link they tap,
-   and only for sites where data/local-links.json names a confirmed search parameter. */
+/* Near you: registers, "How to choose" cards, circles and partners (docs/code-notes.md). */
 export let LOCAL, PARTNERS = [], localFrom = "road";
 export const LOCAL_TYPES = [];
 export const PARTNER_TYPES = ["vet", "trainer", "class", "insurance", "rescue", "walker", "daycare", "groomer", "shop", "other"];

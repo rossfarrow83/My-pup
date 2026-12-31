@@ -1,22 +1,4 @@
-/* Experiment points: the only places an experiment (A/B test; docs/experiments.md) can change anything.
-
-   A point is declared in code with every variant it can show, shipped in the app:
-     const P = experimentPoint("onboarding.intro", { control: "", b: "intro_b" }, { about: "...", courses: ["puppy"] });
-   and read where it is drawn with P.value(), which gives the control's value unless an experiment that is running
-   has put this person in another variant. The remote switches file (www/flags.json) can only say which of these
-   variants to show and to whom: it can never bring text, HTML, an address or a number into the app, because a
-   variant's value always comes from here.
-
-   Without the experiments flag (and its engine, features/experiments/index.js) nothing registers a chooser, so every
-   point shows its control: the app is exactly as before.
-
-   Some things may never be tested, whatever a definition says (docs/experiments.md, "What may never be tested"): the
-   theory test and its pass marks, the certificate, safety and health content, consent and privacy wording, and the
-   prices actually charged. A point whose id starts with one of DENIED_PREFIXES, or has one of DENIED_WORDS as a part
-   (split at "." "_" and "-"), is refused: it is not registered, always shows its control, and logs an error that the
-   tests catch. tests/experiments.test.mjs checks the list.
-
-   This module imports nothing and touches no browser object at load, so the admin console and the Node tests import it. */
+/* Experiment points: the only places an A/B test can change anything (docs/experiments.md, notes: docs/code-notes.md). */
 
 export const DENIED_PREFIXES = ["test.", "theory.", "hazards.", "reading.", "marking.", "passmark.", "certificate.", "cert.", "safety.", "health.", "vet.",
   "emergency.", "medical.", "price.", "prices.", "pricing.", "checkout.", "purchase.", "consent.", "privacy.", "legal.", "terms."];

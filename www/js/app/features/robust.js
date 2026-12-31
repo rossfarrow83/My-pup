@@ -1,17 +1,4 @@
-/* Bad conditions on the phone (docs/robustness.md, tests/robust.js), so progress is never lost or silently reset:
-   - Storage trouble (core/state.js STORE): when saving is refused (private browsing, storage switched off or full),
-     a notice says progress cannot be kept on this device, with a short toast the first time; when the progress saved
-     here could not be read at start-up, a notice says the course started again and that a copy was kept. The notice
-     sits between the top bar and the screen, outside #view so a render never wipes it, as a labelled region with an
-     OK button; it goes once saving works again, or for this visit once OK is pressed.
-   - Two tabs or windows at once: both save to the same place, so the one with older progress in memory would undo
-     the other's on its next save. When another tab saves, this one takes that progress over at once (without saving
-     it again), keeping its own screen and the place in the lesson on it, and says so once a visit (at once, or the
-     next time the tab is looked at). The stores features keep under their own keys (the companion, the pilot's
-     outbox, settings...) do the same through core/tabs.js, each merging or taking over the other tab's copy; the
-     screen is then drawn again here, in the same way.
-   - A trial game in two tabs (the simulation, the hour-by-hour trials, the kitten trial): features/tablock.js lets
-     one tab play it at a time. */
+/* Bad conditions on the phone: storage trouble, unreadable saves, other tabs (docs/robustness.md, notes: docs/code-notes.md). */
 import { t } from "../core/i18n.js";
 import { onAfterRender, onBoot, registerAction } from "../core/registry.js";
 import { render } from "../core/router.js";

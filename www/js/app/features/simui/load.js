@@ -1,21 +1,4 @@
-/* The realistic simulation (sim2 flag) is loaded only when it will be used: the flag on, and a puppy rather than the
-   kitten course. Otherwise none of features/sim or features/simui is fetched or run, and the trial is the
-   hour-by-hour one in features/trial, exactly as before.
-
-   It loads after the first screen, so the Road does not wait for it (about 190 KB on the wire): as soon as the browser
-   is idle after the first render, or at once when a screen needs it (SIM_VIEWS: the Puppy tab, with the trial, its
-   debrief and result and the practice room; the certificate of a simulation trial; and the replay, replay/index.js). Until it is there those
-   screens show a short loading state (simLoadingHtml), and they are drawn again once it is. What the first screen does
-   need loads before it, with the content: the wording (strings-sim.json), and the skills evidence and badges
-   (skills.js, with sim/evidence-ids.js), so skill levels, badges and the skills board are the same as before.
-
-   Its modules still run after the flag-gated modules that are switched on (core/lazy.js, laterLoaded: those that load
-   after the first screen too; its files are fetched alongside theirs). Their boot hooks
-   run as soon as they have loaded (core/registry.js, runHooksSince), and then the screen catches up: drawn again if it
-   is one of SIM_VIEWS, otherwise their after-render hooks run once on it as it is (the play settings on Me, the live
-   trial's reminders), so nothing the person is typing is lost. Every module of the simulation is hinted at once
-   (SIM_FILES), so its import tree costs one round trip, not four.
-   If the modules cannot be loaded (offline before they were cached), the app carries on with the old trial. */
+/* The realistic simulation (sim2 flag), loaded after the first screen when it will be used (docs/code-notes.md). */
 import { addStrings, contentLocale } from "../../core/content.js";
 import { exposeDebug } from "../../core/debug.js";
 import { flag } from "../../core/flags.js";
@@ -122,10 +105,7 @@ if (SIM_WANTED) onBoot(() => {
   idle(() => loadSim(), { timeout: 1500 });
 }, 990);
 
-/* A simulation trial saved part-way while the simulation is switched off (sim2: false) or could not be loaded: it stays
-   in S.sim untouched, and carries on where it was when the simulation is back. Meanwhile the Road and the Trial tab say
-   so and offer the quick (hour-by-hour) trial, instead of a "Carry on" that leads to nothing. While it is still loading
-   it is not on hold: the Trial tab shows the loading state, and "Carry on" waits for it there. */
+/* A simulation trial saved part-way while the simulation is off or could not load (docs/code-notes.md). */
 const UNDER_WAY = ["play", "debrief", "planner", "skip"];
 export const simPaused = () => !simExpected() && !catMode && !!(S.sim && typeof S.sim === "object" && S.sim.save && UNDER_WAY.includes(S.sim.phase));
 export function simPausedHtml() {

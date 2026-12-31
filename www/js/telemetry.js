@@ -1,24 +1,4 @@
-/* Usage analytics (PostHog, EU hosting, and the optional first-party store) and error reports (Sentry).
-   Each stays off until it is set up (config.js keys, or flags.analytics for the first-party store), so the prototype
-   sends nothing anywhere. Event list and privacy rules: docs/analytics.md.
-
-   Consent (PECR and GDPR): nothing about how someone uses the app is sent until they agree. The choice is asked on
-   the Road and can be changed in Me (features/analytics); it is kept on this device (trialrun.analytics.v1, with the
-   version of the wording and the time). Until they answer, events wait (at most 50, for at most an hour) in memory
-   and in this tab's session storage (trialrun.analytics.held.v1), so a page reload such as the course choice's does
-   not lose them, and are sent only if they agree; "No thanks", closing the tab or an hour without an answer throws
-   them away. They are never sent without consent. After "No thanks" nothing is kept or sent.
-   - Only events in the catalogue (features/analytics/catalogue.js) leave the device, with only their listed
-     properties. Until the app has loaded the catalogue, a strict fallback lets through numbers, true/false and short
-     codes with no spaces.
-   - The only identifier is a random install id, made when someone agrees and deleted when they withdraw. It is never
-     linked to an account.
-   - PostHog loads only after consent, keeps its id in memory (no cookies), and has the page address, referrer and
-     other automatic properties removed before anything is sent (links can carry invite codes). Session recording
-     and autocapture are off. Turn on "Discard client IP data" in the PostHog project settings as well.
-   - Sentry (errors only) is not covered by the usage consent; see docs/analytics.md. Each report is rebuilt from an
-     allow-list and scrubbed before it is sent (below, "Error reports"): no IP address, no address query or #fragment,
-     no email, code, name or anything typed. */
+/* Usage analytics (PostHog, first-party store) with consent, and scrubbed error reports (Sentry). Rules: docs/analytics.md, notes: docs/code-notes.md. */
 (function () {
   "use strict";
   var cfg = window.TR_CONFIG || {};
@@ -145,18 +125,7 @@
   if (consent() === "granted") startPosthog(record().id);
   restoreHeld();
 
-  /* ---------- Error reports (Sentry): nothing personal leaves the device ----------
-     An allow-list, not a deny-list: a report is rebuilt from the few parts listed here (the error's type, message and
-     stack, the page without its query or #fragment, the browser and a short trail of navigation, taps and requests),
-     and everything else the SDK adds (user, IP, tags, extra data, headers, cookies, console messages, form values) is
-     dropped. The text that is kept is scrubbed too:
-     - addresses lose their query and fragment: hand-over links (#take=), invite, partner, pilot and backer codes,
-       sign-in links (?code=, token_hash, access_token) become "#take=[redacted]" and so on;
-     - email addresses, long tokens, codes such as ABCD2345XY, values after "name=" and long numbers are replaced;
-     - anything typed in a field on the page, and the names the app knows (yours, your household's, your puppy's,
-       your area, your account's email; set by features/privacy.js), is replaced wherever it appears.
-     Sentry SDK 11 no longer reads sendDefaultPii: its dataCollection option says what is collected, and is set to
-     nothing below (and infer_ip "never" is forced on each report). tests/privacy.js checks the reports really sent. */
+  /* ---------- Error reports (Sentry): nothing personal leaves the device (docs/code-notes.md) ---------- */
   var REDACTED = "[redacted]";
   var sensitiveFns = [];
   function textFields() {
@@ -364,11 +333,7 @@
   };
 })();
 
-/* Start-up watchdog (docs/robustness.md): if the app never starts because a file of it did not arrive (a first visit
-   on a bad connection, before the service worker has kept a copy), say so with Try again instead of leaving
-   "Loading…" on the screen for ever. Here, in a classic script, because a module that cannot be fetched stops
-   main.js and everything it imports. Fixed English, as main.js loadFailed: the wording files may be what is missing.
-   It only replaces the start-up "Loading…" (#view .loading), never a screen the app has drawn. */
+/* Start-up watchdog: Try again when the app never starts (docs/robustness.md, notes: docs/code-notes.md). */
 (function () {
   "use strict";
   var shown = false;

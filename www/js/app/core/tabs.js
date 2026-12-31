@@ -1,17 +1,4 @@
-/* The app open in two tabs or windows at once (docs/robustness.md, "Two tabs"). Every store keeps a copy in memory of
-   what it saved under its own trialrun.* key, so without this the tab that saved last would put its older copy back
-   over the other tab's. When another tab saves one of these keys (the browser's storage event, which never fires in
-   the tab that saved), the store's handler takes the other tab's copy over, or merges it with its own: logs and
-   outboxes as the union of their items by id, the newer copy of an item (by its own timestamp) winning, and items
-   deleted in either tab kept deleted. A merge that adds something the other tab did not have is saved again, so the
-   other tab gets it in turn; one that adds nothing is not, so the two settle at once.
-
-     onOtherTab(key, fn)  fn(raw) gets the other tab's saved text, or null when it removed the key (or cleared all
-                          storage); it returns true when the screen should be drawn again.
-     setTabRedraw(fn)     how to draw it again (features/robust.js: not under a field being typed in).
-
-   The progress itself (trialrun.v1) is features/robust.js's takeOver(); the simulation, which runs in memory, is not
-   merged at all: only one tab plays it at a time (features/tablock.js), as with the other trials. */
+/* The app open in two tabs or windows at once (docs/robustness.md, "Two tabs"; notes: docs/code-notes.md). */
 const H = new Map();
 let redraw = () => {};
 let on = false;

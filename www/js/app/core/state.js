@@ -96,10 +96,7 @@ export function migrate(d) {
 }
 export let S = null; /* set by initState() at start-up */
 export function initState() { S = DEF(); }
-/* Storage trouble on this visit, told to the person by features/robust.js: saveFailed, the last save was refused
-   (private browsing, storage switched off or full); unreadable, the progress saved on this device could not be read
-   at start-up, so it was put aside under UNREADABLE_KEY (with ".last" for a second one) instead of being overwritten
-   by the fresh start. Download my data (features/privacy.js) includes the copy. */
+/* Storage trouble on this visit, told by features/robust.js (docs/code-notes.md). */
 export const STORE = { saveFailed: false, unreadable: false };
 export const UNREADABLE_KEY = KEY + ".unreadable";
 export function putAside(raw) {

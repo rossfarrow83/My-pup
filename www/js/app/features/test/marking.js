@@ -1,13 +1,4 @@
-/* Server-side marking of the theory questions (serverMarking flag; supabase/migrations/0017_server_marking.sql).
-   With the flag off, or without accounts (config.js), nothing here runs and the test works exactly as before.
-   With it on and signed in, the server draws the 20 questions and marks the answers, and only a pass it marked can get
-   a checkable certificate. Offline or signed out, people can still take the questions as practice, marked on this
-   phone; the certificate then says it needs to be confirmed online.
-   Saved in S.test.mc: mk ("server" once the server has marked it, "practice" when this phone did), srvPass (the server
-   has marked a pass before), att (the server's attempt id while one is running), exp (when it closes), pend
-   ({ att, exp, answers } when the answers could not be sent), and status "marking" while the answers are with the server.
-   This module always loads (the Test screen, the certificate and account.js use it): what it draws, empty with the flag
-   off. Starting, sending and marking online are in marking-online.js, which main.js loads with the flag only. */
+/* Server-side marking of the theory questions (serverMarking flag; docs/code-notes.md). */
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { S } from "../../core/state.js";

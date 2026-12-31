@@ -1,16 +1,4 @@
-/* Pawprentice accounts and sync (Supabase): optional accounts (email magic link), progress saved online, shared
-   households, certificates anyone can check. OFF until www/config.js has supabaseUrl and supabaseAnonKey: then every
-   function does nothing and the app works offline as before.
-
-   Load order: config.js, js/cloud.js, the app; init() fetches vendor/supabase.js unless the page has it (index.html
-   does not, so the first screen does not wait). All on window.TRCloud; every function returns a Promise that never
-   rejects: { ok: true, ...data } or { ok: false, error: { code: "offline", message: "A sentence to show people." } }.
-   user() and onChange() are ordinary (not async) and never throw.
-
-   Privacy: nothing is written to the console; errors carry a code and a friendly sentence, never an email address,
-   name or the server's raw message. Progress is sent without hand-over links (fields called "away", "#take=" text),
-   which hold a copy of the trial meant for one other phone. Meet-ups (0002_community.sql) show attendees by first
-   name only, to people in the same meet-up. Database: supabase/migrations/. Set-up: supabase/README.md. */
+/* Pawprentice accounts and sync (Supabase), window.TRCloud; off until config.js has its keys (docs/code-notes.md). */
 (function () {
   "use strict";
 
@@ -947,10 +935,7 @@
     return rpcVoid("block_user", { p_meetup: meetupId, p_attendee: attendeeId || null });
   }, { user: true });
 
-  /* ---------- Partner portal (supabase/migrations/0004_partners.sql) ----------
-     Rescues, breeders, breed clubs and councils invite people about to adopt or buy. Staff functions are used by
-     www/partners/; the person's functions by www/js/app/features/partners/. A partner sees a person's progress
-     only while that person shares it, and only: road stops done, test parts passed, certificate code. */
+  /* ---------- Partner portal (0004_partners.sql; docs/code-notes.md) ---------- */
 
   // Must match partner_share_version() in 0004_partners.sql. Bump both when the sharing wording changes.
   var PARTNER_SHARE_VERSION = "2026-12";
@@ -1299,11 +1284,7 @@
     return { ok: true };
   }, { user: true });
 
-  /* ---------- Live households (supabase/migrations/0011_live_households.sql, liveHouseholds flag) ----------
-     One shared live trial per household. Every change goes through live_act(), which applies it once and logs it;
-     devices hear about new log rows through Supabase Realtime (postgres changes on live_actions) and see who is online
-     through presence on the private channel "live:<household id>". Errors keep their own codes (LIVE_CODES), which the
-     app words itself (strings-live.json, live.error.*). Members appear by first name only. */
+  /* ---------- Live households (0011_live_households.sql, liveHouseholds flag; docs/code-notes.md) ---------- */
   var LIVE_CODES = ["trial_running", "trial_ended", "trial_not_found", "not_household_member", "window_closed",
     "moment_not_found", "bad_time", "swap_open", "swap_not_found", "too_many_trials", "realtime_unavailable"];
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -1472,11 +1453,7 @@
     return { ok: true, id: res.data || null };
   }, { user: true });
 
-  /* ---------- "Puppy's here" companion (0023_companion.sql; companion flag, docs/companion.md) ----------
-     The records of the first weeks after the animal comes home. The app keeps them on the device and, signed in, a copy
-     here: companionSavePet (add or update a record; only the owner shares it with the household), companionPush
-     (entries changed on this device), companionPull (records and entries changed since a time) and companionDeletePet.
-     Errors keep their own codes (COMPANION_CODES), which the app words itself (strings-companion.json, companion.error.*). */
+  /* ---------- "Puppy's here" companion (0023_companion.sql; companion flag; docs/code-notes.md) ---------- */
   var COMPANION_CODES = ["not_household_member", "too_many_pets", "too_many_entries"];
   function companionFail(err) {
     var msg = String((err && (err.message || err.msg)) || "").trim();

@@ -1,11 +1,4 @@
-/* Privacy (docs/security-review.md, "Privacy hardening"; supabase/README.md section 15).
-
-   - Download my data: in the account card when signed in. One JSON file with everything the database holds about the
-     person (export_my_data, supabase/migrations/0021_privacy.sql) and what this device keeps (the trialrun.* keys,
-     except the sign-in session). Made on the device; nothing is uploaded.
-   - Error reports (www/js/telemetry.js) are rebuilt from an allow-list before they are sent. This adds the names and
-     other words people type that the app keeps (their name, household, puppy, area, account email and household
-     member names), so they are blanked wherever they turn up in an error message, even outside a form field. */
+/* Privacy: download my data, names kept out of error reports (docs/security-review.md, notes: docs/code-notes.md). */
 import { addStrings } from "../core/content.js";
 import { plainJson, t } from "../core/i18n.js";
 import { registerAction } from "../core/registry.js";

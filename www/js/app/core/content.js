@@ -1,14 +1,4 @@
-/* Content: everything people read that is not interface wording (lessons, questions, breeds, places, badges...).
-   It lives in www/content/<locale>/<name>.json, and every item has a stable id and a review status:
-   "draft" | "in_review" | "approved", with "reviewer" and "reviewedAt" (all current content is "draft").
-
-   A module says which content it needs with onContent(name, fn). At start-up loadContent() fetches every file
-   asked for, plus strings.json (interface wording) and meta.json (locale details), and then calls each fn with
-   that file's data, in the order the modules registered. Items missing from a translation fall back to English
-   one by one (matched by id), so a partly translated locale still works.
-
-   The single-file build (scripts/build-single.mjs) puts all English content in window.TR_CONTENT and the brand
-   in window.TR_BRAND, so nothing is fetched there. */
+/* Content: everything people read that is not interface wording, with review statuses (docs/code-notes.md). */
 import { setBrand } from "./brand.js";
 import { FLAGS } from "./flags.js";
 import { chooseLocale, moreStrings, noteFallback, setStrings } from "./i18n.js";
@@ -24,27 +14,16 @@ export function addStrings(name) { STRING_FILES.push("strings-" + name); }
 
 export const REVIEW_STATUSES = ["draft", "in_review", "approved"];
 
-/* Content filters: addContentFilter(fn, order) runs fn(name, data) on every loaded file, after the wording has loaded
-   and before any onContent handler sees it. fn returns the data to use instead, or nothing to keep it as it is.
-   Filters run in order (lower first; the same order in the order they were added), not in the order modules happen
-   to load, since flag-gated modules load later (main.js). Content review uses this in launch mode (order 10), to keep
-   unapproved safety-critical text out of the app before the kitten course swaps its files in (500). */
+/* Content filters: addContentFilter(fn, order) (docs/code-notes.md). */
 const FILTERS = [];
 export function addContentFilter(fn, order = 500) { FILTERS.push({ fn, order }); FILTERS.sort((a, b) => a.order - b.order); }
 
-/* Regional wording (features/langs/: the usEdition and regionalGerman flags, both off). A flag-gated module may set one
-   function, called once every file has loaded and been laid over English, with the files and the locale, before the
-   wording is set: it returns (name, data) => data to rewrite each file's text for where the person lives (US spelling,
-   Swiss ss), or nothing to leave them as they are. Unset, as shipped, nothing changes. varyText(name, data) applies
-   the same to wording loaded later (the simulation's own text). */
+/* Regional wording: one rewrite set by features/langs/ (docs/code-notes.md). */
 let VARIANT = null, vary = null;
 export function setTextVariant(fn) { VARIANT = fn; }
 export const varyText = (name, data) => tieAll(vary && data ? vary(name, data) : data);
 
-/* Typography, for every wording and content file as it loads (and the simulations' own text, varyText): a one-letter
-   prefix stays with its word ("P-plate", "L-Schild", "E-Mail": an invisible word joiner after the hyphen, so a line
-   never ends in "P-"; the hyphen itself stays the font's own, which has no non-breaking hyphen), and a number stays
-   with its per cent sign ("30 %" in German and Welsh: a no-break space). Ids and addresses are left alone. */
+/* Typography for every wording and content file: tie() (docs/code-notes.md). */
 const NO_TIE = new Set(["id", "ids", "lesson", "lessons", "card", "cards", "url", "href", "src", "img", "icon", "type", "kind", "key", "tags", "about", "version", "status", "reviewer", "reviewedAt", "source", "sources", "sk", "skill"]);
 const TIE_HYPHEN = /(^|[^\p{L}\p{N}\u2060-])(\p{Lu})-(?=\p{L})/gu, TIE_PERCENT = /([\p{N}}]) %/gu;
 export const tie = (s) => String(s).replace(TIE_HYPHEN, "$1$2-\u2060").replace(TIE_PERCENT, "$1\u00A0%");

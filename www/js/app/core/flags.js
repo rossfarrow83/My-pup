@@ -1,14 +1,4 @@
-/* Feature flags: switches for work that is built but not yet launched. Values come from window.TR_CONFIG.flags
-   in www/config.js, over the defaults below. A flag set to a value of the wrong type is ignored (with a warning).
-
-   To add a flag:
-   1. add it to DEFAULTS with its safe value (almost always false; sim2 is on by default, as a launched feature that can still be switched off) and a one-line comment saying what it switches;
-   2. add it, set to the same value, under flags in www/config.js, so deployers can see it;
-   3. read it where needed with flag("name"), and keep the "off" path exactly as it was;
-   4. if it may be switched remotely, add it to REMOTE_POLICY in core/remote-flags.js (until then it never is).
-   Flags are read once at start-up; changing config.js needs a reload. Remote switches (flags.json, config.js
-   remoteFlagsUrl) are applied over config.js within REMOTE_POLICY, from the copy fetched at the previous start: see
-   docs/release.md. */
+/* Feature flags: config.js flags over DEFAULTS. How to add one: docs/code-notes.md. */
 import { applyRemote, defaultStorage, readRemoteCache, refreshRemoteFlags } from "./remote-flags.js";
 
 const DEFAULTS = {

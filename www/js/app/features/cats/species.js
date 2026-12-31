@@ -1,17 +1,4 @@
-/* Puppy or kitten. Behind the cats flag (off by default), a person chooses a species at the first run and in Me,
-   and each species keeps its own saved progress, so a person can do both.
-
-   How it works, without touching the puppy code paths:
-   - The species is fixed for a page load (catSpecies), read from the saved progress like the locale is. Switching
-     saves, puts the other species' progress in place and reloads, like changing language does.
-   - Content: with a kitten, each content file X is replaced by content/en/cat-X.json (same shape) before any module
-     reads it, so lessons, questions, tests, road, skills, badges and places all adapt. Interface wording is
-     overlaid from strings-cats.json ("cats.over.<key>"), and remaining "puppy" wording becomes "kitten".
-   - Saved progress: the fields everyone shares (name, place, household, settings...) stay as they are; everything
-     else belongs to one species and the other species' copy waits in S.spare. Existing saves are a puppy's.
-   With the flag off nothing here runs, and nothing else changes. This module always loads (it decides catMode, and puts
-   a puppy's progress back after a kitten's with the flag off); the content swap and the choice of species are in
-   course.js, which main.js loads with the flag only. */
+/* Puppy or kitten: the species choice and its own saved progress, behind the cats flag (docs/code-notes.md). */
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { onBeforeRender, registerMeCard, screenPart } from "../../core/registry.js";

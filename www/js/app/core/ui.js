@@ -8,11 +8,7 @@ export const ICON_TICK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 export const ICON_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
 export let audio = null;
 export const $ = (s) => document.querySelector(s);
-/* Card headings on Me, one level for every feature's card. Me is a flat list of cards under the page's h1, so a card's
-   own heading is an h2, drawn at h3 size (class "h3"), and a heading inside a card is an h3. With the meGroups flag
-   (Me in sections, each with its own h2) a card's heading is an h3 and one inside it an h4. cls adds classes (as
-   "grow"), attrs other attributes (as 'id="x-h"'). Use these only for markup drawn on Me: a card that is also drawn on
-   another screen keeps its own heading there. */
+/* Card headings on Me, one level for every feature's card (docs/code-notes.md). */
 const meLevel = (sub) => (flag("meGroups") === true ? 3 : 2) + (sub ? 1 : 0);
 const hTag = (n, cls, attrs, html) => `<h${n}${cls ? ` class="${cls}"` : ""}${attrs ? " " + attrs : ""}>${html}</h${n}>`;
 export const meHead = (html, cls = "", attrs = "") => { const n = meLevel(false); return hTag(n, (n === 2 ? "h3 " + cls : cls).trim(), attrs, html); };
@@ -46,12 +42,7 @@ export function wiggle() { const n = document.getElementById("live-dog"); if (!n
    First run (name, look, first wee), the Road with ten stops and a Next step button, the Me tab, and the Puppy tab's home room.
    Stops are built from what already exists (lessons, games, trial, test, certificate); the test and certificate rules stay the real gate. */
 export const RM = () => { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
-/* ---------- Feedback: toasts and the first-run celebration ----------
-   Toasts (docs/accessibility.md): #toast is a polite status region (role=status) that stays in the accessibility tree
-   between messages (css/a11y.css draws it off screen, empty, while it is hidden), so every message is read out (4.1.3).
-   It never takes focus. A message stays at least 5 seconds, longer when it is long (toastMs); the countdown waits while
-   the app is in the background; with No time limit a message stays until you next press a key or tap (2.2.1). It goes
-   early only when keyboard focus moves under it after a second, once it has been read out (features/a11y.js, 2.4.11). */
+/* ---------- Feedback: toasts and the first-run celebration (docs/code-notes.md) ---------- */
 export let toastQ = [], toastT = null, toastMore = 0, toastAt = 0;
 export const TOAST_MIN_MS = 5000;
 export const toastMs = (m) => Math.min(15000, TOAST_MIN_MS + Math.max(0, String(m).length - 50) * 60);
@@ -83,11 +74,7 @@ export function toastNext() {
   };
   toastT = setTimeout(tick, 250);
 }
-/* Where a toast goes: at the foot of the screen, just above the tab bar and above a bar that sticks to the bottom of
-   the screen (the Road's Next step, the simulation's actions), so it never covers the page's title, and within the
-   part of the screen the on-screen keyboard leaves (visualViewport). If that would cover the field or control that has
-   focus (a name being typed near the foot of the screen), it goes under the top bar instead. Run when a message shows
-   and again when the screen, its size, its scroll or the focus changes (features/a11y.js). */
+/* Where a toast goes (docs/code-notes.md). */
 const GAP = 8;
 const rectOf = (e) => (e && e.getBoundingClientRect ? e.getBoundingClientRect() : null);
 const overlaps = (a, b) => !!(a && b && b.width > 0 && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
@@ -127,15 +114,7 @@ export function focusView() {
   try { h.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
 }
 
-/* ---------- Keeping focus across render() (WCAG 2.4.3, 2.1.1) ----------
-   render() replaces the top bar, #view and the tab bar, whether the person moved or something else redrew the screen
-   (a sign-in finishing, an account or council portal answer arriving). That would drop keyboard and screen reader
-   focus back to the top of the page. focusKey() notes the focused control by its id or data-* attributes, or, if it
-   has neither, by its place under the nearest element that has; restoreFocus() puts focus back on the same control
-   in the new screen. If that control is now disabled (an answered question), focus goes to the feedback that follows
-   it, or else to the next control; if it is gone, or focus was on the screen's heading, to the screen's heading.
-   Focus anywhere else (a dialog, the page itself) is left alone, and code that moves focus itself (after render, or
-   in an onAfterRender hook) wins. */
+/* ---------- Keeping focus across render() (WCAG 2.4.3, 2.1.1; docs/code-notes.md) ---------- */
 const SKIP_DATA = /^data-(wired)$/;
 const REDRAWN = "#top, #view, #tabs, #wl-side";   /* #wl-side: the side panel on wide screens (wideLayouts flag; features/devices) */
 function keyOf(el) {

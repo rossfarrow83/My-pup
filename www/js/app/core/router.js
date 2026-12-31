@@ -37,10 +37,7 @@ export function go(v) { if (v === "home") v = "road"; S.view = v; if (v !== "lea
 registerClick((d) => d.go, (d, b, e) => {
   if (d.go === "local") setLocalFrom(S.view === "me" ? "me" : S.view === "local" ? localFrom : "road"); if (d.go === "learn" && S.view === "learn" && b.classList.contains("tab")) S.learn.open = null; return go(d.go);
 }, 20);
-/* While the flag-gated modules that load after the first screen are on their way (core/lazy.js), only the Road and
-   the first run are drawn: every other screen may hold a card, a view or a lock from one of them. Any other screen
-   shows this instead (the top and tabs in place, a heading for focusView() and a status line), and main.js draws it
-   again once they have run. A screen one of them adds is not known yet, so it is not sent back to the Road. */
+/* The loading state while the modules after the first screen are on their way (docs/code-notes.md). */
 const FIRST_VIEWS = ["road", "intro"];
 export const waitsForLater = (v) => laterPending() && !FIRST_VIEWS.includes(v);
 function laterLoadingHtml() {

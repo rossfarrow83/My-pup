@@ -1,22 +1,4 @@
-/* After the first run, second version (onboarding2 flag, on as shipped since December 2026; docs/onboarding2.md). Loaded with index.js,
-   only with the flag on; with it off nothing here is fetched and the Road and the tabs are exactly as before.
-
-   - The Road's "Your next step" card, under the title: the next step itself, the stop it belongs to, a time estimate
-     where there is one ("About 2 min", ESTIMATES below), how much is left on the stop, and Start. For someone coming
-     back after a while (RETURN_AFTER) it opens with "Welcome back. Pick up where you left off" and Carry on. With an
-     answer from the first run: "Picked for you" (the lesson or exercise that matches what they are most unsure
-     about, WORRY_ITEMS) and, for a household, a pointer to the household card in Me. Once, after the first run: a
-     one-line tip about the tabs. The stops stay in their order: suggestions never lock or unlock anything.
-   - A celebration when a stop is finished: on the next visit to the Road, a card with the puppy happy, a burst of
-     paws (not with reduced motion), the stop's sound and a buzz only when the person has them on, and "Next up".
-   - A reminder offer, only after something of value (a lesson or a stop finished), only in the iOS and Android apps
-     with the notifications flag (nativePush) on, through its one permission flow (features/notify, read through
-     window.TR so this module never loads it): one reminder tomorrow at about the same time, then nothing. Never
-     offered again after an answer.
-   - First-visit cards on Puppy, Learn and Me for someone new to that tab, each with one action and "Got it"; a small
-     dot on tabs not visited yet. Me gets a "Getting started" card (change the answers, show the tips again).
-   - Small motion: a short fade when the screen changes, a press on buttons and the loading state as a skeleton;
-     none of it with reduced motion (css/onboarding2.css). */
+/* After the first run, second version (onboarding2 flag; docs/onboarding2.md, notes: docs/code-notes.md). */
 import { flag } from "../../core/flags.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBeforeRender, onBoot, registerAction, registerMeCard, soundCue } from "../../core/registry.js";

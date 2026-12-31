@@ -1,7 +1,4 @@
-/* What the modules that always load share with the puppy prep circles (features/circles.js, loaded with the meetups
-   flag only, after the first screen): the flag, the meet-ups state that signing in or out and changing the area reset
-   (features/account.js, features/local.js), and the slot circles.js fills with its card for Near you. Kept apart so
-   those modules do not import circles.js, which would fetch it with the flag off. */
+/* What the always-loaded modules share with the puppy prep circles (docs/code-notes.md). */
 import { flag } from "../core/flags.js";
 
 /* The meetups flag: off, the whole prep circles card (and its badge) is left out, so store builds can ship with accounts on

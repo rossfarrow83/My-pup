@@ -1,46 +1,4 @@
-/* Lazy loading for flag-gated features (docs/ARCHITECTURE.md, "Lazy loading"). A feature that is built but switched
-   off (payments, the partner portal, the kitten course, live households, the pilot kit...) is not fetched or run at
-   all, so the first screen only waits for what it shows.
-
-   main.js lists each such module as later(when, name, load, opts):
-     when()  true when this page load needs the module: its flag is on (or, for a few, something else that switches
-             it on, such as a native app build). Read once at start-up, like the flags.
-     name    its name in window.TR's module list (core/debug.js), as for the modules main.js imports up front.
-     load    () => import("./features/...") with the path written out, so the single-file build (esbuild) can bundle it.
-     opts    optional: { after: true } when it is not needed to draw the Road or the first run: it loads after the
-             first screen (below). { css: "name" }: its stylesheet, loaded with it and in before it draws (loadCss).
-             { screen: true }: one of the course's screens (below). { media: "query" }: wanted only when the window
-             matches it at start-up as well (the layouts for wide screens: not fetched on a phone in portrait).
-   What each one needs fetched with it, its own imports and the content and wording files it asks for, is in
-   core/lazy-files.js (written by npm run sw from these lines and the modules): fetched at once with it, so a module
-   costs one round trip, and its content does not wait until it has run. js/app/hints.js (from index.html) starts on
-   the modules whose when() is a flag alone while main.js's own imports are still on their way.
-
-   Before the first screen, loadLater() runs the modules wanted that are not marked after, one at a time in the order
-   main.js lists them, so each registers its views, clicks, hooks, link routes, content and wording exactly as if it
-   had been imported up front, after the modules that are. They are fetched all at once (a modulepreload hint each),
-   so the order costs no extra round trips. main.js waits for this before it loads the content, because a module asks
-   for its content and wording files (onContent, addStrings) as it runs.
-
-   After the first screen, loadAfter() runs the ones marked after, the same way (fetched at once, run in order). Until
-   they have run (laterPending()), core/router.js draws only the Road and the first run; any other screen shows a short
-   loading state and main.js draws it again once they are in, after their content and boot hooks (see main.js). A
-   page load that opens on a link they may handle (#name=value, or a screen no module loaded so far has) runs them
-   before the first screen instead (loadLater's now()).
-
-   The course's screens (the Puppy tab and the hour-by-hour trial, the lessons, the Test, the certificate, Me...) are
-   later(...) lines too, marked { screen: true }, with a when() that is always true: they used to be imported up front,
-   but neither the Road nor the first run draws them. They come first in main.js, and load after the first screen
-   like the ones marked after, before those (in their order), unless loadLater's screensNow() says this page load needs
-   them before it (a live trial under way, or a page opening on one of their screens) or a flag-gated module wanted
-   before it imports one (core/lazy-files.js "screens"): then they run first of all, before the other modules wanted
-   then, as they did when they were imported up front. Either way they run in the order main.js lists them.
-
-   earlyLoaded resolves once the modules before the first screen have run (the simulation's skills evidence waits for
-   it). laterLoaded resolves once every wanted module has run, the after ones too: the simulation
-   (features/simui/load.js, which loads after the first screen) and the realistic kitten trial wait for it before their
-   own modules run, so they still come after all of these, in the same order as before. With every flag off, only the
-   course's screens are fetched, after the first screen. */
+/* Lazy loading for flag-gated features: later(when, name, load, opts), loadLater, loadAfter (docs/code-notes.md). */
 import { exposeDebug } from "./debug.js";
 import { flag } from "./flags.js";
 import { LATER_FILES } from "./lazy-files.js";
@@ -52,10 +10,7 @@ export function later(when, name, load, opts = {}) {
   LATER.push({ when: q ? () => when() && matchMedia(q).matches : when, name, load, after: opts.after === true, screen: opts.screen === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
 
-/* A feature's stylesheet, css/<name>.css (later(..., { css: "name" }); js/app/hints.js starts it early). The <link> goes
-   right after index.html's <meta name="lazy-css" content="name">, its old place, so the cascade order is unchanged.
-   Resolves once loaded (or failed, logged: unstyled beats not at all); loadLater() and loadAfter() wait for it. The
-   single-file build has it inline (<style data-css>). */
+/* A feature's stylesheet, loaded in its place in the cascade (docs/code-notes.md). */
 const sheets = new Map();
 export function loadCss(name) {
   if (!name) return Promise.resolve();
@@ -101,11 +56,7 @@ laterLoaded.catch(() => { /* reported once, through earlyLoaded (main.js loadFai
 export const laterPending = () => pending;
 const loaded = {};
 
-/* Before the first screen: loads the modules wanted that are not marked after, adds them to M and to window.TR, and
-   resolves with them (earlyLoaded too). prefetch(names) is given the content they will ask for, to start fetching it
-   (core/content.js prefetchContent). now(), asked once they have run, true: the after ones too, straight away.
-   The course's screens ({ screen: true }) count as after, unless screensNow() is true or a module wanted before the
-   first screen imports one of them (core/lazy-files.js screens). */
+/* Before the first screen: loads the modules wanted that are not marked after (docs/code-notes.md). */
 export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {} } = {}) {
   try {
     const wanted = LATER.filter((x) => x.when());

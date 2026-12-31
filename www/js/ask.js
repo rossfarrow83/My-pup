@@ -1,19 +1,4 @@
-/* "Ask about your puppy": the question box that talks to the Cloudflare Worker in worker/ask.
-   Plain script, no build step. Exposes window.TRAsk.
-
-     TRAsk.mount(containerEl, { nation: "sco" })  -> true when mounted, false when switched off
-     TRAsk.setHooks({ gate, answerFooter })       -> optional, set by the app (features/store/ai.js, aiConsent flag)
-       gate()                  a DOM node to show instead of the question box (the consent screen), or null
-       answerFooter(turn, nation)  a DOM node to add under an answer ("Report this answer"), or null
-     TRAsk.refresh()                               -> redraws the box where it is mounted
-
-   It is switched off (renders nothing, returns false) while TR_CONFIG.askUrl is empty, so the app works
-   exactly as before until the Worker is deployed.
-
-   The app redraws whole screens, so the conversation lives here at module level, not in the DOM: calling
-   mount() again after a redraw shows the same questions and answers, the half-typed question, and any answer
-   still on its way. The last four questions and answers are kept in memory only: nothing is saved to the
-   device, and everything is gone when the page is closed. */
+/* "Ask about your puppy": the question box for the worker/ask Worker, window.TRAsk (docs/code-notes.md). */
 (function () {
   "use strict";
 
@@ -212,13 +197,7 @@
     sync();
   }
 
-  /* The Worker's errors (worker/ask/src/index.ts and validate.ts) come with English wording. The app shows its own
-     wording instead, chosen first by the Worker's stable error code (its "code" field, worker/ask ERROR_CODES), with
-     the values that wording needs (max, limit) from the answer. A Worker deployed before the codes (or one that
-     answers without a code) is matched as before: by the HTTP status, the resting flag, and for a status that covers
-     several cases the Worker's (fixed) English. The English here matches the Worker's, so English is unchanged; German
-     and Welsh get their translations (content/<locale>/strings.json, ask.err_*). An error neither knows falls back to
-     the plain wording for its status, never to the Worker's English in another language. */
+  /* The Worker's errors: the app's own wording, by the Worker's error code (docs/code-notes.md). */
   var BY_CODE = {
     no_question: function () { return L("ask.err_no_question", "Please type a question."); },
     question_too_long: function (b) { var n = +b.max; return n > 0 ? L("ask.err_question_too_long", "Please keep your question under {n} characters.", { n: n }) : L("ask.err_bad_request", "That question could not be sent. Please try again."); },

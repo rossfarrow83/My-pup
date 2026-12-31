@@ -1,21 +1,4 @@
-/* Remote switches: a small JSON file (www/flags.json, or the address in config.js remoteFlagsUrl) read once at start-up,
-   which can switch some feature flags on or off without a release. docs/release.md says how to use it.
-
-   Safe by design:
-   - only the flags listed in REMOTE_POLICY can be switched, and only in the directions it allows. A flag that is not
-     listed (a new flag included) is never switched remotely until someone adds it here on purpose;
-   - a flag is switched on remotely only when its prerequisites are in place: the config.js settings it needs are filled
-     in, and the flags it builds on end up on as well. Some flags can never be switched on remotely (they need a review
-     first, or open a back door), and some can never be switched off (aiConsent: the consent before the first AI question);
-   - locales can only be narrowed to languages config.js already offers (English always stays);
-   - nothing else in config.js (addresses, keys, launchMode) can be changed remotely;
-   - start-up never waits for the network: it applies the copy fetched last time (kept on the device for
-     REMOTE_MAX_AGE_DAYS), then fetches a fresh one in the background for the next start. So a change takes effect on
-     the next start after the app has seen it (on the web, usually the second page load). A file that cannot be fetched
-     in time, is not JSON or is too large changes nothing: the last good copy stays, so a switch that turned something
-     off stays off while offline. A file past its "expires" date clears it, and with no copy the built-in flags apply.
-
-   This module has no side effects at load time, so the Node tests (tests/remote-flags.test.js) import it directly. */
+/* Remote switches over the flags (flags.json, REMOTE_POLICY; docs/release.md, notes: docs/code-notes.md). */
 
 export const REMOTE_CACHE_KEY = "trialrun.flags.remote.v1";
 export const REMOTE_MAX_AGE_DAYS = 30;
@@ -153,11 +136,7 @@ export function readRemoteCache(storage, now = Date.now()) {
   return null;
 }
 
-/* Fetches the remote file in the background, with a time limit and past every cache (a fresh query string and
-   cache: "no-store"; the service worker leaves flags.json alone), and keeps it as the copy the next start-up uses.
-   A file past its expires date clears that copy; anything else that goes wrong (offline, timeout, an error status,
-   not JSON, too large) keeps the last good copy. Resolves, never rejects, to { ok, kept, why }.
-   deps: { fetch, storage, now } for the tests; the app passes nothing. root: where a relative address starts from. */
+/* Fetches the remote file in the background for the next start-up (docs/code-notes.md). */
 export async function refreshRemoteFlags(cfg, root, deps = {}) {
   const url = cfg && typeof cfg.remoteFlagsUrl === "string" ? cfg.remoteFlagsUrl.trim() : "";
   if (!url) return { ok: false, why: "off" };

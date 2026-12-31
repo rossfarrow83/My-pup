@@ -1,18 +1,4 @@
-/* The first run, second version (onboarding2 flag, on as shipped since December 2026; docs/onboarding2.md). main.js loads this with
-   later(...) before the first screen, only with the flag on, so with it off nothing here is fetched and the first run
-   is exactly as before (features/onboarding.js).
-
-   With the flag on, the first run is three short steps with a visible "Step n of 3 · under a minute":
-     1. Meet ("hello"): the puppy (kitten, adult dog) is on screen at once and reacts to a tap or a stroke (a happy pose,
-        a wag, hearts; its sound and a buzz only when the person has them on). The name (suggested) and the look are
-        on the same screen, already filled in, so "Next" is the only decision needed.
-     2. About you ("you"): who is getting ready (me / my household) and what they are most unsure about. Both
-        optional; they only change what the Road suggests first (home.js), and can be changed in Me.
-     3. First job: the first toilet trip, features/onboarding.js's own room and "Nice." card, unchanged.
-   Every step can be skipped ("Skip the intro"). The person's progress keeps the answers in S.ob2 (codes only).
-   The steps are measured with the existing events (features/analytics/catalogue.js), so no new event is needed:
-   onboarding_start, onboarding_first_action and onboarding_done as before, and lifecycle_message with step
-   "ob2_hello" / "ob2_you" / "ob2_room" and action "shown", "pet", "next" or "skip" (codes only, never the name). */
+/* The first run, second version (onboarding2 flag; docs/onboarding2.md, notes: docs/code-notes.md). */
 import { addStrings } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBeforeRender, onBoot, registerAction, registerClick, registerView, soundCue, wrapView } from "../../core/registry.js";

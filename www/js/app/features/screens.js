@@ -1,7 +1,4 @@
-/* What the always-loaded modules need from the course's screens, which load after the Road (main.js, the later(...)
-   lines marked { screen: true }; docs/ARCHITECTURE.md, "Screens after the Road"): the Road, the top bar, badges and
-   the breed matcher read these, so they live here and the screens' modules import them from here (and export them
-   again under their old names, for the flag-gated modules and window.TR). Pure reads of the saved progress only. */
+/* What the always-loaded modules need from the course's screens (docs/code-notes.md). */
 import { registerRoadItem, registerViewTab } from "../core/registry.js";
 import { S } from "../core/state.js";
 

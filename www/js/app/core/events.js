@@ -1,8 +1,4 @@
-/* One delegated listener per event type. Features register what they handle in registry.js:
-   registerClick and registerAction for buttons, onInput and onChange for form fields.
-   A tap on a button that nothing has registered yet, while modules are still loading after the first screen (the
-   course's screens, and the flag-gated features marked after: core/lazy.js), is kept: the button is marked busy and
-   the tap is handled once they are in (a "Next step" on the Road that starts a game or a lesson, for one). */
+/* One delegated listener per event type (docs/code-notes.md). */
 import { laterLoaded, laterPending } from "./lazy.js";
 import { ACTIONS, CHANGES, CLICKS, INPUTS, RENDER } from "./registry.js";
 import { render } from "./router.js";
