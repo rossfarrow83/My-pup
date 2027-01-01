@@ -36,6 +36,10 @@ async function scan(p, why) {
        rest (docs/ci.md, "Flaky checks"). Endless decorative loops, and animations that would outlast the wait, are left
        alone (the motion checks in tests/a11y.js cover them), and so is the simulation's puppy, which walks for as long as the day runs: what it can overlap is
        the documented exception in tests/lib/a11y-rules.js. */
+    /* a demo tour stop still setting up (scripts/demo/demo.js marks <html data-demo-busy> until its step has loaded
+       and scrolled): checked once it is done, or the widths below would move the page under it (seen on GitHub: the
+       pilot trends stop left under the banner). At most 20 s, then checked as it is. */
+    for (let i = 0; i < 100; i++) { const busy = await p.evaluate(() => document.documentElement.hasAttribute('data-demo-busy')).catch(() => false); if (!busy) break; await new Promise((r) => setTimeout(r, 200)); }
     {
       /* read from here, not timed in the page: a suite may have the page's clock stopped (page.clock) */
       const pos = () => p.evaluate(() => {
@@ -51,9 +55,9 @@ async function scan(p, why) {
     }
     const vp = p.viewportSize();
     /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
-       clamp that (a shorter screen at 1280 px), so it is put back after, as the suite left it. Pages that scroll as a
-       whole (the admin, the website) are left as before. */
-    const at = await p.evaluate(() => { const doc = [document.scrollingElement, document.documentElement, document.body]; window.__a11yAt = [...document.querySelectorAll('*')].filter((e) => !doc.includes(e) && (e.scrollTop || e.scrollLeft)).map((e) => [e, e.scrollLeft, e.scrollTop]); return true; }).catch(() => null);
+       clamp that (a shorter screen at 1280 px), so it is put back after, as the suite left it. So is the page's own
+       scroll, for pages that scroll as a whole (the admin, the website). */
+    const at = await p.evaluate(() => { const doc = [document.scrollingElement, document.documentElement, document.body]; window.__a11yAt = [...document.querySelectorAll('*')].filter((e) => !doc.includes(e) && (e.scrollTop || e.scrollLeft)).map((e) => [e, e.scrollLeft, e.scrollTop]); window.__a11yWin = [scrollX, scrollY]; return true; }).catch(() => null);
     const view = await p.evaluate(() => (window.TR && TR.S ? TR.S.view : location.pathname.split('/').slice(-2).join('/') + location.hash)).catch(() => '');
     /* No transitions while the width changes and back: a position in % would otherwise glide from where it was at
        1280px for a second after the check, and the suite's own layout checks would catch it half way. */
@@ -91,7 +95,10 @@ async function scan(p, why) {
       if (meShut.length) await p.evaluate((shut) => { for (const [b, body, h] of shut) { const x = document.getElementById(b), y = document.getElementById(body); if (x && y) { x.setAttribute('aria-expanded', 'false'); y.setAttribute('hidden', h); } } }, meShut).catch(() => {});
       await p.emulateMedia({ colorScheme: null }).catch(() => {});
       if (vp) await p.setViewportSize(vp).catch(() => {});
-      if (at) await p.evaluate(() => { for (const [e, x, y] of window.__a11yAt || []) e.scrollTo({ left: x, top: y, behavior: 'instant' }); delete window.__a11yAt; }).catch(() => {});
+      /* and the page's own scroll (the admin, the website), which the widths move too (clamped, or the browser's scroll
+         anchoring): seen on GitHub, the demo's pilot trends left under its banner after a check */
+      if (at) await p.evaluate(() => { for (const [e, x, y] of window.__a11yAt || []) e.scrollTo({ left: x, top: y, behavior: 'instant' }); delete window.__a11yAt;
+        if (window.__a11yWin) { window.scrollTo({ left: window.__a11yWin[0], top: window.__a11yWin[1], behavior: 'instant' }); delete window.__a11yWin; } }).catch(() => {});
       await p.evaluate(() => { void document.body.offsetHeight; const st = document.getElementById('a11y-no-transition'); if (st) st.remove(); }).catch(() => {});
     }
   } catch (e) { /* the page went away mid-check */ } finally { busy = false; }

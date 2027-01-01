@@ -374,6 +374,13 @@ Job logs can be read with `gh run view <run id> -R rossfarrow83/My-pup --log-fai
   On the next run the by-hand step could not start its database: the provisioned step's stack had not given back port
   55322 ("address already in use", twice). `run.sh` now stops and removes what an earlier run left and waits (up to
   a minute) for its ports before starting. Both steps back to back pass here.
+- **Accessibility part 6, the demo tour's pilot trends at 390 px:** the hook put back the app's own scroll after its
+  checks ran while the tour's step was still loading, and the step scrolls the page (the admin scrolls as a whole)
+  once its data is in: the widths moved the page under it, leaving the trends under the demo's banner. The hook now
+  waits while the tour marks the page busy (`data-demo-busy`, at most 20 s), and then puts the page's own scroll back
+  after its checks, as it already did for the app's (the widths move it: clamped, or by the browser's scroll
+  anchoring). Either alone failed every time here: putting the scroll back undid the step's own scroll, and waiting
+  alone left the page where the widths had moved it.
 - **Demo, "bigtext" at 390 px** (the game's clock runs on, so the bar can be a moment's or a walk's with no More to
   fold): the check now wants the bar folded wherever it has a More.
 - **Store screenshots, German Android phone, the game "mid-day":** once on GitHub the puppy counted as off screen
