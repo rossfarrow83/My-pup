@@ -212,6 +212,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/life-events3.js
       - name: Progress follows a person between devices while each is open (deviceSync flag, off as shipped - nothing fetched, no upload hook, nothing read; on - catching up when the app comes back into view without a reload, the screen kept, a toast; an older device's upload puts the two together first; the local-help area stays on the phone; signed out nothing read; 320 px, light and dark, reduced motion, axe, German and Welsh; stand-in accounts service)
         run: node --test tests/device-sync.test.mjs && bash scripts/ci-test.sh tests/device-sync.js
+      - name: A page opened at a screen's address loads that screen first (screenFirst flag, off as shipped - every module before the first screen as before; on - the puppy, kitten and rescue courses at #me, #learn, #test, #trial, #pass, #local and #rweek draw that screen first and end the same as with it off; #challenge=, #lesson=, #listen, #qa and a reminder tap still open their screen; a tab tapped while the rest loads)
+        run: bash scripts/ci-test.sh tests/screenfirst.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)
