@@ -18,7 +18,7 @@ html.wl.br #br-next, html.wl.br #br-keytip { display: none; }
     html.wl.br .sim-play:has(> #sim-stage[data-br]) { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); }
     html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-acts.folded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-bar .big-yes { grid-column: span 2; }
+    html.wl.br .sim-play:has(> #sim-stage[data-br]) .sim-bar .sim-acts:not(.folded) .big-yes { grid-column: span 2; }
   }
   html.wl.br #sim-stage[data-br="two"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   html.wl.br #sim-stage[data-br] > :is(#sim-rooms, #br-keytip) { grid-column: 1 / -1; }

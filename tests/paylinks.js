@@ -93,7 +93,7 @@ const CLOUD = (passes) => `(function () {
   const ON = { payments: true, paymentLinks: true };
 
   /* ---------- 1. Flag off ---------- */
-  check(/^\s*paymentLinks: false\s*$/m.test(CONFIG) && /^\s*payments: false,/m.test(CONFIG) && /paymentLinkPlan: "",/.test(CONFIG) && /paymentLinkSecondPerson: "",/.test(CONFIG) && /paymentLinkPortal: "",/.test(CONFIG),
+  check(/^\s*paymentLinks: false,?\s*$/m.test(CONFIG) && /^\s*payments: false,/m.test(CONFIG) && /paymentLinkPlan: "",/.test(CONFIG) && /paymentLinkSecondPerson: "",/.test(CONFIG) && /paymentLinkPortal: "",/.test(CONFIG),
     'shipped: config.js has paymentLinks: false, payments: false and empty Payment Link addresses');
   const flagsJs = fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8'), remote = fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8');
   check(/^\s*paymentLinks: false,/m.test(flagsJs) && /paymentLinks:\s*\{ off: true,\s*on: false \}/.test(remote), 'the default is off, and the remote switches may only switch it off');
