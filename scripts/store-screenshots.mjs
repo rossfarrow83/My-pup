@@ -13,10 +13,15 @@
      ... --format jpeg              JPEG instead of PNG (both stores take either; neither takes transparency)
      ... --out <folder>             somewhere else than store-screenshots/
      ... --list                     print the devices and screens, take nothing
+     ... --check-captions           only check that every caption, in every language, fits the band (captionMax in
+                                    screenshots.json, 65 characters; --caption-max <n> for another limit); take nothing
 
    Sizes, the demo state and the screens are in scripts/store/screenshots.json; check the sizes against the stores'
    current rules before each submission (the sources are in docs/store-polish.md). Every picture is checked after it is
-   written: exact size, no alpha channel. */
+   written: exact size, no alpha channel, a caption of at most three lines. With --captions, captions longer than
+   captionMax are refused before anything is taken. The trial screen ("play": "simMidDay") plays the realistic puppy
+   game to just after noon on its first key day, in a phone of its own, so the puppy and the action bar are in the
+   picture. The Google Play feature graphic is scripts/feature-graphic.mjs. */
 import fs from "fs";
 import http from "http";
 import path from "path";
@@ -39,6 +44,8 @@ for (const l of LOCALES) if (!CFG.locales[l]) fail("unknown locale " + l + " (on
 const scrArg = list(opt("--screens", ""));
 const SCREENS = scrArg.length ? scrArg.map((id) => CFG.screens.find((s) => s.id === id) || fail("unknown screen " + id)) : CFG.screens;
 const CAPTIONS = has("--captions");
+const CAPTION_MAX = +opt("--caption-max", CFG.captionMax || 65);
+if (!(CAPTION_MAX > 0)) fail("--caption-max is a number of characters");
 const FORMAT = opt("--format", "png");
 if (!["png", "jpeg"].includes(FORMAT)) fail("--format is png or jpeg");
 const OUT = path.resolve(opt("--out", path.join(ROOT, "store-screenshots")));
@@ -57,6 +64,87 @@ const captionsFor = (loc) => {
   for (const it of en) out[it.id] = (mine.find((x) => x.id === it.id) || it).caption;
   return out;
 };
+
+/* Every caption must fit the band: at most CFG.captionMax characters (three lines of the band's type on the narrowest
+   device; docs/store-polish.md). Checked before anything is taken, for every locale asked for. */
+const captionProblems = (locales = Object.keys(CFG.locales)) => {
+  const out = [], max = CAPTION_MAX;
+  for (const l of locales) { const caps = captionsFor(l); for (const s of CFG.screens) { const c = caps[s.id] || ""; if ([...c].length > max) out.push(`${l} ${s.id}: the caption is ${[...c].length} characters, over ${max}: "${c}"`); } }
+  return out;
+};
+
+if (has("--check-captions")) {
+  const bad = captionProblems();
+  if (bad.length) fail("captions too long for the band:\n- " + bad.join("\n- "));
+  console.log(`store-screenshots: every caption fits (${CAPTION_MAX} characters at most) in ${Object.keys(CFG.locales).join(", ")}`);
+  process.exit(0);
+}
+if (CAPTIONS) { const bad = captionProblems(LOCALES); if (bad.length) fail("captions too long for the band (fix them in content/<locale>/store-captions.json):\n- " + bad.join("\n- ")); }
+
+/* The realistic puppy game (sim2, the Puppy tab's "Practice week"), its first key day played on to just after noon
+   with the puppy awake and the action bar showing, as the demo tour's midDay() does (scripts/demo/demo.js): the
+   game's own engine runs minute by minute, and each decision card on the way is answered with its first choice,
+   through the screen. Page time is then held still. Returns a problem, or "" when the game is on screen. */
+async function simMidDay(page) {
+  const on = await page.waitForFunction(() => document.querySelector('[data-sim="start"], #sim-session, #sim-bar [data-sim-act]'), null, { timeout: 20000 }).then(() => true, () => false);
+  if (!on) return "the puppy game did not show (is sim2 off?)";
+  if (!(await page.locator("#sim-bar [data-sim-act]").count())) {
+    if (await page.locator('[data-sim-mode="quick"][aria-pressed="false"]').count()) await page.click('[data-sim-mode="quick"]');
+    if (await page.locator('[data-sim="start"]').count()) await page.click('[data-sim="start"]');
+    await page.click('[data-sim-session="0"]', { timeout: 20000 });
+    await page.waitForSelector("#sim-bar [data-sim-act]", { timeout: 20000 });
+  }
+  /* Time held still from here: only the steps below move the game. */
+  for (let a = 10; ; a *= 4) {
+    try { await page.clock.pauseAt(await page.evaluate((x) => Date.now() + x, a)); break; }
+    catch (e) { if (!/fast-forward to the past|in the past/i.test(String(e && e.message)) || a > 20000) throw e; }
+  }
+  const got = await page.evaluate(async () => {
+    const T = window.TR, m = T.sim && T.sim(); if (!m) return "no game";
+    const tick = () => new Promise((r) => queueMicrotask(r));
+    const answer = async () => {
+      T.rerender(); await tick();
+      const o = document.querySelector("#sim-card [data-sim-opt]"); if (o) o.click(); await tick();
+      const c = document.querySelector('[data-sim="choose"]'); if (c) c.click(); await tick();
+    };
+    /* On to just after noon, then on until the puppy is awake, free (not asleep, busy, away or at night) and in the
+       room you are in, so it is in the picture. */
+    for (let n = 0; n < 1500; n++) {
+      const v = m.getView({});
+      if (v.decision) { await answer(); continue; }
+      const free = !v.puppy.asleep && !v.activity && !v.player.away && !v.clock.isNight && v.puppy.room === v.player.room;
+      if (v.clock.minuteOfDay >= 12 * 60 + 10 && free) break;
+      m.step(1);
+    }
+    T.rerender();
+    const v = m.getView({});
+    return v.decision ? "a decision card" : v.puppy.asleep ? "the puppy asleep" : v.puppy.room !== v.player.room ? "the puppy in another room" : v.clock.minuteOfDay > 17 * 60 ? "past the afternoon" : "";
+  });
+  if (got) return "the puppy game is not mid-day with the puppy awake: " + got;
+  /* From the top of the screen (the game's clock and day in view); if that leaves the puppy or the action bar off
+     screen (a short phone), from the room instead. */
+  const seen = await page.evaluate(() => {
+    const top = () => { const v = document.querySelector("#view"); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
+    const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; };
+    const look = () => ({ pup: inView(document.getElementById("sim-pup")), bar: inView(document.getElementById("sim-bar")), acts: document.querySelectorAll("#sim-bar [data-sim-act]").length });
+    top();
+    let s = look();
+    if (!(s.pup && s.bar)) { const st = document.getElementById("sim-status") || document.getElementById("sim-scene"); if (st) st.scrollIntoView({ block: "start" }); s = look(); }
+    if (!(s.pup && s.bar)) { const sc = document.getElementById("sim-scene"); if (sc) sc.scrollIntoView({ block: "start" }); s = look(); }
+    /* A screen under 560 px tall (a11y.css) keeps the bar in the page rather than stuck to the bottom: its end at the
+       bottom of the screen, with the room above it. */
+    const end = () => { const b = document.getElementById("sim-bar"); if (b) b.scrollIntoView({ block: "end" }); return look(); };
+    if (!(s.pup && s.bar)) s = end();
+    /* Still too short: the coaching tip under the room answered with its own "Got it", as a player would. */
+    for (let i = 0; i < 6 && !(s.pup && s.bar); i++) {
+      const ok = document.querySelector('#sim-help [data-sim="coachOk"], #sim-help [data-sim="hintOk"]'); if (!ok) break;
+      ok.click(); window.TR.rerender(); s = end();
+    }
+    return s;
+  });
+  if (!seen.pup || !seen.bar || !seen.acts) return "the puppy and the action bar are not both on screen " + JSON.stringify(seen);
+  return "";
+}
 
 /* PNG header: width, height, alpha. */
 function pngInfo(file) {
@@ -94,24 +182,35 @@ try {
     for (const d of DEVICES) {
       const W = d.width / d.scale, H = d.height / d.scale;
       const band = CAPTIONS ? Math.round(H * (CFG.captionBand || 0.2)) : 0;
-      const ctx = await browser.newContext({ viewport: { width: W, height: H - band }, deviceScaleFactor: d.scale, colorScheme: "light",
-        reducedMotion: "reduce", locale: CFG.locales[loc], timezoneId: "Europe/London", serviceWorkers: "block", isMobile: !d.tablet, hasTouch: true });
-      /* Nothing outside this computer: the app's own fallbacks show (no accounts, no AI box answers, no remote switches). */
-      await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.fulfill({ status: 404, body: "" }));
-      /* The chosen language switched on, as a release would (config.js keeps English only until launch). */
-      await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: CONFIG + `\nwindow.TR_CONFIG.flags.locales = ${JSON.stringify(Array.from(new Set(["en", loc])))};` }));
-      await ctx.addInitScript((seed) => { try { if (!localStorage.getItem("trialrun.v1")) localStorage.setItem("trialrun.v1", JSON.stringify(seed)); } catch (e) { /* no storage */ } }, CFG.demoState.state);
+      const newCtx = async () => {
+        const ctx = await browser.newContext({ viewport: { width: W, height: H - band }, deviceScaleFactor: d.scale, colorScheme: "light",
+          reducedMotion: "reduce", locale: CFG.locales[loc], timezoneId: "Europe/London", serviceWorkers: "block", isMobile: !d.tablet, hasTouch: true });
+        /* Nothing outside this computer: the app's own fallbacks show (no accounts, no AI box answers, no remote switches). */
+        await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.fulfill({ status: 404, body: "" }));
+        /* The chosen language switched on, as a release would (config.js keeps English only until launch). */
+        await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: CONFIG + `\nwindow.TR_CONFIG.flags.locales = ${JSON.stringify(Array.from(new Set(["en", loc])))};` }));
+        await ctx.addInitScript((seed) => { try { if (!localStorage.getItem("trialrun.v1")) localStorage.setItem("trialrun.v1", JSON.stringify(seed)); } catch (e) { /* no storage */ } }, CFG.demoState.state);
+        return ctx;
+      };
+      const ctx = await newCtx();
       for (const [n, s] of SCREENS.entries()) {
-        const page = await ctx.newPage();
+        /* A played screen gets a phone of its own (what it plays is saved, and must not show on the other screens),
+           and holds page time still once it is set up (Playwright's clock), so the game does not move on between
+           setting it up and the picture. */
+        const own = s.play ? await newCtx() : null;
+        const page = await (own || ctx).newPage();
+        if (s.play) await page.clock.install();
         await page.goto(URL + "#" + s.hash);
         await page.waitForFunction(() => window.TR && (window.TR.ready === true || window.TR.ready === "failed"), null, { timeout: 30000 });
+        if (s.play === "simMidDay") { const why = await simMidDay(page); if (why) problems.push(`${loc} ${d.id} ${s.id}: ${why}`); }
         /* a tablet in its own layout (wideLayouts, on as shipped: loaded before the first screen on a wide window) */
         if (d.tablet && !(await page.evaluate(() => document.documentElement.classList.contains("wl")))) problems.push(`${loc} ${d.id} ${s.id}: not in the tablet layout (is wideLayouts off?)`);
         if (await page.evaluate(() => window.TR.ready === "failed")) problems.push(`${loc} ${d.id} ${s.id}: the app could not load its content`);
-        await page.evaluate(async () => { await document.fonts.ready; const t = document.getElementById("toast"); if (t) t.style.visibility = "hidden"; window.scrollTo(0, 0); });
+        await page.evaluate(async (keep) => { await document.fonts.ready; const t = document.getElementById("toast"); if (t) t.style.visibility = "hidden"; if (!keep) window.scrollTo(0, 0); }, !!s.play);
         await page.waitForTimeout(500);
         const shot = await page.screenshot({ type: "png" });
         await page.close();
+        if (own) await own.close();
         const dir = path.join(OUT, loc, d.id);
         fs.mkdirSync(dir, { recursive: true });
         const file = path.join(dir, String(n + 1).padStart(2, "0") + "-" + s.id + "." + (FORMAT === "jpeg" ? "jpg" : "png"));
@@ -123,7 +222,12 @@ try {
           .band p{margin:0;font-family:var(--display);font-weight:700;font-size:${Math.round(W * 0.068)}px;line-height:1.2;text-align:center;text-wrap:balance}
           img{display:block;width:${W}px;height:${H - band}px}</style></head>
           <body><div class="band"><p>${esc(caps[s.id] || "")}</p></div><img alt="" src="data:image/png;base64,${shot.toString("base64")}"></body></html>`);
-        await page2.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+        const lines = await page2.evaluate(async () => {
+          await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+          const p = document.querySelector(".band p"); return p && p.textContent ? Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)) : 0;
+        });
+        /* The band holds three lines of caption; a fourth would crowd or overflow it. */
+        if (lines > 3) problems.push(`${loc} ${d.id} ${s.id}: the caption takes ${lines} lines (3 fit): shorten it in content/${loc}/store-captions.json`);
         await page2.screenshot({ path: file, type: FORMAT, quality: FORMAT === "jpeg" ? 92 : undefined });
         await page2.close();
         const info = FORMAT === "jpeg" ? jpegSize(file) : pngInfo(file);

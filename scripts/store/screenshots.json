@@ -11,12 +11,14 @@
   "screens": [
     { "id": "road", "hash": "road" },
     { "id": "learn", "hash": "learn" },
-    { "id": "trial", "hash": "trial" },
+    { "id": "trial", "hash": "trial", "play": "simMidDay", "note": "The realistic puppy game (sim2, on as shipped): the first key day of the Practice week played on to just after noon, the puppy awake, with the room and the action bar on screen (simMidDay in the script)." },
     { "id": "test", "hash": "test" },
     { "id": "me", "hash": "me" }
   ],
   "locales": { "en": "en-GB", "de": "de-DE", "cy": "cy-GB" },
   "captionBand": 0.2,
+  "captionMax": 65,
+  "captionMaxAbout": "The longest caption, in characters, that fits the band in three lines on the narrowest device (android-phone). The script refuses longer ones (--check-captions; tests/store-polish.js).",
   "demoState": {
     "about": "The App Review demo account's progress, as review_demo_reset() in supabase/migrations/0009_store.sql sets it (tests/store-polish.js checks they agree). Put on the phone before the app starts: no sign-in, no network.",
     "state": {

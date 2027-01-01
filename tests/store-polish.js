@@ -310,11 +310,32 @@ const capacitor = (o) => {
     check(cfg.devices.some((d) => d.id === 'iphone-6.9' && d.width === 1320 && d.height === 2868) && cfg.devices.some((d) => d.id === 'android-phone' && d.width === 1080 && d.height === 1920), 'screenshots: the 6.9-inch iPhone and the Android phone sizes');
     check(cfg.devices.some((d) => d.id === 'ipad-13' && d.width === 2064 && d.height === 2752 && d.tablet && d.default) && cfg.devices.some((d) => d.id === 'android-tablet-10' && d.store === 'google' && d.tablet && d.default && Math.min(d.width, d.height) >= 1080 && Math.max(d.width, d.height) <= 7680 && d.width * 16 === d.height * 9 && d.width / d.scale >= 600), 'screenshots: the 13-inch iPad (2064 x 2752) and an Android 10-inch tablet (9:16, 1,080 to 7,680 px), taken by default as tablets, wide enough for the tablet layout');
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
-    const r = node(['scripts/store-screenshots.mjs', '--device', 'android-phone', '--screens', 'road,me', '--locale', 'en,de', '--captions', '--out', out]);
-    const files = ['en', 'de'].flatMap((l) => ['01-road', '02-me'].map((f) => path.join(out, l, 'android-phone', f + '.png')));
+    /* The trial screen is the realistic puppy game (sim2, on as shipped), played to mid-day with the puppy and the
+       action bar on screen (the script checks both and fails otherwise), not the Puppy tab's tricks. */
+    const trialScreen = cfg.screens.find((s) => s.id === 'trial');
+    check(trialScreen && trialScreen.hash === 'trial' && trialScreen.play === 'simMidDay', 'screenshots: the trial screen plays the puppy game to mid-day');
+    const r = node(['scripts/store-screenshots.mjs', '--device', 'android-phone', '--screens', 'road,trial,me', '--locale', 'en,de', '--captions', '--out', out]);
+    const files = ['en', 'de'].flatMap((l) => ['01-road', '02-trial', '03-me'].map((f) => path.join(out, l, 'android-phone', f + '.png')));
     const info = files.filter((f) => fs.existsSync(f)).map((f) => { const x = fs.readFileSync(f); return [x.readUInt32BE(16), x.readUInt32BE(20), x[25]]; });
-    check(r.status === 0 && info.length === 4 && info.every((i) => i[0] === 1080 && i[1] === 1920 && i[2] === 2), 'screenshots: English and German, with captions, at exactly 1080 x 1920, no alpha', [r.stderr.slice(-400), info]);
+    check(r.status === 0 && info.length === 6 && info.every((i) => i[0] === 1080 && i[1] === 1920 && i[2] === 2), 'screenshots: English and German, with captions, at exactly 1080 x 1920, no alpha; the puppy game mid-day with the puppy and the action bar', [r.stderr.slice(-400), info]);
     fs.rmSync(out, { recursive: true, force: true });
+    /* Every caption fits the band (three lines at most: 65 characters, captionMax), and the script refuses one that does not. */
+    check(cfg.captionMax === 65, 'screenshots: captions are limited to 65 characters (captionMax)');
+    const cc = node(['scripts/store-screenshots.mjs', '--check-captions']);
+    check(cc.status === 0, 'captions: every caption in every language fits the band (--check-captions)', (cc.stderr || '').slice(-600));
+    const tight = node(['scripts/store-screenshots.mjs', '--check-captions', '--caption-max', '40']);
+    check(tight.status !== 0 && /en road: the caption is 63 characters, over 40/.test(tight.stderr), 'captions: a caption over the limit is refused, named with its length', (tight.stderr || '').slice(0, 300));
+    const enCaps = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'en', 'store-captions.json'), 'utf8')).items;
+    check(!/hour by hour/i.test(enCaps.find((i) => i.id === 'trial').caption), 'captions: the trial caption describes the realistic game, not the old hour-by-hour trial');
+    /* The Google Play feature graphic: 1024 x 500, PNG, no alpha, from the brand's own assets. */
+    const fgOut = fs.mkdtempSync(path.join(os.tmpdir(), 'fg-'));
+    const fg = node(['scripts/feature-graphic.mjs', '--out', fgOut]);
+    const fgFile = path.join(fgOut, 'en', 'feature-graphic', 'feature-graphic.png');
+    const fgc = fs.existsSync(fgFile) ? node(['scripts/feature-graphic.mjs', '--check', fgFile]) : { status: 1 };
+    check(fg.status === 0 && fgc.status === 0, 'feature graphic: 1024 x 500, PNG, no alpha, with the name and the tagline clear of the edges', [(fg.stderr || '').slice(-400)]);
+    const src = fs.readFileSync(path.join(REPO, 'scripts/feature-graphic.mjs'), 'utf8');
+    check(/brand\.name/.test(src) && /brand\.tagline/.test(src) && /site\/img\/puppy\.svg/.test(src) && !/\bfree\b|£|\bbest\b/i.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), 'feature graphic: drawn from brand.json and the home page puppy, with no other wording');
+    fs.rmSync(fgOut, { recursive: true, force: true });
     const ign = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8');
     check(/^store-screenshots\/$/m.test(ign), 'screenshots: the output folder is gitignored');
     const CLAIM = /#\s*1|\bbest\b|\btop\b|\bstars?\b|\brated\b|\baward|\bmillion|\d|%|£|€|\bfree\b|\bvet[- ]approved\b|\bguarantee|\bbeste|\bgorau\b|\bkostenlos|\bam ddim\b/i;
