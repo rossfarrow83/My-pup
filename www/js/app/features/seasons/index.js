@@ -22,9 +22,7 @@ import { S, save } from "../../core/state.js";
 import { toast } from "../../core/ui.js";
 import { ymd } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
-import { AD } from "../games/advert.js";
-import { SNACKS } from "../games/food.js";
-import { TRY, tryScore } from "../learn/try.js";
+import { screenMod } from "../screens-ext.js";
 import { simExpected, simLoaded } from "../simui/load.js";
 import * as C from "./calendar.js";
 
@@ -130,6 +128,7 @@ export function challengeLesson(ch) {
     const q = S.daily && S.daily.q, m = /^L(\d+)\./.exec(q || "");
     return m ? +m[1] : lessonOfCard(QCARD[q]) || 1;
   }
+  const TRY = (screenMod("learnTry") || {}).TRY || {};   // drawn once the course's screens are in (core/router.js)
   for (let n = 1; n <= 12; n++) if (TRY[n] && !S.learn.tryOk[n]) return n;
   return 1;
 }
@@ -152,27 +151,34 @@ function complete(x) {
 let SCN = null, seenRun = null;
 /* The simulation loads after the first screen (simui/load.js). */
 onBoot(() => { simLoaded.then((ok) => { if (ok) import("../simui/scenarios.js").then((m) => { SCN = m; }, () => { /* no practice room: the quick check still counts */ }); }); });
+/* The games and the lessons' Try its are among the course's screens, which may load after the first screen: until
+   they are in, their progress is left to be noticed then (and a first look waits for them). */
+const gamesIn = () => { const A = screenMod("gamesAdvert"), F = screenMod("gamesFood"), T = screenMod("learnTry"); return A && F && T ? { AD: A.AD, SNACKS: F.SNACKS, TRY: T.TRY, tryScore: T.tryScore } : null; };
 export function observeSeasons() {
   const x = seasonsState(); if (!x) return false;
   const seen = x.seen[SPECIES] || (x.seen[SPECIES] = {}), first = !seen.init, wk = x.wk, day = seasonDate();
+  const G = gamesIn(); if (first && !G) return false;
   let changed = first;
   /* the daily question: a new answer is a new S.daily.last */
   const dl = (S.daily && S.daily.last) || null;
   if (!first && dl && dl !== seen.daily && !wk.daily.includes(day)) { wk.daily.push(day); changed = true; }
   seen.daily = dl;
-  /* Safe to eat?: a finished run with every food right */
-  const K = S.snack, n = SNACKS.length, fin = !!(K && Array.isArray(K.order) && n && K.i >= n);
-  const fsig = fin ? K.order.join(",") + ":" + K.right : null;
-  if (!first && fin && fsig !== seen.food && K.right === n && !wk.food) { wk.food = true; changed = true; }
-  seen.food = fsig;
-  /* Spot the dodgy advert: checked, every warning sign flagged and nothing else */
-  const A = S.ad, asig = A && A.checked ? "c:" + A.picked.slice().sort((a, b) => a - b).join(",") : null;
-  if (!first && asig && asig !== seen.ad && AD.length && AD.every((l, i) => !!l.flag === A.picked.includes(i)) && !wk.advert) { wk.advert = true; changed = true; }
-  seen.ad = asig;
-  /* a lesson's Try it, checked and all right */
-  const tr = S.learn && S.learn.tr, T = tr && TRY[tr.n], tsig = T && tr.checked ? tr.n + ":" + JSON.stringify([tr.a, tr.sel, tr.seq]) : null;
-  if (!first && tsig && tsig !== seen.tr && tryScore(T, tr) === T.items.length && !wk.tries.includes(tr.n)) { wk.tries.push(tr.n); changed = true; }
-  seen.tr = tsig;
+  if (G) {
+    const { AD, SNACKS, TRY, tryScore } = G;
+    /* Safe to eat?: a finished run with every food right */
+    const K = S.snack, n = SNACKS.length, fin = !!(K && Array.isArray(K.order) && n && K.i >= n);
+    const fsig = fin ? K.order.join(",") + ":" + K.right : null;
+    if (!first && fin && fsig !== seen.food && K.right === n && !wk.food) { wk.food = true; changed = true; }
+    seen.food = fsig;
+    /* Spot the dodgy advert: checked, every warning sign flagged and nothing else */
+    const A = S.ad, asig = A && A.checked ? "c:" + A.picked.slice().sort((a, b) => a - b).join(",") : null;
+    if (!first && asig && asig !== seen.ad && AD.length && AD.every((l, i) => !!l.flag === A.picked.includes(i)) && !wk.advert) { wk.advert = true; changed = true; }
+    seen.ad = asig;
+    /* a lesson's Try it, checked and all right */
+    const tr = S.learn && S.learn.tr, T = tr && TRY[tr.n], tsig = T && tr.checked ? tr.n + ":" + JSON.stringify([tr.a, tr.sel, tr.seq]) : null;
+    if (!first && tsig && tsig !== seen.tr && tryScore(T, tr) === T.items.length && !wk.tries.includes(tr.n)) { wk.tries.push(tr.n); changed = true; }
+    seen.tr = tsig;
+  }
   /* the practice room's fireworks scenario, every choice a careful one (simui/scenarios.js) */
   const R = SCN && SCN.SC && SCN.SC.run;
   if (R && R.report && R !== seenRun) { seenRun = R; if (R.id === "fireworks" && R.report.asGood && !wk.scenario) { wk.scenario = true; changed = true; } }

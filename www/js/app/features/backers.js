@@ -35,7 +35,7 @@ import { badgeCheck } from "./badges.js";
 import * as paywall from "./payments/paywall.js";
 import * as store from "./payments/store.js";
 const storeBuild = () => !!store.storeBuild?.();
-import { SHARE_DRAW } from "./share.js";
+import { SHARE_DRAW } from "./screens-ext.js";
 registerMeCard("backer-me", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const backersOn = () => flag("backers") === true;

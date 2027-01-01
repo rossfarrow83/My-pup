@@ -17,7 +17,7 @@
 import { CONTENT, addContentFilter, addStrings, onContent } from "../../core/content.js";
 import { flag } from "../../core/flags.js";
 import { LOCALE, hasT, midSentence, overlayStrings, setStrings, t } from "../../core/i18n.js";
-import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView } from "../../core/registry.js";
+import { RENDER, onAfterRender, onBeforeRender, onBoot, registerAction, registerBadge, registerMeCard, registerSkillSource, registerView, screenPart } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { DEF, S, loadSaved, save } from "../../core/state.js";
 import { focusView, meHead, reloadFocused } from "../../core/ui.js";
@@ -26,8 +26,7 @@ import { KLOOKS, kittenBody } from "../cats/drawing.js";
 import { BREEDS } from "../match.js";
 import { adultBody, pupBody } from "../puppy/drawing.js";
 import { skillLevel } from "../skills.js";
-import { isLive } from "../trial/quick.js";
-import { liveCancel } from "../trial/reminders.js";
+import { isLive } from "../screens.js";
 registerMeCard("track-card", "progress");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const rescueOn = flag("rescue") === true;
@@ -103,7 +102,7 @@ const ownKeys = () => Object.keys(DEF()).filter((k) => !SHARED_KEYS.includes(k))
 /* Puts the other dog course's progress in place (or a fresh start) and keeps this one in S.spare. */
 export function swapTrack(to) {
   const from = trackNow(), spare = S.spare && typeof S.spare === "object" ? S.spare : {};
-  if (isLive(S.trial) && S.trial.status === "running") liveCancel();
+  if (isLive(S.trial) && S.trial.status === "running") screenPart("liveCancel");   // a running live trial: the screens are in (main.js)
   const mine = {}; for (const k of ownKeys()) if (k in S) mine[k] = S[k];
   spare[from] = JSON.parse(JSON.stringify(mine));
   const next = spare[to], fresh = DEF();

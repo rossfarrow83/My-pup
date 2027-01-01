@@ -25,9 +25,9 @@ import { render, updateTop } from "../../core/router.js";
 import { LIVE_DEF, S, save } from "../../core/state.js";
 import { cleanTrial } from "../../core/untrusted.js";
 import { acct, cloudOn } from "../account.js";
-import { COVER, coverOf, liveEffect, liveExt, liveResume, liveWhoNow, mdef } from "../trial/live.js";
-import { credit, finishTrial, isLive, logLine } from "../trial/quick.js";
-import { liveCancel, liveSchedule } from "../trial/reminders.js";
+import { isLive } from "../screens.js";
+import { liveExt, screenMod, whenScreen } from "../screens-ext.js";
+import { COVER, mdef } from "../trial/schedule.js";
 import { simPending } from "../simui/load.js";
 import { onOtherTab, parseRaw, same, unionById, unionOf } from "../../core/tabs.js";
 
@@ -65,6 +65,12 @@ export const lhFirstName = (s) => String(s || "").trim().split(/\s+/)[0].slice(0
    phone. The kitten's live trial (features/cats/share.js, cats flag, with a kitten) plugs in through lhHosts.kitten.
    All answer the same questions, so the server, the queue, the log and the panel are the same for each. */
 export const lhHosts = { sim: null, kitten: null };
+/* Its own modules (features/trial/live.js, quick.js, reminders.js) are among the course's screens, which may load after
+   the first screen: nothing here connects, catches up or sends until they are in (trialWait(); watch and lhConnect wait
+   as for the simulation), so the calls below always find them. */
+const TL = () => screenMod("trialLive"), TQ = () => screenMod("trialQuick"), TM = () => screenMod("trialReminders");
+const trialIn = () => !!(TL() && TQ() && TM());
+const trialWait = () => (trialIn() ? Promise.resolve(true) : new Promise((done) => whenScreen("trialQuick", () => done(trialIn()))));
 const OLD = {
   kind: "trial",
   lid: () => (isLive(S.trial) ? S.trial.live.id : null),
@@ -75,7 +81,7 @@ const OLD = {
   startedAt: () => S.trial.live.start,
   endedEarly: () => { const L = S.trial.live; return (L.ended || Date.now()) < L.end - 60000; },
   busy: () => !!(S.trial.tr || S.trial.walk),
-  log: (text, at) => logLine(text, at),
+  log: (text, at) => TQ().logLine(text, at),
   /* What live_start() needs: settings, the moments still to come, and the rota by person on this phone. */
   shareArgs: () => { const L = S.trial.live; return { config: { days: L.days, quiet: L.quiet, breed: S.breed || "", lid: L.id }, moments: L.moments.filter((x) => x.st === "due" && x.at + x.win * 60000 > Date.now() - 3600000), cover: L.cover }; },
   /* The people on this phone became the household (index by name -> index in LH.members): credit follows each name. */
@@ -86,7 +92,7 @@ const OLD = {
   },
   canJoin: (snap) => !snap.sim && !snap.kitten,
   join: (d) => {
-    if (isLive(S.trial) && S.trial.status === "running") liveCancel();
+    if (isLive(S.trial) && S.trial.status === "running") TM().liveCancel();
     /* Any member can store any snapshot: cleaned before it becomes this phone's trial (core/untrusted.js). */
     const tt = cleanTrial(d.trial.snapshot);
     tt.mode = "live"; tt.live = tt.live || LIVE_DEF(); tt.live.rem = { native: "off", web: "off", inexact: false };
@@ -96,32 +102,32 @@ const OLD = {
   },
   /* The server's moments are the last word on what was done and by whom. */
   serverMoments: (list) => { const tt = S.trial; list.forEach((sm) => { const x = tt.live.moments.find((y) => y.id === sm.id); if (x && sm.status === "done" && x.st === "due") { x.st = "done"; x.who = Math.max(0, lhIdx(sm.done_by)); x.doneAt = Date.parse(sm.done_at) || Date.now(); } }); },
-  resume: () => liveResume(),
+  resume: () => TL().liveResume(),
   setCover: (g, i) => { S.trial.live.cover[g] = i; S.liveSetup.cover[g] = i; },
   /* Someone else answered this moment first: it counts for them (j), not for whoever this phone thought. */
   settle: (id, j) => {
     const tt = S.trial, x = tt.live.moments.find((y) => y.id === id); if (!x || x.who === j) return null;
     const k = x.kind === "night" ? "nights" : "acts", was = x.who;
     if (was != null && tt.by[was] && tt.by[was][k] > 0) tt.by[was][k]--;
-    if (x.kind !== "train" && x.kind !== "walk") credit(k, j);
+    if (x.kind !== "train" && x.kind !== "walk") TQ().credit(k, j);
     x.who = j;
     return mdef(x).label;
   },
   /* A moment answered on another phone (i: their index, opt: the night choice, at: when). */
   applyMoment: (id, i, opt, at, actor) => {
     const tt = S.trial, x = tt.live.moments.find((y) => y.id === id); if (!x) return;
-    if (x.st === "due") { liveEffect(x, i, opt, true); if (x.st === "done") x.doneAt = at; }
+    if (x.st === "due") { TL().liveEffect(x, i, opt, true); if (x.st === "done") x.doneAt = at; }
     else if (x.st === "missed" && !(x.kind === "night" && opt === 1)) {
       /* This phone had given up on it before their answer arrived: it was done, in time, on their phone. */
-      x.st = "done"; x.who = i; x.doneAt = at; credit(x.kind === "night" ? "nights" : "acts", i);
-      logLine(t("live.diary.done_late", { label: mdef(x).label, name: lhName(actor) }), at);
+      x.st = "done"; x.who = i; x.doneAt = at; TQ().credit(x.kind === "night" ? "nights" : "acts", i);
+      TQ().logLine(t("live.diary.done_late", { label: mdef(x).label, name: lhName(actor) }), at);
     } else if (x.st === "done" && x.who !== i) settle(x.id, actor);
   },
-  finish: () => finishTrial(),
+  finish: () => TQ().finishTrial(),
   snapshot: () => { const copy = JSON.parse(JSON.stringify(S.trial)); copy.live.rem = { native: "off", web: "off", inexact: false }; copy.tr = null; copy.walk = null; return copy; },
-  reschedule: () => liveSchedule(),
+  reschedule: () => { if (TM()) TM().liveSchedule(); },   // a trial ended here: nothing to remind of before they are in
   /* Who is on duty now (an index in S.house.people), for the panel. */
-  dutyNow: () => liveWhoNow(),
+  dutyNow: () => TL().liveWhoNow(),
   label: (k) => mdef({ k }).label
 };
 /* The host for this phone right now. */
@@ -151,7 +157,7 @@ function refresh() {
    current attempt may change the status, so a working connection never shows "Live sharing is not available". */
 let attempts = 0;
 export async function lhConnect() {
-  if (simPending()) return;   // see watch()
+  if (simPending() || !trialIn()) return;   // see watch()
   if (!lhEligible() || RT.busy) return;
   const C = api(), h = lhHouse();
   RT.busy = true; clearTimeout(RT.timer);
@@ -309,7 +315,8 @@ let flushing = null;
 export function lhFlush() {
   if (flushing) return flushing;
   flushing = (async () => {
-    const C = api();
+    if (!trialIn()) await trialWait();
+    const C = trialIn() ? api() : null;
     while (C && LH.trial && LH.queue.length && online()) {
       const a = LH.queue[0];
       const req = { kind: a.kind, moment: a.moment, payload: a.payload, client_id: LH.cid, cid: a.cid, at: a.at };
@@ -354,6 +361,7 @@ function heard(a) {
   lhApply(a); lhKeep(); save(); lhSnapshot(false); refresh();
 }
 export async function lhCatchUp() {
+  if (!trialIn() && !(await trialWait())) return;
   const C = api(); if (!C || !LH.trial || !online()) return;
   for (let guard = 0; guard < 20; guard++) {
     const r = await C.liveSince(LH.trial, LH.seq);
@@ -425,8 +433,9 @@ export const lhCancelSwap = (id) => lhEnqueue("swap_cancel", null, { swap: id })
 /* Run on every render: notice a trial that ended or was replaced on this phone, and lhShare or lhConnect when due. */
 function watch() {
   /* The simulation's live trial plugs in (lhHosts.sim) only once the simulation has loaded, after the first screen
-     (simui/load.js): until then this phone would look as if it followed no trial, and forget the shared one. */
-  if (simPending()) return;
+     (simui/load.js): until then this phone would look as if it followed no trial, and forget the shared one. The
+     hour-by-hour trial's modules likewise (above). */
+  if (simPending() || !trialIn()) return;
   if (!lhEligible()) { if (RT.status !== "off" && !cloudOn()) lhDisconnect(); return; }
   if (RT.status === "off") { RT.status = "idle"; lhConnect(); return; }
   /* "Run the trial again" or a hand-over replaced the shared trial on this phone: stop following it. */
@@ -469,9 +478,11 @@ if (LH_ON) {
     try { lhPaint(); } catch (e) { /* the panel draws itself on the next render */ }
     return true;
   });
-  liveExt.actor = (x) => (lhLinked() && lhMe() >= 0 ? lhMe() : coverOf(x));
+  liveExt.actor = (x) => (lhLinked() && lhMe() >= 0 ? lhMe() : TL().coverOf(x));
   liveExt.told.push(told);
   onBoot(() => {
+    /* the hour-by-hour trial's modules loading after the first screen: look as soon as they are in */
+    if (!trialIn()) trialWait().then((ok) => { if (ok) watch(); });
     window.addEventListener("online", () => { if (lhEligible()) { if (RT.status !== "live") lhConnect(); else lhFlush().then(lhCatchUp); } });
     window.addEventListener("offline", () => { if (RT.status === "live" || RT.status === "connecting") { RT.status = "offline"; if (lhLinked()) startPolling(); lhPaint(); } });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && lhEligible()) { if (LH.trial) lhFlush().then(lhCatchUp); else if (RT.status !== "off") lhDiscover(); } });

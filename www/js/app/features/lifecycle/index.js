@@ -22,7 +22,7 @@ import { track } from "../../core/util.js";
 import { catMode } from "../cats/species.js";
 import { STOPS, stopInfo } from "../road.js";
 import { allPassed, certReady } from "../screens.js";
-import { notifyExt } from "../trial/reminders.js";
+import { notifyExt } from "../screens-ext.js";
 import { LC_DAY, LC_STEPS, lcDays, lcDeviceTimes, lcDismissKey, lcMidnight, lcPick, lcRules, lcSteps, lcValidYmd, lcYmd } from "./plan.js";
 import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("lc-card", "progress");

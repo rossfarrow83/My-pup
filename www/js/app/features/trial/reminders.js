@@ -9,13 +9,13 @@ import { pad2 } from "../../core/util.js";
 import { isYou, shared, who } from "../household.js";
 import { NID, coverOf, lnListening, mdef, setLnListening, winEnd } from "./live.js";
 import { isLive } from "./quick.js";
+import { lnPlugin, notifyExt, webNote } from "../screens-ext.js";
+export { lnPlugin, notifyExt, webNote };
 
 /* ---------- Live trial reminders ----------
    Native app: @capacitor/local-notifications, through window.Capacitor.Plugins (no bundler). Up to 60 upcoming moments
    are scheduled at a time (iOS keeps at most 64), refreshed whenever the app comes back to the front.
    Web: the Notification API, only while a tab is open, plus a calendar file. Skipped quietly in the Claude preview. */
-export const lnPlugin = () => { try { const C = window.Capacitor; if (window.claude || !C || !C.Plugins || !C.Plugins.LocalNotifications) return null; if (typeof C.isNativePlatform === "function" && !C.isNativePlatform()) return null; return C.Plugins.LocalNotifications; } catch (e) { return null; } };
-export const webNote = () => { try { return !window.claude && !lnPlugin() && typeof window.Notification === "function" && typeof Notification.requestPermission === "function"; } catch (e) { return false; } };
 /* Another live trial can take over these reminders: the simulation's (features/simui/reminders.js, sim2 flag) or the
    kitten's (features/cats/reminders.js). remExt.src() returns null while the hour-by-hour live trial (S.trial.live,
    below) is the one on this phone, and otherwise
@@ -25,14 +25,7 @@ export const webNote = () => { try { return !window.claude && !lnPlugin() && typ
    in time order. A forecast moment (a night waking the model expects) is reminded but left out of the calendar file.
    With no other trial (flags off), everything here is exactly as before. */
 export const remExt = { src: null };
-/* Notifications (nativePush flag, features/notify/): once that module has loaded it sets these, and every reminder
-   goes through it (one permission flow, categories, quiet hours, a daily cap, deep links on tap). They stay null with
-   the flag off, and everything here is exactly as before.
-     submit(source, items)  schedules a source's reminders: [{ id, at, win, title, body, cat, route, extra }]
-     ask(cat)               the explain-first card, then the system prompt: "granted" | "denied" | "later"
-     tap                    set when it handles taps on a reminder itself
-     web(n, tag)            false to hold back a browser notification (category off, quiet hours, the cap) */
-export const notifyExt = { submit: null, ask: null, tap: null, web: null };
+/* notifyExt (nativePush flag, features/notify/): in features/screens-ext.js, with lnPlugin and webNote. */
 const other = () => { try { return remExt.src ? remExt.src() : null; } catch (e) { return null; } };
 /* The reminder settings of the live trial on this phone, or null when there is none. */
 export function remOf() { const o = other(); if (o) return o.running ? o.rem : null; const tt = S.trial; return isLive(tt) ? tt.live.rem : null; }

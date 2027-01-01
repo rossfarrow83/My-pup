@@ -202,7 +202,10 @@ but neither the Road nor the first run draws them. They come first in main.js, a
 like the ones marked after, before those (in their order), unless loadLater's screensNow() says this page load needs
 them before it (a live trial under way, or a page opening on one of their screens) or a flag-gated module wanted
 before it imports one (core/lazy-files.js "screens"): then they run first of all, before the other modules wanted
-then, as they did when they were imported up front. Either way they run in the order main.js lists them.
+then, as they did when they were imported up front. Either way they run in the order main.js lists them. Only the
+kitten course's modules and the rescue course's trial still import one (their page loads need the screens at once);
+the other flag-gated modules reach them through features/screens-ext.js (core/registry.js, "The course's screens", below),
+so with every flag on the screens still load after the Road.
 
 earlyLoaded resolves once the modules before the first screen have run (the simulation's skills evidence waits for
 it). laterLoaded resolves once every wanted module has run, the after ones too: the simulation
@@ -334,6 +337,25 @@ loads them before the first screen: main.js):
   liveHome    the live trial's card on the Road and at its eighth stop (features/trial/live-view.js liveHomeHtml)
   liveCancel  cancels the reminders of a running live trial that is being replaced (features/trial/reminders.js)
   roomArt     the game room's background, redrawn (art2 flag: features/art2/room.js; simui/scene.js roomBg)
+A flag-gated module wanted before the Road does not import a screen's module either (it would bring every screen in
+before the Road: core/lazy.js); it imports features/screens-ext.js instead (January 2027), which holds:
+  the extension points the screens read and those modules fill: notifyExt (notify/, lifecycle/, polish/deeplinks.js),
+    liveExt (live/sync.js) and SHARE_DRAW (backers.js), re-exported by features/trial/reminders.js, trial/live.js
+    and share.js, so each is one object; and small helpers: lnPlugin, webNote (reminders.js) and shared
+    (household.js), moved there word for word;
+  screenMod(name): a screen's module by its name in main.js once it is in (it has run and its content has loaded:
+    from earlyLoaded when the screens loaded before the first screen, else once the modules after it are in,
+    laterPending() false), otherwise null; whenScreen(name, fn, button) runs fn once it is (the button marked busy
+    meanwhile, as core/events.js does).
+The live trial's routine and its wording (COVER, MOMENTS, mdef) moved to features/trial/schedule.js, so live
+households name the parts of the day before the screens load. What each module does until the screens are in: live
+households connect, catch up and send only once the hour-by-hour trial's modules are in (as they already waited for
+the simulation); a notification tap or an app link is routed once they are in, so it can open one of their screens
+(on a cold start it used to wait for the first screen); "Why?" (adaptive) waits for the lesson cards, and a #card=
+link followed meanwhile opens Learn, then the card; the seasons' challenges notice progress in the games and the
+Try its once those are in (a first look waits for them); the rescue course's switch cancels a running live trial's
+reminders with screenPart("liveCancel"), as the breed matcher does. The rest (the games2 card links, the trial
+screen's reminder offer, the weekly challenge's lesson) is drawn only once the screens are in (core/router.js).
 ```
 
 ## www/js/app/core/remote-flags.js

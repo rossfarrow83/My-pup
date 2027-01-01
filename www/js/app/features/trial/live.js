@@ -1,5 +1,4 @@
 /* The live trial: the same puppy on the real clock, for 3 or 7 days and nights. */
-import { onContent } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
 import { onAfterRender, onBoot, registerClick } from "../../core/registry.js";
 import { render, updateTop } from "../../core/router.js";
@@ -13,32 +12,13 @@ import { otherTabPlays } from "../tablock.js";
 import { EVENTS, nightOpts } from "./events.js";
 import { accident, clockText, cost, credit, finishTrial, isLive, isNight, logLine, tick } from "./quick.js";
 import { liveCancel, liveListen, liveSchedule, lnPlugin, webNote, webShow } from "./reminders.js";
+import { COVER, MOMENTS, mdef } from "./schedule.js";
+import { liveExt } from "../screens-ext.js";
 
 export const NID = 41000;
 export { QUIET_FROM, QUIET_TO };
-export const COVER = [];
-/* The routine: kind, part of the day, time (from the end of quiet hours Q.to or their start Q.from) and window in minutes.
-   The wording of each moment is in content/en/live-schedule.json. */
-const MOMENT_RULES = [
-  { k: "wake", kind: "toilet", g: "morning", at: (Q) => [Q.to, 0], win: 20 },
-  { k: "breakfast", kind: "meal", g: "morning", at: (Q) => [Q.to, 30], win: 30 },
-  { k: "afterbreakfast", kind: "toilet", g: "morning", at: (Q) => [Q.to + 1, 0], win: 20 },
-  { k: "train1", kind: "train", g: "day", at: () => [10, 30], win: 30 },
-  { k: "lunch", kind: "meal", g: "day", at: () => [12, 0], win: 30 },
-  { k: "afterlunch", kind: "toilet", g: "day", at: () => [12, 30], win: 20 },
-  { k: "walk", kind: "walk", g: "day", at: () => [15, 0], win: 30 },
-  { k: "dinner", kind: "meal", g: "evening", at: () => [17, 0], win: 30 },
-  { k: "afterdinner", kind: "toilet", g: "evening", at: () => [17, 30], win: 20 },
-  { k: "train2", kind: "train", g: "evening", at: () => [19, 0], win: 30 },
-  { k: "bed", kind: "toilet", g: "evening", at: (Q) => [(Q.from || 24) - 1, 30], win: 20 },
-  { k: "night", kind: "night", g: "night", at: null, win: 20 }
-];
-export const MOMENTS = [];
-onContent("live-schedule", (c) => {
-  COVER.push(...c.cover.map((x) => [x.id, x.name, x.what]));
-  for (const r of MOMENT_RULES) { const x = c.items.find((w) => w.id === r.k); MOMENTS.push(Object.assign({}, r, { label: x.label, what: x.what, btn: x.button })); }
-});
-export const mdef = (x) => MOMENTS.find((M) => M.k === x.k) || MOMENTS[0];
+/* The routine and its wording, the parts of the day and mdef(): features/trial/schedule.js. */
+export { COVER, MOMENTS, mdef, liveExt };
 export const winEnd = (x) => x.at + x.win * MIN;
 export let liveAt = null, liveTimer = null, lnListening = false;
 export const liveNow = () => (liveAt != null ? liveAt : Date.now());
@@ -135,10 +115,7 @@ export function liveMiss(x) {
   else m.company = Math.max(0, m.company - 10);
 }
 export function liveDone(x, i) { x.st = "done"; x.doneAt = Date.now(); x.who = i; }
-/* Live households (features/live/, liveHouseholds flag) fill these in; with the flag off they stay empty.
-   actor(x): who is answering on this phone (otherwise whoever covers that part of the day).
-   told: functions called with (moment, who, opt) after this phone answers a moment. */
-export const liveExt = { actor: null, told: [] };
+/* liveExt: live households fill it in (features/screens-ext.js). */
 const actorOf = (x) => (liveExt.actor ? liveExt.actor(x) : coverOf(x));
 const tell = (x, i, opt) => liveExt.told.forEach((f) => { try { f(x, i, opt); } catch (e) { /* sharing must never break the trial */ } });
 /* Answering a moment from the Today panel, inside its window. */

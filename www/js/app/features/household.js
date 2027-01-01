@@ -5,12 +5,13 @@ import { render } from "../core/router.js";
 import { S, save } from "../core/state.js";
 import { esc, meHead } from "../core/ui.js";
 import { isLive, logLine } from "./trial/quick.js";
+import { shared } from "./screens-ext.js";
+export { shared };
 registerMeCard("house-card", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 export const who = (i) => S.house.people[i] || (i === 0 ? t("household.you") : t("household.person", { v1: i + 1 }));
 /* True when person i is shown as "You" (the first person, with no name given): sentences about them use "you". */
 export const isYou = (i) => who(i) === t("household.you");
-export const shared = () => S.house.people.length > 1;
 /* where: "me" on the Me screen (its card heading follows Me's, core/ui.js meHead); the trial set-up keeps its h3. */
 export function houseHtml(where) {
   const P = S.house.people;

@@ -19,7 +19,7 @@ import { $, esc, focusView } from "../../core/ui.js";
 import { today } from "../../core/util.js";
 import { flag } from "../../core/flags.js";
 import { catMode } from "../cats/species.js";
-import { deck, openLesson } from "../learn/cards.js";
+import { screenMod, whenScreen } from "../screens-ext.js";
 import { LESSONS } from "../learn/lessons.js";
 import { qOf, skOfQ } from "../learn/review.js";
 import { LSK } from "../skills.js";
@@ -112,19 +112,25 @@ function why(ref, plain) {
 }
 /* Where the person was when they asked why, so "Back" can take them there. Only for this visit to that card's lesson. */
 let BACK = null;
+/* The lesson cards are one of the course's screens (features/learn/cards.js), which may load after the first screen:
+   a "Why?" tapped before they are in waits for them; a #card= link that starts the app loads them first (main.js). */
 export function openCard(card, { from = true } = {}) {
-  const n = lessonOfCard(card); if (!LESSONS[n]) return false;
-  const D = deck(n), i = Math.max(0, D.findIndex((c) => c.id === card)), L = S.learn;
+  const n = lessonOfCard(card), C = screenMod("learnCards"); if (!LESSONS[n] || !C) return false;
+  const D = C.deck(n), i = Math.max(0, D.findIndex((c) => c.id === card)), L = S.learn;
   BACK = from ? { n, view: S.view, open: L.open, card: L.card, picked: L.picked, tr: L.tr, prac: S.prac.on } : null;
-  Object.assign(L, { open: n, card: i, qi: 0, picked: null }); openLesson();
+  Object.assign(L, { open: n, card: i, qi: 0, picked: null }); C.openLesson();
   S.view = "learn";
   return true;
 }
-registerClick((d) => d.why, (d) => {
+registerClick((d) => d.why, (d, b) => whenScreen("learnCards", () => {
   if (!openCard(d.why)) return;
   save(); render(); $("#view").scrollTop = 0; setHash("card=" + d.why); focusView();
-}, 100);
-registerLinkRoute("card", (v) => { if (!openCard(v, { from: false })) S.view = "learn"; });
+}, b), 100);
+registerLinkRoute("card", (v) => {
+  /* a link followed while the screens are still loading: Learn (its loading state), then the card once they are in */
+  if (!screenMod("learnCards")) whenScreen("learnCards", () => { if (S.view === "learn" && openCard(v, { from: false })) render(); });
+  if (!openCard(v, { from: false })) S.view = "learn";
+});
 registerAction("adback", () => {
   const b = BACK; if (!b) return; BACK = null;
   Object.assign(S.learn, { open: b.open, card: b.card, picked: b.picked, tr: b.tr });

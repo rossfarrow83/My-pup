@@ -17,8 +17,8 @@ import { flag } from "../../core/flags.js";
 import { plainJson, t } from "../../core/i18n.js";
 import { onBoot, registerAction } from "../../core/registry.js";
 import { esc } from "../../core/ui.js";
-import { notifyExt } from "../trial/reminders.js";
-import { NT, ntAsk, ntKeep, ntPrefs, ntRedrawMe } from "./index.js";
+import { notifyExt } from "../screens-ext.js";
+import { NT, ntAsk, ntKeep, ntPrefs, ntRedrawMe, ntWhenViews } from "./index.js";
 
 const cfg = () => window.TR_CONFIG || {};
 /* The categories the server may send: a shared live trial's moments and night wakings, and the household's hand-overs. */
@@ -75,7 +75,7 @@ function listen(P) {
   const on = (name, fn) => { try { const r = P.addListener(name, fn); if (r && typeof r.catch === "function") r.catch(() => {}); } catch (e) { /* not available */ } };
   on("registration", (tk) => { const w = waiting; waiting = null; if (w) w.res(tk && tk.value); else if (tk && tk.value) refreshed(tk.value); });
   on("registrationError", (e) => { const w = waiting; waiting = null; if (w) w.rej(e); });
-  on("pushNotificationActionPerformed", (a) => { const n = a && a.notification; notifyExt.routeTo(notifyExt.routeOf(n && n.data) || "trial"); });
+  on("pushNotificationActionPerformed", (a) => { const n = a && a.notification; ntWhenViews(() => notifyExt.routeTo(notifyExt.routeOf(n && n.data) || "trial")); });
 }
 function tokenNow(P) {
   listen(P);

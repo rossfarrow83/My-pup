@@ -21,7 +21,7 @@ import { render, setHash } from "../../core/router.js";
 import { S, addXp, save } from "../../core/state.js";
 import { $, esc, focusView, fx } from "../../core/ui.js";
 import { shuffle, track } from "../../core/util.js";
-import { deck, openLesson } from "../learn/cards.js";
+import { screenMod } from "../screens-ext.js";
 import { LESSONS } from "../learn/lessons.js";
 import { dogBody, puppy } from "../puppy/drawing.js";
 import { pupDog } from "../puppy/growth.js";
@@ -65,7 +65,9 @@ export const g2Max = (G) => G.steps.length * G2_PTS.best;
 
 /* ---------- Lesson cards: "Why?" (adaptive) or a plain link to the card ---------- */
 export const g2LessonOf = (card) => { const m = /^l(\d+)-(c\d+|eyes)$/.exec(card || ""); return m ? +m[1] : 0; };
-export function g2CardTitle(card) { const n = g2LessonOf(card), c = n && LESSONS[n] ? deck(n).find((x) => x.id === card) : null; return c ? c.t : ""; }
+/* The lesson cards (features/learn/cards.js) are one of the course's screens: in before any of these games is drawn (core/router.js). */
+const cards = () => screenMod("learnCards");
+export function g2CardTitle(card) { const n = g2LessonOf(card), c = n && LESSONS[n] && cards() ? cards().deck(n).find((x) => x.id === card) : null; return c ? c.t : ""; }
 /* ref: the evidence name ("train:<game>:<step>", resolved by features/adaptive); right: the answer was the best one (the link then reads as "See"). */
 export function g2CardLink(card, ref, right) {
   const w = whyLink(ref, right); if (w) return w;
@@ -73,9 +75,9 @@ export function g2CardLink(card, ref, right) {
   return ` <button class="btn ghost g2-card" data-g2card="${esc(card)}">${esc(t("games2.read_card", { n, title }))}</button>`;
 }
 registerClick((d) => d.g2card, (d) => {
-  const n = g2LessonOf(d.g2card); if (!LESSONS[n]) return;
-  const i = Math.max(0, deck(n).findIndex((c) => c.id === d.g2card));
-  Object.assign(S.learn, { open: n, card: i, qi: 0, picked: null }); openLesson();
+  const n = g2LessonOf(d.g2card), C = cards(); if (!LESSONS[n] || !C) return;
+  const i = Math.max(0, C.deck(n).findIndex((c) => c.id === d.g2card));
+  Object.assign(S.learn, { open: n, card: i, qi: 0, picked: null }); C.openLesson();
   S.view = "learn"; S.prac.on = false; save(); render(); $("#view").scrollTop = 0; setHash("learn"); focusView();
 }, 110);
 

@@ -25,8 +25,7 @@ import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { $, esc, meHead, meSubHead, toast } from "../../core/ui.js";
 import { longDate, pad2 } from "../../core/util.js";
-import { shared } from "../household.js";
-import { lnPlugin, notifyExt, remOf, remindOn, remindWeb, webNote } from "../trial/reminders.js";
+import { lnPlugin, notifyExt, screenMod, shared, webNote, whenScreen } from "../screens-ext.js";
 import { NOTIFY_CAPS, NOTIFY_CATS, notifyDefaults, notifyAllowNow, notifyPlan } from "./policy.js";
 import { onOtherTab } from "../../core/tabs.js";
 registerMeCard("nt-me", "reminders");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
@@ -108,7 +107,8 @@ async function allow() {
   if (st === "granted") { ntPrefs().notNowAt = 0; turnOn(a ? a.cat : "moments", nights); ntReschedule(); } else ntKeep();
   if (a) { NT.ask = null; a.resolve(st === "granted" ? "granted" : "denied"); go(a.back || "me"); return; }
   /* The offer on the trial screen: the live trial's own reminders switch on as if its button had been pressed. */
-  if (st !== "prompt") { if (ntKind() === "native") await remindOn(); else await remindWeb(); }
+  const R = screenMod("trialReminders");   // drawn only once the course's screens are in (core/router.js)
+  if (st !== "prompt" && R) { if (ntKind() === "native") await R.remindOn(); else await R.remindWeb(); }
   render();
 }
 function notNow() {
@@ -122,7 +122,7 @@ function notNow() {
 const hh = (h) => pad2(h) + ":00";
 const quietLine = () => { const q = ntPrefs().quiet; return q.from == null || q.from === q.to ? t("notify.ask.no_quiet") : t("notify.ask.quiet", { from: hh(q.from), to: hh(q.to) }); };
 /* A live trial is running on this phone (its reminder settings, or null). */
-const liveRem = () => { try { return remOf(); } catch (e) { return null; } };
+const liveRem = () => { try { const R = screenMod("trialReminders"); return R ? R.remOf() : null; } catch (e) { return null; } };   // none before the screens are in
 function explainHtml(cat, offer) {
   const why = ["moments", "dates", "checkins"].includes(cat) ? cat : "general";
   const nights = cat === "moments" && liveRem() ? `<label class="check"><input type="checkbox" id="nt-nights"${ntPrefs().cats.nights ? " checked" : ""}> ${t("notify.ask.nights")}</label>` : "";
@@ -199,6 +199,8 @@ function webGate(n, tag) {
 
 /* ---------- Tapping a reminder: the right screen, warm or cold start ---------- */
 let pendingRoute = null;
+/* fn() once the course's screens are in (they may load after the first screen), so a tap can open one of them. */
+export const ntWhenViews = (fn) => whenScreen("me", fn);
 export function ntRouteTo(route) {
   const r = String(route || "").replace(/^\.?\/?#/, "");
   const v = VIEWS[r] && r !== "take" && r !== "intro" ? r : "trial";
@@ -214,7 +216,7 @@ export function ntRouteOf(data) {
 function listen() {
   const ln = lnPlugin(); if (!ln || typeof ln.addListener !== "function") return;
   try {
-    const r = ln.addListener("localNotificationActionPerformed", (a) => { const n = a && a.notification; notifyExt.routeTo(notifyExt.routeOf(n && n.extra) || "trial"); });   // ntRouteTo unless deepLinks (features/polish/deeplinks.js)
+    const r = ln.addListener("localNotificationActionPerformed", (a) => { const n = a && a.notification; ntWhenViews(() => notifyExt.routeTo(notifyExt.routeOf(n && n.extra) || "trial")); });   // ntRouteTo unless deepLinks (features/polish/deeplinks.js)
     if (r && typeof r.catch === "function") r.catch(() => {});
   } catch (e) { /* no listener: the reminder still opens the app */ }
 }

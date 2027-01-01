@@ -17,13 +17,15 @@ import { flag } from "../../core/flags.js";
 import { VIEWS, onBoot } from "../../core/registry.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { notifyExt } from "../trial/reminders.js";
+import { notifyExt, whenScreen } from "../screens-ext.js";
 import { plugin } from "../store/native.js";
 import { linkHosts } from "../store/links.js";
 import { routeOfNotification, routeOfUrl, targetOf } from "./linkmap.js";
 
 export const DL_ON = flag("deepLinks") === true;
 const views = () => Object.keys(VIEWS);
+/* fn() once the course's screens are in (they may load after the first screen), so their views can be opened. */
+export const dlWhenViews = (fn) => whenScreen("me", fn);
 
 /* The route an outside address or a notification asks for ("" for an address to ignore). */
 export const dlRouteOfUrl = (url) => routeOfUrl(url, linkHosts(), views());
@@ -57,12 +59,12 @@ if (DL_ON) {
     if (flag("appLinks") !== true) return;
     const app = plugin("App"); if (!app) return;
     try {
-      const r = app.addListener("appUrlOpen", (e) => { dlOpenUrl(e && e.url); });
+      const r = app.addListener("appUrlOpen", (e) => { dlWhenViews(() => dlOpenUrl(e && e.url)); });
       if (r && typeof r.catch === "function") r.catch(() => {});
     } catch (e) { /* links open the website instead */ }
     try {
       const p = app.getLaunchUrl();
-      if (p && typeof p.then === "function") p.then((l) => { if (l && l.url) setTimeout(() => dlOpenUrl(l.url), 0); }, () => {});
+      if (p && typeof p.then === "function") p.then((l) => { if (l && l.url) setTimeout(() => dlWhenViews(() => dlOpenUrl(l.url)), 0); }, () => {});
     } catch (e) { /* no launch address */ }
   });
 }

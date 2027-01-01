@@ -12,6 +12,8 @@ import { certReady } from "./certificate.js";
 import { cardBody } from "./puppy/drawing.js";
 import { ageText, pupDog, pupWeeks } from "./puppy/growth.js";
 import { stopsDone } from "./road.js";
+import { SHARE_DRAW } from "./screens-ext.js";
+export { SHARE_DRAW };
 registerMeCard("share", "community");   /* which part of Me the card belongs to (meGroups flag; core/registry.js) */
 
 /* ---------- Share card ---------- */
@@ -29,8 +31,7 @@ export function shareHtml() {
     <p class="small" id="share-line">“${esc(shareText(H.withName))}”</p>
     <button class="btn" data-act="share">${t("share.make_the_picture")}</button><div id="share-out" aria-live="polite"></div></div>`;
 }
-/* Other features draw on the card last: SHARE_DRAW.push((g, W, H) => ...) (features/backers.js adds a rosette). */
-export const SHARE_DRAW = [];
+/* Other features draw on the card last: SHARE_DRAW (features/screens-ext.js). */
 /* The link the card carries: the site's address, unless a feature sets SHARE_LINK.url (features/launch: the person's
    waitlist invite link while the waitlist is open, launchKit flag). */
 export const SHARE_LINK = { url: "" };
