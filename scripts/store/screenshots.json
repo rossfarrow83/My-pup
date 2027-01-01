@@ -19,6 +19,13 @@
   "captionBand": 0.2,
   "captionMax": 65,
   "captionMaxAbout": "The longest caption, in characters, that fits the band in three lines on the narrowest device (android-phone). The script refuses longer ones (--check-captions; tests/store-polish.js).",
+  "seen": {
+    "about": "First-run tips a person who has used the app for a while has already seen, as the app itself saves them in its progress (trialrun.v1), so no picture shows a tip with its \"Got it\" button: the first-session tips and the new-tab dots (S.ob2.tips and S.ob2.tabs, www/js/app/features/onboarding2/home.js: the tip cards and the Road's 'tabs at the bottom' tip) and the puppy game's one-time coaching lines (S.sim.coach, www/js/app/features/simui/hints.js COACH). Put over demoState.state for the pictures only (the App Review demo account keeps demoState as it is). The script fails if a tip still shows on any screen; when the app adds a tip, add its mark here.",
+    "state": {
+      "ob2": { "tips": { "tour": 1, "house": 1, "trial": 1, "learn": 1, "me": 1 }, "tabs": { "road": 1, "trial": 1, "learn": 1, "me": 1 } },
+      "sim": { "coach": { "carry": true, "feed": true, "afterMeal": true, "nap": true, "stroke": true, "swap": true, "sit": true, "alone": true, "vet": true } }
+    }
+  },
   "demoState": {
     "about": "The App Review demo account's progress, as review_demo_reset() in supabase/migrations/0009_store.sql sets it (tests/store-polish.js checks they agree). Put on the phone before the app starts: no sign-in, no network.",
     "state": {

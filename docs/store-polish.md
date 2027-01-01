@@ -27,7 +27,11 @@ NODE_PATH=$(npm root -g) node scripts/store-screenshots.mjs --list           # d
 
 The script serves `www/` itself, blocks every other address and puts the **App Review demo account's progress** on
 the phone before the app starts (the same state `review_demo_reset()` in `supabase/migrations/0009_store.sql` sets:
-Alex, a Labrador puppy called Biscuit, lessons 1 to 4 done; the test checks they agree). No sign-in and no network.
+Alex, a Labrador puppy called Biscuit, lessons 1 to 4 done; the test checks they agree), with the app's own marks for
+first-run tips already seen (`"seen"` in `screenshots.json`: the first-session tips and new-tab dots, `S.ob2.tips` and
+`S.ob2.tabs`, and the puppy game's coaching lines, `S.sim.coach`), as for someone who has used the app a while, so no
+picture shows a tip with its "Got it" button. The script fails if a tip still shows on any screen (add the new tip's
+mark to `"seen"`). No sign-in and no network.
 It captures the Road, Learn, the realistic puppy game (the Puppy tab's Practice week, its first key day played to just after noon with the puppy and the action bar on screen, in a phone of its own: `"play": "simMidDay"`), the Test and Me (the same five on every device: the tablets as tablets, without mobile emulation, in the tablet layout, which the script checks) in light mode with reduced motion, then checks each file is
 exactly the store size with no alpha channel. Output: `store-screenshots/<locale>/<device>/NN-<screen>.png`
 (gitignored). Options: `--device iphone-6.9,android-phone` or `--device all`, `--screens road,me`, `--format jpeg`,

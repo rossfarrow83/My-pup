@@ -312,6 +312,17 @@ const capacitor = (o) => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
     /* The trial screen is the realistic puppy game (sim2, on as shipped), played to mid-day with the puppy and the
        action bar on screen (the script checks both and fails otherwise), not the Puppy tab's tricks. */
+    /* No first-run tip in the pictures: the app's own "seen" marks for every tip (onboarding2 tips and tab dots, the
+       puppy game's coaching lines) are put on the phone, and the script fails if one still shows. */
+    const hintsSrc = fs.readFileSync(path.join(ROOT, 'js/app/features/simui/hints.js'), 'utf8');
+    const homeSrc = fs.readFileSync(path.join(ROOT, 'js/app/features/onboarding2/home.js'), 'utf8');
+    const coachIds = [...hintsSrc.slice(hintsSrc.indexOf('const COACH'), hintsSrc.indexOf('export function coachStep')).matchAll(/\{ id: "([a-zA-Z]+)"/g)].map((m) => m[1]);
+    const tipIds = [...new Set([...homeSrc.matchAll(/data-tip="([a-z]+)"/g)].map((m) => m[1]).concat(JSON.parse(/const TIP_TABS = (\[[^\]]*\])/.exec(homeSrc)[1])))];
+    const seen = (cfg.seen && cfg.seen.state) || {};
+    check(coachIds.length >= 5 && coachIds.every((id) => seen.sim && seen.sim.coach && seen.sim.coach[id] === true), 'screenshots: every coaching line of the puppy game is marked seen (screenshots.json "seen")', { coachIds, seen: seen.sim });
+    check(tipIds.includes('tour') && tipIds.every((id) => seen.ob2 && seen.ob2.tips && seen.ob2.tips[id] === 1) && ['road', 'trial', 'learn', 'me'].every((k) => seen.ob2.tabs[k] === 1), 'screenshots: every first-run tip and tab dot is marked seen', { tipIds, seen: seen.ob2 });
+    const shotSrc = fs.readFileSync(path.join(REPO, 'scripts/store-screenshots.mjs'), 'utf8');
+    check(/a first-run tip still shows/.test(shotSrc) && !/ok\.click\(\)/.test(shotSrc), 'screenshots: tips are dismissed by the saved marks, never by tapping "Got it", and a tip left showing fails the run');
     const trialScreen = cfg.screens.find((s) => s.id === 'trial');
     check(trialScreen && trialScreen.hash === 'trial' && trialScreen.play === 'simMidDay', 'screenshots: the trial screen plays the puppy game to mid-day');
     const r = node(['scripts/store-screenshots.mjs', '--device', 'android-phone', '--screens', 'road,trial,me', '--locale', 'en,de', '--captions', '--out', out]);

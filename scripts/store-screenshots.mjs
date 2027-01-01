@@ -21,7 +21,9 @@
    written: exact size, no alpha channel, a caption of at most three lines. With --captions, captions longer than
    captionMax are refused before anything is taken. The trial screen ("play": "simMidDay") plays the realistic puppy
    game to just after noon on its first key day, in a phone of its own, so the puppy and the action bar are in the
-   picture. The Google Play feature graphic is scripts/feature-graphic.mjs. */
+   picture. First-run tips are not in the pictures: the phone starts with the app's own marks for tips already seen
+   (screenshots.json "seen", put over the demo state), as for someone who has used the app a while, and every picture
+   is checked for a tip left showing. The Google Play feature graphic is scripts/feature-graphic.mjs. */
 import fs from "fs";
 import http from "http";
 import path from "path";
@@ -135,11 +137,6 @@ async function simMidDay(page) {
        bottom of the screen, with the room above it. */
     const end = () => { const b = document.getElementById("sim-bar"); if (b) b.scrollIntoView({ block: "end" }); return look(); };
     if (!(s.pup && s.bar)) s = end();
-    /* Still too short: the coaching tip under the room answered with its own "Got it", as a player would. */
-    for (let i = 0; i < 6 && !(s.pup && s.bar); i++) {
-      const ok = document.querySelector('#sim-help [data-sim="coachOk"], #sim-help [data-sim="hintOk"]'); if (!ok) break;
-      ok.click(); window.TR.rerender(); s = end();
-    }
     return s;
   });
   if (!seen.pup || !seen.bar || !seen.acts) return "the puppy and the action bar are not both on screen " + JSON.stringify(seen);
@@ -170,6 +167,11 @@ let chromium;
 try { ({ chromium } = require("playwright")); } catch (e) { fail("Playwright is needed: run with NODE_PATH=$(npm root -g), as the browser tests do"); }
 
 const CONFIG = fs.readFileSync(path.join(WWW, "config.js"), "utf8");
+/* The phone's saved progress: the demo state with the marks for first-run tips already seen (screenshots.json "seen"). */
+const merge = (a, b) => { const o = Object.assign({}, a); for (const [k, v] of Object.entries(b || {})) o[k] = v && typeof v === "object" && !Array.isArray(v) && a && typeof a[k] === "object" && a[k] ? merge(a[k], v) : v; return o; };
+const SEED = merge(CFG.demoState.state, CFG.seen && CFG.seen.state);
+/* First-run tips and their "Got it" buttons, and the dots on tabs not visited yet (onboarding2, simui/hints.js). */
+const TIPS = "#ob2-tour, .ob2-tipcard, .ob2-note, #tabs .tab.ob2-new, #sim-coach, .sim-hintline, [data-act=\"ob2tip\"], [data-sim=\"coachOk\"], [data-sim=\"hintOk\"]";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -189,7 +191,7 @@ try {
         await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.fulfill({ status: 404, body: "" }));
         /* The chosen language switched on, as a release would (config.js keeps English only until launch). */
         await ctx.route("**/config.js", (r) => r.fulfill({ contentType: "text/javascript", body: CONFIG + `\nwindow.TR_CONFIG.flags.locales = ${JSON.stringify(Array.from(new Set(["en", loc])))};` }));
-        await ctx.addInitScript((seed) => { try { if (!localStorage.getItem("trialrun.v1")) localStorage.setItem("trialrun.v1", JSON.stringify(seed)); } catch (e) { /* no storage */ } }, CFG.demoState.state);
+        await ctx.addInitScript((seed) => { try { if (!localStorage.getItem("trialrun.v1")) localStorage.setItem("trialrun.v1", JSON.stringify(seed)); } catch (e) { /* no storage */ } }, SEED);
         return ctx;
       };
       const ctx = await newCtx();
@@ -206,6 +208,8 @@ try {
         /* a tablet in its own layout (wideLayouts, on as shipped: loaded before the first screen on a wide window) */
         if (d.tablet && !(await page.evaluate(() => document.documentElement.classList.contains("wl")))) problems.push(`${loc} ${d.id} ${s.id}: not in the tablet layout (is wideLayouts off?)`);
         if (await page.evaluate(() => window.TR.ready === "failed")) problems.push(`${loc} ${d.id} ${s.id}: the app could not load its content`);
+        const tips = await page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => e.id || e.className || e.getAttribute("data-act") || e.getAttribute("data-sim")), TIPS);
+        if (tips.length) problems.push(`${loc} ${d.id} ${s.id}: a first-run tip still shows (${[...new Set(tips)].join(", ")}): add its mark to screenshots.json "seen"`);
         await page.evaluate(async (keep) => { await document.fonts.ready; const t = document.getElementById("toast"); if (t) t.style.visibility = "hidden"; if (!keep) window.scrollTo(0, 0); }, !!s.play);
         await page.waitForTimeout(500);
         const shot = await page.screenshot({ type: "png" });
