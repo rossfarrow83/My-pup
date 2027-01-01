@@ -78,7 +78,8 @@ and "Ymddygiadwr" in particular should be checked.
 
 **Store screenshot captions** (`store-captions.json`; `docs/store-polish.md`) are drafted in Welsh: one line per
 screenshot, drawn by `scripts/store-screenshots.mjs --captions` and never shown in the app; "arhosfan" for a stop,
-"prawf theori", *chi* forms, ’ for apostrophes. Advertising wording: no rankings, ratings, prices or "am ddim". Draft:
+"prawf theori", *chi* forms, ’ for apostrophes. The trial caption now describes the realistic game ("funud wrth funud",
+January 2027); every caption at most 65 characters (`captionMax`). Advertising wording: no rankings, ratings, prices or "am ddim". Draft:
 the native reviewer and the legal (advertising) review.
 
 **Micro-video hub** (`strings-video.json`, behind the `videoHub` flag; `docs/video.md`) is drafted in Welsh too:

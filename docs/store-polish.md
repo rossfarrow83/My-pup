@@ -28,10 +28,15 @@ NODE_PATH=$(npm root -g) node scripts/store-screenshots.mjs --list           # d
 The script serves `www/` itself, blocks every other address and puts the **App Review demo account's progress** on
 the phone before the app starts (the same state `review_demo_reset()` in `supabase/migrations/0009_store.sql` sets:
 Alex, a Labrador puppy called Biscuit, lessons 1 to 4 done; the test checks they agree). No sign-in and no network.
-It captures the Road, Learn, the Puppy tab, the Test and Me (the same five on every device: the tablets as tablets, without mobile emulation, in the tablet layout, which the script checks) in light mode with reduced motion, then checks each file is
+It captures the Road, Learn, the realistic puppy game (the Puppy tab's Practice week, its first key day played to just after noon with the puppy and the action bar on screen, in a phone of its own: `"play": "simMidDay"`), the Test and Me (the same five on every device: the tablets as tablets, without mobile emulation, in the tablet layout, which the script checks) in light mode with reduced motion, then checks each file is
 exactly the store size with no alpha channel. Output: `store-screenshots/<locale>/<device>/NN-<screen>.png`
 (gitignored). Options: `--device iphone-6.9,android-phone` or `--device all`, `--screens road,me`, `--format jpeg`,
-`--out <folder>`.
+`--out <folder>`, `--check-captions` (only checks that every caption fits; below).
+
+**Google Play feature graphic** (1024 x 500 PNG, no alpha): `NODE_PATH=$(npm root -g) node scripts/feature-graphic.mjs`
+draws the mark, the name and the tagline from `www/brand.json` and the website's puppy (`www/site/img/puppy.svg`) on the
+brand green, with no other words, into `store-screenshots/en/feature-graphic/feature-graphic.png`; `--check <file>`
+checks a picture's size and alpha. English only for now (`docs/store-review.md` item 11).
 
 **Sizes** (portrait, `scripts/store/screenshots.json`; checked December 2026, check again before each submission):
 
@@ -50,9 +55,13 @@ Apple accepts PNG or JPEG with no transparency, up to 10 per size. Both stores r
 the screen's line from `www/content/<locale>/store-captions.json`. These are **drafts**: they describe what the app
 does, with no rankings ("#1"), ratings, awards, numbers of users, prices, "free" or health claims (the test refuses
 those words). They are in the content review plan under `app` with the **legal** reviewer (advertising claims), and the
-German and Welsh need a native speaker (`docs/i18n/`). The final listing text lives in the business repo.
+German and Welsh need a native speaker (`docs/i18n/`). The final listing text lives in the business repo. Each caption
+must fit the band in three lines: at most `captionMax` (65) characters, in every language. `--captions` refuses a longer
+one before taking anything, every picture is checked for a fourth line, and `--check-captions` checks them all without
+a browser (`tests/store-polish.js` runs it).
 
-The screenshots show the placeholder name and mark from `brand.json`: take them again after the rebrand.
+The screenshots show the name and mark in `brand.json` (Pawprentice since the rebrand): take them again after any
+visible change, and with the store build's flags (`payments` on shows locks on paid items).
 
 ## 2. The stores' rating prompt (`ratingPrompt`)
 

@@ -255,7 +255,8 @@ These were English at first and are now German, all `draft` for the native speak
   advice. Draft: every item needs the native reviewer.
 - **Store screenshot captions** (`store-captions.json`; `docs/store-polish.md`): one line per screenshot, drawn by
   `scripts/store-screenshots.mjs --captions`, never shown in the app. „Station für Station“ for the Road, „Theorietest“,
-  „Welpentag“; du throughout. Advertising wording: no rankings, ratings, prices or „kostenlos“. Draft: the native
+  „Welpentag“; du throughout. The trial caption describes the realistic game (Minute für Minute), and the Road caption was
+  shortened to fit the band (January 2027): at most 65 characters each (`captionMax`). Advertising wording: no rankings, ratings, prices or „kostenlos“. Draft: the native
   reviewer and the legal (advertising) review.
 
 - **Referrals and gifting** (`strings-referrals.json`, behind the `referrals` flag; `docs/referrals.md`): „Pass

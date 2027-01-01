@@ -15,6 +15,7 @@ store listing text, privacy label and data safety answers are in the private bus
 | 7. Moderator email alerts | Worker `MODERATOR_EMAIL` | migration 0010, `worker/email` | Migrations 0006 and 0010, the email Worker running |
 | 8. Turnstile checked on the server | `config.js` `turnstileSiteKey` + `waitlistUrl` (and `concernUrl`); Worker `TURNSTILE_SECRET` | `join.html`, `js/pages.js`, `worker/email/src/store.ts` (`/forms/waitlist`, `/forms/concern`) | A Turnstile widget in Cloudflare |
 | 9. Notifications and remote push | `flags.nativePush`, `config.js` `nativePushReady`; Worker `PUSH_SENDING` + APNs/FCM keys | `features/notify/`, `worker/push`, migration 0027, `App.entitlements`, `scripts/native-config.mjs` | APNs key, Firebase project, privacy label and data safety answers (below) |
+| 11. Privacy manifest, export compliance, store pictures | always (iOS project; scripts) | `ios/App/App/PrivacyInfo.xcprivacy`, `Info.plist`, `scripts/store-screenshots.mjs`, `scripts/feature-graphic.mjs` | Xcode's privacy report and the encryption answer confirmed (below) |
 
 Tests: `tests/store.js` (browser, every item with stand-ins), `worker/email/test/store.test.ts`,
 `supabase/tests/store_check.sql`, `tests/admin-api.test.mjs`.
@@ -284,6 +285,139 @@ Built and **off** (`referrals`; full description in `docs/referrals.md`). What t
   can say: "Codes from gifts and partner organisations are redeemed on our website; the app does not sell or link to
   them."
 
+## 11. Privacy manifest, export compliance and the store pictures (January 2027)
+
+From the store-listing review of 1 January 2027 (the business pack's `store/CHECKLIST.md`, "App build items" and
+"Pictures"). No flag: these are native project files and scripts, and the app behaves exactly as before.
+
+### The iOS privacy manifest (`ios/App/App/PrivacyInfo.xcprivacy`)
+
+In the App target's resources (`project.pbxproj`: a file reference, the App group and the Resources build phase), so
+it is bundled. `tests/store.js` checks it is bundled, parses (with Info.plist, through Python's `plistlib`), says no
+tracking, and declares no collected data while `config.js` switches on no service that collects any.
+
+| Key | Value | Why |
+|---|---|---|
+| `NSPrivacyTracking` | false | No advertising identifier, no tracking SDK, no data broker; no `NSUserTrackingUsageDescription` |
+| `NSPrivacyTrackingDomains` | empty | No tracking |
+| `NSPrivacyAccessedAPITypes` | File timestamp, reason `C617.1` | `@capacitor/filesystem` (the native share sheet, `nativeShare`) reads files' creation and modification times (`IONFileStructures+Converters.swift`, its `stat`), for files in the app's own container |
+| `NSPrivacyCollectedDataTypes` | empty | As shipped nothing leaves the phone to be kept by us (business pack `privacy/data-inventory.md`: every service is off or empty in `config.js`) |
+
+**What was searched** (1 January 2027, the versions in `package-lock.json`): the app's own Swift (`AppDelegate`,
+`SceneDelegate`) and the iOS sources of every plugin in `ios/App/CapApp-SPM/Package.swift` (app, filesystem, haptics,
+local-notifications, push-notifications, share, RevenueCat's Capacitor wrapper) for the required-reason APIs: user
+defaults, file timestamps, system boot time (`systemUptime`, `mach_absolute_time`), disk space and active keyboards.
+Only the filesystem plugin's file timestamps turned up. `@capacitor/preferences` (user defaults) is **not** installed:
+the app keeps its data in the web view's storage, which is not a required-reason API. Capacitor itself ships its own
+manifests (both empty; `node_modules/@capacitor/ios/**/PrivacyInfo.xcprivacy`).
+
+**Uncertain, to check before each submission:**
+
+- Two Swift packages are fetched by Xcode at build time and could not be read here: `ion-ios-filesystem` (under the
+  filesystem plugin) and RevenueCat's `purchases-hybrid-common` (with the RevenueCat SDK under it). RevenueCat publishes
+  its own privacy manifest; whether `ion-ios-filesystem` has one is not known. Their manifests, if any, are bundled with
+  them. After archiving, open Xcode's privacy report (Organizer, right-click the archive, **Generate Privacy Report**)
+  and add here anything it lists that no manifest covers. App Store Connect also emails a list of missing reasons after
+  an upload.
+- `C617.1` is our reading of Apple's reasons for file timestamps (files inside the app container). If Apple's upload
+  check asks for another, change it.
+- The home-screen widgets (`widgets` flag, `docs/widgets.md`) are not in the Xcode project yet. When the owner adds
+  `TrialRunWidgetsPlugin.swift` and the widget extension, the App Group's `UserDefaults(suiteName:)` needs
+  `NSPrivacyAccessedAPICategoryUserDefaults` with reason `1C8F.1` in this manifest, and the extension needs a manifest
+  of its own.
+- The web view itself (WebKit) is Apple's, and covered by Apple.
+
+**When a service is switched on for a store build**, add entries to `NSPrivacyCollectedDataTypes` that match the App
+Privacy answers in App Store Connect (the business pack's `privacy/apple-app-privacy.md`, rows A1 to A16). Each entry:
+
+```xml
+<dict>
+	<key>NSPrivacyCollectedDataType</key><string>NSPrivacyCollectedDataTypeEmailAddress</string>
+	<key>NSPrivacyCollectedDataTypeLinked</key><true/>
+	<key>NSPrivacyCollectedDataTypeTracking</key><false/>
+	<key>NSPrivacyCollectedDataTypePurposes</key>
+	<array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
+</dict>
+```
+
+| Switched on | Add (data type, linked, purpose) | Label rows |
+|---|---|---|
+| Accounts (`supabaseUrl`, `supabaseAnonKey`) | `EmailAddress`, `Name`, `CoarseLocation`, `GameplayContent`, `OtherUserContent`, `CustomerSupport`, `UserID`: linked, App Functionality | A1 to A6, A8 |
+| In-app purchases (`payments` with the RevenueCat keys) | `PurchaseHistory` and `UserID`: linked, App Functionality | A8, A10 |
+| Marketing or lifecycle emails (`emails`) | add `NSPrivacyCollectedDataTypePurposeDeveloperAdvertising` to `EmailAddress` | A1 |
+| AI helper (`askUrl` with `aiConsent`) | `OtherUserContent`: not linked, App Functionality | A11 |
+| Usage statistics (`analytics` or `posthogKey`) | `ProductInteraction`, `PerformanceData`, `DeviceID`: not linked, Analytics | A12 to A14 |
+| Error reports (`sentryDsn`) | `CrashData`, `OtherDiagnosticData`: not linked, App Functionality | A15, A16 |
+| `pilot`; `liveHouseholds`, `nativePush` or `referrals` | `PhotosorVideos`; `DeviceID` linked | A7; A9 |
+
+The identifiers are `NSPrivacyCollectedDataType` plus the name in the table (for example
+`NSPrivacyCollectedDataTypeCoarseLocation`). Keep the manifest, the App Privacy answers and the privacy notice in
+step; the business pack's answers are the source.
+
+### Export compliance (`ITSAppUsesNonExemptEncryption = false` in `Info.plist`)
+
+Set so App Store Connect stops asking on every upload. **An assumption for the owner to confirm** when App Store
+Connect asks once more (App Information, App Encryption Documentation: "None of the algorithms mentioned above"). What
+was checked (1 January 2027):
+
+- The app's JavaScript (`www/`): Web Crypto only for random ids (`crypto.randomUUID`, `crypto.getRandomValues`, in
+  telemetry, the pilot, live trials, the companion, referrals, payments and the insurer hand-off); no `crypto.subtle`,
+  no encryption library. The only `crypto.subtle` use is in the Workers (an HMAC for the ask Worker's rate limit, a
+  SHA-256 of an address in the email Worker), which run on Cloudflare, not in the app.
+- The native code: no CryptoKit, CommonCrypto or Security-framework encryption in the app's Swift or in the plugins'
+  sources.
+- Every network call is HTTPS through the operating system (the web view, and `URLSession` in the plugins and the
+  RevenueCat SDK), which is exempt.
+- Not read: the RevenueCat SDK's own code (fetched by Xcode). If it, or any SDK added later, uses encryption beyond
+  HTTPS, or the app ever encrypts data itself, set this to true and answer the export questions.
+
+### The store pictures
+
+- **The trial screenshot** (`03-trial`) used to show the Puppy tab's tricks, because `#trial` opens the Puppy tab at the
+  top. The screen now has `"play": "simMidDay"` in `scripts/store/screenshots.json`: in a phone of its own, the script
+  starts the quick Practice week, plays its first key day to just after noon through the game's own engine (answering
+  each decision card with its first choice), waits for the puppy to be awake, free and in the room you are in, holds page
+  time still, and checks that the puppy and the action bar are both on screen (on a screen shorter than 560 px it
+  answers the coaching tip's "Got it" to make room). Its caption is now "Look after a realistic puppy, minute by minute,
+  before you commit" (German and Welsh drafts from the business pack; native review).
+- **"Official registers" on the 6.9-inch Road.** It is the **Local help** card (`localRoadCard()` in
+  `features/local.js`), which `road.js` puts after stop 2 for everyone. It has **no flag**: Local help is part of the
+  app as shipped (only the prep circles, `meetups`, and the verified directory, `directory`, are off). So showing it is
+  correct, and the screenshots were not changed to hide it; the business pack's press-kit note that it is "switched
+  off in the public build" is mistaken. It no longer appears in the phone Road pictures anyway (the "Your next step"
+  card now fills the top of the Road), but it does on the tablets. If the owner wants to keep the word "official" out of
+  store pictures, the fix is the card's wording (`local.official_registers_for_vets_reward`, reviewed as content), not
+  the screenshot.
+- **Captions fit the band.** `captionMax: 65` in `screenshots.json` (three lines on the narrowest device, as the business
+  pack measured); `--captions` refuses a longer caption before taking anything, each picture is checked for at most three
+  lines, and `node scripts/store-screenshots.mjs --check-captions` checks every language (`tests/store-polish.js` runs
+  it). The German Road caption (71 characters) is now "Erlebe Station für Station das Leben mit einem Welpen" (draft;
+  native review).
+- **The Google Play feature graphic** (1024 x 500 PNG, no alpha): `NODE_PATH=$(npm root -g) node
+  scripts/feature-graphic.mjs` draws the mark, the name and the tagline from `www/brand.json` and the home page's puppy
+  (`www/site/img/puppy.svg`) on the brand green, and writes `store-screenshots/en/feature-graphic/feature-graphic.png`.
+  English only: the tagline has no German or Welsh version yet.
+- **A full set** (1 January 2027): every device in `screenshots.json` (iPhone 6.9, 6.3 and 6.5 inch, iPad 13-inch,
+  Android phone, Android 10-inch tablet), English, German and Welsh, with captions, 90 pictures, plus the feature
+  graphic. Not committed (`store-screenshots/` is gitignored, as before); take them again with:
+
+  ```sh
+  NODE_PATH=$(npm root -g) node scripts/store-screenshots.mjs --device all --locale en,de,cy --captions
+  NODE_PATH=$(npm root -g) node scripts/feature-graphic.mjs
+  ```
+
+  The pictures are taken with the flags as shipped (`payments` off, so no locks). Take them again with the store
+  build's flags before uploading (Apple 2.3.3). German and Welsh only once those languages ship.
+
+### Still for the owner (not changed here)
+
+- **Version:** `package.json` and `MARKETING_VERSION` are 0.2.0; the first store version is to be 1.0.0. Set it with
+  `npm run release` when the release is decided (`docs/release.md`), not by hand.
+- **`config.js` `supportEmail`** is the placeholder `support@trialrun.example`, and **`siteUrl`** (in `config.js` and
+  `brand.json`) is still the GitHub Pages address. Both change with the domain (`docs/launch.md`, step 1 "The address",
+  `npm run launch`), once it is registered.
+- Confirm the export compliance answer and read Xcode's privacy report (above) for the first upload.
+
 ## Owner checklist
 
 - [ ] Apple Developer Program and Google Play developer accounts; the real app ID in `brand.json` (`npm run brand`).
@@ -306,3 +440,7 @@ Built and **off** (`referrals`; full description in `docs/referrals.md`). What t
       and data safety answers in the business repo; then `nativePush` on for the store builds once tested on devices.
 - [ ] Referrals and gifting (`docs/referrals.md`): before `referrals` is on in a store build, check item 10 against the
       current store rules (LEGAL P84).
+- [ ] Item 11: confirm "no non-exempt encryption" in App Store Connect; read Xcode's privacy report for the first archive;
+      add collected data types to `PrivacyInfo.xcprivacy` with each service switched on; version 1.0.0 with
+      `npm run release`; `supportEmail` and `siteUrl` with the domain (`npm run launch`); screenshots with the store
+      build's flags.
