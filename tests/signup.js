@@ -176,6 +176,24 @@ const STUB = `(function () {
     await ctx.close();
   }
 
+  /* ---------- 2b. Arrived from a pilot link: the code field starts with its code ---------- */
+  {
+    const { ctx, p } = await mk({ mode: 'invite' });
+    await p.evaluate(() => localStorage.setItem('trialrun.pilot.v1', JSON.stringify({ outbox: [], code: 'ABCDE12345', want: false, joined: null, gone: [] })));
+    await p.reload(); await p.waitForFunction(() => window.TR && window.TR.ready === true, null, { timeout: 30000 });
+    await loaded(p);
+    await toMe(p);
+    await p.fill('#acct-email', 'linked@example.test');
+    await p.click('button[data-act="asend"]');
+    await p.waitForSelector('#acct-invite-code');
+    check(await p.$eval('#acct-invite-code', (e) => e.value) === 'ABCDE-12345', 'from a pilot link (#pilot=CODE): the invite code field is already filled in with that code');
+    await p.click('button[data-act="asignup"]');
+    await p.waitForFunction(() => (document.getElementById('acct-msg') || {}).textContent !== '');
+    const sent = (await log(p)).slice(-1)[0] || [];
+    check(sent[0] === 'signIn' && sent[1] === 'linked@example.test' && /ABCDE-?12345/.test(sent[2] || ''), 'and "Create my account" sends that code', sent);
+    await ctx.close();
+  }
+
   /* ---------- 3. Keyboard, 320 px, light and dark, axe, reduced motion ---------- */
   for (const [width, scheme] of [[320, 'light'], [320, 'dark'], [390, 'dark'], [1280, 'light']]) {
     const { ctx, p } = await mk({ mode: 'invite', width, scheme, reducedMotion: 'reduce' });

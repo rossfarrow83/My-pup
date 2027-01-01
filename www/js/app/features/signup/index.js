@@ -14,6 +14,7 @@ import { onAfterRender, registerAction } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { $, esc } from "../../core/ui.js";
 import { acct, cloudOn } from "../account.js";
+import { pilotStore, showCode } from "../pilot/store.js";
 
 addStrings("signup");
 
@@ -48,6 +49,8 @@ registerAction("aagain", () => { acct.sent = false; acct.msg = ""; invite.need =
 onAfterRender(() => {
   const card = document.getElementById("acct");
   if (!card || !cloudOn() || window.TRCloud.user() || acct.sent || card.querySelector(".signup-invite")) return;
+  /* arrived from a pilot link (#pilot=CODE): the code is already known, so the field starts with it */
+  if (invite.need && !invite.code) { const c = pilotStore().code; if (c) invite.code = showCode(c); }
   const box = document.createElement("div");
   box.className = "signup-invite";
   box.innerHTML = invite.need
