@@ -208,6 +208,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/life-events2.js
       - name: The weekend challenge (weekendChallenge flag, off as shipped - a challenge link fetches nothing; on - not before the Road, the link opens it, the same code plays the same weekend, keyboard to the result, share with only the code and verdict, copy fallback, offline, 320 px, dark, reduced motion, axe, German and Welsh)
         run: bash scripts/ci-test.sh tests/weekend-challenge.js
+      - name: Two more life events (lifeEvents3 flag, off as shipped - nothing of it fetched, with or without lifeEvents2; with lifeEvents off nothing either; not before the Road; the holiday and the new baby after the others on the set-up list; each handled well with every best answer, the baby handled poorly, in the practice room; keyboard, 320 px, dark, axe, German and Welsh)
+        run: bash scripts/ci-test.sh tests/life-events3.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)

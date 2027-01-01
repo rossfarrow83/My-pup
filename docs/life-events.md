@@ -171,6 +171,82 @@ Files: `content/{en,de,cy}/lifeevents/scenarios2.json`, `features/lifeevents/mor
 `data2.generated.js`, `pack.js` (`addLifeIds`), `tools/lifeevents-bundle-data.mjs` (both bundles),
 `tests/sim/life-events2.test.mjs`, `tests/life-events2.js`.
 
+## Two more life events (`lifeEvents3` flag, off)
+
+**Status: off by default** (`lifeEvents3: false` in `core/flags.js` DEFAULTS and `www/config.js`; a remote switch may
+turn it off but never on). It works only with `lifeEvents` on; `lifeEvents2` may be on or off. **HOLD-FOR-REVIEW:**
+everything below is a draft for the vet and behaviourist, exactly like the eight before (status `draft`, empty
+`reviewer` and `reviewedAt`, area `lifeevents` in the review plan, `npm run review:export`); do not switch it on before
+that review.
+
+Two more events in the same format, on the same engine and in the same pool
+(`content/en/lifeevents/scenarios3.json`, bundled into `features/lifeevents/data3.generated.js`). Each has three
+cards: a plan, getting ready, then what follows (the time between them is shortened; the holiday itself happens
+off-screen).
+
+| Event | Key day (trial) | Cards | What it teaches |
+|---|---|---|---|
+| A holiday (`holiday`) | 3 (13 weeks), about 13:00 | "Booking a holiday": a trusted friend or family member it already knows, in your home if they can (best); a dog sitter or boarding kennels you have met or visited and checked, asking what they need first, "such as which vaccinations and by when" (good); take it with you to a place you have checked welcomes puppies, asking your vet what it needs for the trip (good); leave it until nearer the time (poor). "Getting it ready": short visits or a practice stay, ask the carer and your vet what it needs (such as vaccinations), write down its food, routine and your vet's details (best); pack its things and check what it needs, no visit (good); assume it will go smoothly (poor). "Home again": a calm hello, rest, its usual routine, ask the carer how it ate, slept and toileted (best); a big fuss and visitors at once (poor); tell it off for an accident (harmful). | Plan early; let it meet whoever looks after it; what a sitter, kennels or a trip needs (vaccinations included) is always a question for them and the vet, never stated; leave its things and routine; come home calmly. |
+| A new baby on the way (`newBaby`) | 3, about 14:00 | "A baby on the way": start now, a little at a time: a gated safe space, the baby's things set up early, routine changed slowly, recorded baby sounds very quietly (best); a gated safe space and the same routine (good); wait and see (poor); change everything on the day (poor). "The first meeting": a calm hello first, then the baby seen from a short distance, on a lead or behind the gate, one adult with each, short (best); watch from behind the gate with a chew (good); let it rush up and jump (poor); tell it off for sniffing (harmful). "Just for a moment" (the doorbell, the baby asleep on a mat): take the baby or gate the puppy, never alone together (best); another adult stays and watches (good); leave them for a moment (poor). | Prepare long before; a safe space; calm, short, supervised introductions; never leave a dog and a baby alone together, even for a moment. |
+
+Consequences are the simulation's own: `giveChew`, `comfort`, `giveSpace`, `tellOff`, a calm briefed visitor (the
+carer getting to know it), an excited visitor (the big welcome), calm children exposures for the baby (the game has no
+baby of its own) and carry-forward effects (separation distress, restlessness, wariness of children). Outcomes:
+`holiday` separation distress and restlessness lower; `newBaby` wariness of children and restlessness lower. Money is
+0 on every option: no prices.
+
+**How they come up.** Their first cards are in the first pack's `lifeEvents` pool (one life event at most per later
+key day, a seeded pick): both on key day 3, with the work day, the party and the weekend away (and, with `lifeEvents2`,
+the move and the toddler). They are listed on the set-up screen after the others, in the practice room, the reports'
+"What we learned" and the day's debrief, through the same `ui.js`. With `lifeEvents2` on as well, `main.js` loads
+`more3.js` after `more.js`, so the third pack is always laid on after the second and a seed always picks the same.
+
+**Flag behaviour.**
+- **Off (as shipped).** `main.js` never loads `features/lifeevents/more3.js`; `pack3.js`, `data3.generated.js` and
+  `scenarios3.json` are never fetched; the simulation is exactly as before, with or without `lifeEvents2`
+  (`tests/life-events3.js` section 1, `tests/sim/life-events3.test.mjs` "flag off": the same seeded results).
+- **`lifeEvents3` on, `lifeEvents` off.** Nothing of either is loaded: `main.js` loads `more3.js` only with both on,
+  and `withLifeEvents3` adds nothing without the first pack's pool.
+- **On.** `more3.js` (about 2 KB, after the first screen, `later(..., { after: true })`, so nothing before the Road)
+  registers one more pack in `simui/load.js` `SIM_PACKS`, only if the simulation will be used. `pack3.js` has its own
+  `hasLifePool`, so nothing of the second pack is fetched with `lifeEvents2` off.
+- **Switched off remotely.** A save with one of their cards open loads without that card and plays on
+  (`dropUnknownCards`). No new analytics event: their cards report through `sim_decision`, like every card.
+
+**Tests.** `tests/sim/life-events3.test.mjs`: content rules, graded options, kind and cautious wording (no doses,
+laws, licensing, prices, numbers, organisations; nothing that reads as a promise of safety; every mention of
+vaccinations comes with "ask" or "check"), flag off, determinism and save and load, the careful carer never failing
+over `SIM_SEEDS` seeds (200), every card played card by card as the practice room plays it (one carer routine for the
+run, `simui/scenarios.js`) with the best answer always "as well as a careful owner" with nothing left for later (160
+seeds, with and without the second pack; 600 checked while building), good beating poor on each event's own outcome,
+random choices always finishing with the state sound, quick trials with the first and third packs and with all three.
+`tests/life-events3.js` in the browser. Measured while building (150 seeds): the careful carer never failed; poor
+handling always left something for later; restlessness was no worse with good handling in 100% of seeds for both.
+
+**Owner steps.** 1. Send the `lifeevents` area for review (`npm run review:export`); both events have an
+`assumptions` list with a question each. 2. After review, update `scenarios3.json`, run
+`node tools/lifeevents-bundle-data.mjs` and `npm run sw`. 3. Native review of `de` and `cy` `scenarios3.json`.
+4. Switch on with `lifeEvents3: true` in `www/config.js` (and DEFAULTS) only after 1 to 3, and legal items P176 and
+P177 (`docs/legal-review-list.md`).
+
+**For the vet and behaviourist (HOLD-FOR-REVIEW).**
+- **Holiday.** Is a trusted person it already knows the right best answer for a young puppy, and are a checked sitter
+  or kennels and a planned trip together fairly graded good? Is "ask them and your vet what it needs before it goes,
+  such as vaccinations" accurate and cautious enough for the UK? Should the homecoming show a short setback in toilet
+  training, and is telling it off for an accident after a stay away fairly graded harmful?
+- **New baby.** Are the preparations shown (a gated safe space, routine changes made slowly, recorded baby sounds
+  played very quietly) the right ones; should it suggest letting the dog sniff something that smells of the baby
+  first? Is the order and grading of the first meeting right, for a puppy and for an older dog? Is the supervision
+  wording ("never leave a dog and a baby alone together, even for a moment") right and strong enough, and is asking
+  another adult to stay and watch fairly graded good? The game has no baby: calm children exposures play one.
+- **Numbers.** Every carry-forward amount, the times of day and the practice ages are game numbers, listed in each
+  event's `assumptions`; none is a statistic. No source in the game's list covers kennels, sitters or babies and dogs
+  directly: those cards are tagged `GA` or say "an assumption for the behaviourist to check" in their why lines.
+
+Files: `content/{en,de,cy}/lifeevents/scenarios3.json`, `features/lifeevents/more3.js`, `pack3.js`,
+`data3.generated.js`, `tools/lifeevents-bundle-data.mjs` (all three bundles), `tests/sim/life-events3.test.mjs`,
+`tests/life-events3.js`.
+
 ## Files
 
 `www/content/en/lifeevents/scenarios.json` (the pack), `www/content/{de,cy}/lifeevents/scenarios.json` (text only),

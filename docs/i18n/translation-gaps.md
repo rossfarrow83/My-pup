@@ -550,6 +550,17 @@ car: titles, cards, options, "why" lines and "What we learned". Text only, laid 
 `lifeevents/scenarios.json`. **Confirm:** „Umzug“ / "Symud tŷ"; „Kleinkind“ / "plentyn bach" for toddler; „Kinderschutzgitter“ for a baby gate
 / "giât babi"; the restraint wording („gut gesichert in einer befestigten Box“ and its Welsh) and "Sick in the car" signs (drooling, yawning, lip licking) in both languages.
 
+### Two more life events (`lifeEvents3` flag, off; HOLD-FOR-REVIEW)
+
+New, all **drafts that need native review** (after the vet and behaviourist review of the English):
+`lifeevents/scenarios3.json` (62 texts each in `de` and `cy`): a holiday and a new baby arriving: titles, cards,
+options, "why" lines and "What we learned". Text only, laid over the English like `scenarios2.json`. **Confirm:**
+„Hundepension“ / "cytiau cŵn preswyl" for boarding kennels; „Hundesitter“ / "gwarchodwr cŵn"; „Impfungen“ /
+"brechiadau"; „Gitter“ (a baby gate) / "giât"; „Babyschale“ / "cadair gario" for a baby carrier; that the questions to
+the provider and the vet still read as questions, not rules, and that "never leave a dog and a baby alone together,
+even for a moment" („niemals allein zusammen, nicht einmal für einen Moment“ / "peidiwch byth â gadael ... hyd yn oed
+am eiliad") is as firm as the English.
+
 ### The weekend challenge (`weekendChallenge` flag, off; docs/weekend-challenge.md)
 
 New, **drafts that need native review**: `strings-challenge.json` (43 keys): the challenge screen, the code box, days
