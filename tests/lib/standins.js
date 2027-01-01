@@ -43,7 +43,7 @@ function configJs(config = {}, flags = {}) {
 }
 
 /* Pure helpers of TRCloud that never reach the network: kept as the real ones. */
-const PURE = ['user', 'onChange', 'looksLikeAddress', 'hasContactDetails', 'areaKey', 'partnerLink', 'colleagueLink', 'contrastWithWhite', 'partnerColourOk'];
+const PURE = ['user', 'onChange', 'setSyncHooks', 'looksLikeAddress', 'hasContactDetails', 'areaKey', 'partnerLink', 'colleagueLink', 'contrastWithWhite', 'partnerColourOk'];
 function cloudStub() {
   const real = fs.readFileSync(path.join(WWW, 'js', 'cloud.js'), 'utf8');
   return `(function () {

@@ -249,7 +249,10 @@ const EXPECT = {
   /* large text, emulated at a 24 px default: the root's text 1.5 times as large, the puppy game's action bar folded
      (one row and More) and at most about a quarter of the screen */
   bigtext: (s, p) => s.view === 'trial' && p.evaluate(() => { const bar = document.getElementById('sim-bar');
-    return document.documentElement.classList.contains('demo-bigtext') && parseFloat(getComputedStyle(document.documentElement).fontSize) === 24 && !!bar && !!bar.querySelector('.sim-acts.folded [data-sim-act="more"]') && bar.getBoundingClientRect().height <= innerHeight * 0.27; }),
+    /* the game's clock runs on: on a slow machine the bar can be a moment's or a walk's by now, with no More to fold
+       into. Judge the bar that is showing: folded wherever it has a More, and never over about a quarter. */
+    const more = !!bar && !!bar.querySelector('[data-sim-act="more"]');
+    return document.documentElement.classList.contains('demo-bigtext') && parseFloat(getComputedStyle(document.documentElement).fontSize) === 24 && !!bar && (!more || !!bar.querySelector('.sim-acts.folded [data-sim-act="more"]')) && bar.getBoundingClientRect().height <= innerHeight * 0.27; }),
   /* the AI helper's busy answer (503, code busy) shown in the app's own wording, in the app's language */
   askerror: (s, p) => s.view === 'learn' && p.evaluate(() => { const a = document.querySelector('#ask-box .alert'); return !!a && a.innerText.trim() === TR.t('ask.err_busy'); }),
   cohort: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="cohort"][aria-current="page"]') && /18/.test(document.querySelector('main').innerText)),
@@ -304,6 +307,9 @@ async function tour(b, URL, o) {
     /* a slower machine (GitHub's) can still be laying the screen out after the stop's pause: look again for up to 5 s */
     let good = await EXPECT[id](st, p);
     for (let i = 0; !good && i < 10; i++) { await p.waitForTimeout(500); good = await EXPECT[id](st, p); }
+    if (!good && id === 'bigtext') console.log(`${combo}: bigtext stop`, JSON.stringify(await p.evaluate(() => { const bar = document.getElementById('sim-bar'), acts = bar && bar.querySelector('.sim-acts');
+      return { cls: document.documentElement.classList.contains('demo-bigtext'), fs: getComputedStyle(document.documentElement).fontSize, bar: !!bar, acts: acts ? acts.className : null,
+        buttons: bar ? [...bar.querySelectorAll('[data-sim-act]')].map((b) => b.dataset.simAct) : [], h: bar ? Math.round(bar.getBoundingClientRect().height) : null, ih: innerHeight }; })));
     check(good, `${combo}: tour stop "${id}" shows its screen (${st.url} ${st.view || ''} ${st.h1.join(' | ')})`);
     /* The household panel stays as it is past the app's connect timeout (10 s, features/live/sync.js): before the demo's
        live connection said it was up, the panel then said "Live sharing is not available right now" and kept coming
