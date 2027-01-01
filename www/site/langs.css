@@ -1,0 +1,12 @@
+/* The website's German and Welsh pages (www/site/de/, www/site/cy/) and its language links. Written by scripts/site-pages.mjs: edit it there, then run npm run site. */
+/* Draft translation notice: in the page's language, then in English, until a reviewer marks the language reviewed */
+.langdraft { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 0.9375rem; line-height: 1.45; }
+.langdraft .container > p { border-left: 6px solid var(--sun); padding-left: 12px; }
+.langdraft .container > p + p { margin-top: 6px; color: var(--muted); }
+.langdraft a { color: var(--green); }
+/* Language links in the footer */
+.foot .langs ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot .langs a, .foot .langs span { display: inline-block; padding: 6px 0; min-height: 24px; }
+.foot .langs span[aria-current] { font-weight: 700; }
+/* Long German and Welsh words break at a hyphen rather than run out of a narrow screen */
+:lang(de) :is(h1, h2, h3, p, li, dt, dd, summary, .btn), :lang(cy) :is(h1, h2, h3, p, li, dt, dd, summary, .btn) { hyphens: auto; overflow-wrap: break-word; }
