@@ -75,6 +75,7 @@ const DEFAULTS = {
   siteLangs: false,      // website only (docs/sitelangs.md)
   lifeEvents3: false,    // 2 more draft life events (a holiday, a new baby), with lifeEvents (docs/life-events.md)
   deviceSync: false,     // with accounts: progress follows a person between phone, tablet and computer while each is open (docs/device-sync.md)
+  screenFirst: false,    // a page opened at a screen's address (#me, #learn) loads that screen first, the rest after (docs/screenfirst.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

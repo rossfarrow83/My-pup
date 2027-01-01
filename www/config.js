@@ -172,6 +172,7 @@ window.TR_CONFIG = {
     siteLangs: false,  // the website's German and Welsh pages public: hreflang, footer links (docs/sitelangs.md); then npm run site
     lifeEvents3: false,
     // with accounts: an open device takes in progress made on another, and never uploads over it (docs/device-sync.md)
-    deviceSync: false
+    deviceSync: false,
+    screenFirst: false
   }
 };

@@ -290,8 +290,8 @@ later(on("councilPortal"), "councilHandoff", () => import("./features/council/ha
 
 /* Me in sections (meGroups flag; docs/me-groups.md): five sections that open and close, a contents list, the tallest cards shortened.
    After the Road: only Me uses it, and Me (one of the course's screens) is drawn once the modules after the first screen
-   are in (core/router.js waitsForLater), so the Road does not wait for it. */
-later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"), { after: true });
+   are in (core/router.js waitsForLater), so the Road does not wait for it. views: with screenFirst, Me waits for it. */
+later(on("meGroups"), "meGroups", () => import("./features/me-groups/index.js"), { after: true, views: ["me"] });
 
 /* the redrawn puppy and kitten (art2 flag; features/art2/, docs/art2.md): the puppy's brings the animated rig with it */
 later(() => flags.flag("art2") === true && !catsSpecies.catMode, "art2Puppy", () => import("./features/art2/puppy.js"), { after: true });
@@ -441,7 +441,7 @@ function afterFirstScreen() {
       const waiting = document.getElementById("later-loading"), view = document.getElementById("view"), at = document.activeElement;
       const focused = !!waiting && (!at || at === document.body || (!!view && view.contains(at)));
       laterDone();
-      if (waiting) { render(); if (focused) focusView(); } else runHooksSince("after", mark);
+      if (waiting) { render(); if (focused) focusView(); } else if (drewEarly()) catchUp(); else runHooksSince("after", mark);
     }).catch((e) => console.error(e));
 }
 
@@ -466,5 +466,11 @@ const screensNow = () => {
   const k = (catsSpecies.catMode && d.cat && d.cat.trial) || {};
   return (t.mode === "live" && !!t.live && t.status === "running") || (k.mode === "live" && !!k.live && k.status === "running") || (!location.hash.slice(1) && typeof d.view === "string" && !["road", "home", "intro", "take"].includes(d.view));
 };
+/* screenFirst: a page load opening on one of these screens loads it first, the rest after it (docs/code-notes.md). */
+const SCREENS = ["trial", "learn", "test", "pass", "me", "local", "rweek"];
+const screenFirst = flags.flag("screenFirst") === true;
+const openedOn = () => { const hot = window.claude && window.claude.hot && window.claude.hot.data, v = location.hash.slice(1) || ((hot && hot.v === 1 ? hot : loadSaved()) || {}).view; return SCREENS.includes(v) ? v : ""; };
+const drewEarly = () => screenFirst && !!document.getElementById("view") && !["road", "home", "intro"].includes(S.view);
+function catchUp() { const v = document.getElementById("view"), y = v.scrollTop; render(); v.scrollTop = y; }
 prefetchContent();
-Promise.all([loadLater(M, { now: linkFirst, screensNow, prefetch: prefetchContent }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);
+Promise.all([loadLater(M, { now: linkFirst, screensNow, prefetch: prefetchContent, screen: screenFirst ? openedOn : undefined }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);

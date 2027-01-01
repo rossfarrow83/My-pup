@@ -7,7 +7,7 @@ const LATER = [];
 export function later(when, name, load, opts = {}) {
   const m = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(String(load));
   const q = opts.media;
-  LATER.push({ when: q ? () => when() && matchMedia(q).matches : when, name, load, after: opts.after === true, screen: opts.screen === true, css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
+  LATER.push({ when: q ? () => when() && matchMedia(q).matches : when, name, load, after: opts.after === true, screen: opts.screen === true, views: Array.isArray(opts.views) ? opts.views : [], css: typeof opts.css === "string" ? opts.css : "", files: (m && LATER_FILES[m[1]]) || {}, path: m && m[1] });
 }
 
 /* A feature's stylesheet, loaded in its place in the cascade (docs/code-notes.md). */
@@ -48,21 +48,25 @@ function preload(x) {
 export const contentFiles = (names) => names.filter((n) => !n.includes("@") || flag(n.split("@")[1]) === true).map((n) => n.split("@")[0]);
 const contentOf = (list) => [...new Set(contentFiles(list.flatMap((x) => x.files.content || [])))];
 
-let settleEarly, settleAll, rest = [], pending = false;
+let settleEarly, settleAll, rest = [], pending = false, opened = null, screensIn = false;
 export const earlyLoaded = new Promise((resolve, reject) => { settleEarly = { resolve, reject }; });
 export const laterLoaded = new Promise((resolve, reject) => { settleAll = { resolve, reject }; });
 laterLoaded.catch(() => { /* reported once, through earlyLoaded (main.js loadFailed) */ });
 /* True from the start until the modules marked after have run (or failed), when any are wanted. */
 export const laterPending = () => pending;
+/* screenFirst: whether screen v can be drawn while the modules marked after are on their way (docs/code-notes.md). */
+export const drawsNow = (v) => opened !== null && screensIn && !rest.some((x) => x.views.includes(v));
 const loaded = {};
 
 /* Before the first screen: loads the modules wanted that are not marked after (docs/code-notes.md). */
-export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {} } = {}) {
+export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {}, screen } = {}) {
   try {
     const wanted = LATER.filter((x) => x.when());
-    const screensFirst = wanted.some((x) => !x.after && !x.screen && x.files.screens) || !!screensNow();
-    const early = (x) => (x.screen ? screensFirst : !x.after);
-    const first = wanted.filter(early);
+    opened = screen ? screen() || "" : null;
+    const screensFirst = wanted.some((x) => !x.after && !x.screen && x.files.screens) || !!screensNow() || !!opened;
+    screensIn = screensFirst;
+    const early = (x) => (x.screen ? screensFirst : !x.after || (!!opened && x.views.includes(opened)));
+    const first = wanted.filter((x) => early(x) && !x.after).concat(wanted.filter((x) => early(x) && x.after));
     rest = wanted.filter((x) => !early(x));
     pending = rest.length > 0;
     first.forEach(preload);

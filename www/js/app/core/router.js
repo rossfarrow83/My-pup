@@ -3,7 +3,7 @@ import { localFrom, setLocalFrom } from "../features/local.js";
 import { breed } from "../features/match.js";
 import { allPassed } from "../features/screens.js";
 import { t, whenStrings } from "./i18n.js";
-import { laterFailed, laterPending } from "./lazy.js";
+import { drawsNow, laterFailed, laterPending } from "./lazy.js";
 import { plateSvg } from "./mark.js";
 import { VIEWS, VIEW_TABS, registerClick, runHooks, waitingView } from "./registry.js";
 import { S, save } from "./state.js";
@@ -39,7 +39,7 @@ registerClick((d) => d.go, (d, b, e) => {
 }, 20);
 /* The loading state while the modules after the first screen are on their way (docs/code-notes.md). */
 const FIRST_VIEWS = ["road", "intro"];
-export const waitsForLater = (v) => laterPending() && !FIRST_VIEWS.includes(v);
+export const waitsForLater = (v) => laterPending() && !FIRST_VIEWS.includes(v) && !(VIEWS[v] && drawsNow(v));
 function laterLoadingHtml() {
   const tab = TABS.find(([id]) => id === tabOf(S.view));
   return `<div id="later-loading" aria-busy="true"><h1 class="sr-only">${esc(tab ? tab[1] : t("router.road"))}</h1><div class="card" role="status"><p>${t("router.loading")}</p></div></div>`;
