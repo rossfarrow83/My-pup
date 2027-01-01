@@ -702,3 +702,12 @@ allweddol", "{breeds} brîd"); `foot-languages`.
   places' rules, the UK directory and councils in the app, UK sources) it is translated and named as UK, as before
   (`glossary-de.md`, "Left in English"). `www/data/local-links.json` (UK and Irish registers) is not in `content/` and
   stays UK only.
+
+## The privacy notice's data items (January 2027)
+
+`tests/lib/privacy-items.json` names each kind of personal data the app collects, with when it applies, in English,
+German (du) and Welsh (chi). The English is the "At a glance" table in `www/privacy.html`. The German and Welsh
+labels are **drafts** for a native speaker and a lawyer: they are the terms a German or Welsh privacy notice would
+use. There is no German or Welsh privacy notice yet (the German and Welsh app and website link to the English one;
+legal review list P180 (d)). When one is written, set `notices.de` or `notices.cy` in that file and
+`tests/pages.js` checks that every label and "when" appears in it.

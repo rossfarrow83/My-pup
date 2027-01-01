@@ -698,6 +698,79 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
     assert.deepStrictEqual(unknown, [], 'service hosts in the code with no row in SERVICES (add one, and name it in privacy.html): ' + unknown.join(', '));
   });
 
+  // 6b. Every kind of data the code collects is in the notice, with when it applies (tests/lib/privacy-items.json, LEGAL P180).
+  const ITEMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'lib', 'privacy-items.json'), 'utf8'));
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const cellText = (html) => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+  await test('privacy.html: every data item in tests/lib/privacy-items.json has an "At a glance" row saying when it applies, and its section exists', async () => {
+    const html = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
+    const ids = ITEMS.items.map((i) => i.id);
+    assert.strictEqual(new Set(ids).size, ids.length, 'item ids are unique');
+    assert.ok(ids.length >= 35, 'the list still covers the features: ' + ids.length);
+    const rows = [...html.matchAll(/<tr data-item="([^"]+)">([\s\S]*?)<\/tr>/g)].map((m) => ({ id: m[1], cells: [...m[2].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => c[1]) }));
+    assert.deepStrictEqual(rows.map((r) => r.id), ids, 'the "At a glance" rows are the list, in its order (add a row to both)');
+    const problems = [];
+    for (const it of ITEMS.items) {
+      const r = rows.find((x) => x.id === it.id);
+      if (cellText(r.cells[0]) !== it.label.en) problems.push(it.id + ': label "' + cellText(r.cells[0]) + '" is not "' + it.label.en + '"');
+      if (cellText(r.cells[1]) !== it.when.en) problems.push(it.id + ': "when" is "' + cellText(r.cells[1]) + '", not "' + it.when.en + '"');
+      if (!/^(Always|Only|When|In the)\b/.test(it.when.en)) problems.push(it.id + ': "when" does not say when it applies');
+      if (!r.cells[2] || !r.cells[2].includes('href="#' + it.section + '"')) problems.push(it.id + ': no link to #' + it.section);
+      if (!new RegExp('<h3 id="' + it.section + '">').test(html)) problems.push(it.id + ': no section <h3 id="' + it.section + '">');
+    }
+    assert.deepStrictEqual(problems, []);
+    // Every subsection of "What we collect" says when it applies, in its heading.
+    const collect = html.slice(html.indexOf('<h2 id="collect">'), html.indexOf('<h2 id="why">'));
+    const heads = [...collect.matchAll(/<h3 id="(c-[^"]+)">([\s\S]*?)<\/h3>/g)].filter((m) => m[1] !== 'c-glance');
+    const vague = heads.filter((m) => !/\((only|always|when)\b[^)]*\)$/i.test(cellText(m[2]))).map((m) => m[1]);
+    assert.deepStrictEqual(vague, [], 'sections whose heading does not say when they apply');
+    const linked = new Set(ITEMS.items.map((i) => i.section));
+    assert.deepStrictEqual(heads.map((m) => m[1]).filter((id) => !linked.has(id)), [], 'sections with no item in the list');
+  });
+
+  await test('privacy items: German and Welsh labels for every item, and a German or Welsh notice (once one exists) names each one', async () => {
+    const missing = [], same = [];
+    for (const lang of ['de', 'cy']) {
+      for (const it of ITEMS.items) {
+        for (const k of ['label', 'when']) {
+          const v = it[k] && it[k][lang];
+          if (typeof v !== 'string' || !v.trim()) missing.push(lang + ' ' + it.id + ' ' + k);
+          else if (k === 'when' && v === it.when.en) same.push(lang + ' ' + it.id);
+        }
+      }
+    }
+    assert.deepStrictEqual(missing, [], 'German and Welsh drafts for every item');
+    assert.deepStrictEqual(same, [], 'a "when" copied from English, not translated');
+    assert.strictEqual(ITEMS.notices.en, 'privacy.html');
+    for (const lang of ['de', 'cy']) {
+      const f = ITEMS.notices[lang];
+      if (!f) { console.log('     (no ' + lang + ' notice yet: LEGAL P180 (d); its labels are checked here once notices.' + lang + ' names it)'); continue; }
+      const text = cellText(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/<!--[\s\S]*?-->/g, ' '));
+      const absent = ITEMS.items.filter((it) => !text.includes(it.label[lang]) || !text.includes(it.when[lang])).map((it) => it.id);
+      assert.deepStrictEqual(absent, [], lang + ' notice ' + f + ' leaves out');
+    }
+  });
+
+  await test('privacy.html: the AI helper paragraph matches what worker/ask logs (the question, never the answer)', async () => {
+    const src = fs.readFileSync(path.join(REPO, 'worker', 'ask', 'src', 'index.ts'), 'utf8');
+    const fn = src.slice(src.indexOf('function logAnswer('), src.indexOf('console.log(JSON.stringify(line))'));
+    const keys = [...fn.matchAll(/^\s*([a-z_]+):/gm)].map((m) => m[1]);
+    assert.ok(keys.includes('question') && keys.includes('nation') && keys.includes('safety') && keys.includes('history_turns'), 'the log line still has the fields the notice names: ' + keys.join(', '));
+    assert.ok(!keys.some((k) => /^(answer|history|ip|user|account|email)$/.test(k)), 'the log line keeps no answer, history, IP or account: ' + keys.join(', '));
+    assert.ok(!/blobs: \[[^\]]*r\.answer/.test(fn), 'nor does the optional statistics store');
+    const html = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
+    const ai = visibleText(html.slice(html.indexOf('<h3 id="c-ai">'), html.indexOf('<h3 id="c-emails">')));
+    assert.match(ai, /The log does not keep the answer/, 'the notice says the log does not keep the answer');
+    assert.match(ai, /kept only if you report it/);
+    const claims = ai.split(/(?<=\.)\s+/).filter((x) => /\blog\b/i.test(x) && /\banswers?\b/.test(x) && !/does not keep|never|not what they said|only if you report/i.test(x));
+    assert.deepStrictEqual(claims, [], 'no sentence says the log keeps answers');
+    for (const lang of ['en', 'de', 'cy']) {
+      const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', lang, 'strings-store.json'), 'utf8'))['store.ai_log'];
+      assert.ok(typeof s === 'string' && s.length > 20, lang + ': the consent screen describes the log');
+    }
+  });
+
   for (const page of ['privacy.html', 'terms.html']) {
     await test(`${page}: every placeholder is marked, no invented contact details, every LEGAL note is in docs/legal-review-list.md`, async () => {
       const { p, ctx } = await open(EMPTY);
@@ -722,7 +795,7 @@ const okInsert = (route) => route.fulfill({ status: 201, headers: CORS, body: ''
       assert.deepStrictEqual(r.mailto, [], 'no contact address until the real one is known');
       const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
       const list = fs.readFileSync(path.join(REPO, 'docs', 'legal-review-list.md'), 'utf8');
-      const notes = [...new Set([...html.matchAll(/LEGAL ([PT]\d{2})/g)].map((m) => m[1]))];
+      const notes = [...new Set([...html.matchAll(/LEGAL ([PT]\d{2,3})/g)].map((m) => m[1]))];
       assert.ok(notes.length >= 10, 'LEGAL notes found: ' + notes.length);
       const unlisted = notes.filter((n) => !new RegExp('\\b' + n + '\\b').test(list));
       assert.deepStrictEqual(unlisted, [], 'LEGAL notes missing from docs/legal-review-list.md: ' + unlisted.join(', '));

@@ -17,8 +17,11 @@
   Every point a lawyer must check is marked below with an HTML comment "LEGAL Pnn: ..." and listed in
   docs/legal-review-list.md under the same number. Text in <span class="ph">[...]</span> is a placeholder the owner
   or the lawyer must fill in; tests/pages.js fails if a [bracketed] placeholder appears outside a .ph span.
-  Sources of truth for what is collected: supabase/migrations/0001 to 0011, www/js/cloud.js, worker/*, docs/*.
-  When a feature changes what it stores or sends, change this page in the same commit.
+  Sources of truth for what is collected: supabase/migrations/0001 to 0056, www/js/cloud.js, www/js/telemetry.js,
+  www/js/ask.js, www/js/app/features/**, worker/*, docs/*. Brought up to date on 2 January 2027 against the code and
+  the store review's data inventory (LEGAL P180, P181).
+  When a feature changes what it stores or sends, change this page in the same commit, and the list of data items
+  in tests/lib/privacy-items.json (tests/pages.js checks every item has a row in "At a glance" and its section).
 -->
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap wide">
@@ -32,9 +35,9 @@
 
     <article class="card prose" aria-labelledby="h1">
       <h1 id="h1">Privacy notice</h1>
-      <p class="small">Draft of 11 December 2026</p>
+      <p class="small">Draft of 2 January 2027 (replaces the draft of 11 December 2026)</p>
       <p>This notice explains what personal information Pawprentice collects, why, who we share it with, how long we keep it and what your rights are. It covers the Pawprentice app (on the web and on iPhone and Android), the waitlist, the certificate check, the email preferences page, the support page and the partner portal. We have tried to keep it short and in plain English. If anything is unclear, ask us.</p>
-      <p>Some parts of Pawprentice described here are built but not switched on yet. We describe them now so you know what will happen when they are. <span class="ph">[Owner: before launch, remove or mark the sections for features that are off at launch, such as meet-ups, the partner portal, the insurer hand-off and shared live trials]</span></p>
+      <p>Some parts of Pawprentice described here are built but not switched on yet. We describe them now so you know what will happen when they are. <span class="ph">[Owner: before launch, remove or mark the sections for features that are off at launch, such as meet-ups, the partner portal, the council portal, the insurer hand-off, shared live trials, the companion, check-ins, research, the expert Q&amp;A, the directory and the withdrawal function]</span></p>
       <!-- LEGAL P02: Confirm which features are live at launch and whether off features should be described now or added later (transparency vs. accuracy). -->
 
       <nav aria-label="On this page">
@@ -59,7 +62,7 @@
       <!-- LEGAL P01: The company is not formed yet. Fill in the controller's legal name, number, address and ICO registration. Decide whether an EU representative (UK GDPR / EU GDPR Art. 27, for the Germany and Austria pilots) and a Swiss representative (Swiss FADP Art. 14, for the Zurich pilot) are needed, and whether a data protection officer is required or wanted. -->
       <p>Pawprentice is run by <span class="ph">[Company name]</span>, a company registered in <span class="ph">[England and Wales]</span> with company number <span class="ph">[Company number]</span>, whose registered address is <span class="ph">[Registered address]</span>. We are the “controller” of your personal information, which means we decide how it is used and we are responsible for it under UK data protection law (the UK GDPR and the Data Protection Act 2018).</p>
       <p>Our registration number with the Information Commissioner’s Office (ICO) is <span class="ph">[ICO registration number]</span>.</p>
-      <p>To contact us about privacy, email <span class="ph">[Contact email]</span> or write to us at the address above. <span class="ph">[Data protection lead or DPO, if appointed]</span></p>
+      <p>To contact us about privacy, email <span class="ph">[Contact email at {DOMAIN}]</span> or write to us at the address above. <span class="ph">[Data protection lead or DPO, if appointed]</span></p>
       <p>If you live in the European Union (for example in Germany or Austria), the EU GDPR also applies. Our representative in the EU is <span class="ph">[EU representative name and address, if required]</span>. If you live in Switzerland, the Swiss Federal Act on Data Protection also applies. Our representative in Switzerland is <span class="ph">[Swiss representative, if required]</span>.</p>
 
       <h2 id="short">2. The short version</h2>
@@ -75,47 +78,105 @@
       <h2 id="collect">3. What we collect</h2>
       <p>What we collect depends on which parts of Pawprentice you use.</p>
 
-      <h3 id="c-device">Using the course without an account</h3>
+      <h3 id="c-glance">At a glance</h3>
+      <p>Each kind of information we collect, and when it applies. Many parts of Pawprentice are built but not switched on yet; those rows say “when switched on”. The sections below give the details.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="What we collect, at a glance (table)">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">When it applies</th><th scope="col">Details</th></tr></thead>
+          <tbody>
+            <tr data-item="device"><td>Your progress on your device</td><td>Always, but it stays on your device</td><td><a href="#c-device">Using the course without an account</a></td></tr>
+            <tr data-item="technical"><td>Technical data (IP address, browser, pages requested)</td><td>Always, when you use the website or the app</td><td><a href="#c-auto">Collected automatically, and usage statistics</a></td></tr>
+            <tr data-item="waitlist"><td>Waitlist sign-up</td><td>Only if you join the waitlist</td><td><a href="#c-waitlist">If you join the waitlist</a></td></tr>
+            <tr data-item="launch-queue"><td>Your place in the launch queue, your invite link and campaign tags</td><td>Only if you join the waitlist while the launch queue is switched on; campaign tags only if you agree</td><td><a href="#c-waitlist">If you join the waitlist</a></td></tr>
+            <tr data-item="account"><td>Sign-in and profile</td><td>Only if you create an account</td><td><a href="#c-account">If you create an account</a></td></tr>
+            <tr data-item="progress-online"><td>Your progress, saved online</td><td>Only if you create an account and sign in</td><td><a href="#c-account">If you create an account</a></td></tr>
+            <tr data-item="consents"><td>Consent records</td><td>Only if you have an account</td><td><a href="#c-account">If you create an account</a></td></tr>
+            <tr data-item="signup-code"><td>The invite code you signed up with</td><td>Only while sign-up is by invitation</td><td><a href="#c-account">If you create an account</a></td></tr>
+            <tr data-item="households"><td>Households</td><td>Only if you create or join a household</td><td><a href="#c-household">Households</a></td></tr>
+            <tr data-item="live-trials"><td>Shared live trials</td><td>Only if your household runs a live trial together (when switched on)</td><td><a href="#c-live">Shared live trials and reminders</a></td></tr>
+            <tr data-item="push"><td>Push tokens and reminder choices</td><td>Only if you turn on reminders</td><td><a href="#c-live">Shared live trials and reminders</a></td></tr>
+            <tr data-item="certificates"><td>Certificates</td><td>Only if you pass the test while signed in</td><td><a href="#c-cert">Certificates and test tries</a></td></tr>
+            <tr data-item="test-tries"><td>Theory question tries marked online</td><td>Only if you are signed in and online marking is switched on</td><td><a href="#c-cert">Certificates and test tries</a></td></tr>
+            <tr data-item="ai-questions"><td>Questions to the AI helper</td><td>Only if you use the AI helper and agree first</td><td><a href="#c-ai">The AI helper, “Ask about your puppy”</a></td></tr>
+            <tr data-item="ai-reports"><td>Reports about AI answers</td><td>Only if you report an answer</td><td><a href="#c-ai">The AI helper, “Ask about your puppy”</a></td></tr>
+            <tr data-item="emails"><td>Email preferences and email history</td><td>Only if we send you emails</td><td><a href="#c-emails">Emails</a></td></tr>
+            <tr data-item="lifecycle-emails"><td>Course emails you asked for (steps reached, your puppy’s arrival date)</td><td>Only if you turn these emails on (when switched on)</td><td><a href="#c-lifecycle">Course emails you ask for</a></td></tr>
+            <tr data-item="web-subscription"><td>Subscription on the website (Stripe)</td><td>Only if you subscribe on the website</td><td><a href="#c-payments">Subscribing to the monthly plan</a></td></tr>
+            <tr data-item="payment-links"><td>Subscription through a Stripe payment link</td><td>Only if you subscribe through a payment link (when switched on)</td><td><a href="#c-payments">Subscribing to the monthly plan</a></td></tr>
+            <tr data-item="store-subscription"><td>Subscription in the iPhone or Android app (RevenueCat)</td><td>In the iPhone and Android apps, whenever subscriptions are switched on</td><td><a href="#c-payments">Subscribing to the monthly plan</a></td></tr>
+            <tr data-item="withdrawal"><td>Withdrawal statements (EU right of withdrawal)</td><td>Only if you use “Withdraw from contract here” (when switched on)</td><td><a href="#c-withdrawal">Withdrawing from your subscription in the EU</a></td></tr>
+            <tr data-item="backers"><td>Kickstarter rewards</td><td>Only if you backed us on Kickstarter</td><td><a href="#c-backers">If you backed us on Kickstarter</a></td></tr>
+            <tr data-item="referrals"><td>Gifts, invites and partner codes</td><td>Only if you use them (when switched on)</td><td><a href="#c-referrals">Gifts, invites and partner codes</a></td></tr>
+            <tr data-item="companion"><td>Companion records for your new pet</td><td>Only if you use the companion (when switched on); saved online only if you are signed in</td><td><a href="#c-companion">The companion for your new pet</a></td></tr>
+            <tr data-item="checkins"><td>Check-in answers at 1, 6 and 12 months</td><td>Only if you agree to check-ins (when switched on)</td><td><a href="#c-checkins">Check-ins after your pet comes home</a></td></tr>
+            <tr data-item="research"><td>Research use of your answers</td><td>Only if you agree to research use (when switched on)</td><td><a href="#c-research">Research use of your answers</a></td></tr>
+            <tr data-item="meetups"><td>Meet-ups</td><td>Only if you organise or join a meet-up (when switched on)</td><td><a href="#c-meetups">Puppy prep circles, meet-ups</a></td></tr>
+            <tr data-item="expert-qa"><td>Expert Q&amp;A questions, answers and votes</td><td>Only if you ask, answer or vote (when switched on)</td><td><a href="#c-qa">The expert Q&amp;A</a></td></tr>
+            <tr data-item="reports"><td>Reports, concerns and moderation</td><td>Only if you report something, or something is reported about you</td><td><a href="#c-reports">Reports, concerns and moderation</a></td></tr>
+            <tr data-item="support-requests"><td>Requests and messages you send us</td><td>Only if you contact us</td><td><a href="#c-reports">Reports, concerns and moderation</a></td></tr>
+            <tr data-item="partners"><td>Sharing with a rescue, breeder or other partner</td><td>Only if a partner invites you and you choose to share</td><td><a href="#c-partners">Rescues, breeders and other partner organisations</a></td></tr>
+            <tr data-item="council"><td>Council links and examiner hand-offs</td><td>Only if you choose to link or hand off (when switched on)</td><td><a href="#c-council">Councils and examiners</a></td></tr>
+            <tr data-item="directory"><td>Applications to our directory of trainers and behaviourists</td><td>Only if your business applies to be listed (when switched on)</td><td><a href="#c-directory">Our directory of trainers and behaviourists</a></td></tr>
+            <tr data-item="insurer"><td>Details passed to an insurer</td><td>Only if you ask us to (when switched on)</td><td><a href="#c-insurer">Passing your details to an insurer</a></td></tr>
+            <tr data-item="pilot"><td>Pilot groups, feedback and surveys</td><td>Only if you are invited to the pilot</td><td><a href="#c-pilot">The closed pilot</a></td></tr>
+            <tr data-item="analytics"><td>Usage statistics</td><td>Only if you agree to usage statistics</td><td><a href="#c-auto">Collected automatically, and usage statistics</a></td></tr>
+            <tr data-item="error-reports"><td>Error reports</td><td>When switched on, if the app goes wrong, with personal details removed on your device</td><td><a href="#c-auto">Collected automatically, and usage statistics</a></td></tr>
+            <tr data-item="spam-checks"><td>Spam checks on our forms</td><td>Only when you send a form that uses them</td><td><a href="#c-auto">Collected automatically, and usage statistics</a></td></tr>
+            <tr data-item="security-reports"><td>Security policy reports</td><td>When switched on, if your browser blocks something on our pages</td><td><a href="#c-auto">Collected automatically, and usage statistics</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- LEGAL P180: The January 2027 update as a whole: the "At a glance" list (every data item the code collects, each with when it applies, kept in step with tests/lib/privacy-items.json), the sections added for withdrawal statements, Payment Links, the companion, check-ins, course emails, the expert Q&A, councils and examiners, the directory, the launch queue and invite-only sign-up, and the lawful basis, transfer and children points marked below. -->
+
+      <h3 id="c-device">Using the course without an account (always)</h3>
       <p>Your progress (lessons, games, the puppy simulation, test answers and scores, your puppy’s name, the names you give people in your household, your notes and the area you type to find local help) is saved only in your browser or on your phone. We cannot see it. See <a href="#storage">section 9</a>.</p>
+      <p>Other things the app keeps only on your device, and never sends to us, include the companion’s records unless you sign in, your check-in answers unless you sign in, the dates for the course’s message cards, your sound and screen settings, and the reminders the app sets on your phone (your phone shows them; we are not told). See the list in <a href="#storage">section 9</a>.</p>
       <p>Even without an account, our providers process some technical data so the site works and stays safe (see “Collected automatically” below).</p>
 
-      <h3 id="c-waitlist">If you join the waitlist</h3>
+      <h3 id="c-waitlist">If you join the waitlist (only if you sign up)</h3>
       <ul>
         <li>Your email address and first name.</li>
         <li>Where you live (from the same list of places the course uses, such as Scotland or Lower Saxony).</li>
         <li>When you are thinking of getting a pet.</li>
         <li>Whether you ticked the box for marketing emails, the exact wording you were shown, and when you signed up.</li>
         <li>When you confirmed your email address (we email you a link to check it really is yours). Until you confirm, we keep a scrambled copy of the link’s code so we can check it.</li>
+        <li>Which of our pages you signed up on, if it was our Kickstarter page.</li>
+        <li><b>The launch queue (when switched on):</b> a random invite code for your own link, which sign-up invited you if you came through a friend’s link, scrambled copies (hashes) of up to 3 keys that let your phone show your place in the queue (the keys themselves stay on your phone), and your place, worked out from when you joined and how many friends joined through your link and confirmed. Friends who join through your link are counted, but you never see who they are.</li>
+        <li><b>Campaign tags, only if you agree:</b> the short tags in the link you arrived by (for example which post it was in), if you agreed to usage statistics or ticked the optional box on the sign-up page. Tags that hold an email address are dropped, never kept.</li>
       </ul>
+      <!-- LEGAL P131 to P136 (the launch queue, campaign tags under PECR and the UK GDPR) and P160 (evidence of the campaign-tag consent) cover this list; P180 asks about the notice as a whole. -->
       <p>You must confirm you are 18 or over to join. We do not ask for your date of birth and we do not store the tick.</p>
 
-      <h3 id="c-account">If you create an account</h3>
+      <h3 id="c-account">If you create an account (only if you sign up)</h3>
       <ul>
         <li><b>Sign-in:</b> your email address, and when you signed up and last signed in. You sign in with a one-time link or code sent by email, so we do not hold a password.</li>
         <li><b>Profile:</b> your first name, where you live (from the list of places), when you plan to get a pet, and that you confirmed you are 18 or over.</li>
         <li><b>Your progress, saved online:</b> a copy of what the app saves on your device (see above), so it works on your other devices. This includes your puppy’s name, the names you gave people in your household, your notes and diary, and the area you typed to find local help. We remove hand-over links before saving. <!-- LEGAL P03: The whole saved state is uploaded (cloud.js pushProgress). It includes household first names, the puppy's name, diary entries and the typed local-help area (state.local.area), although the app's code comment says the area "stays on this phone". Decide whether to minimise what is synced (for example drop local.area and diary) or keep this wording. --></li>
         <li><b>Consent records:</b> each time you agree to or withdraw something (for example marketing emails, the terms, this notice, or the AI helper), we record what you chose, the exact wording you saw and when.</li>
         <li><b>Language:</b> the language you use the app in, so our emails match it.</li>
+        <li><b>Invite code, only while sign-up is by invitation:</b> the pilot invite code you signed up with, kept with your sign-up details, and the pilot group it put you in (see <a href="#c-pilot">the closed pilot</a>).</li>
       </ul>
+      <!-- LEGAL PL3 (invite codes stored with the account, docs/invite-signup.md) and P180. -->
 
-      <h3 id="c-household">Households</h3>
+      <h3 id="c-household">Households (only if you create or join one)</h3>
       <ul>
         <li>If you create or join a household to share the puppy simulation, we keep the household’s name, who is in it, each member’s display name, who owns it, and invite codes (each works once and runs out after 7 days).</li>
         <li>If you invite someone by email, we use their email address to send that one invitation and then delete it from the email queue. Please only invite people who have agreed to it, and point them to this notice.</li>
         <li>People in your household see the display names of the other members.</li>
       </ul>
 
-      <h3 id="c-live">Shared live trials and reminders</h3>
+      <h3 id="c-live">Shared live trials and reminders (only if you use them; when switched on)</h3>
       <ul>
         <li>If your household runs a live trial together on different phones, we keep the trial’s settings, its routine moments (meals, toilet trips, training, walks, night trips), who did each one and when, the duty rota, requests to swap duties, a random identifier for each device, and the latest copy of the simulation.</li>
         <li>Other members see your first name (the first word of your display name), what you did and when, and whether you are online now. They never see your email address or where you are.</li>
+        <li>If your phone was offline, it sends what you did once it is back, with your phone’s clock time, so we can put everyone’s actions in the right order. Notes about what changed while you were offline stay on your phone.</li>
         <li>If you turn on reminders, we keep the address your browser’s push service gives us, or your phone’s push token, and your reminder choices (on or off, your quiet hours and your time zone name, such as Europe/London). We use the time zone only to work out the hour. Reminder messages contain first names and the moment, such as “Breakfast”. We keep a record of which reminder went to whom, so nobody is reminded twice.</li>
         <li>In the iPhone and Android apps, you choose which kinds of reminder we may send to your phone (training moments, night wakings and household hand-overs), and we keep that choice with your other reminder choices. Apple (for iPhones) or Google (for Android phones) delivers them. When you sign out, turn these reminders off or delete your account, we remove your phone’s push token.</li>
       </ul>
       <!-- LEGAL P62: Notifications (nativePush): the explain-first consent before the device prompt, the categories kept on the device and, for remote reminders, against the account (push_prefs.categories), and removing the token on sign-out. Check this wording and the store privacy labels. -->
       <!-- LEGAL P23: Push tokens and Web Push endpoints are stored against the account (push_subscriptions). Web Push payloads are encrypted end to end (RFC 8291); APNs and FCM payloads are visible to Apple and Google. Check the description and whether notification permission needs anything beyond the device prompt. -->
 
-      <h3 id="c-cert">Certificates</h3>
+      <h3 id="c-cert">Certificates and test tries (only if you are signed in)</h3>
       <ul>
         <li>When you pass the test, we create a certificate record with your first name, where you live, your scores for each part of the test, the date and a unique code.</li>
         <li>Anyone with the code (or the QR code on your certificate) can check it on our <a href="verify.html">certificate check page</a>. The check shows only your first initial, where you live, the date it was issued and whether it is still valid. It never shows your scores, full name or email address.</li>
@@ -124,38 +185,64 @@
       </ul>
       <!-- LEGAL P28: Confirm that showing first initial, place and date to anyone with the code is proportionate, and whether withdrawn certificates should keep a minimal record after account deletion so old codes show "withdrawn" rather than "not found". -->
 
-      <h3 id="c-ai">The AI helper (“Ask about your puppy”)</h3>
+      <h3 id="c-ai">The AI helper, “Ask about your puppy” (only if you use it and agree)</h3>
       <ul>
         <li>Before your first question, the app asks for your consent. If you agree, we send Anthropic (the company that makes the Claude AI model) your question, the place you chose in the app, and up to four earlier questions and answers from the same visit, so it can write the answer. We do not send your name, email address or account.</li>
         <li>We record your choice on your device and, if you are signed in, in your consent records, with the exact wording and the date.</li>
-        <li>Our server keeps a log of each question: the text you typed, the place, a random answer number, the safety level of the answer, and technical details (which model answered, how long it took, how much it cost). The log does not include your IP address, name, account or device. <span class="ph">[Owner: the consent screen says we log “questions and answers”; today only the question is logged. Align the two.]</span></li>
+        <li>To answer, the model may search a fixed list of UK and Irish animal welfare and government websites, using Anthropic’s search tool. The search is made by Anthropic from our server, not from your device. The answer then links to the pages it used.</li>
+        <li>Our server keeps a log line for each answered question: the text you typed, the place, a random answer number, how many earlier questions were sent with it (not what they said), the safety level of the answer, and technical details (which model answered, why it stopped, how many sources and searches it used, how much text it processed (counted in “tokens”), and how long it took). <b>The log does not keep the answer</b>, the earlier questions and answers, your IP address, your name, your account or your device. The answer is kept only if you report it (below). The log is kept by Cloudflare, which runs our server, and, only if we switch it on, in Cloudflare’s statistics store (the same details, so we can count them by safety level).</li>
+        <li>If something goes wrong, the error log line says what kind of failure it was, the place and how long it took, never your question.</li>
         <li>To stop people sending too many questions, we keep a scrambled code made from your IP address and the current hour, which changes every hour and deletes itself. We never store the IP address itself.</li>
-        <li><b>Please do not type personal details in your questions.</b> Whatever you type is sent and logged.</li>
+        <li><b>Please do not type personal details in your questions.</b> Whatever you type is sent to Anthropic and kept in our log.</li>
+        <li>The questions and answers of your visit stay in the app’s memory so the helper can follow the conversation; they are not saved on your device or with your account.</li>
         <li>If you use “Report this answer”, we keep the question, the answer, the reason you chose, any note you add, the answer number, the safety level, the place, a reference number, and your account if you are signed in. Our moderators read it.</li>
       </ul>
       <!-- LEGAL P08: Lawful basis for the AI helper (consent, as collected under the aiConsent flag, or contract), Anthropic's role and terms (processor under its commercial terms; current retention period and no-training commitment to be checked), and the fact that free-text questions may contain personal or health data about people. -->
       <!-- LEGAL P09: AI answer reports have no retention period and are not yet included in the admin subject access export (admin_export_user). -->
+      <!-- LEGAL P181: The AI helper's log as implemented (worker/ask/src/index.ts logAnswer): one line per answered question in Cloudflare Workers Logs (observability on in wrangler.toml), with the question text, place, answer id, number of earlier turns, safety level, model, stop reason, refusal category, search errors, number of sources, token usage and latency; never the answer, the history, the IP or an account. Optionally the same in Workers Analytics Engine (ASK_ANALYTICS, commented out). The rate limit keeps an HMAC of the IP and the hour in KV for about an hour. Retention of each, the web search tool, and whether free-text questions need their own basis are questions for the lawyer. -->
 
-      <h3 id="c-emails">Emails</h3>
+      <h3 id="c-emails">Emails (only if we send you emails)</h3>
       <ul>
         <li>We keep your email preferences (reminders on or off, marketing on or off and, for marketing, the exact wording you agreed to, where and when). We keep these against a scrambled (hashed) copy of your email address, not the address itself.</li>
         <li>We keep a queue of emails to send and a record of what happened to each one (sent, delivered, bounced, marked as spam, unsubscribed). These records hold the hashed address, never the address or your name.</li>
         <li>If an email bounces, you mark one as spam, or you ask us never to email you, we add a hashed copy of your address to a “do not email” list. See <a href="#marketing">section 10</a>.</li>
       </ul>
 
-      <h3 id="c-payments">Subscribing to the monthly plan</h3>
+      <h3 id="c-lifecycle">Course emails you ask for (only if you turn them on; when switched on)</h3>
+      <ul>
+        <li>The app shows short message cards (a welcome, a nudge, “your test is ready”, a countdown to the day your puppy comes home). Everything about the cards stays on your device.</li>
+        <li>If you are signed in and ask for the same messages by email, we keep: which steps you turned off, the exact wording you agreed to and when, and the dates the app reports for the steps the emails stop at (first stop done, test ready, certificate, puppy home, companion started), so the emails stop once each thing is done.</li>
+        <li>Your puppy’s expected arrival date is kept with your account only if you tick the box to keep it there. The email counting down to that day also needs your agreement to marketing emails.</li>
+        <li>Turning these emails off, in the app or with the link in any of them, deletes this record.</li>
+      </ul>
+      <!-- LEGAL P180: lifecycle emails (0031, docs/lifecycle.md): own consent wording (lc-1), the arrival-date countdown treated as marketing; confirm the lawful basis and PECR position. -->
+
+      <h3 id="c-payments">Subscribing to the monthly plan (only if you subscribe)</h3>
       <!-- LEGAL P163: DRAFT (December 2026) - the payments paragraphs changed for a monthly subscription: Stripe now keeps a customer and a subscription for each subscriber (renewals, cancelling on its billing page), and the subscription records are kept while it runs. -->
       <ul>
         <li><b>On the website:</b> payment is handled by Stripe on its own page. Stripe collects your card details and email address and keeps a customer record and your subscription, so it can take each month’s payment, email your receipts and let you cancel or change your card on its billing page; we never see your card details. We receive and keep which plan you chose (with or without the second person), where it was priced (for example the UK), the price test group if one applied, Stripe references for the payment page and the subscription, whether the subscription is running, has ended, or a payment was refunded or disputed, and your account if you were signed in. We send Stripe your account number (not your name or email) and a record of the box you ticked to start straight away, which Stripe repeats on your receipts.</li>
-        <li><b>In the iPhone or Android app:</b> Apple or Google handles payment under their own terms and privacy policies. RevenueCat tells us which plan was started, renewed, cancelled or ended, using your account number or a random identifier it gives your app.</li>
+        <li><b>Through a Stripe payment link (when switched on, website only):</b> you must be signed in first. The link opens Stripe’s own page with your account number (a random number, not your name or email) attached; you type your email address and card details on Stripe’s page. Nothing tells the app that you paid: one of our staff matches the payment to your account number in Stripe and switches your plan on by hand, and switches it off by hand when the subscription ends. You cancel on Stripe’s billing page, which asks for the email address you paid with.</li>
+        <li><b>In the iPhone or Android app:</b> Apple or Google handles payment under their own terms and privacy policies. Whenever subscriptions are switched on in the app, the app starts RevenueCat’s software when it opens, with a random identifier RevenueCat gives your app, or your account number once you are signed in, so it can show the plans and whether you have one. RevenueCat tells us which plan was started, renewed, cancelled or ended.</li>
         <li><b>On your device:</b> the app keeps your plan and, on the website, the Stripe reference for the payment page (used to check the subscription and open the billing page) and a random number for this installation, used only to pick which price you see if we are testing prices.</li>
       </ul>
+      <!-- LEGAL P167 to P169: Stripe Payment Links (paymentLinks flag, off): plans switched on and off by hand, the account id sent to Stripe as client_reference_id. -->
       <!-- LEGAL P11: The web price test keeps a random install id in local storage (trialrun.pay.v1) to choose a price variant. Check PECR reg. 6 (is it strictly necessary?) and consumer law (fairness and disclosure of personalised or tested prices, DMCC Act 2024 and the EU Consumer Rights Directive Art. 6(1)(ea)). -->
 
-      <h3 id="c-backers">If you backed us on Kickstarter</h3>
+      <h3 id="c-withdrawal">Withdrawing from your subscription in the EU (only if you use it; when switched on)</h3>
+      <ul>
+        <li>If you subscribed on the website from the EU, you can use “Withdraw from contract here”, signed in or not. We keep your statement: your name, the email address you give for the acknowledgement, which plan, your language, whether you were signed in, when we received it (our server’s clock), the Stripe references of the subscription it was matched to (one bought on that device, or your account’s), whether it was within 14 days, whether you had agreed to start straight away, what happened (cancelled, cancelled at the end of the month paid for, already ended, not found) and any refund.</li>
+        <li>We email you an acknowledgement with the date and time we received it. We tell Stripe to end the subscription, and to refund a payment only where that applies.</li>
+        <li>An email address on its own never ends anyone’s subscription.</li>
+        <li>The statement is kept as evidence of what you told us. It is not linked to your account, so it stays if you delete your account, and it is not in “Download my data”; ask us for it. How long we keep it is <span class="ph">[Not set yet: retention of withdrawal statements, LEGAL P175]</span>.</li>
+        <li>Subscriptions bought in the iPhone or Android app are withdrawn through Apple or Google, not here.</li>
+      </ul>
+      <!-- LEGAL P173 to P175: the withdrawal function (0056, docs/withdrawal.md); P175 asks how long statements are kept, whether they may survive account deletion, whether they belong in a data export, and what this notice should say. -->
+
+      <h3 id="c-backers">If you backed us on Kickstarter (only if you backed us)</h3>
       <p>After the campaign, Kickstarter gives us a report about our backers. From it we keep only what we need to send your reward:</p>
       <ul>
-        <li><b>From Kickstarter:</b> your backer number, the reward you chose and your email address, so we can email you a code for it. We do not keep your Kickstarter name, address or the rest of the report.</li>
+        <li><b>From Kickstarter:</b> your backer number, the reward you chose, the amount and currency you pledged (for our campaign totals) and your email address, so we can email you a code for it. We do not keep your Kickstarter name, address or the rest of the report.</li>
+        <li><b>Emailing your code:</b> when we email a code, we record which email carried it, when it was last sent and whether it bounced. The code itself sits in our email queue only until the email is sent.</li>
         <li><b>From the reward survey, if you answered it:</b> the name you want shown in our credits and on our supporters page, and, for “Sponsor a rescue”, the rescue you chose. Email addresses you gave for other people in your household are used only to send them their invitation with your code, and are never stored in our database.</li>
         <li><b>Your code:</b> we keep a scrambled copy (a hash) of it, not the code, and the last 4 characters to help if you contact us.</li>
         <li><b>When you redeem it:</b> which account redeemed it and when, the pass it gave or the partner organisation a licence went on, and a record of attempts to redeem codes (the account and the time, not what was typed) to stop people guessing codes.</li>
@@ -163,7 +250,7 @@
       </ul>
       <!-- LEGAL P33: Kickstarter backer data (0019_backers.sql, docs/backers.md): Kickstarter is a separate controller and gives us the backer report; the Art. 14 information we owe backers (this section, and the email with the code); basis for using the email to send the code (contract: delivering the reward); minimisation (only backer number, reward, email and survey answers are imported; the console never sends the rest of the CSV); household emails from the survey are used only in the codes CSV for the mailing, never stored: check whether sending them a code is a household invitation under P07 and needs its own wording. -->
 
-      <h3 id="c-referrals">Gifts, invites and partner codes (when switched on)</h3>
+      <h3 id="c-referrals">Gifts, invites and partner codes (only if you use them; when switched on)</h3>
       <ul>
         <li><b>Gifting a pass (website only):</b> payment works as for buying a pass. We keep which pass you gave, the short message and date you chose (if any), whether it was paid, refunded or used, and a scrambled copy (a hash) of the gift code with its last 4 characters. We never ask who the gift is for and never send the code or message for you. The person who uses the code sees your message; we delete it 30 days after the code is used, when the gift is cancelled or switched off, if you delete your account before it is used, and in any case after 13 months.</li>
         <li><b>Invite a friend:</b> your invite link holds a random code, not your name or email. If a friend links your invite, we record that their account was invited by yours, whether they reached the step that earns a thank-you and whether one was given. You only ever see numbers, never who joined, and they never see who you are unless you tell them. To stop the same person or household earning thank-yous for themselves, we keep a scrambled copy (a hash) of a random number made for each device that uses an invite, for 12 months, and check whether you share a household in the app. Attempts to link invites are kept for 30 days.</li>
@@ -171,6 +258,26 @@
         <li><b>A log of these actions</b> (account numbers and what happened, no names, emails or messages) is kept for 24 months to look into misuse.</li>
       </ul>
       <!-- LEGAL P83: Referrals and gifting (referrals flag, off; 0033_referrals.sql, docs/referrals.md): what is kept for gifts (message, send date, code hash), invites (referrer and referred account ids, a hashed per-device random id for 12 months, attempts for 30 days), partner code uses, and the 24-month audit log; the lawful basis for the device check (legitimate interests: fraud prevention) and whether the hashed device id needs PECR reg. 6 consent or is strictly necessary for the service the person asked for; whether a gift message about the recipient makes the buyer's message personal data of a third party we must tell. -->
+
+      <h3 id="c-companion">The companion for your new pet (only if you use it; when switched on)</h3>
+      <ul>
+        <li>For the first weeks after your puppy or kitten comes home, the companion keeps your own records: the animal’s species, name, date of birth or estimated age and arrival date; your log entries (such as toilet trips, sleep, meals and weight), the checklist you tick and the dates you enter (such as vaccinations or an insurance renewal), with short notes you type.</li>
+        <li>They are kept on your device. Only if you are signed in do we keep a copy with your account, so it survives a new phone.</li>
+        <li>You can share one record with your household: everyone in it can then read it and add to it. Entries only say “added by someone in your household”, never a name.</li>
+        <li>The vet summary and the calendar file are made on your device; you choose whether to print, save or share them.</li>
+        <li>If you delete your account, a record shared with a household that still has other people in it passes to the person who joined it first; your other records are deleted.</li>
+      </ul>
+      <!-- LEGAL P41 and P42: the companion's records and the household hand-over (0023, docs/companion.md); P180 asks whether pet health logs raise anything for the lawful basis. -->
+
+      <h3 id="c-checkins">Check-ins after your pet comes home (only if you agree; when switched on)</h3>
+      <ul>
+        <li><b>Separate consent:</b> you can agree to answer a few optional questions 1, 6 and 12 months after your puppy or kitten comes home (or after your certificate). We keep the exact wording you agreed to, its version and when, and the same when you change or stop.</li>
+        <li><b>Your answers:</b> whether you still have the animal (and, if not, the reason you chose from a list), whether it is registered with a vet, insured and its microchip details are up to date, any behaviour problems from a list, and how confident you feel (0 to 10). Every question can be skipped.</li>
+        <li>Without an account, or if you are not signed in, your answers stay on your device. Signed in, they are kept with your account.</li>
+        <li>If you ask, we email you when a check-in is due. You can stop those emails with the link in them.</li>
+        <li>Pawprentice’s staff see only totals, never your answers one by one. A partner organisation you share your progress with sees only totals for its group, and only when at least 10 people answered.</li>
+      </ul>
+      <!-- LEGAL OC01 to OC08 cover check-ins (docs/outcomes.md); the retention of answers is not set yet (OC08, P36). P180 asks for the lawful basis. -->
 
       <h3 id="c-research">Research use of your answers (only if you agree; when switched on)</h3>
       <ul>
@@ -181,37 +288,69 @@
       </ul>
       <!-- LEGAL P111 to P115: Research data (research flag, off; 0038_research.sql, docs/research-data.md): lawful basis and Art. 9 condition if behaviour or welfare answers count as special category (they are about the animal, not the person); whether the anonymised copy is anonymous or pseudonymous data in the partner's hands; consent wording, the 18+ self-declaration, and the "cannot be recalled" statement; retention of consent and inclusion records; naming the partner and Art. 13/14 information before the first export. -->
 
-      <h3 id="c-meetups">Puppy prep circles (meet-ups)</h3>
+      <h3 id="c-meetups">Puppy prep circles, meet-ups (only if you organise or join one; when switched on)</h3>
       <ul>
         <li>If you organise a meet-up, we keep its title, type, date and time, length, the public place, the area (a postcode district or town, never an exact address), how many people can come, and which version of the code of conduct you accepted.</li>
         <li>If you join one, we keep that you are going and your first name. Only people who have joined the same meet-up see attendees’ first names. Nobody sees your email address or account.</li>
+        <li>Before your first meet-up as an organiser, we record when you accepted the code of conduct and how many road stops the app said you had done, and when a moderator first approved one of your meet-ups. We never ask for ID documents.</li>
+        <li>If a meet-up is full, we keep your place on its waiting list. We send you notices in the app (for example a place came up, or a meet-up was cancelled), not by email.</li>
+        <li>After a meet-up, the app asks “Did everything go OK?”. We keep your answer; “no” files a report straight away.</li>
         <li>If you block someone, we keep who you blocked.</li>
         <li>Text you type in meet-ups is checked automatically for phone numbers, email addresses, links, home addresses and words on our filter list. Some text is refused; some meet-ups are sent to a moderator to look at.</li>
       </ul>
 
-      <h3 id="c-reports">Reports, concerns and moderation</h3>
+      <h3 id="c-qa">The expert Q&amp;A (only if you ask, answer or vote; when switched on)</h3>
+      <ul>
+        <li><b>Asking:</b> you need an account and must confirm you are 18 or over. We keep your question’s title, details, topic, your puppy’s age band, whether our check saw a health worry in it, and its status. A moderator reads every question before anyone else sees it. Other people never see who asked, but what you write could still identify you, so please leave out personal details.</li>
+        <li><b>Voting:</b> we keep which answers you marked “Helpful”.</li>
+        <li><b>If you are one of our experts</b> (a vet, trainer or behaviourist our staff checked by hand): your name as shown, profession, register or membership number and body, what staff checked and when, when it must be checked again, your declaration of interests, a link to your directory listing if you have one, and your answers, which are shown to everyone.</li>
+        <li>Reports about questions and answers go to the same moderators as other reports (below).</li>
+      </ul>
+      <!-- LEGAL P98 to P101 cover the expert Q&A (0036, docs/expert-qa.md); P101: no retention period set yet. -->
+
+      <h3 id="c-reports">Reports, concerns and moderation (only if you report something, or are reported)</h3>
       <ul>
         <li><b>Reports about a meet-up or a person:</b> who made the report, what or who it is about, the reason, any note, and what our moderators did.</li>
         <li><b>“Report a concern” on our support page</b> (with or without an account): the category, what or who it is about, what happened, a reference number, your account if you are signed in, and your email address only if you give it so we can reply.</li>
         <li><b>Moderation records:</b> moderators’ notes, the actions they took (such as hiding a meet-up, a warning, a suspension or a ban), and the reasons.</li>
         <li><b>Bans from meet-ups:</b> if someone is banned, we also keep a hashed copy of their email address, so the ban still applies if they delete their account and sign up again.</li>
         <li>When there is a new report, we email our moderators to tell them how many reports are waiting. That email contains no report text, names or email addresses.</li>
+        <li><b>Requests and messages you send us</b> (for example a request for your data by email, pilot feedback, or a concern about your account or privacy): once our staff act on one, we keep its status, who is dealing with it, its kind, internal notes and, for data requests, the date the reply is due.</li>
       </ul>
       <p>Reports and concerns may include information about someone’s health, about a child, or about a possible crime, if the person reporting includes it. We only use it to keep people and animals safe.</p>
       <!-- LEGAL P04: Reports and concerns may contain special category data (Art. 9) and criminal offence data (Art. 10), for example safeguarding concerns about a child or allegations of a crime. Identify the DPA 2018 Schedule 1 conditions (for example safeguarding of children and individuals at risk) and whether an appropriate policy document is needed. -->
       <!-- LEGAL P14: Lawful basis and retention for the hashed email of banned people (community_sanctions.email_hash), kept after account deletion. -->
 
-      <h3 id="c-partners">Rescues, breeders and other partner organisations</h3>
+      <h3 id="c-partners">Rescues, breeders and other partner organisations (only if a partner invites you and you choose to share)</h3>
       <ul>
         <li><b>If a partner invites you:</b> the partner gives us a first name or its own reference for you and, only if you agreed to give it, your email address. When you open the invite and sign in, you join that partner’s group.</li>
         <li><b>Sharing your progress is your choice</b> and is off until you say yes. If you share, the partner sees only how many of the 10 road stops you have done, which test parts you have passed and your certificate code. Never your answers, notes, household or where you live. We record each choice with the exact wording and time. If you stop sharing, what you shared is deleted from Pawprentice straight away. A partner may already have downloaded it; ask the partner about their copy.</li>
         <li>Partners see totals for everyone they invited (invites, starts, completions), but numbers under 5 show as “fewer than 5” so nobody can be singled out.</li>
+        <li><b>More you can choose to share (when switched on):</b> separately, you can agree to share the name you choose (letters only) and to have the partner’s name and logo on your certificate, so the certificate check says “Issued with” the partner. Each choice is recorded with the exact wording and time.</li>
+        <li><b>What a partner’s own systems receive</b>, only about people who share their progress: a random member number (different for each partner), the name only where you agreed, when sharing started, how many stops you have done, whether you passed the test and got a certificate, and when this last changed. A partner may receive this as a download or as automatic messages to its own system (only the event, such as “test passed”, and the member number). When you stop sharing, the partner is told, so it knows to delete what it holds. Never your email address, answers, diary, household, where you live or your companion records.</li>
+        <li><b>Hand-over packs:</b> a partner may give you a checklist and notes picked from a fixed list, shown in the companion once your pet is home. What you tick stays on your device.</li>
         <li><b>If you work for a partner:</b> we keep your email address, your display name, your role, your organisation’s details (name, type, area, website, registration or charity number, plan, colour, welcome message) and a log of what staff do (such as making invites or downloading the list).</li>
       </ul>
       <!-- LEGAL P15: Partner roles (separate controllers vs joint controllers vs processor; see docs/partner-data-sharing-outline.md), whether consent can be freely given when a rescue or breeder is deciding whether to rehome or sell, whether partner consent records should outlive account deletion as evidence, and whether totals including non-sharing people need their own basis (the fewer-than-5 rule). -->
       <!-- LEGAL P25: Partner staff data and partner organisation details: basis (contract with the organisation / legitimate interests) and retention (none set). -->
 
-      <h3 id="c-insurer">Passing your details to an insurer (only if you ask)</h3>
+      <h3 id="c-council">Councils and examiners (only if you choose; when switched on)</h3>
+      <ul>
+        <li><b>Linking your progress to a council:</b> if you open a council’s link and choose to link, we record when you linked and the month you first finished the 10 road stops, passed the test and got your certificate. The council only ever sees monthly totals for everyone linked to it, with any number under 5 shown as “fewer than 5”; never you. You can stop at any time, which deletes the link at once. You can link to up to 3 councils.</li>
+        <li><b>Handing your details to an examiner:</b> where the rules for where you live mention an official test, you can ask us to pass details to one examiner organisation from our list. You choose exactly which: your first name, email address, the date you finished the course and your practice scores (nothing is ticked to start). The examiner sees only that copy, and the status it sets (booked, attended). You can withdraw it, which deletes it; otherwise it is deleted when it expires, after <span class="ph">[Not set yet: 90 days is a placeholder, LEGAL P126]</span>.</li>
+        <li>Each link, stop, hand-off and withdrawal is recorded with the exact wording you saw and its version.</li>
+      </ul>
+      <!-- LEGAL P123 to P128 cover councils and examiners (0035, docs/council-portal.md). -->
+
+      <h3 id="c-directory">Our directory of trainers and behaviourists (when switched on)</h3>
+      <ul>
+        <li><b>Looking someone up (“Near you”):</b> the area you type stays on your device. If it is a postcode district, the app sends only its first letters (the postcode area, such as “EH”) to fetch listings, without your account; for a town, nothing about it is sent.</li>
+        <li><b>If your business applies to be listed</b> (no account needed): the details you want shown once approved (name, description, website, phone, email, town, nation, the districts you serve and, for trainers and behaviourists, your membership body), your contact’s name, email address and phone number (for our staff only), the evidence you give (such as a membership or licence number and your insurer), your declarations and the wording you saw, what our staff checked and when, labels such as a paid listing, status changes and staff notes.</li>
+        <li>Applications that never became a listing are deleted with the contact’s Pawprentice account, if they have one with the same email. An approved listing is the business’s record and stays until the business asks us to remove it. <span class="ph">[Not set yet: retention of applications and listings, LEGAL P52]</span></li>
+      </ul>
+      <!-- LEGAL P51, P52 and P55 cover the directory (0026, docs/directory.md, provider-apply.html). -->
+
+      <h3 id="c-insurer">Passing your details to an insurer (only if you ask; when switched on)</h3>
       <ul>
         <li>If you tick the box to have an insurer contact you, we pass that one named insurer your first name, email address, your puppy’s age, breed and postcode district (never your full postcode).</li>
         <li>We record your consent with the exact wording, its version, the details named and the time, with a hashed copy of your email address. We also keep a record, with no personal details, that a referral was made, so we can check the insurer’s fees.</li>
@@ -237,12 +376,16 @@
       <!-- LEGAL P141: Quoting free text from the exit survey only with the E14 yes. -->
       <!-- LEGAL P142: The price questions (E8 to E10) are not an offer. -->
 
-      <h3 id="c-auto">Collected automatically</h3>
+      <h3 id="c-auto">Collected automatically, and usage statistics (only if you agree)</h3>
       <ul>
-        <li><b>Technical data:</b> your IP address, browser and device type, and the pages and files you request. Our hosting, network and security providers process this to deliver Pawprentice and block abuse. Our own servers’ logs do not keep IP addresses.</li>
+        <li><b>Technical data:</b> your IP address, browser and device type, and the pages and files you request. Our hosting, network and security providers process this to deliver Pawprentice and block abuse. Our own servers’ logs do not keep IP addresses. Our small servers use your IP address, for a short time and never in their logs, to limit how many requests one person can send (the AI helper keeps only a scrambled code of it, see above).</li>
+        <li><b>Switching features off:</b> each time it starts, the app fetches a small file from our website that can switch features off. Nothing about you is sent, but the website’s host sees the request (see “Technical data”).</li>
         <li><b>Spam checks:</b> on the waitlist and “Report a concern” forms, Cloudflare Turnstile looks at signals from your browser to tell people from bots. <!-- LEGAL P22: Confirm what Turnstile processes and stores on the device, and whether it needs consent under PECR reg. 6. Our server checks the token without sending the IP address. --></li>
-        <li><b>Usage statistics, only if you agree:</b> which steps, lessons and test parts you finish, pass or fail, and how long things take in seconds, as event names with small, non-personal details (for example “paywall shown at stop 4”), with whether you have a puppy or a kitten, the country or region you chose and your language. A random number made on your device when you agree stands in for you; it is not linked to your account and is deleted when you turn statistics off. We never send your name, your pet’s name, your email address, anything you type, where exactly you are or the time of day. The app asks once, after the first run, and you can change your mind in Me. Usage statistics are off unless we switch them on and you agree.</li>
-        <li><b>Error reports:</b> if the app crashes, a report of what went wrong, your browser and device type and the page (without the part of the address after “?” or “#”, where links carry codes). Each report is checked on your device before it is sent: email addresses, codes, names, anything you typed and your IP address are taken out. Error reports are off unless we switch them on. <!-- LEGAL P39: Sentry error reports: legitimate interests, outside the usage consent; what is removed on the device. --></li>
+        <li><b>Usage statistics, only if you agree:</b> which steps, lessons and test parts you finish, pass or fail, and how long things take in seconds, as event names with small, non-personal details (for example “paywall shown at stop 4”), with whether you have a puppy or a kitten, the country or region you chose and your language. A random number made on your device when you agree stands in for you; it is not linked to your account and is deleted when you turn statistics off. We never send your name, your pet’s name, your email address, anything you type, where exactly you are or the time of day. The app asks once, after the first run, and you can change your mind in Me. Until you answer, the first steps are held on your device for up to an hour and sent only if you say yes. Usage statistics are off unless we switch them on and you agree.</li>
+        <li><b>Trying out changes, only if you agree to usage statistics (when switched on):</b> when we test two versions of a screen, the app picks one for your device at random and keeps that choice on your device, and usage statistics record which version you saw, under the same random number. Without your agreement you always see the usual version and nothing is recorded.</li>
+        <li><b>Error reports:</b> if the app crashes, a report of what went wrong, your browser and device type and the page (without the part of the address after “?” or “#”, where links carry codes). Each report is checked on your device before it is sent: email addresses, codes, names, anything you typed and your IP address are taken out. Error reports are off unless we switch them on. They are not covered by your answer about usage statistics: they come from everyone, with personal details removed first. <!-- LEGAL P39: Sentry error reports: legitimate interests, outside the usage consent; what is removed on the device. --></li>
+        <li><b>Security policy reports (when switched on):</b> if your browser blocks something on our pages that our security policy does not allow, the app sends a short report: the rule, what was blocked (only the kind or the website, never a full address), the page’s path and the line in the file. Never your IP address (used only to limit reports, never kept), your browser details or anything you typed.</li>
+        <li><b>Rating the app:</b> in the iPhone and Android apps, after a good moment and at most once in 120 days, the app may ask Apple or Google to show their own rating box. Whether you rate it, and what you write, goes to Apple or Google, not to us.</li>
       </ul>
       <!-- LEGAL P10: Usage statistics are opt-in for everyone (consent under PECR reg. 6 and the GDPR); the decisions are listed in docs/analytics.md ("Decisions for legal review"): holding first-run events in memory until the answer, the random install id kept on the device while statistics are on, proof of consent kept on the device only, the 13-month first-party store, PostHog (EU) if used, and Sentry outside the consent. Confirm "Discard client IP data" if PostHog is used. -->
       <p>We do not intend to collect special category data (such as health information about you), and we do not sell your personal information.</p>
@@ -262,18 +405,29 @@
             <tr><td>Send a household invitation by email to someone you name, or a partner invitation when the partner says the person agreed.</td><td>Legitimate interests: passing on an invitation that you, or the partner, asked us to send. The person can ask us never to email them again. <span class="ph">[Lawyer: confirm]</span></td></tr>
             <tr><td>Answer questions you ask the AI helper.</td><td>Consent, which you give before your first question and can withdraw in the app. <span class="ph">[Lawyer: consent or contract]</span></td></tr>
             <tr><td>Keep a log of AI questions, and handle reports about AI answers, to find wrong or unsafe answers.</td><td>Legitimate interests: keeping answers safe and accurate.</td></tr>
-            <tr><td>Sell and record the monthly plan, take each month’s payment, handle cancelling and refunds, and keep the record of your agreement to start straight away.</td><td>Contract; legal obligation (tax and consumer law records).</td></tr>
+            <tr><td>Sell and record the monthly plan (on Stripe’s page, through a Stripe payment link with the plan switched on by hand, or in the iPhone and Android apps through RevenueCat), take each month’s payment, handle cancelling and refunds, and keep the record of your agreement to start straight away.</td><td>Contract; legal obligation (tax and consumer law records).</td></tr>
+            <tr><td>Receive and act on a withdrawal statement, send the acknowledgement, and keep the statement as evidence.</td><td>Legal obligation (EU consumer law). <span class="ph">[Lawyer: basis for keeping statements after account deletion, LEGAL P175]</span></td></tr>
+            <tr><td>Gifts, invite-a-friend links and partner codes, including the device check that stops people rewarding themselves.</td><td>Contract; legitimate interests: preventing fraud. <span class="ph">[Lawyer: confirm, LEGAL P83]</span></td></tr>
+            <tr><td>Keep the companion’s records with your account and share a record with your household.</td><td>Contract: it is the service you chose to use. <span class="ph">[Lawyer: confirm, LEGAL P41]</span></td></tr>
+            <tr><td>Check-ins at 1, 6 and 12 months, and the emails saying one is due.</td><td>Consent, which you can withdraw in Me at any time. <span class="ph">[Lawyer: confirm, LEGAL OC01]</span></td></tr>
+            <tr><td>Research use of an anonymised copy of your answers.</td><td>Consent, which you can withdraw in Me at any time. <span class="ph">[Lawyer: basis and conditions, LEGAL P111]</span></td></tr>
+            <tr><td>Course emails you asked for (steps reached, the countdown to your puppy’s arrival).</td><td>Consent, which you can withdraw with one click. The countdown also needs your consent to marketing emails.</td></tr>
+            <tr><td>Run the expert Q&amp;A: take and moderate questions, show answers, count votes, and check our experts.</td><td>Contract for using the board; legitimate interests for moderation and checking experts. <span class="ph">[Lawyer: confirm, LEGAL P98 to P101]</span></td></tr>
+            <tr><td>Link your progress to a council, or hand your chosen details to an examiner.</td><td>Consent, which you can withdraw at any time. <span class="ph">[Lawyer: confirm, LEGAL P123 and P125]</span></td></tr>
+            <tr><td>Check and list businesses in the directory, and show you listings near you.</td><td>Legitimate interests: a directory people can trust; for the business, steps it asked us to take. <span class="ph">[Lawyer: confirm, LEGAL P51]</span></td></tr>
+            <tr><td>Run the launch queue and count friends who joined through your link.</td><td>Legitimate interests: running the waitlist you joined. <span class="ph">[Lawyer: legitimate interests or consent, LEGAL P131]</span></td></tr>
+            <tr><td>Keep the campaign tags of the link you arrived by.</td><td>Consent: only if you agreed to usage statistics or ticked the box on the sign-up page.</td></tr>
             <tr><td>Run meet-ups.</td><td>Contract.</td></tr>
             <tr><td>Moderate meet-ups, handle reports and concerns, apply warnings, suspensions and bans, and keep the ban list.</td><td>Legitimate interests: keeping people and animals safe; legal obligation where online safety law requires it. <span class="ph">[Lawyer: Online Safety Act duties; conditions for special category and criminal offence data]</span></td></tr>
             <tr><td>Kickstarter rewards: email you your code, give you the reward when you redeem it, and stop people guessing codes.</td><td>Contract: delivering the reward you pledged for.</td></tr>
             <tr><td>Show your name in our credits and on our supporters page, and count your vote as a founding backer.</td><td>Consent: you choose whether to give a name or vote, and can remove your name in the app at any time. <span class="ph">[Lawyer: consent or contract]</span></td></tr>
-            <tr><td>Share your progress with a partner organisation.</td><td>Consent, which you can withdraw at any time.</td></tr>
+            <tr><td>Share your progress, your chosen name or your certificate with a partner organisation, including what its own systems receive.</td><td>Consent, which you can withdraw at any time.</td></tr>
             <tr><td>Hold invite references and staff accounts for partner organisations.</td><td>Legitimate interests (and the partner’s own basis for the details it gives us). <span class="ph">[Lawyer: confirm roles]</span></td></tr>
             <tr><td>Pass your details to an insurer.</td><td>Consent, which you can withdraw at any time.</td></tr>
-            <tr><td>Keep the service secure, stop spam and abuse (spam checks, rate limits, the word filter), and fix errors.</td><td>Legitimate interests: keeping the service safe and working.</td></tr>
+            <tr><td>Keep the service secure, stop spam and abuse (spam checks, rate limits, the word filter, security policy reports), and fix errors (error reports).</td><td>Legitimate interests: keeping the service safe and working.</td></tr>
             <tr><td>Run the closed pilot: pilot groups, pilot codes (and the limit on wrong codes), and the weekly totals for each group.</td><td>Legitimate interests: testing and improving the course with the people who agreed to take part. <span class="ph">[Lawyer: legitimate interests or consent]</span></td></tr>
             <tr><td>Read and act on feedback you send in the pilot.</td><td>Legitimate interests: fixing what you tell us about and improving the course. You choose what to send and when. <span class="ph">[Lawyer: confirm]</span></td></tr>
-            <tr><td>Usage statistics: understand how the course is used so we can improve it.</td><td>Consent, which you give in the app and can withdraw in Me at any time.</td></tr>
+            <tr><td>Usage statistics, and recording which version of a screen you saw when we test changes: understand how the course is used so we can improve it.</td><td>Consent, which you give in the app and can withdraw in Me at any time.</td></tr>
             <tr><td>Testing prices.</td><td>Legitimate interests: improving the course using data that does not name you. <span class="ph">[Lawyer: whether consent is needed, see section 9]</span></td></tr>
             <tr><td>Keep records of consents, of what our staff do, and of requests you make; deal with legal claims.</td><td>Legal obligation (showing we follow data protection law); legitimate interests.</td></tr>
           </tbody>
@@ -281,6 +435,7 @@
       </div>
       <p>Where we rely on legitimate interests, we have weighed our interests against your rights, and you can object (see <a href="#rights">section 8</a>). Where we rely on consent, you can withdraw it at any time, and it is as easy as giving it.</p>
       <p><b>Automated decisions.</b> Some things happen automatically: test answers are marked by the app; meet-up text with contact details or words on our filter list is refused; and a suspension or ban set by a moderator is enforced automatically. These only affect whether you get a course certificate or can use meet-ups. A person makes every moderation decision, and you can ask for a person to look again at anything decided automatically.</p>
+      <!-- LEGAL P180: The lawful basis for each row above, including the rows added in January 2027 (withdrawal statements, referrals, companion, check-ins, research, course emails, expert Q&A, councils and examiners, the directory, the launch queue and campaign tags, experiments), is for the lawyer to confirm or change. -->
       <!-- LEGAL P05: Waitlist basis (consent with double opt-in vs legitimate interests). -->
       <!-- LEGAL P06: Whether the three "carry on" reminders are service messages or direct marketing under PECR reg. 22 (worker/email REMINDERS_NEED_CONSENT switch), and soft opt-in for pass buyers (not built). -->
       <!-- LEGAL P07: Basis and PECR position for household invite emails to non-users (typed by a household owner) and partner invite emails. -->
@@ -297,11 +452,11 @@
           <thead><tr><th scope="col">Provider</th><th scope="col">What they do for us</th><th scope="col">What they receive</th></tr></thead>
           <tbody>
             <tr><td>Supabase</td><td>Our database, sign-in and real-time updates for shared live trials</td><td>Everything stored with your account, as described in section 3, and the waitlist. Stored in <span class="ph">[Supabase region, planned London (eu-west-2): confirm]</span>.</td></tr>
-            <tr><td>Cloudflare</td><td>Runs our small servers (for the AI helper, emails, payments, insurer hand-offs and reminders), spam checks on our forms (Turnstile), and keeps our servers’ logs for a short time</td><td>IP address and browser signals as requests pass through; the content of those requests (such as AI questions, email preferences and reminder details); the hashed codes used for rate limits.</td></tr>
-            <tr><td>Anthropic</td><td>Writes the answers to AI helper questions, using its Claude model</td><td>Your question, the place you chose, and up to four earlier questions and answers from the same visit. Not your name, email address or account. <span class="ph">[Check Anthropic’s current commercial terms: retention period and no use for training]</span></td></tr>
+            <tr><td>Cloudflare</td><td>Runs our small servers (for the AI helper, emails, payments and withdrawals, insurer hand-offs, reminders and security policy reports), spam checks on our forms (Turnstile), and keeps our servers’ logs (and, if switched on, a statistics store) for a short time</td><td>IP address and browser signals as requests pass through; the content of those requests (such as AI questions, email preferences, withdrawal statements and reminder details); the log lines described in section 3 (such as AI questions, never the answers); the hashed codes used for rate limits.</td></tr>
+            <tr><td>Anthropic</td><td>Writes the answers to AI helper questions, using its Claude model</td><td>Your question, the place you chose, and up to four earlier questions and answers from the same visit; it may search a fixed list of welfare and government websites to answer. Not your name, email address, account or IP address. <span class="ph">[Check Anthropic’s current commercial terms: retention period and no use for training]</span></td></tr>
             <tr><td>Resend or Postmark <span class="ph">[Owner: name the one chosen]</span></td><td>Sending our emails, including sign-in emails</td><td>Your email address, first name, the email’s content, and whether it was delivered, bounced or marked as spam. Open and click tracking are switched off.</td></tr>
-            <tr><td>Stripe</td><td>Taking the monthly payments on the website, receipts, the billing page for cancelling, and refunds</td><td>What you type on Stripe’s payment page (card details, email address), the plan, the price, your subscription and its payments, your account number if signed in, and the record of the box you ticked.</td></tr>
-            <tr><td>RevenueCat</td><td>Keeping track of subscriptions started in the iPhone and Android apps</td><td>Your account number (or a random identifier before you sign in), which plan you have, and subscription details from Apple or Google (started, renewed, cancelled, ended).</td></tr>
+            <tr><td>Stripe</td><td>Taking the monthly payments on the website (its payment page or a payment link), receipts, the billing page for cancelling, ending a subscription after a withdrawal, and refunds</td><td>What you type on Stripe’s payment page (card details, email address), the plan, the price, your subscription and its payments, your account number if signed in (always, on a payment link), and the record of the box you ticked.</td></tr>
+            <tr><td>RevenueCat</td><td>Keeping track of subscriptions started in the iPhone and Android apps</td><td>From when the app starts, if subscriptions are switched on: a random identifier for your app, or your account number once you sign in; which plan you have, and subscription details from Apple or Google (started, renewed, cancelled, ended).</td></tr>
             <tr><td>Apple and Google</td><td>App Store and Google Play purchases (under their own terms), and delivering reminders to iPhone and Android apps (Apple Push Notification service and Firebase Cloud Messaging). In browsers, your browser’s push service (for example Google, Mozilla or Apple) delivers reminders.</td><td>Purchases: what you buy through them. Reminders: your device’s push token and the reminder (first names and the moment). Browser reminders are encrypted so the push service cannot read them.</td></tr>
             <tr><td>PostHog (EU hosting)</td><td>Usage statistics, if switched on and you agree</td><td>Event names with small, non-personal details, the random number made on your device when you agreed, browser and device type, and approximate location from your IP address. <span class="ph">[Confirm “Discard client IP data” is on]</span></td></tr>
             <tr><td>Sentry</td><td>Error reports, if switched on</td><td>Error details, browser and device type, and the page where it happened, with names, emails, codes and anything typed removed on your device. No IP address. <span class="ph">[EU or US data region]</span></td></tr>
@@ -316,7 +471,10 @@
         <li><b>Your household:</b> the people you share a simulation with see your display name and, in a shared live trial, your first name, what you did and when, and whether you are online.</li>
         <li><b>Meet-ups:</b> people who join the same meet-up see your first name. Everyone who can see the meet-up sees what the organiser wrote.</li>
         <li><b>Anyone you give a certificate code to</b> can see what is described in section 3.</li>
-        <li><b>A partner organisation</b> that invited you, only if you choose to share your progress. The partner is responsible for its own copy (for example a list it downloads).</li>
+        <li><b>A partner organisation</b> that invited you, only if you choose to share your progress (and, separately, your chosen name or your certificate). The partner is responsible for its own copy (for example a list it downloads, or what its own system receives).</li>
+        <li><b>A council</b> whose link you chose: only monthly totals, never you. <b>An examiner organisation</b> you chose: only the details you ticked.</li>
+        <li><b>Everyone using the expert Q&amp;A:</b> your question once a moderator approves it, without your name; if you are an expert, your name, profession and answers.</li>
+        <li><b>Everyone using the directory:</b> an approved business’s public details.</li>
         <li><b>An insurer</b>, only if you tick the box and ask us to pass your details on. The insurer then becomes responsible for its copy under its own privacy notice.</li>
       </ul>
 
@@ -325,6 +483,24 @@
 
       <h2 id="transfers">6. International transfers</h2>
       <p>Some providers are based in, or may access data from, outside the UK, mainly in the United States (for example Cloudflare, Anthropic, our email provider, Stripe, RevenueCat, Sentry, GitHub, Apple and Google, and Supabase’s parent company). When your information leaves the UK, or the EU or Switzerland if you live there, we make sure it is protected by one of the safeguards the law allows: an “adequacy” decision (for example for transfers between the UK and the EU, which covers PostHog’s EU hosting), the UK Extension to the EU–US Data Privacy Framework (or the EU or Swiss framework) where the provider is certified, or standard contractual clauses with the UK Addendum or the ICO’s International Data Transfer Agreement. Ask us for a copy of the relevant safeguard. <span class="ph">[Lawyer: confirm the mechanism for each provider]</span></p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="6. International transfers, by provider (table)">
+        <table>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Where your information may go</th><th scope="col">Safeguard</th></tr></thead>
+          <tbody>
+            <tr><td>Supabase</td><td><span class="ph">[Supabase region, planned London (eu-west-2): confirm]</span>; its parent company is in the United States</td><td><span class="ph">[Lawyer: safeguard for Supabase]</span></td></tr>
+            <tr><td>Cloudflare</td><td>Its worldwide network, wherever the request is handled; a United States company</td><td><span class="ph">[Lawyer: safeguard for Cloudflare]</span></td></tr>
+            <tr><td>Anthropic</td><td>United States</td><td><span class="ph">[Lawyer: safeguard for Anthropic]</span></td></tr>
+            <tr><td>Resend or Postmark</td><td>United States</td><td><span class="ph">[Lawyer: safeguard for the email provider chosen]</span></td></tr>
+            <tr><td>Stripe</td><td>United States</td><td><span class="ph">[Lawyer: safeguard for Stripe, and its role as a separate controller]</span></td></tr>
+            <tr><td>RevenueCat</td><td>United States</td><td><span class="ph">[Lawyer: safeguard for RevenueCat]</span></td></tr>
+            <tr><td>Apple and Google</td><td>United States</td><td><span class="ph">[Lawyer: safeguard for Apple and Google as push services, and their role for purchases]</span></td></tr>
+            <tr><td>PostHog (EU hosting)</td><td>The EU</td><td>The UK’s adequacy regulations for the EU <span class="ph">[Lawyer: confirm, and whether PostHog staff outside the EU can reach it]</span></td></tr>
+            <tr><td>Sentry</td><td><span class="ph">[EU or US data region]</span></td><td><span class="ph">[Lawyer: safeguard for Sentry]</span></td></tr>
+            <tr><td>GitHub <span class="ph">[or current host]</span></td><td>United States</td><td><span class="ph">[Lawyer: safeguard for the website host]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- LEGAL P180: The per-provider table lists every outside service the code uses (tests/pages.js SERVICES); each safeguard is a placeholder for the lawyer. -->
       <!-- LEGAL P17: Transfer mechanism per provider (UK, EU and Swiss), the Supabase region, and transfer risk assessments. -->
 
       <h2 id="keep">7. How long we keep it</h2>
@@ -342,7 +518,8 @@
             <tr><td>Shared live trial (settings, moments, who did what, swaps, the copy of the simulation, which reminders were sent)</td><td>30 days after the trial ends. A trial nobody ended counts as ended a day after it was due to finish.</td></tr>
             <tr><td>Your actions in a shared trial after you leave the household or delete your account</td><td>They stay in that trial (shown as “Someone” if you deleted your account) until the trial is deleted.</td></tr>
             <tr><td>Devices for reminders</td><td>Until you turn reminders off on that device, the push service says it is gone, 10 failed attempts in a row, 6 months with nothing delivered, or you delete your account.</td></tr>
-            <tr><td>AI helper question log</td><td>Not kept in our database. A few days in Cloudflare’s logs. <span class="ph">[Confirm the period for our Cloudflare plan, and for the optional analytics store if switched on]</span></td></tr>
+            <tr><td>AI helper question log (the question, never the answer)</td><td>Not kept in our database. A few days in Cloudflare’s logs. <span class="ph">[Confirm the period for our Cloudflare plan, and for Cloudflare’s statistics store if switched on, LEGAL P181]</span> The scrambled code used to limit questions deletes itself about an hour after it was made.</td></tr>
+            <tr><td>Security policy reports</td><td>Not kept in our database. A few days in Cloudflare’s logs, and in Cloudflare’s statistics store if switched on. <span class="ph">[Confirm the period]</span></td></tr>
             <tr><td>Reports about AI answers (they hold the question and the answer)</td><td>Deleted after a period that is to be confirmed, counted from when the report is closed. If you delete your account, the report stays without your account until then.</td></tr>
             <tr><td>Email queue</td><td>90 days after the email is sent or dropped. Addresses typed for household invitations are removed as soon as the email is handled.</td></tr>
             <tr><td>Email history (sent, delivered, bounced, unsubscribed)</td><td>24 months, or until you delete your account.</td></tr>
@@ -369,7 +546,21 @@
             <tr><td>Credit names, the rescue you sponsored, and founding backers’ votes</td><td>Until you remove your name in the app or delete your account. A vote stays counted, without your account, after you delete it.</td></tr>
             <tr><td>Attempts to redeem a backer code</td><td>30 days.</td></tr>
             <tr><td>A note that an account was deleted (the account’s random id and when; no name or email)</td><td>Kept so that, if we ever have to restore a backup, we can delete the account again. Deleted after a period that is to be confirmed, at least as long as we keep backups.</td></tr>
-            <tr><td>Usage statistics in our own database</td><td>13 months, or deleted straight away when you turn usage statistics off in the app.</td></tr>
+            <tr><td>Your choices for course emails (steps turned off, the arrival date if you kept it with your account, the dates steps were reached)</td><td>Until you turn these emails off, or delete your account.</td></tr>
+            <tr><td>Withdrawal statements</td><td>Kept as evidence, also after you delete your account. <span class="ph">[Not set yet: LEGAL P175]</span></td></tr>
+            <tr><td>Companion records and entries</td><td>Until you delete the record or your account. Entries you added to a record that stays with your household are kept there without saying who made them.</td></tr>
+            <tr><td>Check-in answers</td><td>Until you stop check-ins or delete your account, or after a period that is to be confirmed. Your consent records for check-ins: until you delete your account.</td></tr>
+            <tr><td>Research consent and the record of which copies you were in</td><td>Until you delete your account. A copy already shared cannot be called back (see above).</td></tr>
+            <tr><td>Expert Q&amp;A questions, with their answers and votes</td><td>Deleted with your account. Otherwise after a period that is to be confirmed, counted from the last activity. An expert’s record: until staff remove it or the expert deletes their account.</td></tr>
+            <tr><td>Your link to a council and its consent records</td><td>The link until you stop it or delete your account; the consent records until you delete your account.</td></tr>
+            <tr><td>Details handed to an examiner</td><td>Until you withdraw them, or they expire. <span class="ph">[Not set yet: 90 days is a placeholder, LEGAL P126]</span></td></tr>
+            <tr><td>Council invite links</td><td>12 months after they stopped or ran out.</td></tr>
+            <tr><td>Directory applications and listings, with staff checks and notes</td><td><span class="ph">[Not set yet: LEGAL P52]</span> Applications that never became a listing are deleted with the contact’s account.</td></tr>
+            <tr><td>The name you share with a partner, and the milestones it sees</td><td>Deleted as soon as you stop sharing.</td></tr>
+            <tr><td>The log of automatic messages sent to a partner’s own system</td><td>30 days. <span class="ph">[A proposal to confirm, LEGAL P89]</span></td></tr>
+            <tr><td>Your place in the launch queue, your invite code and campaign tags</td><td>Kept with your waitlist sign-up and deleted with it. On your device: a friend’s invite code and campaign tags for 30 days.</td></tr>
+            <tr><td>Requests and messages you send us, with staff notes</td><td>Kept with the feedback or concern they came from; otherwise <span class="ph">[Not set yet: LEGAL P44]</span></td></tr>
+            <tr><td>Usage statistics in our own database (including which version of a screen you saw)</td><td>13 months, or deleted straight away when you turn usage statistics off in the app.</td></tr>
             <tr><td>Usage statistics in PostHog, if used, and error reports</td><td><span class="ph">[Set in PostHog and Sentry: confirm both periods]</span></td></tr>
           </tbody>
         </table>
@@ -394,10 +585,10 @@
       <h3>How to use them</h3>
       <ul>
         <li><b>Delete your account:</b> in the app, go to Me, then Your account, then “Delete my account”. Or use our <a href="delete-account.html">delete your account page</a> on the web. It takes effect straight away. Progress saved only on your device is not touched: clear your browser data or uninstall the app to remove it. If you set up a household that others still belong to, it passes to the person who joined first, so their progress is not lost; if the household’s name includes your name, it is renamed “Our household”. A household with nobody else in it is deleted. <!-- LEGAL P40: Household hand-over on deletion (delete_user_data in 0021_privacy.sql). --></li>
-        <li><b>Get a copy of your data:</b> in the app, go to Me, then Your account, then “Download my data”. You get one file (JSON, a common format) with everything saved online about you and what the app keeps on that device. Or email <span class="ph">[Contact email]</span> and we will send you a copy. Reports other people made about you are not in the download, to protect them; ask us for them and we will tell you what we can.</li>
-        <li><b>Withdraw consent:</b> the AI helper, sharing with a partner and passing details to an insurer each have their own switch in Me. Marketing emails: use the unsubscribe link in any email, the email preferences page, or Me.</li>
+        <li><b>Get a copy of your data:</b> in the app, go to Me, then Your account, then “Download my data”. You get one file (JSON, a common format) with everything saved online about you and what the app keeps on that device. Or email <span class="ph">[Contact email at {DOMAIN}]</span> and we will send you a copy. Reports other people made about you are not in the download, to protect them; ask us for them and we will tell you what we can.</li>
+        <li><b>Withdraw consent:</b> the AI helper, usage statistics, check-ins, research use, sharing with a partner (progress, name or certificate), a council link, an examiner hand-off and passing details to an insurer each have their own switch in Me. Marketing emails and course emails: use the unsubscribe link in any email, the email preferences page, or Me.</li>
         <li><b>Reminders:</b> turn them off in Me, or in your device or browser settings.</li>
-        <li><b>Anything else:</b> email <span class="ph">[Contact email]</span>.</li>
+        <li><b>Anything else:</b> email <span class="ph">[Contact email at {DOMAIN}]</span>.</li>
       </ul>
       <p>It is free, and we will reply within one month (we may extend this by two more months for complicated requests, and will tell you if we do). We may need to check who you are first, usually by asking you to sign in or reply from the email address on your account.</p>
       <!-- LEGAL P19: Self-service export now exists (Me, Download my data: export_my_data in 0021_privacy.sql) and the admin console export (admin_export_user) now covers every table, including shared live trial data and AI answer reports. Check identity verification wording and response times. See P37 for what the self-service file leaves out. -->
@@ -426,8 +617,21 @@
             <tr><td><span class="code">trialrun.partners.join</span>, <span class="code">trialrun.partners.org</span></td><td>Partner portal only: an invite you are joining with and the organisation you last chose.</td></tr>
             <tr><td><span class="code">trialrun.pilot.v1</span></td><td>Pilot only: feedback you sent that is waiting to go (until you sign in), a pilot code from a link until you join, and the name of your pilot group.</td></tr>
             <tr><td><span class="code">trialrun.analytics.v1</span>, <span class="code">trialrun.analytics.marks.v1</span></td><td>Your answer about usage statistics (and when you gave it). Only while statistics are on: the random number that stands in for you, and which once-only steps were already counted.</td></tr>
+            <tr><td><span class="code">trialrun.companion.v1</span></td><td>Only when the companion is switched on: your pet’s record and entries, what still has to be sent to your account, and your reminder settings for it.</td></tr>
+            <tr><td><span class="code">trialrun.checkins.v1</span></td><td>Only when check-ins are switched on: your choice about check-ins, the date they count from, and your answers (sent only if you are signed in).</td></tr>
+            <tr><td><span class="code">trialrun.lifecycle.v1</span></td><td>Only when course messages are switched on: the date your puppy comes home if you gave it, which cards you dismissed and when a nudge last showed.</td></tr>
+            <tr><td><span class="code">trialrun.launch.v1</span></td><td>Only with the launch queue: a friend’s invite code from a link (for 30 days, or until used), your own invite code and the key that shows your place, and the campaign tags of the link you came by (only if you agreed to usage statistics; for 30 days).</td></tr>
+            <tr><td><span class="code">trialrun.council.v1</span></td><td>Only when the council portal is switched on: a council link waiting for you to choose whether to link.</td></tr>
+            <tr><td><span class="code">trialrun.partners2.pack.v1</span></td><td>What you ticked on a partner’s hand-over pack. Never sent.</td></tr>
+            <tr><td><span class="code">trialrun.pilotsurveys.v1</span></td><td>Pilot only: your survey answers while you fill them in, until they are sent.</td></tr>
+            <tr><td><span class="code">trialrun.offline.v1</span></td><td>Shared live trials only: notes about what changed while your phone was offline, and the last 100 actions this phone sent.</td></tr>
+            <tr><td><span class="code">trialrun.experiments.v1</span></td><td>Only while usage statistics are on: which version of a screen you were given when we test changes.</td></tr>
+            <tr><td><span class="code">trialrun.flags.remote.v1</span></td><td>The last copy of the file that can switch features off.</td></tr>
+            <tr><td><span class="code">trialrun.rating.v1</span></td><td>iPhone and Android apps only: how many times the app was opened, when it was first opened and when it last asked to show the rating box.</td></tr>
+            <tr><td><span class="code">trialrun.podcasts.v1</span>, <span class="code">trialrun.video.v1</span>, <span class="code">trialrun.sound.v1</span></td><td>Your place in each podcast episode and its speed; your video caption setting; your sound settings.</td></tr>
+            <tr><td><span class="code">trialrun.me.v1</span>, <span class="code">trialrun.status.v1</span>, <span class="code">trialrun.simtab.v1</span></td><td>Which parts of Me are open; which service notice you closed; which browser tab is running the simulation.</td></tr>
             <tr><td>Offline copy (service worker)</td><td>The app’s own files, pictures and sounds, so it works offline.</td></tr>
-            <tr><td>Session storage</td><td>Short-lived settings for this tab, deleted when you close it.</td></tr>
+            <tr><td>Session storage</td><td>Short-lived settings for this tab, deleted when you close it: for example the first usage statistics steps held until you answer (<span class="code">trialrun.analytics.held.v1</span>, at most an hour), a reward code from a link while you sign in (<span class="code">trialrun.backer.code</span>), and where to put the focus after the page reloads.</td></tr>
           </tbody>
         </table>
       </div>
@@ -437,7 +641,8 @@
 
       <h2 id="marketing">10. Emails and marketing</h2>
       <ul>
-        <li><b>Service emails</b> (confirming your email address, welcome, certificate issued) are about things you did. They never contain offers.</li>
+        <li><b>Service emails</b> (confirming your email address, welcome, certificate issued, your Kickstarter reward code, the acknowledgement of a withdrawal) are about things you did. They never contain offers.</li>
+        <li><b>Emails you ask for</b> (when switched on): course emails about the steps you reached, and an email when a check-in is due. Each has its own switch and a one-click link to stop it.</li>
         <li><b>Reminders</b>: if you stop part-way through the course, we may send up to three emails to help you carry on, at most once each. They stop when you pass or turn them off.</li>
         <li><b>Marketing</b> (news, tips and offers, such as “your puppy misses you”): only if you ticked the box saying “Yes, send me occasional emails with news, tips and offers from Pawprentice. I can unsubscribe at any time.” If you ticked it on the waitlist, it only counts once you confirm your email address.</li>
         <li><b>Invitations</b>: someone in your household, or a partner organisation you are in touch with, may ask us to email you an invitation once. You can ask us never to email you again with one click.</li>
@@ -447,9 +652,10 @@
       <!-- LEGAL P06 and P07 (again): reminders and invitations under PECR; for Germany and Austria, prior express consent (UWG § 7) and the double opt-in. -->
 
       <h2 id="children">11. Children</h2>
-      <p>Pawprentice is for adults. You must be 18 or over to join the waitlist, create an account or use meet-ups. Meet-ups are only for adults, and everyone at a meet-up must be 18 or over.</p>
+      <p>Pawprentice is for adults. You must be 18 or over to join the waitlist, create an account, use meet-ups, ask in the expert Q&amp;A or agree to research use. Meet-ups are only for adults, and everyone at a meet-up must be 18 or over.</p>
       <p>Using the course in a browser or the app without signing up: <span class="ph">[Owner: decide the minimum age, for example “Younger people are welcome to try the course with a parent or carer, without signing up”, or 13+, or 18+ only]</span>.</p>
       <p>If we learn that someone under 18 has an account or is on the waitlist, we will delete their details.</p>
+      <!-- LEGAL P180: children and the minimum age, again: the 18+ ticks are self-declared (no date of birth is asked), the course itself can be used without an account by anyone, and the store listings target 18+. -->
       <!-- LEGAL P20: Minimum age for using the course without an account; whether the ICO Children's code applies (is the service likely to be accessed by children? a cartoon puppy may appeal to them); the store listing's 18+ target audience; and Online Safety Act children's access assessment for meet-ups. -->
 
       <h2 id="security">12. Security</h2>
