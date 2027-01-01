@@ -87,7 +87,7 @@ jobs:
           node scripts/answer-key.mjs --check
           node scripts/version.mjs --check
           node scripts/seo-pages.mjs --check   # search pages (www/guides/) and robots.txt match content and config.js seo (docs/seo.md)
-          node scripts/site-pages.mjs --check   # the public website (www/site/) matches brand.json, content and config.js, and its pictures are current (docs/site.md)
+          node scripts/site-pages.mjs --check   # the public website (www/site/, with its German and Welsh pages in site/de/ and site/cy/) matches brand.json, content, site-settings.json and config.js (siteLangs too), and its pictures are current (docs/site.md, docs/sitelangs.md)
           node scripts/podcast-feed.mjs --check   # the podcast feed: valid, current, and absent while unpublished
           node scripts/byhand/guide.mjs --check   # docs/launch-by-hand.md matches brand.json, prices and the sign-in emails
       - name: Content review (coverage per area; approvals match the review log; launch gate when launchMode is on)
@@ -458,6 +458,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/paylinks.js
       - name: The game's bigger room (bigRoom flag off and on, with wideLayouts; nothing fetched with it off, on a phone in portrait or at 320 px, the watcher bringing it in when a foldable opens mid-game; two rooms side by side and the panel beside from 900 px, larger targets, keys on hover and focus; the same seed plays the same with it on and off; resizing mid-game without a redraw; light, dark, forced colours, reduced motion, axe, de and cy; docs/bigroom.md)
         run: bash scripts/ci-test.sh tests/bigroom.js
+      - name: The website in German and Welsh (siteLangs flag off and on; off - the English pages byte for byte as the English-only generator writes them, no link, hreflang or sitemap entry for site/de/ and site/cy/, noindex, the draft translation notice in the language and English; on - hreflang en, de, cy and x-default, the footer's language links, indexing as the English pages, the notice until site-settings.json marks a language reviewed; placeholders, links and figures intact, no English left; every page at 320, 390 and 1000 px, axe light and dark, keyboard; docs/sitelangs.md)
+        run: bash scripts/ci-test.sh tests/sitelangs.js
 
   a11y:
     name: Accessibility, WCAG 2.2 AA (part ${{ matrix.shard }} of 8)
