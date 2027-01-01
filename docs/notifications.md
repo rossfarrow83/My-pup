@@ -130,6 +130,11 @@ Nothing below is needed for the flag-off app, the website, or the CI builds.
 6. **Store and legal.** docs/store-review.md section 9 (privacy label and data safety answers in the business repo);
    docs/legal-review-list.md P62 and P63.
 
+**Proven locally, and the order to switch on:** `docs/switch-on-accounts.md` (steps 4 and 5, with the table of what
+the owner must add for real push and when). The integration journey `notifications` (`tests/integration/`) runs the
+push Worker in Miniflare against a local Supabase: it reminds the person on duty through APNs, FCM and Web Push
+stand-ins that check the ES256 and RS256 signatures and decrypt the Web Push message with the browser's own keys.
+
 ## Testing on real devices
 
 - **iPhone** (use a real device; the Simulator only receives push on an Apple silicon Mac with iOS 16 or later): build from Xcode

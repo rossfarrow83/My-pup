@@ -14,6 +14,10 @@ proxy): `npm run provision:all -- --domain trialrun.example --dry-run` and `docs
 payments and email Workers, Resend and the Stripe prices in one go. They record migrations in the same table as
 `setup:supabase`, so either route can be used next time.
 
+**Launching by hand instead** (the owner makes the Supabase project in the dashboard and sends only its address and
+public key): `docs/launch-by-hand.md`, then `docs/switch-on-accounts.md` for accounts, progress across devices,
+households and reminders, in that order.
+
 ## Before you start (once)
 
 Open **Terminal** on the Mac, go to the project folder (`cd` to it) and run `npm ci`. You need Node.js 22 or later and

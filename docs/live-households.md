@@ -241,6 +241,8 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
 2. Run `npm run sw` if `www/` files changed, as usual.
 3. Update `privacy.html` (see Privacy above).
 
+The order to switch these on, with the dashboard clicks and the checks after each: `docs/switch-on-accounts.md`.
+
 ## Tests
 
 - `node tests/live-households.js`: two browser contexts (two members) against a stubbed Realtime and Supabase
@@ -250,6 +252,8 @@ and logs the counts without sending; `"on"` sends. Setting it back to `"off"` an
   is a kitten trial).
 - `node --test tests/live-cloud.test.js`: `TRCloud`'s live calls and error codes.
 - `bash supabase/tests/run.sh` (as a PostgreSQL superuser): `live_check.sql`, in its own fresh database.
+- `tests/integration/journeys.mjs`, journeys `live` and `notifications`: a real local Supabase with Realtime, and
+  the push Worker in Miniflare sending to APNs, FCM and Web Push stand-ins (`tests/integration/README.md`).
 - `cd worker/push && npm test`: who is reminded and when, the Web Push encryption against RFC 8291's example,
   VAPID, the Worker run against a fake database and push services, and the APNs and FCM adapters against fakes.
 
