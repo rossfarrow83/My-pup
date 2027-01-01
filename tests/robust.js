@@ -765,7 +765,7 @@ async function snack(p, k) {
        only), own (the progress, features/robust.js), lock (the simulation, features/simui/tablock.js) or library (the
        sign-in, which the Supabase library shares between tabs itself). A new key fails here until it is added. */
     const KEYS = {
-      'trialrun.v1': 'own', 'trialrun.v1.unreadable': 'read', 'trialrun.v1.backup': 'read', 'trialrun.v1.changedAt': 'read', 'trialrun.auth': 'library',
+      'trialrun.v1': 'own', 'trialrun.v1.unreadable': 'read', 'trialrun.v1.backup': 'read', 'trialrun.v1.changedAt': 'read', 'trialrun.v1.syncedAt': 'read', 'trialrun.auth': 'library',
       'trialrun.simtab.v1': 'lock', 'trialrun.companion.v1': 'merge', 'trialrun.pilot.v1': 'merge', 'trialrun.pay.v1': 'merge', 'trialrun.live.v1': 'merge',
       'trialrun.checkins.v1': 'take over', 'trialrun.lifecycle.v1': 'take over', 'trialrun.me.v1': 'take over', 'trialrun.notify.v1': 'take over',
       'trialrun.offline.v1': 'take over', 'trialrun.pilotsurveys.v1': 'take over', 'trialrun.podcasts.v1': 'take over', 'trialrun.rating.v1': 'take over',

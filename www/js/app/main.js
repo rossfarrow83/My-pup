@@ -350,6 +350,11 @@ later(() => flags.flag("payments") === true && flags.flag("paymentLinks") === tr
 later(() => on("bigRoom")() && on("wideLayouts")(), "bigRoom", () => import("./features/bigroom/index.js"), { after: true, css: "bigroom", media: "(min-width: 56.25em)" });
 later(() => on("bigRoom")() && on("wideLayouts")(), "bigRoomWatch", () => import("./features/bigroom/watch.js"), { after: true, media: "not all and (min-width: 56.25em)" });
 
+/* progress follows a person between devices while each is open: catching up when the app comes back into view, and
+   another device's newer progress put together with this one's before an upload (deviceSync flag, with accounts;
+   docs/device-sync.md). After the first screen; it does nothing unless accounts are on and someone is signed in. */
+later(on("deviceSync"), "deviceSync", () => import("./features/devicesync/index.js"), { after: true });
+
 /* fetch hints: modules imported only further down the tree, listed here so they are fetched with main.js's own
    imports instead of a round trip later (tests/structure.js checks that nothing the first screen needs is left out).
    Last, so the order modules run in is unchanged. */

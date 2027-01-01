@@ -625,6 +625,22 @@ its capital: „Wohnzimmer, nebenan“).
 | `bigroom.key.arrows` | Up and down arrows | Pfeiltasten nach oben und unten | Saethau i fyny ac i lawr |
 | `bigroom.pup` | Go to the puppy and hear how it is | Zum Welpen gehen und hören, wie es ihm geht | Mynd at y ci bach a chlywed sut mae e |
 
+### Progress between devices (`deviceSync` flag, January 2027)
+
+Two toasts for progress that follows a person between phone, tablet and computer while each is open, behind the
+`deviceSync` flag (off as shipped; `docs/device-sync.md`), in `strings-devicesync.json`. All German and Welsh texts
+are **drafts that need native review**; German uses du, Welsh uses chi, as the rest of the app. "Progress"
+(„Fortschritt“, "cynnydd") and "device" („Gerät“, "dyfais") as on the account screen. None of these texts gives
+health, behaviour, money or legal advice.
+
+**Confirm** in particular that "so nothing is lost" („damit nichts verloren geht“ / "felly does dim yn cael ei golli")
+reads as reassurance, not as a warning.
+
+| Key | English | German | Welsh |
+|---|---|---|---|
+| `devicesync.took_in` | Progress from your other device is shown here too. | Der Fortschritt von deinem anderen Gerät wird jetzt auch hier angezeigt. | Mae’r cynnydd o’ch dyfais arall i’w weld yma hefyd. |
+| `devicesync.merged` | Progress from your other device was added here, so nothing is lost. | Der Fortschritt von deinem anderen Gerät wurde hier hinzugefügt, damit nichts verloren geht. | Mae’r cynnydd o’ch dyfais arall wedi’i ychwanegu yma, felly does dim yn cael ei golli. |
+
 ## Every gap checked, and a checker so they cannot grow (branch `feat/i18n-gaps`, December 2026)
 
 A plain key-by-key comparison of `content/en/` with `content/de/` and `content/cy/` lists thousands of "missing"

@@ -74,6 +74,7 @@ const DEFAULTS = {
   bigRoom: false,        // with wideLayouts: the game's bigger room from 900 px (docs/bigroom.md)
   siteLangs: false,      // website only (docs/sitelangs.md)
   lifeEvents3: false,    // 2 more draft life events (a holiday, a new baby), with lifeEvents (docs/life-events.md)
+  deviceSync: false,     // with accounts: progress follows a person between phone, tablet and computer while each is open (docs/device-sync.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

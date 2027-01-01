@@ -130,6 +130,11 @@
   var pushTimer = null;
   var firstQueuedAt = null;  // when the oldest waiting change was queued
   var uploading = Promise.resolve();
+  // Progress following a person between devices (deviceSync flag, features/devicesync): both stay null unless that
+  // module sets them, and then nothing below changes. uploadGuard(state) runs just before each upload and may give
+  // back another state to upload instead (this device's copy merged with a newer one from another device);
+  // uploaded(updated_at) hears of each upload that worked.
+  var uploadGuard = null, uploaded = null;
 
   /* ---------- Small helpers ---------- */
 
@@ -510,7 +515,15 @@
     var job = pending; pending = null;
     if (!job) return { ok: true };
     // One upload at a time, in order, so an older copy can never land after a newer one.
-    var run = uploading.then(function () { return uploadNow(job.state); });
+    var run = uploading.then(async function () {
+      var state = job.state;
+      if (uploadGuard) {
+        try { var g = await uploadGuard(state); if (g && typeof g === "object" && !Array.isArray(g)) state = cleanState(g); } catch (e) { /* upload this device's copy as before */ }
+      }
+      var r = await uploadNow(state);
+      if (r.ok && uploaded) { try { uploaded(r.updated_at); } catch (e) { /* only a listener */ } }
+      return r;
+    });
     uploading = run.catch(function () {});
     var result = await run;
     // No connection, or the server had a problem: keep the latest copy and try again when the device is back online.
@@ -1512,6 +1525,8 @@
     pushProgress: pushProgress,
     pullProgress: pullProgress,
     mergeOnFirstSignIn: mergeOnFirstSignIn,
+    // deviceSync flag only (features/devicesync/index.js): set the upload guard and the upload listener (null: none).
+    setSyncHooks: function (guard, onUploaded) { uploadGuard = typeof guard === "function" ? guard : null; uploaded = typeof onUploaded === "function" ? onUploaded : null; },
     createHousehold: createHousehold,
     createInvite: createInvite,
     acceptInvite: acceptInvite,

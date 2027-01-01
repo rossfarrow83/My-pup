@@ -210,6 +210,8 @@ jobs:
         run: bash scripts/ci-test.sh tests/weekend-challenge.js
       - name: Two more life events (lifeEvents3 flag, off as shipped - nothing of it fetched, with or without lifeEvents2; with lifeEvents off nothing either; not before the Road; the holiday and the new baby after the others on the set-up list; each handled well with every best answer, the baby handled poorly, in the practice room; keyboard, 320 px, dark, axe, German and Welsh)
         run: bash scripts/ci-test.sh tests/life-events3.js
+      - name: Progress follows a person between devices while each is open (deviceSync flag, off as shipped - nothing fetched, no upload hook, nothing read; on - catching up when the app comes back into view without a reload, the screen kept, a toast; an older device's upload puts the two together first; the local-help area stays on the phone; signed out nothing read; 320 px, light and dark, reduced motion, axe, German and Welsh; stand-in accounts service)
+        run: node --test tests/device-sync.test.mjs && bash scripts/ci-test.sh tests/device-sync.js
 
   app2:
     name: App, pages and accounts (part 2 of 6)
@@ -499,7 +501,7 @@ jobs:
     # tests/integration/README.md: Supabase CLI in Docker (migrations + test seed), the payments, ask and email Workers
     # with Stripe, Anthropic and the email provider stubbed, and the journeys from sign-in to account deletion.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50   # two runs: as provisioned, then the launch by hand
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -516,8 +518,10 @@ jobs:
           npm ci --no-audit --no-fund
           npm ci --prefix tests/integration --no-audit --no-fund
           (cd tests/integration && npx playwright install --with-deps chromium)
-      - name: Journeys against the local stack (sign-in by emailed code, sync, households, live trial, marking and certificates, payments webhooks, pilot, backers, export and delete)
+      - name: Journeys against the local stack (sign-in by emailed code, sync, progress between a phone and a computer, households, live trial, reminders through the push Worker, marking and certificates, payments webhooks, pilot, backers, export and delete)
         run: bash tests/integration/run.sh
+      - name: The launch by hand on a fresh local stack (dist/supabase-all-in-one.sql pasted as the SQL Editor runs it, twice; connect:supabase --local; Confirm email on; the journeys without Workers in the app)
+        run: IT_BYHAND=1 bash tests/integration/run.sh
       - name: Screenshots of the pages at each failure
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

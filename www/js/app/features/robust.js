@@ -50,7 +50,8 @@ function redraw() {
   if (!typing) render();
 }
 setTabRedraw(redraw);
-export function takeOver(raw) {
+/* opts.quiet: no "another tab" toast (features/devicesync, which says where the progress came from itself) */
+export function takeOver(raw, opts = {}) {
   let d = null;
   try { d = JSON.parse(raw); } catch (e) { return false; }
   if (!d || typeof d !== "object" || d.v !== 1) return false;
@@ -62,7 +63,7 @@ export function takeOver(raw) {
   for (const fn of KEEP_OWN) { try { fn(next, S); } catch (e) { /* keep the other tab's */ } }
   setS(next);
   redraw();
-  if (document.hidden) missed = true; else tellTabs();
+  if (!opts.quiet) { if (document.hidden) missed = true; else tellTabs(); }
   return true;
 }
 onBoot(() => {

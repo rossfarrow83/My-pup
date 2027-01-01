@@ -75,6 +75,7 @@ export const REMOTE_POLICY = {
   bigRoom:        { off: true,  on: false },                      // docs/bigroom.md
   siteLangs:      { off: true,  on: false },                      // docs/sitelangs.md (read when the website is built)
   lifeEvents3:    { off: true,  on: false },                      // docs/life-events.md (HOLD-FOR-REVIEW)
+  deviceSync:     { off: true,  on: false },                      // progress between devices: a release decides; remotely only off (docs/device-sync.md)
   pilotSurveys:   { off: true,  on: false },                      // pilot surveys: a release decides, after the legal review (docs/pilot-surveys.md); remotely only off                      // the launch kit: a release decides, after the legal review (docs/launch-kit.md); remotely only off
 };
 
