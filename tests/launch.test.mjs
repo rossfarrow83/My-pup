@@ -210,7 +210,8 @@ test("--index-drafts site: the website's six pages become indexable, the guides 
   let r = launch("--domain", DOMAIN, "--index-drafts", "site");
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(read("www/config.js"), /seo: \{ publish: true, includeDrafts: false, siteDrafts: true, launched: true,/);
-  for (const f of htmlUnder(path.join(COPY, "www"), "site")) assert.equal(robotsOf(read("www/" + f)), "index, follow", f);
+  /* the German and Welsh pages stay noindex while config.js flags.siteLangs is off (docs/sitelangs.md) */
+  for (const f of htmlUnder(path.join(COPY, "www"), "site")) assert.equal(robotsOf(read("www/" + f)), /^site\/(de|cy)\//.test(f) ? "noindex, nofollow" : "index, follow", f);
   assert.equal([...read("www/site/sitemap.xml").matchAll(/<url>/g)].length, 6);
   for (const f of htmlUnder(path.join(COPY, "www"), "guides")) assert.equal(robotsOf(read("www/" + f)), "noindex, nofollow", f);
   r = launch("--domain", DOMAIN);
