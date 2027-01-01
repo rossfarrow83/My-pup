@@ -240,7 +240,16 @@ Resolves once loaded (or failed, logged: unstyled beats not at all); loadLater()
 single-file build has it inline (<style data-css>).
 ```
 
-Above `export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {} } `:
+Above `export const drawsNow = (v) => opened !== null && screensIn && !rest.some((x) => x.views.includes(v));`:
+
+```text
+screenFirst (docs/screenfirst.md): whether the screen v can be drawn while the modules marked after are still on
+their way: the flag is on, the course's screens and their content came before the first screen, and none of the
+modules still to come is one it needs (later(..., { views })). Always false with the flag off, so every screen but the
+Road and the first run waits for them, as before.
+```
+
+Above `export async function loadLater(M, { now, screensNow = () => false, prefetch = () => {}, screen } `:
 
 ```text
 Before the first screen: loads the modules wanted that are not marked after, adds them to M and to window.TR, and
@@ -248,6 +257,9 @@ resolves with them (earlyLoaded too). prefetch(names) is given the content they 
 (core/content.js prefetchContent). now(), asked once they have run, true: the after ones too, straight away.
 The course's screens ({ screen: true }) count as after, unless screensNow() is true or a module wanted before the
 first screen imports one of them (core/lazy-files.js screens).
+screen(), given by main.js only with the screenFirst flag on (docs/screenfirst.md): the course's screen this page load
+opens on, or "". With one, the course's screens come first too, and so do the modules marked after whose views list
+it, after the others (in their order, as they would have come).
 ```
 
 ## www/js/app/core/registry.js
@@ -419,6 +431,8 @@ While the flag-gated modules that load after the first screen are on their way (
 the first run are drawn: every other screen may hold a card, a view or a lock from one of them. Any other screen
 shows this instead (the top and tabs in place, a heading for focusView() and a status line), and main.js draws it
 again once they have run. A screen one of them adds is not known yet, so it is not sent back to the Road.
+With the screenFirst flag on (docs/screenfirst.md), a registered screen is drawn at once when core/lazy.js drawsNow()
+says what it needs is in; main.js draws it again once the rest is in (catchUp).
 ```
 
 ## www/js/app/core/state.js
@@ -867,6 +881,16 @@ content, and the simulation's skills evidence (which waits for them too);
 the rest of the simulation, and the flag-gated modules marked { after: true }, load after the first screen. Opening
 on a link (#name=value) or on a screen none of the modules so far has, they all run first: the link or screen may be
 one of theirs.
+```
+
+Above `const SCREENS = ["trial", "learn", "test", "pass", "me", "local", "rweek"];`:
+
+```text
+screenFirst (docs/screenfirst.md): a page load opening on one of these screens, by its address or (no address) the one
+it last showed, loads the course's screens and what that one needs (later(..., { views })) before it, the rest after
+it (core/lazy.js loadLater's screen). Once the rest is in, the screen drawn before it is drawn again with them
+(catchUp: where it was scrolled to, focus kept by render()). With the flag off none of this runs: such a page load
+loads every module first (linkFirst), or the screens first and then the loading state (screensNow), as before.
 ```
 
 ## www/js/ask.js
