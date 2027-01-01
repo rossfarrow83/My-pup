@@ -372,6 +372,10 @@ Job logs can be read with `gh run view <run id> -R rossfarrow83/My-pup --log-fai
   the system's temporary folder. Locally it had run on a feature branch, which the rule allows.
 - **Demo, "bigtext" at 390 px** (the game's clock runs on, so the bar can be a moment's or a walk's with no More to
   fold): the check now wants the bar folded wherever it has a More.
+- **Store screenshots, German Android phone, the game "mid-day":** once on GitHub the puppy counted as off screen
+  with the bar on screen (3 of 3 passes here). The puppy's whole box was measured; a pose reaching above the room's
+  top edge is clipped by the room, so it now counts by the part the room shows, and the message gives the puppy's,
+  room's and bar's positions if it fails again.
 
 ## Manual step: the database load test (not in CI)
 

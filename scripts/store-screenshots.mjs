@@ -128,7 +128,12 @@ async function simMidDay(page) {
   const seen = await page.evaluate(() => {
     const top = () => { const v = document.querySelector("#view"); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
     const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; };
-    const look = () => ({ pup: inView(document.getElementById("sim-pup")), bar: inView(document.getElementById("sim-bar")), acts: document.querySelectorAll("#sim-bar [data-sim-act]").length });
+    /* the puppy as drawn: clipped by the room (overflow hidden), so a pose that reaches above the room's top edge (a
+       jump, a stretch) counts by what shows, not by its whole box (seen once on GitHub: German, Android phone) */
+    const pupShown = () => { const p = document.getElementById("sim-pup"), sc = document.getElementById("sim-scene"); if (!p || !sc) return false;
+      const a = p.getBoundingClientRect(), b = sc.getBoundingClientRect(); const top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
+      return a.width > 0 && bottom - top >= Math.min(40, a.height) && top >= 0 && bottom <= innerHeight + 1; };
+    const look = () => ({ pup: pupShown(), bar: inView(document.getElementById("sim-bar")), acts: document.querySelectorAll("#sim-bar [data-sim-act]").length });
     top();
     let s = look();
     if (!(s.pup && s.bar)) { const st = document.getElementById("sim-status") || document.getElementById("sim-scene"); if (st) st.scrollIntoView({ block: "start" }); s = look(); }
@@ -137,6 +142,8 @@ async function simMidDay(page) {
        bottom of the screen, with the room above it. */
     const end = () => { const b = document.getElementById("sim-bar"); if (b) b.scrollIntoView({ block: "end" }); return look(); };
     if (!(s.pup && s.bar)) s = end();
+    if (!(s.pup && s.bar)) { const r = (id) => { const e = document.getElementById(id); if (!e) return null; const b = e.getBoundingClientRect(); return [b.top, b.bottom, b.width].map(Math.round); };
+      s.at = { pup: r("sim-pup"), scene: r("sim-scene"), bar: r("sim-bar"), h: innerHeight }; }
     return s;
   });
   if (!seen.pup || !seen.bar || !seen.acts) return "the puppy and the action bar are not both on screen " + JSON.stringify(seen);
