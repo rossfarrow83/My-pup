@@ -1,7 +1,7 @@
 {
   "type": "site",
   "version": 1,
-  "about": "Drafft (cyfieithiad gyda chymorth peiriant, Rhagfyr 2026; i’w wirio gan siaradwr Cymraeg; docs/i18n/welsh.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. The pages are still built in English only (scripts/site-pages.mjs writes no Welsh pages yet; docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "about": "Drafft (cyfieithiad gyda chymorth peiriant, Rhagfyr 2026; i’w wirio gan siaradwr Cymraeg; docs/i18n/welsh.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. scripts/site-pages.mjs writes the Welsh pages to site/cy/; they are public only with config.js flags.siteLangs and carry a draft notice until the language is marked reviewed (docs/sitelangs.md). tagline is the brand.json tagline in this language, for the German and Welsh pages (the English item must stay the same as brand.json tagline, or those pages show the English one). [text](en) links to the same page in English. Every item is advertising copy: the lawyer reviews it against the CAP Code.",
   "items": [
     {
       "id": "skip",
@@ -228,6 +228,111 @@
       "reviewedAt": ""
     },
     {
+      "id": "foot-languages-on",
+      "text": "Mae’r wefan hon ar gael yn Saesneg, Almaeneg a Chymraeg.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-nav-label",
+      "text": "Ieithoedd",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft",
+      "text": "Cyfieithiad drafft, heb ei adolygu eto.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft-more",
+      "text": "Gall rhywfaint o’r geiriad fod yn anghywir neu’n aneglur. [Darllenwch y dudalen hon yn Saesneg](en).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-pilot",
+      "text": "Peilot",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-pilot",
+      "text": "Am ddim tra byddwn ni’n treialu’r porth.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-rescue",
+      "text": "Canolfan achub",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-rescue",
+      "text": "I ganolfannau achub a chanolfannau ailgartrefu.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-breeder",
+      "text": "Bridiwr",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-breeder",
+      "text": "I fridiwr sydd wedi’i gofrestru gyda’i gyngor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-club",
+      "text": "Clwb brid",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-club",
+      "text": "I glwb brid a’i aelodau.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-council",
+      "text": "Cyngor",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-council",
+      "text": "I dîm lles anifeiliaid neu drwyddedu cyngor.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plans-note",
+      "text": "Mae’r prisiau am flwyddyn a dydyn nhw ddim yn cynnwys TAW. Yn ystod y cynllun peilot, gall canolfannau achub ddefnyddio’r cynllun peilot am ddim.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "figures-heading",
       "text": "O ble mae’r rhifau’n dod",
       "status": "draft",
@@ -321,6 +426,13 @@
     {
       "id": "fig-addon",
       "text": "y mis i ychwanegu ail berson",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tagline",
+      "text": "Byw gyda’r ci cyn i chi gael y ci.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

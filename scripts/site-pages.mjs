@@ -29,6 +29,13 @@
    (indexing, as for the guides: with publish off every page is noindex and the sitemap is empty; with it on, a page
    is indexable only when every item it shows is approved, or with seo.includeDrafts, or seo.siteDrafts for these six
    pages alone: npm run launch -- --index-drafts site, docs/launch.md).
+   German and Welsh (docs/sitelangs.md): the same six pages are written to site/de/ and site/cy/ from
+   content/de/site.json and content/cy/site.json (drafts), with the course's German and Welsh titles. config.js
+   flags.siteLangs (off) decides whether they are public: off, nothing in English links to them, they are noindex,
+   out of the sitemap and no hreflang points at them, and the English pages are exactly as before; on, the pages carry
+   hreflang alternates (en, de, cy, x-default), follow the English pages' indexing (seo.publish, above) and the footer
+   links the languages. A "Draft translation, not yet reviewed" notice stays on a language's pages until
+   www/site-settings.json languages.<de|cy>.reviewed is true (with the reviewer's initials and role and the date).
    The pages have no script at all (script-src 'none'), load nothing from another site, and are not in the app's
    offline list (scripts/sw-list.mjs leaves content/<locale>/site.json out; the app never opens them). */
 import crypto from "crypto";
@@ -53,6 +60,34 @@ export const PAGES = [
   { id: "about", file: "about.html", nav: "nav-about", title: "about-title", desc: "about-desc" },
   { id: "faq", file: "faq.html", nav: "nav-faq", title: "faq-title", desc: "faq-desc" }
 ];
+/* The website's other languages (content/<loc>/site.json; docs/sitelangs.md), their hreflang and Open Graph locale. */
+export const LANGS = ["de", "cy"];
+const HREFLANG = { en: "en", de: "de", cy: "cy" };
+const OG_LOCALE = { en: "en_GB", de: "de_DE", cy: "cy_GB" };
+/* The partner plans' names and notes, which the English pages take from the app's own wording (the portal is English
+   only), are site.json items in German and Welsh: portal.plan_name.rescue -> plan-name-rescue. */
+const siteIdOf = (key) => key.replace(/^portal\./, "").replace(/[._]/g, "-");
+
+/* config.js flags.siteLangs (public or hidden) and the reviewers' marks in www/site-settings.json languages. A language
+   is marked reviewed only with who reviewed it (initials and role, as in the content review) and when. */
+/* Who must have reviewed a language before its draft notice goes: a native speaker, and for German also the lawyer
+   (the pages are advertising copy; legal review list P178). Welsh: P179 asks whether a legal review is needed too. */
+export const REVIEW_ROLES = { de: ["native", "legal"], cy: ["native"] };
+export function langSettings(config, settingsFile) {
+  const on = !!(config && config.flags && config.flags.siteLangs === true);
+  const marks = (settingsFile && settingsFile.languages) || {};
+  const reviewed = {};
+  for (const loc of LANGS) {
+    const m = marks[loc] || {};
+    reviewed[loc] = m.reviewed === true;
+    if (!reviewed[loc]) continue;
+    const roles = REVIEW_ROLES[loc] || ["native"];
+    if (!(m.reviewer && L.REVIEWER_RX.test(m.reviewer) && roles.every((r) => m.reviewer.includes("(" + r + ")")) && /^\d{4}-\d{2}-\d{2}$/.test(m.reviewedAt || "")))
+      throw new Error(`site-pages: site-settings.json languages.${loc}.reviewed is true, but reviewer (initials and role, needing ${roles.map((r) => "(" + r + ")").join(" and ")}, e.g. "AB (native), CD (legal)") or reviewedAt (YYYY-MM-DD) is missing (docs/sitelangs.md)`);
+  }
+  return { on, reviewed };
+}
+
 /* Pages of the app's site the wording may link to ([text](join)), relative to www/. */
 const APP_PAGES = { app: "", join: "join.html", privacy: "privacy.html", terms: "terms.html", support: "support.html", verify: "verify.html", apply: "provider-apply.html",
   status: "status.html", security: "security.html", back: "back.html", supporters: "supporters.html", guides: "guides/", portal: "partners/" };
@@ -133,26 +168,65 @@ export async function build(opts = {}) {
   const base = root ? site : site + DIR + "/";
   const flags = config.flags || {};
   const og = ogHash(www, brand);
+  const langs = langSettings(config, settingsFile);
+  /* German and Welsh: their wording, the course's titles in that language and the language's name. The numbers are the
+     English course's (the same course), their sources without the English status note. */
+  const meta = { en: C.meta || { intl: "en-GB", name: "English" } };
+  const LU = { en: U };
+  const locs = ["en"];
+  for (const loc of LANGS) {
+    if (!fs.existsSync(path.join(contentDir, loc, "site.json"))) continue;
+    const r = await L.collect(contentDir, loc);
+    LU[loc] = new Map(r.units.map((u) => [u.ref, u]));
+    meta[loc] = r.content.meta || { intl: loc, name: loc };
+    locs.push(loc);
+  }
+  const status = " (" + ((settingsFile.pricing || {}).status || "launch pricing") + ")";
+  const Fother = Object.fromEntries(Object.entries(F).map(([k, [v, src]]) => [k, [v, src.split(status).join("")]]));
+  const lc = { on: langs.on, reviewed: langs.reviewed, locs, meta, UE: U };
 
-  const render = (page) => renderPage({ page, C, U, strings, F, money, plans, images, brand, config, flags, up, base, seo, checkout });
-  const files = new Map(), pages = [];
-  for (const page of PAGES) {
-    const r = render(page);
+  const render = (page, loc = "en") => renderPage({ page, C, U: LU[loc], strings, F: loc === "en" ? F : Fother, money, plans, images, brand, config, flags, www, loc, lc,
+    up: loc === "en" ? up : "../" + up, here: loc === "en" ? "" : "../", base: loc === "en" ? base : base + loc + "/", siteBase: base, seo, checkout });
+  const files = new Map(), pages = [], langPages = [];
+  const done = [];
+  for (const loc of locs) for (const page of PAGES) {
+    const r = render(page, loc);
     const approved = r.units.every((u) => u.status === "approved");
-    const indexable = seo.publish && (approved || seo.includeDrafts || seo.siteDrafts);
-    const html = r.html.replace("<!--ROBOTS-->", indexable ? "index, follow" : "noindex, nofollow");
-    files.set(pre + page.file, html);
-    pages.push({ id: page.id, path: pre + page.file, url: base + (page.file === "index.html" ? "" : page.file), indexable, approved, units: r.units.map((u) => u.ref), figures: r.figures, title: r.title, links: r.links });
+    /* The German and Welsh pages follow the English ones' indexing only while config.js flags.siteLangs is on. */
+    const indexable = (loc === "en" || langs.on) && seo.publish && (approved || seo.includeDrafts || seo.siteDrafts);
+    const dir = loc === "en" ? pre : pre + loc + "/";
+    const info = { id: page.id, loc, path: dir + page.file, url: base + (loc === "en" ? "" : loc + "/") + (page.file === "index.html" ? "" : page.file), indexable, approved, units: r.units.map((u) => u.ref), figures: r.figures, title: r.title, links: r.links };
+    if (loc !== "en") info.reviewed = langs.reviewed[loc];
+    (loc === "en" ? pages : langPages).push(info);
+    done.push([info, r.html]);
+  }
+  /* hreflang and the other languages' Open Graph locales: only with siteLangs on. From an indexable page, only to the
+     languages whose page is indexable too (as the guides, scripts/seo-pages.mjs); otherwise to every one. */
+  const all = pages.concat(langPages);
+  for (const [info, html] of done) {
+    let alts = [];
+    if (langs.on) {
+      const same = locs.map((l) => all.find((x) => x.id === info.id && x.loc === l));
+      alts = (info.indexable ? same.filter((x) => x.indexable) : same).map((x) => x.loc);
+      if (alts.length < 2) alts = [];
+    }
+    const url = (l) => all.find((x) => x.id === info.id && x.loc === l).url;
+    const links = alts.map((l) => `\n<link rel="alternate" hreflang="${HREFLANG[l]}" href="${esc(url(l))}">`).join("") + (alts.includes("en") ? `\n<link rel="alternate" hreflang="x-default" href="${esc(url("en"))}">` : "");
+    const ogAlts = alts.filter((l) => l !== info.loc).map((l) => `\n<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("");
+    files.set(info.path, html.replace("<!--ROBOTS-->", info.indexable ? "index, follow" : "noindex, nofollow").replace("<!--ALTS-->", links).replace("<!--OGALTS-->", ogAlts));
   }
   files.set(pre + "site.css", css(brand, up));
+  if (locs.length > 1) files.set(pre + "langs.css", langsCss());
   files.set(pre + "img/mark.svg", markSvg(brand));
-  files.set(pre + "sitemap.xml", sitemap(pages.filter((p) => p.indexable)));
-  return { files, pages, seo, site, base, root, og, images };
+  files.set(pre + "sitemap.xml", sitemap(all.filter((p) => p.indexable)));
+  const taglineStale = locs.length > 1 && (U.get("site/tagline") || { item: {} }).item.text !== brand.tagline;
+  return { files, pages, langPages, langs, taglineStale, seo, site, base, root, og, images };
 }
 
 /* The URLs of the pages that may be indexed (scripts/seo-pages.mjs opens robots.txt for them). */
 export async function indexed(opts = {}) {
-  return (await build(opts)).pages.filter((p) => p.indexable).map((p) => p.url);
+  const r = await build(opts);
+  return r.pages.concat(r.langPages).filter((p) => p.indexable).map((p) => p.url);
 }
 
 /* The share picture or a screenshot is missing, or the share picture was drawn from other inputs. */
@@ -176,22 +250,39 @@ function markSvg(brand) {
 }
 
 /* ---------- One page ---------- */
-function renderPage({ page, C, U, strings, F, money, plans, images, brand, config, flags, up, base, seo, checkout }) {
+function renderPage({ page, C, U, strings, F, money, plans, images, brand, config, flags, www, loc = "en", lc, up, here = "", base, siteBase = base, seo, checkout }) {
   const used = new Map(), usedFigures = new Set(), links = [], sources = [];
-  const unit = (ref) => { const u = U.get(ref); if (!u) throw new Error("site-pages: no content item " + ref); used.set(ref, u); return u; };
-  const app = (key) => { const s = strings[key]; if (typeof s !== "string") throw new Error("site-pages: no app wording " + key); return s.replace(/\{brand\}/g, brand.name); };
+  const en = loc === "en";
+  /* The tagline: brand.json's in English; in German and Welsh site.json "tagline", while the English item is still
+     brand.json's tagline (after a new tagline, until the translations are redone, the English one, marked as English). */
+  const taglineOk = !en && (lc.UE.get("site/tagline") || { item: {} }).item.text === brand.tagline;
+  const tagline = en || !taglineOk ? brand.tagline : String(U.get("site/tagline") ? U.get("site/tagline").item.text : brand.tagline);
+  const tagLang = en || taglineOk ? "" : ' lang="en-GB"';
+  const unit = (ref) => { const u = U.get(ref); if (!u) throw new Error(`site-pages: no content item ${ref}${en ? "" : " in " + loc}`); used.set(ref, u); return u; };
+  /* The app's own wording (English only: the portal is English); in German and Welsh the site.json item instead. */
+  const app = (key) => {
+    if (!en) return String(unit("site/" + siteIdOf(key)).item.text).replace(/\{brand\}/g, brand.name);
+    const s = strings[key]; if (typeof s !== "string") throw new Error("site-pages: no app wording " + key); return s.replace(/\{brand\}/g, brand.name);
+  };
+  /* The guides in this language (scripts/seo-pages.mjs writes guides/<loc>/ for the ones fully translated). */
+  const guidesIn = en ? "" : fs.existsSync(path.join(www, "guides", loc, "index.html")) ? loc + "/" : null;
   const href = (key) => {
     const p = PAGES.find((x) => x.id === key);
-    const h = p ? (p.file === "index.html" ? "./" : p.file) : key in APP_PAGES ? up + APP_PAGES[key] : null;
+    let h = p ? (p.file === "index.html" ? "./" : p.file) : key in APP_PAGES ? up + APP_PAGES[key] : null;
+    if (key === "guides" && !en && guidesIn) h += guidesIn;
+    /* [text](en): this page in English (the German and Welsh draft notice) */
+    if (key === "en" && !en) h = "../" + (page.file === "index.html" ? "" : page.file);
     if (h === null) throw new Error("site-pages: unknown link target " + key);
     links.push(h); return h;
   };
   /* A wording item: placeholders filled ({brand}, {tagline}, the figures, vars), escaped, [text](page) made links. */
-  const w = (id, vars = {}) => {
-    const u = unit("site/" + id);
+  const w = (id, vars = {}) => fill(unit("site/" + id), vars);
+  /* The same item in English, beside the German or Welsh (the draft notice); not counted in this page's approval. */
+  const wEn = (id) => { const u = lc.UE.get("site/" + id); if (!u) throw new Error("site-pages: no content item site/" + id); return fill(u, {}); };
+  const fill = (u, vars) => {
     const text = String(u.item.text).replace(/\{(\w+)\}/g, (m, k) => {
       if (k === "brand") return brand.name;
-      if (k === "tagline") return brand.tagline.replace(/\.$/, "");
+      if (k === "tagline") return tagline.replace(/\.$/, "");
       if (k in vars) return vars[k];
       if (k in F) { usedFigures.add(k); return F[k][0]; }
       throw new Error(`site-pages: site.json ${id} has an unknown placeholder {${k}}`);
@@ -214,11 +305,11 @@ ${body}
     const s = (images.shots || {})[id];
     if (!s) return "";
     const cap = w("shot-" + id);
-    return `<figure class="shot${opts.cls || ""}"><div class="phone"><img src="${esc(s.file)}" width="${s.w}" height="${s.h}" alt="${cap}"${opts.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>${opts.nocap ? "" : `<figcaption aria-hidden="true">${cap}</figcaption>`}</figure>`;
+    return `<figure class="shot${opts.cls || ""}"><div class="phone"><img src="${esc(here + s.file)}" width="${s.w}" height="${s.h}" alt="${cap}"${opts.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div>${opts.nocap ? "" : `<figcaption aria-hidden="true">${cap}</figcaption>`}</figure>`;
   };
   const kittensOn = courseOn(config, "cat"), rescueOn = courseOn(config, "rescue"), paid = flags.payments === true;
   const guideLink = (t) => `<li><a href="${href("guides")}${esc(t.slug)}.html">${esc(unit("seo/topics/" + t.id).item.title)}</a></li>`;
-  const guides = TOPICS.filter((t) => courseOn(config, t.course) && U.has("seo/topics/" + t.id));
+  const guides = TOPICS.filter((t) => courseOn(config, t.course) && U.has("seo/topics/" + t.id) && (en || (guidesIn !== null && fs.existsSync(path.join(www, "guides", loc, t.slug + ".html")))));
   const qa = (q, a, level = 2) => `<div class="qa"><h${level}>${w(q)}</h${level}><p>${w(a)}</p></div>`;
   const FAQ = [["q-free", paid ? "a-free-on" : "a-free"], ["q-account", "a-account"], ["q-vets", "a-vets"], ["q-cert", "a-cert"], ["q-where", "a-where"], ["q-family", "a-family"],
     ...(kittensOn && rescueOn ? [] : [["q-species", "a-species"]]), ["q-offline", "a-offline"], ["q-apps", "a-apps"], ["q-data", "a-data"], ["q-partner", "a-partner"], ["q-who", "a-who"]];
@@ -231,11 +322,11 @@ ${body}
     /* The first screen: the headline and the two buttons beside the app's own puppy (img/puppy.svg, from
        scripts/site-images.mjs) on a warm disc, with the plate as a badge. Decoration only: aria-hidden, no text. */
     const pup = images.puppy;
-    const art = pup ? `<div class="hero-art" aria-hidden="true"><div class="disc"></div><img class="pup" src="${esc(pup.file)}" width="${pup.w}" height="${pup.h}" alt="" fetchpriority="high" decoding="async"><svg class="badge" viewBox="3 5 60 60" width="96" height="96" focusable="false">${markInner(brand)}</svg></div>` : shot("day", { eager: true, cls: " hero-shot", nocap: true });
+    const art = pup ? `<div class="hero-art" aria-hidden="true"><div class="disc"></div><img class="pup" src="${esc(here + pup.file)}" width="${pup.w}" height="${pup.h}" alt="" fetchpriority="high" decoding="async"><svg class="badge" viewBox="3 5 60 60" width="96" height="96" focusable="false">${markInner(brand)}</svg></div>` : shot("day", { eager: true, cls: " hero-shot", nocap: true });
     hero = `<div class="hero container">
 <div class="hero-text">
 <p class="kicker"><svg class="mini" viewBox="3 5 60 60" width="22" height="22" aria-hidden="true" focusable="false">${markInner(brand)}</svg>${w("home-kicker")}</p>
-<h1>${esc(brand.tagline)}</h1>
+<h1${tagLang}>${esc(tagline)}</h1>
 <p class="lede">${w("home-lede")}</p>
 <div class="actions">${btn("app", w("cta-try"), " big")}${btn("join", w("cta-waitlist"), " ghost big")}</div>
 <p class="small">${w("home-free-note")}</p>
@@ -341,7 +432,11 @@ ${card(w("p-directory-heading"), `<p>${w("p-directory-text")}</p><p><a href="${h
 <ul>${figs.map((k) => `<li><strong>${esc(F[k][0])}</strong> ${w("fig-" + k)} <span class="src">(${esc(F[k][1])})</span></li>`).join("")}${sources.map(([id, src]) => `<li>${w(id)} <span class="src">(${esc(src)})</span></li>`).join("")}</ul></details></div></div>`);
 
   /* Wording every page carries, shown or not, so a page is approved only when its notices and menu are. */
-  for (const id of ["draft-page", "draft-page-more", "foot-disclaimer", "foot-languages", "figures-heading", "figures-text", "nav-label", "menu", "logo-label", "skip"]) w(id);
+  /* The language links and the draft translation notice: on every German and Welsh page; in English only with siteLangs on. */
+  const langsShown = !en || lc.on;
+  if (taglineOk) w("tagline");
+  const notice = !en && !lc.reviewed[loc];
+  for (const id of ["draft-page", "draft-page-more", "foot-disclaimer", ...(langsShown ? ["foot-languages-on", "lang-nav-label"] : ["foot-languages"]), ...(notice ? ["lang-draft", "lang-draft-more"] : []), "figures-heading", "figures-text", "nav-label", "menu", "logo-label", "skip"]) w(id);
   const units = [...used.values()];
   const approved = units.every((u) => u.status === "approved");
   const title = page.id === "home" ? plain("home-title") : plain(page.title) + " – " + brand.name;
@@ -352,10 +447,17 @@ ${card(w("p-directory-heading"), `<p>${w("p-directory-text")}</p><p><a href="${h
   const foot = (heading, list) => `<div><h2>${heading}</h2><ul>${list.map(([k, id]) => `<li><a href="${href(k)}">${w(id)}</a></li>`).join("")}</ul></div>`;
   /* Slim, but always there and in words: not launched, wording being checked (the page's own approval decides). */
   const banner = approved ? "" : `<div class="draft" role="note"><div class="container"><strong>${w("draft-page")}</strong> <span>${w("draft-page-more")}</span></div></div>`;
-  const ogImage = images.og ? base + OG.file : "";
+  const ogImage = images.og ? siteBase + OG.file : "";
+  /* This page in each language, from here (site/ and site/<loc>/ hold the same files). */
+  const langHref = (l) => (l === loc ? "./" : (en ? "" : "../") + (l === "en" ? "" : l + "/")) + (page.file === "index.html" ? "" : page.file);
+  const langNav = langsShown ? `\n<nav class="langs" aria-label="${w("lang-nav-label")}"><ul>${lc.locs.map((l) => { const m = lc.meta[l]; const lang = esc(m.intl || l);
+    if (l === loc) return `<li><span aria-current="true" lang="${lang}">${esc(m.name || l)}</span></li>`;
+    const h = langHref(l); links.push(h); return `<li><a href="${esc(h)}" hreflang="${HREFLANG[l]}" lang="${lang}">${esc(m.name || l)}</a></li>`; }).join("")}</ul></nav>` : "";
+  /* German and Welsh until a reviewer marks the language reviewed (site-settings.json languages): in the language and in English. */
+  const langDraft = notice ? `\n<div class="langdraft" role="note"><div class="container"><p><strong>${w("lang-draft")}</strong> ${w("lang-draft-more")}</p><p lang="en-GB"><strong>${wEn("lang-draft")}</strong> ${wEn("lang-draft-more")}</p></div></div>` : "";
 
   const html = `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="${esc(lc && lc.meta[loc] ? lc.meta[loc].intl : "en-GB")}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -366,27 +468,27 @@ ${card(w("p-directory-heading"), `<p>${w("p-directory-text")}</p><p><a href="${h
 <meta name="theme-color" content="${esc(brand.colours.dark.paper)}" media="(prefers-color-scheme: dark)">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${esc(canonical)}">
+<link rel="canonical" href="${esc(canonical)}"><!--ALTS-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(brand.name)}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:locale" content="en_GB">${ogImage ? `
+<meta property="og:locale" content="${OG_LOCALE[loc]}"><!--OGALTS-->${ogImage ? `
 <meta property="og:image" content="${esc(ogImage)}">
 <meta property="og:image:width" content="${OG.w}">
 <meta property="og:image:height" content="${OG.h}">
-<meta property="og:image:alt" content="${esc(brand.tagline)}">
+<meta property="og:image:alt" content="${esc(tagline)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${esc(ogImage)}">
-<meta name="twitter:image:alt" content="${esc(brand.tagline)}">` : ""}
-<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<meta name="twitter:image:alt" content="${esc(tagline)}">` : ""}
+<link rel="icon" href="${here}img/mark.svg" type="image/svg+xml">
 <link rel="icon" href="${up}icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="${up}icons/apple-touch-icon.png">
 <link rel="stylesheet" href="${up}css/brand.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="${here}site.css">${langsShown ? `\n<link rel="stylesheet" href="${here}langs.css">` : ""}
 </head>
 <body class="site page-${page.id}">
 <a class="skip" href="#main">${w("skip")}</a>
@@ -399,20 +501,20 @@ ${nav("nav-wide")}
 </div>
 </header>
 <main id="main" tabindex="-1">
-${banner}
+${banner}${langDraft}
 ${hero}
 ${blocks.join("\n")}
 </main>
 <footer class="foot">
 <div class="container">
-<div class="foot-brand"><a class="logo" href="${href("home")}"><svg viewBox="3 5 60 60" width="32" height="32" aria-hidden="true" focusable="false">${markInner(brand)}</svg><span>${esc(brand.name)}</span></a><p>${esc(brand.tagline)}</p></div>
+<div class="foot-brand"><a class="logo" href="${href("home")}"><svg viewBox="3 5 60 60" width="32" height="32" aria-hidden="true" focusable="false">${markInner(brand)}</svg><span>${esc(brand.name)}</span></a><p${tagLang}>${esc(tagline)}</p></div>
 <div class="foot-cols">
 ${foot(w("foot-course"), [["how", "nav-how"], ["pricing", "nav-pricing"], ["guides", "foot-guides"], ["join", "cta-waitlist"], ...(kick ? [["back", "foot-back"], ["supporters", "foot-supporters"]] : [])])}
 ${foot(w("foot-help"), [["faq", "nav-faq"], ["support", "foot-support"], ["status", "foot-status"], ["verify", "foot-verify"], ["partners", "nav-partners"], ["apply", "foot-apply"]])}
 ${foot(w("foot-small"), [["privacy", "foot-privacy"], ["terms", "foot-terms"], ["security", "foot-security"], ["about", "nav-about"]])}
 </div>
 <p class="small">${w("foot-disclaimer")}</p>
-<p class="small">${w("foot-languages")}</p>
+<p class="small">${w(langsShown ? "foot-languages-on" : "foot-languages")}</p>${langNav}
 </div>
 </footer>
 </body>
@@ -620,6 +722,24 @@ details.figures .src { color: var(--muted); font-size: 0.875rem; overflow-wrap: 
 `;
 }
 
+/* The German and Welsh pages' own styles (and the English pages' language links once siteLangs is on), apart from
+   site.css so that the English pages are unchanged while the languages are hidden (docs/sitelangs.md). */
+export function langsCss() {
+  return `/* The website's German and Welsh pages (www/site/de/, www/site/cy/) and its language links. Written by scripts/site-pages.mjs: edit it there, then run npm run site. */
+/* Draft translation notice: in the page's language, then in English, until a reviewer marks the language reviewed */
+.langdraft { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 0.9375rem; line-height: 1.45; }
+.langdraft .container > p { border-left: 6px solid var(--sun); padding-left: 12px; }
+.langdraft .container > p + p { margin-top: 6px; color: var(--muted); }
+.langdraft a { color: var(--green); }
+/* Language links in the footer */
+.foot .langs ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot .langs a, .foot .langs span { display: inline-block; padding: 6px 0; min-height: 24px; }
+.foot .langs span[aria-current] { font-weight: 700; }
+/* Long German and Welsh words break at a hyphen rather than run out of a narrow screen */
+:lang(de) :is(h1, h2, h3, p, li, dt, dd, summary, .btn), :lang(cy) :is(h1, h2, h3, p, li, dt, dd, summary, .btn) { hyphens: auto; overflow-wrap: break-word; }
+`;
+}
+
 /* ---------- Command line ---------- */
 async function main() {
   const args = process.argv.slice(2);
@@ -645,8 +765,11 @@ async function main() {
   const extra = [...have.keys()].filter((f) => !r.files.has(f));
   const img = root ? [] : staleImages(r, out);
   const summary = `${r.pages.length} pages (${r.pages.filter((p) => p.indexable).length} indexable; publish ${r.seo.publish ? "on" : "off"})`;
+  const other = [...new Set(r.langPages.map((p) => p.loc))];
+  const langLine = other.length ? `; ${other.join(" and ")}: ${r.langPages.length} pages, ${r.langs.on ? r.langPages.filter((p) => p.indexable).length + " indexable (siteLangs on)" : "hidden (siteLangs off)"}${other.filter((l) => !r.langs.reviewed[l]).length ? ", draft notice on " + other.filter((l) => !r.langs.reviewed[l]).join(" and ") : ""}` : "";
+  if (r.taglineStale) console.error("site-pages: brand.json's tagline is not content/en/site.json \"tagline\": the German and Welsh pages show the English tagline until site.json tagline is updated in en, de and cy (docs/sitelangs.md).");
   if (check) {
-    if (!stale.length && !extra.length && !img.length) { console.log("Website pages are up to date: " + summary + "."); return; }
+    if (!stale.length && !extra.length && !img.length) { console.log("Website pages are up to date: " + summary + langLine + "."); return; }
     if (stale.length || extra.length) console.error("www/site/ is out of date. Run: npm run site");
     if (stale.length) console.error("  changed or missing: " + stale.join(", "));
     if (extra.length) console.error("  no longer made: " + extra.join(", "));
@@ -660,7 +783,7 @@ async function main() {
     const from = path.join(WWW, DIR, "img"), to = path.join(out, "img");
     if (fs.existsSync(from)) for (const f of fs.readdirSync(from)) if (f !== "mark.svg") fs.copyFileSync(path.join(from, f), path.join(to, f));
   }
-  console.log(`Website pages${root ? " (at the root of " + path.relative(process.cwd(), out) + ", the app under app/)" : ""}: ${summary}; ${stale.length} files written, ${extra.length} removed.`);
+  console.log(`Website pages${root ? " (at the root of " + path.relative(process.cwd(), out) + ", the app under app/)" : ""}: ${summary}; ${stale.length} files written, ${extra.length} removed${langLine}.`);
   if (img.length) console.error("The website's pictures are missing or out of date. Run: npm run site:images\n  " + img.join(", "));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

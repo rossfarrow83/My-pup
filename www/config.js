@@ -168,6 +168,7 @@ window.TR_CONFIG = {
     lifeEvents2: false,
     weekendChallenge: false,
     paymentLinks: false,
-    bigRoom: false
+    bigRoom: false,
+    siteLangs: false   // the website's German and Welsh pages public: hreflang, footer links (docs/sitelangs.md); then npm run site
   }
 };

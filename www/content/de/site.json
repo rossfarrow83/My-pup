@@ -1,7 +1,7 @@
 {
   "type": "site",
   "version": 1,
-  "about": "Entwurf (maschinengestützte Übersetzung, Dezember 2026; muss von einer Muttersprachlerin oder einem Muttersprachler geprüft werden; docs/i18n/glossary-de.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. The pages are still built in English only (scripts/site-pages.mjs writes no German pages yet; docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "about": "Entwurf (maschinengestützte Übersetzung, Dezember 2026; muss von einer Muttersprachlerin oder einem Muttersprachler geprüft werden; docs/i18n/glossary-de.md, docs/i18n/translation-gaps.md). Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. scripts/site-pages.mjs writes the German pages to site/de/; they are public only with config.js flags.siteLangs and carry a draft notice until the language is marked reviewed (docs/sitelangs.md). tagline is the brand.json tagline in this language, for the German and Welsh pages (the English item must stay the same as brand.json tagline, or those pages show the English one). [text](en) links to the same page in English. Every item is advertising copy: the lawyer reviews it against the CAP Code.",
   "items": [
     {
       "id": "skip",
@@ -228,6 +228,111 @@
       "reviewedAt": ""
     },
     {
+      "id": "foot-languages-on",
+      "text": "Diese Website gibt es auf Englisch, Deutsch und Walisisch.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-nav-label",
+      "text": "Sprachen",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft",
+      "text": "Übersetzungsentwurf, noch nicht geprüft.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft-more",
+      "text": "Manche Formulierungen können falsch oder unklar sein. [Diese Seite auf Englisch lesen](en).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-pilot",
+      "text": "Pilotphase",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-pilot",
+      "text": "Kostenlos, solange wir das Portal erproben.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-rescue",
+      "text": "Tierschutzverein",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-rescue",
+      "text": "Für Tierschutzvereine und Tierheime.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-breeder",
+      "text": "Züchter:in",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-breeder",
+      "text": "Für Züchter:innen, die bei ihrer Kommune registriert sind.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-club",
+      "text": "Zuchtverein",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-club",
+      "text": "Für einen Zuchtverein und seine Mitglieder.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-council",
+      "text": "Kommune",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-council",
+      "text": "Für das Tierschutz- oder Genehmigungsteam einer Kommune.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plans-note",
+      "text": "Die Preise gelten für ein Jahr, ohne Mehrwertsteuer. Während der Pilotphase können Tierschutzvereine den Tarif der Pilotphase kostenlos nutzen.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "figures-heading",
       "text": "Woher die Zahlen kommen",
       "status": "draft",
@@ -321,6 +426,13 @@
     {
       "id": "fig-addon",
       "text": "im Monat für eine zweite Person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tagline",
+      "text": "Erst mit dem Hund leben, dann den Hund holen.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

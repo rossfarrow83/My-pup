@@ -54,7 +54,7 @@ test(LAUNCHED ? "launched and up to date: a page is indexable only when approved
     assert.ok(!/<script(?![^>]*application\/ld\+json)/.test(html), f + ": no script");
     assert.match(html, /script-src 'none'/, f + ": the policy allows no script");
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, f + ": one h1");
-    assert.match(html, /<html lang="en-GB">/);
+    assert.match(html, new RegExp(`<html lang="${({ de: "de-DE", cy: "cy-GB" })[(/^site\/(de|cy)\//.exec(f) || [])[1]] || "en-GB"}">`), f);
   }
 });
 
@@ -70,7 +70,8 @@ test("brand-driven: a stand-in brand leaves no Pawprentice anywhere", async () =
   assert.match(home, /<link rel="canonical" href="https:\/\/pets\.example\.test\/site\/">/);
   /* The committed pages: "Pawprentice" only where the brand name goes (it is the name today). */
   const shipped = await S.build();
-  for (const [f, t] of shipped.files) assert.equal(t.split(BRAND.name).join("{brand}"), r.files.get(f).split(STAND_IN.name).join("{brand}").split("Practise first, then decide").join(BRAND.tagline.replace(/\.$/, "")).replace(/#123456/g, BRAND.mark.learner).replace(/https:\/\/pets\.example\.test\//g, BRAND.siteUrl), f + ": differs from the stand-in build only in the brand");
+  /* (the German and Welsh pages show their own tagline, the English one with a stand-in's: tests/sitelangs.js) */
+  for (const [f, t] of shipped.files) if (!/^site\/(de|cy)\//.test(f)) assert.equal(t.split(BRAND.name).join("{brand}"), r.files.get(f).split(STAND_IN.name).join("{brand}").split("Practise first, then decide").join(BRAND.tagline.replace(/\.$/, "")).replace(/#123456/g, BRAND.mark.learner).replace(/https:\/\/pets\.example\.test\//g, BRAND.siteUrl), f + ": differs from the stand-in build only in the brand");
 });
 
 test("the wording states no figure; prices and numbers come from the course's files", async () => {

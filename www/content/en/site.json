@@ -1,7 +1,7 @@
 {
   "type": "site",
   "version": 1,
-  "about": "Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. English only for now: German and Welsh are not written yet (docs/site.md). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
+  "about": "Wording for the public website in www/site/ (scripts/site-pages.mjs, docs/site.md): page titles, headings, buttons, the FAQ and notices. Not loaded by the app. Nothing here may state a figure: numbers come from the course's own files when the pages are built ({lessons}, {stops}, {breeds}, {places}, {days}, {seconds}, {mcTotal}, {mcPass}, {people}, {freeLessons}; {l6} and {l11} are lesson titles) and each page lists where they come from. {brand} and {tagline} come from www/brand.json. [text](page) is a link: page is one of the site's pages (home, how, partners, pricing, about, faq) or app, join, privacy, terms, support. The German and Welsh pages (site/de/, site/cy/) are written from content/de and content/cy, and are public only with config.js flags.siteLangs (docs/sitelangs.md). plan-name-*, plan-about-* and plans-note are the partner plans' names and note on those pages: the English pages use the app's own portal.* wording (strings-partners.json), so keep the two the same. tagline is the brand.json tagline in this language, for the German and Welsh pages (the English item must stay the same as brand.json tagline, or those pages show the English one). [text](en) links to the same page in English (the German and Welsh draft notice). Every item is advertising copy: the lawyer reviews it against the CAP Code.",
   "items": [
     {
       "id": "skip",
@@ -228,6 +228,111 @@
       "reviewedAt": ""
     },
     {
+      "id": "foot-languages-on",
+      "text": "This site is in English, German and Welsh.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-nav-label",
+      "text": "Languages",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft",
+      "text": "Draft translation, not yet reviewed.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "lang-draft-more",
+      "text": "Some wording may be wrong or unclear. [Read this page in English](en).",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-pilot",
+      "text": "Pilot",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-pilot",
+      "text": "Free while we pilot the portal.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-rescue",
+      "text": "Rescue",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-rescue",
+      "text": "For rescues and rehoming centres.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-breeder",
+      "text": "Breeder",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-breeder",
+      "text": "For a breeder registered with their council.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-club",
+      "text": "Breed club",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-club",
+      "text": "For a breed club and its members.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-name-council",
+      "text": "Council",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plan-about-council",
+      "text": "For a council's animal welfare or licensing team.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "plans-note",
+      "text": "Prices are for a year and do not include VAT. During the pilot, rescues may use the pilot plan for free.",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
       "id": "figures-heading",
       "text": "Where the numbers come from",
       "status": "draft",
@@ -321,6 +426,13 @@
     {
       "id": "fig-addon",
       "text": "a month to add a second person",
+      "status": "draft",
+      "reviewer": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "tagline",
+      "text": "Live with the dog before you get the dog.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
