@@ -89,7 +89,7 @@ test("connect:supabase writes exactly supabaseUrl and supabaseAnonKey, masks the
   const text = out.lines.join("\n");
   assert.ok(!text.includes(ANON), "the key is never printed in full");
   for (const want of ["Site URL  https://" + BRAND.domain, "https://" + BRAND.domain + "/**", "https://www." + BRAND.domain + "/**", "http://localhost:5173/**",
-    "\"Confirm email\" on", "Your Example Pets sign-in link", "Confirm your email for Example Pets", "worker/email/auth-templates/magic_link.html", "(check the current"]) {
+    "\"Confirm email\" on", "Your Example Pets sign-in link", "Confirm your email for Example Pets", "worker/email/auth-templates/magic_link.html", "SMTP Settings", "Before inviting anyone else"]) {
     assert.ok(text.includes(want), "prints: " + want);
   }
   /* again: nothing to change */
@@ -122,6 +122,26 @@ test("connect:supabase from the command line: exit 1 and \"Stopped\" for the ser
   assert.match(r.stderr, /Stopped: That key looks like the Supabase service_role key/);
   assert.ok(!(r.stdout + r.stderr).includes(SERVICE));
   assert.equal(fs.readFileSync(path.join(root, "www/config.js"), "utf8"), before);
+});
+
+test("connect:supabase --local: a Supabase on this computer only with --local, and only a loopback address", () => {
+  const LOCAL_ANON = jwt({ iss: "supabase-demo", role: "anon", exp: 4102444800 });
+  assert.deepEqual(checkUrl("http://127.0.0.1:55321/", { local: true }), { url: "http://127.0.0.1:55321", ref: "", local: true });
+  assert.deepEqual(checkUrl("http://localhost:54321", { local: true }), { url: "http://localhost:54321", ref: "", local: true });
+  assert.throws(() => checkUrl("http://127.0.0.1:55321"), (e) => e instanceof Stop && /--local/.test(e.message));
+  for (const bad of ["https://" + REF + ".supabase.co", "http://192.168.1.5:54321", "http://127.0.0.1", "http://localhost:54321/rest/v1", "https://127.0.0.1:54321", "http://user@127.0.0.1:54321"]) {
+    assert.throws(() => checkUrl(bad, { local: true }), Stop, bad);
+  }
+  const root = scratch(), out = lines();
+  const r = connectSupabase({ url: "http://127.0.0.1:55321", key: LOCAL_ANON, local: true }, { root, out });
+  const cfg = parseConfig(fs.readFileSync(path.join(root, "www/config.js"), "utf8"));
+  assert.equal(r.changed, true);
+  assert.equal(cfg.supabaseUrl, "http://127.0.0.1:55321");
+  assert.equal(cfg.supabaseAnonKey, LOCAL_ANON);
+  assert.ok(!out.lines.join("\n").includes(LOCAL_ANON), "the key is masked");
+  assert.ok(!/Redirect URLs/.test(out.lines.join("\n")), "no dashboard steps for a local rehearsal");
+  /* the service_role key is still refused, local or not */
+  assert.throws(() => connectSupabase({ url: "http://127.0.0.1:55321", key: jwt({ role: "service_role" }), local: true }, { root, out: lines() }), Stop);
 });
 
 test("connect:supabase without a domain yet: the GitHub Pages address, and a note to give --domain", () => {

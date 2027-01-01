@@ -11,6 +11,9 @@
      npm run connect:supabase -- --url https://abcdefghijklmnopqrst.supabase.co --key <the anon or publishable key>
      npm run connect:supabase -- --url ... --key ... --domain <your domain>   (until www/brand.json has the domain)
      npm run connect:supabase -- --url ... --key ... --dry-run                    checks and prints, changes nothing
+     npm run connect:supabase -- --local --url http://127.0.0.1:54321 --key ...   a local Supabase (supabase start),
+                                          for rehearsing on this computer (tests/integration, IT_BYHAND=1); only a
+                                          loopback address is taken, and only with --local
    It contacts nothing (no network at all), never prints the key in full, does not commit, and stops on main.
    The public key is made to ship to every browser: row-level security (supabase/migrations) protects the data. */
 import fs from "fs";
@@ -23,10 +26,19 @@ import { CONFIG_REL, readConfig, setConfig, changedLines, secretKind, jwtPayload
 
 const ROTATE = " Do not paste a secret key anywhere else either. If you pasted it into a chat or an email, make a new one in the Supabase dashboard (Project Settings, API Keys) so the old one stops working.";
 
-/* The project's address, or a Stop that says what was wrong. Accepts a trailing slash and spaces. */
-export function checkUrl(raw) {
+/* A local Supabase (the CLI's supabase start) on this computer: http, a loopback address and a port, nothing else. */
+export const LOCAL_URL = /^http:\/\/(127\.0\.0\.1|localhost):([0-9]{2,5})$/;
+
+/* The project's address, or a Stop that says what was wrong. Accepts a trailing slash and spaces. local: also a
+   local Supabase's address (--local), which has no project ref. */
+export function checkUrl(raw, { local = false } = {}) {
   const s = String(raw || "").trim().replace(/\/+$/, "");
   if (!s) throw new Stop("Give the Project URL: --url https://<your project>.supabase.co (Supabase dashboard: Project Settings, Data API or API).");
+  if (LOCAL_URL.test(s)) {
+    if (!local) throw new Stop("\"" + s + "\" is a Supabase on this computer, not the project online. For a local rehearsal add --local; for the site, give https://<ref>.supabase.co. Nothing was changed.");
+    return { url: s, ref: "", local: true };
+  }
+  if (local) throw new Stop("--local takes only a Supabase on this computer: http://127.0.0.1:<port> or http://localhost:<port> (supabase status shows it). Nothing was changed.");
   const dash = /supabase\.com\/dashboard\/project\/([a-z0-9]{20})/.exec(s);
   if (dash) throw new Stop("That is the dashboard's address, not the Project URL. The Project URL for that project is https://" + dash[1] + ".supabase.co");
   if (/^postgres(ql)?:\/\//i.test(s)) throw new Stop("That is a database connection string, not the Project URL, and it may hold the database password: do not paste it anywhere. The Project URL looks like https://<ref>.supabase.co");
@@ -67,8 +79,10 @@ export function dashboardSteps(root, L) {
     "  3. Authentication, Emails (templates):",
     "     Magic Link      subject \"" + mail.mailer_subjects_magic_link + "\", message body: the whole of worker/email/auth-templates/magic_link.html",
     "     Confirm signup  subject \"" + mail.mailer_subjects_confirmation + "\", message body: the whole of worker/email/auth-templates/confirm_signup.html",
-    "  4. For the pilot the built-in email sender is enough. It sends only a few sign-in emails an hour (check the current",
-    "     limit in Authentication, Rate Limits); custom SMTP lifts it later (docs/emails.md, docs/launch-by-hand.md).",
+    "  4. Sign-in emails: Supabase's built-in sender is for trying it yourselves only. It sends a few emails an hour and,",
+    "     when this was written, only to your own Supabase organisation's members (check both in Authentication, Rate",
+    "     Limits and Supabase's SMTP help page). Before inviting anyone else, set up Resend as the sender (Authentication,",
+    "     Emails, SMTP Settings: docs/launch-by-hand.md, \"Sign-in emails for the pilot\"), then raise the email rate limit.",
     "  5. Sign in once on the site, then make yourself the first admin: supabase/README.md, section 10."
   ];
 }
@@ -77,8 +91,19 @@ export function dashboardSteps(root, L) {
 export function connectSupabase(opts = {}, deps = {}) {
   const root = deps.root || REPO;
   const out = deps.out || ((s) => console.log(s));
-  const { url, ref } = checkUrl(opts.url);
+  const { url, ref, local } = checkUrl(opts.url, { local: !!opts.local });
   const { key, type } = checkKey(opts.key, ref);
+  if (local) {
+    /* A rehearsal copy (tests/integration/lib/byhand.mjs): the same checks and the same two lines written, no
+       dashboard steps (the local stack's settings stand in for them). */
+    out("Local Supabase at " + url + ": the " + type + " key (" + mask(key) + ") is a public value; the shapes are right." + (opts.dry ? " DRY RUN: nothing is changed." : ""));
+    const file = path.join(root, CONFIG_REL);
+    const { src } = readConfig(file);
+    const next = setConfig(src, { values: { supabaseUrl: url, supabaseAnonKey: key } });
+    if (next !== src && !opts.dry) { guardBranch(root); fs.writeFileSync(file, next); }
+    for (const l of changedLines(src, next)) out("  " + (opts.dry ? "would  " : "changed") + " " + CONFIG_REL + ": " + l.trim().replace(key, mask(key)));
+    return { url, ref: "", type, changed: next !== src && !opts.dry, local: true };
+  }
   let L = null;
   try { L = launchBrand(root, { domain: opts.domain, dry: opts.dry }, deps); }
   catch (e) { if (!(e instanceof Stop)) throw e; if (opts.domain) throw e; }
@@ -106,10 +131,10 @@ export function connectSupabase(opts = {}, deps = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main(async () => {
     let v;
-    try { v = parseArgs({ options: { url: { type: "string" }, key: { type: "string" }, domain: { type: "string" }, "dry-run": { type: "boolean" }, root: { type: "string" }, help: { type: "boolean", short: "h" } } }).values; }
+    try { v = parseArgs({ options: { url: { type: "string" }, key: { type: "string" }, domain: { type: "string" }, "dry-run": { type: "boolean" }, local: { type: "boolean" }, root: { type: "string" }, help: { type: "boolean", short: "h" } } }).values; }
     catch (e) { console.error(e.message + "\nSee: npm run connect:supabase -- --help"); return 2; }
     if (v.help) { console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("*/")[0].replace(/^#!.*\n\/\* ?/, "")); return 0; }
-    connectSupabase({ url: v.url, key: v.key, domain: v.domain, dry: !!v["dry-run"] }, { root: v.root ? path.resolve(v.root) : REPO });
+    connectSupabase({ url: v.url, key: v.key, domain: v.domain, dry: !!v["dry-run"], local: !!v.local }, { root: v.root ? path.resolve(v.root) : REPO });
     return 0;
   });
 }
