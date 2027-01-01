@@ -200,12 +200,29 @@ The course's screens (the Puppy tab and the hour-by-hour trial, the lessons, the
 later(...) lines too, marked { screen: true }, with a when() that is always true: they used to be imported up front,
 but neither the Road nor the first run draws them. They come first in main.js, and load after the first screen
 like the ones marked after, before those (in their order), unless loadLater's screensNow() says this page load needs
-them before it (a live trial under way, or a page opening on one of their screens) or a flag-gated module wanted
-before it imports one (core/lazy-files.js "screens"): then they run first of all, before the other modules wanted
-then, as they did when they were imported up front. Either way they run in the order main.js lists them. Only the
-kitten course's modules and the rescue course's trial still import one (their page loads need the screens at once);
-the other flag-gated modules reach them through features/screens-ext.js (core/registry.js, "The course's screens", below),
-so with every flag on the screens still load after the Road.
+them before it (a live trial under way, the puppy's or the kitten's, or a page opening on one of their screens) or a
+flag-gated module wanted before it imports one (core/lazy-files.js "screens"): then they run first of all, before the
+other modules wanted then, as they did when they were imported up front. Either way they run in the order main.js
+lists them. No flag-gated module wanted before the first screen imports one now (tests/structure.js checks
+core/lazy-files.js): they reach them through features/screens-ext.js (core/registry.js, "The course's screens",
+below), so with every flag on the screens still load after the Road.
+
+The kitten and rescue courses' own screens are { screen: true } lines too, in their place further down, wanted only on
+their course's page load (when() catsSpecies.catMode, rescuePage): the Kitten tab and its trial, the kitten's
+certificate and its live trial's reminders (cats/room.js, trial.js, cert.js, reminders.js), and the rescue course's
+quick trial (rescue/trial.js). They used to be ordinary lines, and as they import the puppy's screens (which they
+extend or replace), every kitten or rescue page load brought all the screens in before the Road. Now they load with
+the puppy's, after the Road or before it, in the same order as before either way. What the kitten's Road needs from
+them is the kitten's state (catState(), put right before every render at order 2, first of all, as the Kitten tab's
+hook did): that is cats/state.js, a line of its own before the first screen, which cats/trial.js re-exports; the
+kitten's road items, badges and skills were already in cats/games.js. The puppy content files the screens ask for
+(the lessons' cards, the hazards, the games...) now come after the Road, after the kitten and rescue courses' content
+filters (cats/course.js, rescue/track.js) have swapped their own versions in and put the puppy files back at boot: so
+a puppy file first asked for after boot is handed to the modules that asked for it as the course's version (or, for
+the rescue course's reworded files, reworded), and put back once they have had it, as at start-up. A page load that
+opens on one of their screens by its address (#me, #learn) brings everything in before the first screen (linkFirst,
+as on a puppy page), so art2/adult.js, which chose the grey muzzle's art from S as it ran, chooses it just before the
+first render when S is not set yet. (January 2027; measured in tests/perf.js, "The kitten and rescue courses".)
 
 earlyLoaded resolves once the modules before the first screen have run (the simulation's skills evidence waits for
 it). laterLoaded resolves once every wanted module has run, the after ones too: the simulation

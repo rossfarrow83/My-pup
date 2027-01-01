@@ -44,7 +44,7 @@ export const RESCUE_FILES = { lessons: "rescue-lessons", "check-questions": "res
 const REWORD = ["hazards", "reading-clips", "game-food", "game-walk"];
 const FROM = {}; for (const [k, v] of Object.entries(RESCUE_FILES)) FROM[v] = k;
 const ORIGINAL = {};
-let worded = false;
+let worded = false, booted = false;
 
 /* Puppy words as dog words, per language. A wording key with its own rescue version (rescue.over.<key>) uses that. */
 const DE_GEN = "des|eines|deines|meines|Ihres|seines|ihres|unseres";
@@ -90,11 +90,16 @@ if (rescueMode) {
     const x = FROM[name];
     if (x) { ORIGINAL[x] = CONTENT[x]; CONTENT[x] = data; return undefined; }
     if (name === "rescue-places" && CONTENT.places) { ORIGINAL.places = CONTENT.places; CONTENT.places = withRescuePlaces(CONTENT.places, data); return undefined; }
+    /* a puppy file first asked for after the first screen (the course's screens load after the Road): the modules
+       that asked for it get the rescue version (in since start-up) or the reworded file, then it is put back */
+    const later = booted && (REWORD.includes(name) || (RESCUE_FILES[name] && CONTENT[RESCUE_FILES[name]]));
+    if (later) Promise.resolve().then(() => { CONTENT[name] = ORIGINAL[name]; });
+    if (later && !REWORD.includes(name)) { ORIGINAL[name] = data; return CONTENT[RESCUE_FILES[name]]; }
     if (REWORD.includes(name)) { ORIGINAL[name] = data; return deep(data, (s) => dogWords(s)); }
     return undefined;
   }, 510);
   /* Content review lists the real files: once every module has its content, put the puppy files back. */
-  onBoot(() => { for (const x of Object.keys(ORIGINAL)) CONTENT[x] = ORIGINAL[x]; }, 0);
+  onBoot(() => { for (const x of Object.keys(ORIGINAL)) CONTENT[x] = ORIGINAL[x]; booted = true; }, 0);
 }
 
 /* ---------- Saved progress per dog course ---------- */

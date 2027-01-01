@@ -117,12 +117,14 @@ import * as catsSpecies from "./features/cats/species.js"; M.catsSpecies = catsS
 later(on("cats"), "catsDrawing", () => import("./features/cats/drawing.js"), { css: "cats" });
 /* the kitten's content and wording on a kitten page load, and the choice of species (first run, Me): with the cats flag */
 later(on("cats"), "catsCourse", () => import("./features/cats/course.js"));
-/* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides) */
-later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"));
-later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"));
+/* the rest of the kitten course: only on a kitten page load (species.js, which always loads, decides); its screens
+   load with the puppy's (docs/code-notes.md) */
+later(() => catsSpecies.catMode, "catsState", () => import("./features/cats/state.js"));
+later(() => catsSpecies.catMode, "catsTrial", () => import("./features/cats/trial.js"), { screen: true });
+later(() => catsSpecies.catMode, "catsRoom", () => import("./features/cats/room.js"), { screen: true });
 later(() => catsSpecies.catMode, "catsGames", () => import("./features/cats/games.js"));
-later(() => catsSpecies.catMode, "catsCert", () => import("./features/cats/cert.js"));
-later(() => catsSpecies.catMode, "catsReminders", () => import("./features/cats/reminders.js"));
+later(() => catsSpecies.catMode, "catsCert", () => import("./features/cats/cert.js"), { screen: true });
+later(() => catsSpecies.catMode, "catsReminders", () => import("./features/cats/reminders.js"), { screen: true });
 /* the realistic kitten trial (kitSim flag): the simulation engine with the kitten's data, kitten course only (docs/kitten-sim.md) */
 later(() => flags.flag("kitSim") === true && catsSpecies.catMode, "kitsimLoad", () => import("./features/kitsim/load.js"));
 
@@ -228,7 +230,7 @@ later(() => flags.flag("rescue") === true || rescueSaved(), "rescueTrack", () =>
    skips them; switching course reloads the page. */
 const rescuePage = () => flags.flag("rescue") === true && !catsSpecies.catMode && rescueSaved();
 later(rescuePage, "rescueWeek", () => import("./features/rescue/week.js"));
-later(rescuePage, "rescueTrial", () => import("./features/rescue/trial.js"));
+later(rescuePage, "rescueTrial", () => import("./features/rescue/trial.js"), { screen: true });
 /* experiments (A/B tests; docs/experiments.md): the points always load (every one shows its control unless the
    engine is on, a running experiment names it and the person agreed to usage statistics); the engine with the flag */
 import * as experimentCore from "./core/experiment-points.js"; M.experimentCore = experimentCore;
@@ -451,12 +453,13 @@ function loadFailed(err) {
 installPwa();
 /* Start: the modules wanted before the first screen, then the content (docs/code-notes.md). */
 const linkFirst = () => { const v = location.hash.slice(1); return /^[a-z][\w-]*=/.test(v) || (!!v && v !== "home" && !VIEWS[v]); };
-/* The course's screens before the first screen: when a live trial is under way (start() resumes it, and the Road shows
-   it), or the page opens on a screen other than the Road and the first run that it last showed (a link to one is
-   linkFirst's). Read from the progress start() will use. */
+/* The course's screens before the first screen: when a live trial is under way, the puppy's or the kitten's (start()
+   resumes it, and the Road shows it), or the page opens on a screen other than the Road and the first run that it last
+   showed (a link to one is linkFirst's). Read from the progress start() will use. */
 const screensNow = () => {
   const hot = window.claude && window.claude.hot && window.claude.hot.data, d = (hot && hot.v === 1 ? hot : loadSaved()) || {}, t = d.trial || {};
-  return (t.mode === "live" && !!t.live && t.status === "running") || (!location.hash.slice(1) && typeof d.view === "string" && !["road", "home", "intro", "take"].includes(d.view));
+  const k = (catsSpecies.catMode && d.cat && d.cat.trial) || {};
+  return (t.mode === "live" && !!t.live && t.status === "running") || (k.mode === "live" && !!k.live && k.status === "running") || (!location.hash.slice(1) && typeof d.view === "string" && !["road", "home", "intro", "take"].includes(d.view));
 };
 prefetchContent();
 Promise.all([loadLater(M, { now: linkFirst, screensNow, prefetch: prefetchContent }).then(() => loadContent()), simuiLoad.simBoot]).then(boot, loadFailed);

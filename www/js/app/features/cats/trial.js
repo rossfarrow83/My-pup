@@ -20,24 +20,11 @@ import { dogW, pupDog } from "../puppy/growth.js";
 import { lockGame, otherTabPlays } from "../tablock.js";
 import { QUIET_FROM, QUIET_TO } from "../trial/live.js";
 import { CAT_ICONS, kittenBody, kittenFace } from "./drawing.js";
+import { catNewTrial } from "./state.js";
 import { catMode, catName } from "./species.js";
 
-/* ---------- State ---------- */
-export const catNewTrial = () => ({ status: "idle", mode: "quick", day: 1, hour: 7, paused: false, abs: 0, m: { food: 70, water: 80, litter: 90, play: 60, rest: 80, calm: 70 }, ledger: [], log: [], st: { meals: 0, waters: 0, litters: 0, plays: 0, posts: 0, boxes: 0, misses: 0, scratches: 0, pounces: 0, cycles: 0, bedtimes: 0, nightOk: 0, nightBad: 0, hazOk: 0, hazBad: 0, okHours: 0, wakeHours: 0 }, insured: null, pending: null, result: null, fired: [], napUntil: null, hideUntil: null, playAt: -99, mealAt: -99, postAt: -99, petHour: -1, lastMiss: -99, lastPounce: -99, lastScratch: -99, decision: null, live: null, by: {} });
-export const catBestDef = () => ({ meals: 0, litters: 0, plays: 0, nightOk: 0, nightBad: 0, misses: null, hideOk: false, bedtime: false, cycles: 0 });
-export function catState() {
-  if (!S.cat || typeof S.cat !== "object") S.cat = {};
-  const C = S.cat;
-  if (!C.trial || typeof C.trial !== "object" || !C.trial.m) C.trial = catNewTrial();
-  else C.trial = Object.assign(catNewTrial(), C.trial, { m: Object.assign(catNewTrial().m, C.trial.m), st: Object.assign(catNewTrial().st, C.trial.st) });
-  C.best = Object.assign(catBestDef(), C.best || {});
-  if (!C.games || typeof C.games !== "object") C.games = {};
-  if (!C.ctype || typeof C.ctype !== "object") C.ctype = { a: {}, done: false };
-  if (C.trial.mode === "live" && !(C.trial.live && Array.isArray(C.trial.live.moments))) C.trial = catNewTrial();
-  if (!C.trial.by || typeof C.trial.by !== "object") C.trial.by = {};
-  if (C.trial.live && (!C.trial.live.cover || typeof C.trial.live.cover !== "object")) C.trial.live.cover = {};
-  return C;
-}
+/* ---------- State (cats/state.js) ---------- */
+export { catBestDef, catNewTrial, catState } from "./state.js";
 const T = () => S.cat.trial;
 
 /* ---------- Words ---------- */

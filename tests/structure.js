@@ -24,10 +24,17 @@ const server = http.createServer((req, res) => {
 const PORT = 5191, URL = `http://localhost:${PORT}/`;
 /* The flag-gated modules: main.js lists them with later(...) and fetches them only when they are wanted (core/lazy.js);
    those ending { after: true } after the first screen. The course's screens are later(...) lines too, ending
-   { screen: true }: always wanted, after the first screen unless the page load needs them before it. */
+   { screen: true }: always wanted (course), after the first screen unless the page load needs them before it. The
+   kitten and rescue courses' own screens end { screen: true } as well and load with them, but only on their course's
+   page load (catsSpecies.catMode, rescuePage): they are flag-gated lines here (the cats and rescue flags). */
 const ALL_LATER_LINES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\)(?:, (\{.*\}))?\);$/gm)]
-  .map((m) => ({ file: 'js/app/' + m[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], media: (/\bmedia: "([^"]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\((?:on\("(\w+)"\)|\(\) => flags\.flag\("(\w+)"\) === true && !catsSpecies\.catMode,)/.exec(m[0]) || []).slice(1).find(Boolean) }));
-const LATER_LINES = ALL_LATER_LINES.filter((l) => !l.screen), SCREEN_LINES = ALL_LATER_LINES.filter((l) => l.screen);
+  .map((m) => ({ file: 'js/app/' + m[1], when: /^later\((.*?), "\w+", \(\) => import\(/.exec(m[0])[1], after: /\bafter: true\b/.test(m[2] || ''), screen: /\bscreen: true\b/.test(m[2] || ''), css: (/\bcss: "([\w-]+)"/.exec(m[2] || '') || [])[1], media: (/\bmedia: "([^"]+)"/.exec(m[2] || '') || [])[1], flag: (/^later\((?:on\("(\w+)"\)|\(\) => flags\.flag\("(\w+)"\) === true && !catsSpecies\.catMode,)/.exec(m[0]) || []).slice(1).find(Boolean) }));
+const courseScreen = (l) => l.screen && l.when === 'course';
+/* The kitten and rescue courses' screens: their when(), and their folder. */
+const COURSE_SCREENS = { '() => catsSpecies.catMode': 'cats', rescuePage: 'rescue' };
+/* What scripts/lazy-files.mjs wrote to core/lazy-files.js (npm run sw). */
+const LATER_FILES_NOW = () => { const x = fs.readFileSync(path.join(APP, 'core', 'lazy-files.js'), 'utf8'); return JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)); };
+const LATER_LINES = ALL_LATER_LINES.filter((l) => !courseScreen(l)), SCREEN_LINES = ALL_LATER_LINES.filter(courseScreen);
 const LATER = LATER_LINES.map((l) => l.file), SCREENS = SCREEN_LINES.map((l) => l.file);
 /* Flag-gated modules whose flag ships on (true in config.js, as soundEngine: docs/sound.md, and art2: docs/art2.md, on a
    puppy page, the line's when() being on("flag") or the flag and a puppy): fetched as shipped. */
@@ -198,8 +205,16 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
     const main = fs.readFileSync(path.join(APP, 'main.js'), 'utf8');
     const upFrontScreens = SCREENS.filter((m) => UP_FRONT.has(m));
     check(SCREENS.length >= 20 && !upFrontScreens.length, `no module loaded up front imports one of the course's ${SCREENS.length} screens`, upFrontScreens);
-    check(ALL_LATER_LINES.findIndex((l) => !l.screen) > ALL_LATER_LINES.findLastIndex((l) => l.screen) && [...main.matchAll(/^later\((\w+), "\w+", \(\) => import\("[^"]+"\), \{ screen: true \}\);$/gm)].length === SCREENS.length && /^const course = \(\) => true;$/m.test(main) && [...main.matchAll(/^later\((\w+),.*\{ screen: true \}/gm)].every((m) => m[1] === 'course'),
+    check(ALL_LATER_LINES.findIndex((l) => !courseScreen(l)) > ALL_LATER_LINES.findLastIndex(courseScreen) && [...main.matchAll(/^later\(course, "\w+", \(\) => import\("[^"]+"\), \{ screen: true \}\);$/gm)].length === SCREENS.length && /^const course = \(\) => true;$/m.test(main) && ALL_LATER_LINES.filter((l) => l.screen).every((l) => courseScreen(l) || COURSE_SCREENS[l.when]),
       'the course\'s screens are the first later(...) lines in main.js, each always wanted (course)');
+    /* The kitten and rescue courses' screens ({ screen: true } too, docs/code-notes.md "The course's screens"): wanted
+       only on their course's page load, and every module wanted before the first screen then reaches the screens through
+       features/screens-ext.js, never by importing one, so none brings them in before the Road (core/lazy-files.js
+       screens, which scripts/lazy-files.mjs sets for such a line; tests/perf.js measures those page loads). */
+    const other = ALL_LATER_LINES.filter((l) => l.screen && !courseScreen(l));
+    check(other.length >= 5 && other.every((l) => COURSE_SCREENS[l.when] && l.file.startsWith('js/app/features/' + COURSE_SCREENS[l.when] + '/')), `the kitten and rescue courses' ${other.length} screens are wanted only on their course's page load`, other.map((l) => l.file + ' ' + l.when));
+    const pulled = Object.entries(LATER_FILES_NOW()).filter(([, x]) => x.screens).map(([f]) => f);
+    check(!pulled.length, 'no module wanted before the first screen, on any course\'s page load, imports one of the screens (core/lazy-files.js)', pulled);
     /* A module needed for the first screen must not import one that loads after it: that would run it early anyway. */
     const afterFiles = LATER_LINES.filter((l) => l.after).map((l) => l.file);
     const early = LATER_LINES.filter((l) => !l.after).flatMap((l) => [...tree(l.file)].filter((f) => afterFiles.includes(f)).map((f) => l.file + ' -> ' + f));

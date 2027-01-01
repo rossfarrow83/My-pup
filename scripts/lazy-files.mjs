@@ -12,7 +12,8 @@
      media    the line has { media: "query" }: wanted only when the window matches it at start-up (core/lazy.js), so
               js/app/hints.js checks it too, and features/devices/watch.js reads it
      screen   the line ends { screen: true }: one of the course's screens (core/lazy.js), after the first screen unless
-              the page load needs them before it; their deps stop at each other, as lines with the same when() do
+              the page load needs them before it; their deps stop at each other, as lines with the same when() do (the
+              kitten and rescue courses' screens import the puppy's, which are always wanted and fetched with them)
      screens  a line that is not one of them imports one (followed through the files), or registers a view or an action
               of the same name as one of them (it would replace it, or be replaced by it, in a different order): with
               that module wanted before the first screen, the screens load before it, first (core/lazy.js loadLater).
@@ -113,7 +114,7 @@ export function lazyFiles() {
        one is and fetched with their own line. A later(...) line's file it imports with another when() is a dep, with
        what that imports: it runs with this one whether or not its own line is wanted (live/sync.js, which
        cats/share.js imports, with liveHouseholds off). */
-    const skip = (f) => f !== l.file && (upFront.has(f) || whenOf.get(f) === l.when || (!l.screen && screenFiles.has(f)));
+    const skip = (f) => f !== l.file && (upFront.has(f) || whenOf.get(f) === l.when || screenFiles.has(f));
     const reached = tree(l.file, skip), own = [...reached].filter((f) => !skip(f));
     const content = new Set();
     for (const f of own) for (const name of asks(f, l.when)) content.add(name);

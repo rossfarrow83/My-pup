@@ -19,7 +19,7 @@ const ORIGINAL = {};
 /* The kitten drawing stands in for the puppy everywhere, with the coat pattern of its look. */
 const fit = (b) => { const lk = catArt.KLOOKS.find((l) => l.coat === b.coat) || catArt.KLOOKS[0] || {}; return Object.assign({}, b, { coat: lk.coat || b.coat, pattern: b.pattern || lk.pattern, eye: b.eye || lk.eye }); };
 const KITTEN = { face: (b, m) => catArt.kittenFace(fit(b), m), body: (b, p) => catArt.kittenBody(fit(b), p), bed: () => catArt.kittenBed(), card: (b, p) => catArt.kittenCard(fit(b), p) };
-let worded = false;
+let worded = false, booted = false;
 
 /* Wording with a kitten: an explicit kitten version where there is one, else puppy words become kitten words. */
 function kittenWords(s) {
@@ -51,10 +51,13 @@ if (catMode) {
     if (!worded) { worded = true; catWording(); }
     const x = FROM[name];
     if (x && data) { ORIGINAL[x] = CONTENT[x]; CONTENT[x] = data; }
+    /* a puppy file first asked for after the first screen (the course's screens load after the Road): the modules
+       that asked for it get its kitten version, in since start-up, and the puppy file is put back once they have */
+    else if (booted && data && CAT_FILES[name] && CONTENT[CAT_FILES[name]]) { ORIGINAL[name] = data; Promise.resolve().then(() => { CONTENT[name] = ORIGINAL[name]; }); return CONTENT[CAT_FILES[name]]; }
     return undefined;
   });
   /* Content review lists the real files: once every module has its content, put the puppy files back. */
-  onBoot(() => { for (const x of Object.keys(ORIGINAL)) CONTENT[x] = ORIGINAL[x]; }, 0);
+  onBoot(() => { for (const x of Object.keys(ORIGINAL)) CONTENT[x] = ORIGINAL[x]; booted = true; }, 0);
   setAltDrawing(KITTEN);
   /* The first run's room: a litter tray instead of the garden door. */
   onBoot(() => { const I = catArt.CAT_ICONS; ICONS.toilet = I.litter; ICONS.feed = I.food; ICONS.nap = I.bed; });

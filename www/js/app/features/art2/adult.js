@@ -16,7 +16,7 @@
 import "./puppy.js";
 import { addStrings } from "../../core/content.js";
 import { t } from "../../core/i18n.js";
-import { onAfterRender, onBoot, registerAction } from "../../core/registry.js";
+import { onAfterRender, onBeforeRender, onBoot, registerAction } from "../../core/registry.js";
 import { render } from "../../core/router.js";
 import { S, save } from "../../core/state.js";
 import { $ } from "../../core/ui.js";
@@ -49,7 +49,7 @@ const stateOf = (clip, sig = []) => (STATE_SIG.find(([s]) => sig.includes(s)) ||
 /* A still drawing's pose (the puppy's still poses: stand, sit, lie...) or a clip, as a clip. */
 const stillPose = (pose) => (pose === "lie" ? "lieAsleep" : POSE_CLIP[pose] ? pose : CLIPS.includes(pose) ? pose : "stand");
 const clipOf = (pose) => { const p = stillPose(pose); return POSE_CLIP[p] || p; };
-const greyOn = () => !!(rescueMode && S.pup && S.pup.greyMuzzle);
+const greyOn = () => !!(rescueMode && S && S.pup && S.pup.greyMuzzle);
 /* Who: the label the caller gives (the course choice: "An adult rescue dog"), else the dog's name, else "an adult dog". */
 function who(b, senior) {
   if (b && b.label) return b.label;
@@ -82,7 +82,10 @@ const PUP_WORDS = { stand: "standing", walk: "walking", sit: "sitting", lie: "ly
 const puppyStill = (b, pose) => puppySvg(b, (b.label || t("puppy.drawing.puppy", { name: b.name })) + ", " + t("puppy.drawing." + (PUP_WORDS[pose] || "standing")), { pose: stillPose(pose), art: PUPPY, still: true });
 
 if (rescueMode) {
-  useArt(greyOn() ? SENIOR : ADULT);
+  /* (with the saved progress: on a page load that brings everything in before the first screen, a link or a screen of
+     the course's screens, S is set only at start-up, so the art is chosen just before the first render) */
+  if (S) useArt(greyOn() ? SENIOR : ADULT);
+  else { let chosen = false; onBeforeRender(() => { if (!chosen) { chosen = true; useArt(greyOn() ? SENIOR : ADULT); } }, 0); }
   setPuppyArt({ face, body, card });
   setPuppyRig({ svg: puppySvg, body: rigBody, create: (root, opts) => new Art2Rig(root, opts) });
   setAdultArt({ body, puppy: puppyStill });

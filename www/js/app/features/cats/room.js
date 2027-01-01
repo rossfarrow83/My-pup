@@ -14,7 +14,7 @@ import { TRICKS_LOCKED, skillLevel } from "../skills.js";
 import { kittenBody, kittenFace } from "./drawing.js";
 import { catMode, catName } from "./species.js";
 import { blockedHtml, gameBlocked, otherTabPlays } from "../tablock.js";
-import { catDragging, catLive, catLiveAdvance, catState, catTrayHtml, catTrayDrag, fixturesHtml, kW, vCatTrial } from "./trial.js";
+import { catDragging, catLive, catLiveAdvance, catTrayHtml, catTrayDrag, fixturesHtml, kW, vCatTrial } from "./trial.js";
 
 /* Tricks a kitten can really learn with rewards, and when each unlocks (a skill level). Names: cat-kitten.json. */
 const TRICK_RULES = { name: { pose: "tailup", sk: "play", lv: 1 }, touch: { pose: "sniff", sk: "play", lv: 2 }, carrier: { pose: "hide", sk: "health", lv: 1 }, sit: { pose: "sit", sk: "play", lv: 3 }, check: { pose: "loaf", sk: "health", lv: 2 } };
@@ -83,7 +83,8 @@ let trickI = 0;
 function doTrick(tk) { clearTimeout(showT); show = { pose: tk.pose, text: t("cats.room.trick_done", { name: catName(), say: tk.say }) }; fx("good"); rerenderHome(); showT = setTimeout(() => { show = null; rerenderHome(); }, 2500); }
 
 if (catMode) {
-  onBeforeRender(() => { catState(); if (S.cat.trial.status === "running" && catLive(S.cat.trial) && !otherTabPlays()) catLiveAdvance(Date.now()); }, 2);
+  /* S.cat is put right just before this (cats/state.js, the same order) */
+  onBeforeRender(() => { if (S.cat.trial.status === "running" && catLive(S.cat.trial) && !otherTabPlays()) catLiveAdvance(Date.now()); }, 2);
   registerView("trial", vKitten, { tab: "trial" });
   registerAction("kpet", () => { const on = CAT_TRICKS.filter(trickOn); if (on.length) return doTrick(on[trickI++ % on.length]); const n = $("#home-dog"); if (n) { n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle"); } fx("tap"); });
   registerClick((d) => d.ktrick, (d) => { const tk = CAT_TRICKS.find((x) => x.id === d.ktrick); if (tk && trickOn(tk)) doTrick(tk); }, 40);
