@@ -370,9 +370,11 @@ disclosures. Draft, for a native speaker. **To check:** the counts after a numbe
 "{count} fath" for two; "{got} o {total} bathodyn"), and "Heb fewngofnodi" / "Wedi mewngofnodi" for the account status.
 
 **Public website** (`site.json`, `www/site/`, `docs/site.md`; December 2026): a machine-assisted Welsh **draft** of all
-218 texts, for the native-speaker reviewer (and the lawyer, as advertising copy, as for the English). The pages are still
-written in English only (`scripts/site-pages.mjs` writes no `site/cy/` yet), so nobody sees the Welsh until that is
-built. Formal "chi" as in the app; "cwrs i berchnogion sy’n dysgu" for the learner-owner course, "ci bach rhithwir"
+218 texts (234 since January 2027), for the native-speaker reviewer (and the lawyer, as advertising copy, as for the
+English). Since January 2027 `scripts/site-pages.mjs` writes the Welsh pages (`site/cy/`, `docs/sitelangs.md`), hidden
+while the `siteLangs` flag is off and with "Cyfieithiad drafft, heb ei adolygu eto." at the top until
+`site-settings.json` marks Welsh reviewed. **Confirm** the tagline "Byw gyda’r ci cyn i chi gael y ci." and "Mae’r
+wefan hon ar gael yn Saesneg, Almaeneg a Chymraeg." (the languages line once the pages are public). Formal "chi" as in the app; "cwrs i berchnogion sy’n dysgu" for the learner-owner course, "ci bach rhithwir"
 for the virtual puppy, "canolfannau achub a bridwyr" for rescues and breeders, "ymweliad cartref" for a home-check
 visit, "pecyn mabwysiadu" for an adoption pack, "hysbyseb amheus" as in the game, "Hafan", "Amdanom ni", "Cymorth"
 and "Tudalen gymorth" in the footer, "plât D" turning into "plât P" as in the app. Numbers come in through

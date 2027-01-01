@@ -454,5 +454,9 @@ gesendet.“ Also „Demo-Rundgang“, „Demo zurücksetzen“, „Partnerporta
   „Tierschutzvereine und Züchter:innen“ in text for "rescues and breeders", „Vorkontrolle“ for a home-check visit,
   „Adoptionsmappe“ for an adoption pack, „unseriöse Anzeige“ for a dodgy advert, „Monatsabo“ for the plan, „Tarif“
   for a partner plan, „Startseite“, „Über uns“, „Hilfe und Kontakt“ in the footer. Never „Hundeführerschein“ (see
-  above). [confirm] „foot-languages“ says the site is in English and German and Welsh versions will follow: change
-  it when the German pages are built. Full list: `docs/i18n/translation-gaps.md`.
+  above). [confirm] „foot-languages“ (German and Welsh versions will follow) stays for the English pages while
+  `siteLangs` is off; the German pages show „foot-languages-on“ („Diese Website gibt es auf Englisch, Deutsch und
+  Walisisch.“) and the notice „Übersetzungsentwurf, noch nicht geprüft.“ (`docs/sitelangs.md`). Since January 2027
+  the pages are built (`site/de/`, hidden while `siteLangs` is off). [confirm] the tagline „Erst mit dem Hund leben,
+  dann den Hund holen.“ and the partner plans: „Pilotphase“, „Tierschutzverein“, „Züchter:in“, „Zuchtverein“,
+  „Kommune“. Full list: `docs/i18n/translation-gaps.md`.

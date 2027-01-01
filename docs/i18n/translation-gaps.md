@@ -644,8 +644,14 @@ English: the site is advertising copy, checked against the UK CAP Code, and Germ
 (`glossary-de.md`, "Public website"). Health and behaviour claims in it ("No vet endorses", the health note) follow the
 English word for word and get the vet and behaviourist through the review plan's keywords, as the English does.
 
-The site's pages are still written in English only (`scripts/site-pages.mjs`, `docs/site.md`): no German or Welsh page
-exists, so these drafts are not shown to anyone until the pages are built. Placeholders (`{brand}`, `{price}`,
+Since January 2027 `scripts/site-pages.mjs` writes the German and Welsh pages (`www/site/de/`, `www/site/cy/`;
+`docs/sitelangs.md`), hidden while the `siteLangs` flag is off (not linked, noindex, out of the sitemap) and with a
+"Draft translation, not yet reviewed" notice until `site-settings.json` marks the language reviewed. 16 more items were
+added to all three files then (234 in each): the notice (`lang-draft`, `lang-draft-more`), the languages line and label
+(`foot-languages-on`, `lang-nav-label`), the tagline in German and Welsh (`tagline`: „Erst mit dem Hund leben, dann den
+Hund holen.“, "Byw gyda’r ci cyn i chi gael y ci."; **confirm**, it is advertising copy) and the partner plans' names
+and note (`plan-name-*`, `plan-about-*`, `plans-note`: the Welsh copied from `strings-partners.json`, the German new,
+as the portal's German is left out on purpose). All drafts. Placeholders (`{brand}`, `{price}`,
 `{lessons}`...) and links (`[text](page)`, the page names unchanged) are the English's; there are no figures of
 their own (the site test's rule). `tests/structure.js` (`NOT_YET`), `tests/cy.js` (`EN_ONLY`) and the content lint
 no longer treat `site.json` as English-only. The 218 translations are recorded in `tm-baseline.json`.

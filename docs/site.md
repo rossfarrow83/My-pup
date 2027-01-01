@@ -29,9 +29,10 @@ keyboard, with reduced motion (no transitions), and passes axe (WCAG 2.2 AA) at 
 ## How it is made
 
 `npm run site` (`node scripts/site-pages.mjs`) writes the pages, `site/site.css`, `site/img/mark.svg` (the favicon)
-and `site/sitemap.xml`. They are committed; CI runs `node scripts/site-pages.mjs --check` (in the "Checks" job), which
-fails if they are stale: after a change to `brand.json`, `site-settings.json`, the wording, the course's content or
-`config.js`, run `npm run site` and commit.
+and `site/sitemap.xml`, and the German and Welsh pages in `site/de/` and `site/cy/` with `site/langs.css` (below,
+"Languages"). They are committed; CI runs `node scripts/site-pages.mjs --check` (in the "Checks" job), which
+fails if they are stale (the German and Welsh pages too): after a change to `brand.json`, `site-settings.json`, the
+wording (in any of the three languages), the course's content or `config.js`, run `npm run site` and commit.
 
 | What | From where |
 |---|---|
@@ -138,15 +139,28 @@ the real domain:
   shows no adverts for them", "safety stays free", "no tracking", "no vet endorses"), a native speaker for the wording.
   The partner plans and pricing are marked not final; confirm them before indexing.
 - **Name and domain**, then indexing and the move to the root (above).
+- **German and Welsh**: the reviews (P178, P179), the reviewed marks in `site-settings.json`, then `siteLangs`
+  (`docs/sitelangs.md`).
 
-## Languages
+## Languages (`config.js` `flags.siteLangs`, off; `docs/sitelangs.md`)
 
-The pages are English only. Since December 2026 `site.json` has German and Welsh **drafts**
-(`content/de/site.json`, `content/cy/site.json`; machine-assisted, every item `status: "draft"`, for the native-speaker
-reviewers and, as advertising copy, the lawyer: `docs/i18n/translation-gaps.md`), checked like every other translation
-(`tests/structure.js`, `tests/cy.js`, the content lint, `npm run i18n:gaps`). To publish German or Welsh pages: have the
-drafts reviewed, then extend `scripts/site-pages.mjs` to write `site/de/` and `site/cy/` with `hreflang`, as
-`seo-pages.mjs` does, and change `foot-languages`.
+Since January 2027 `npm run site` also writes the six pages in German and Welsh, to `site/de/` and `site/cy/`, from
+the **drafts** in `content/de/site.json` and `content/cy/site.json` (machine-assisted, every item `status: "draft"`,
+for the native-speaker reviewers and, as advertising copy, the lawyer: P178 for German, P179 for Welsh;
+`docs/i18n/translation-gaps.md`), with the course's German and Welsh titles, the same figures and links, and their own
+`lang`. They are **hidden until reviewed**:
+
+| `siteLangs` | German and Welsh pages | English pages |
+|---|---|---|
+| `false` (as shipped) | built, reachable by address only; `noindex, nofollow`, not in `sitemap.xml`, no `hreflang` to them | **byte for byte as before**: no link, no `hreflang`, `foot-languages` ("German and Welsh versions will follow") |
+| `true` | indexing as the English pages (`seo.publish`, below); in `sitemap.xml` when indexable | `hreflang` en, de, cy and x-default; `foot-languages-on` and links to Deutsch and Cymraeg in the footer |
+
+Either way a German or Welsh page shows "Draft translation, not yet reviewed" (in its language and in English) until
+`www/site-settings.json` `languages.<de|cy>.reviewed` is `true`, with the reviewers' initials and roles (German: a
+native speaker and the lawyer) and the date; `npm run site` refuses the mark without them. Why a `config.js` flag:
+the website's other switches are `config.js` flags read when the pages are built (`payments`, `cats`, `rescue`,
+`partnerPortal`); the reviewers' marks are wording, so they sit with the website's own settings. Owner steps to switch
+on after review: `docs/sitelangs.md`.
 
 ## Tests
 
@@ -158,3 +172,6 @@ drafts reviewed, then extend `scripts/site-pages.mjs` to write `site/de/` and `s
   errors or outside requests, links answering, axe at 320, 390 and 1280 px light and dark, dark colours, lazy images;
   keyboard (skip link, every control, the phone menu); reduced motion; a stand-in brand; into the app and the waitlist.
   Screenshots go to `tests/shots/site/` (or `SITE_SHOTS`). Also in `tests/a11y.js` section 8.
+- `tests/sitelangs.js` (browser and build): the German and Welsh pages with `siteLangs` off and on, the English pages
+  byte for byte as before while it is off, the reviewed marks, no English left, placeholders, links and figures
+  intact, axe, keyboard (`docs/sitelangs.md`, "Tests").
