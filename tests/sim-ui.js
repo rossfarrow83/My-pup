@@ -532,6 +532,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       await p.evaluate(() => { TR.rerender(); const m = document.querySelector('main'); if (m) m.scrollTop = 0; });
       await wait(p, 50);
       await p.evaluate((x) => { TR.P.chips = []; TR.setLine(x); }, read('en')['sim.line.backHome']); await wait(p, 50);   /* a one-line message first */
+      /* the wide layout (devices.css) can still be swapping in after the resize on a slow machine (seen once at 1280 on
+         GitHub: the bar moved before any long message was shown): wait until the bar has stopped moving, at most 2 s */
+      for (let i = 0, prev = NaN; i < 20; i++) {
+        const top = await p.evaluate(() => Math.round(document.getElementById('sim-bar').getBoundingClientRect().top));
+        if (top === prev) break;
+        prev = top; await wait(p, 100);
+      }
       for (const [l, k, text] of MSGS) {
         const barTop = await p.evaluate(() => document.getElementById('sim-bar').getBoundingClientRect().top);
         await p.evaluate((x) => { TR.P.chips = [{ text: 'Garden ↑', up: true }]; TR.setLine(x); }, text);
