@@ -333,6 +333,8 @@ later(() => cfg.signupMode === "invite" && cloudOn(), "signup", () => import("./
 /* docs/life-events.md (three more, with lifeEvents), docs/weekend-challenge.md */
 later(() => on("lifeEvents2")() && on("lifeEvents")(), "lifeEvents2", () => import("./features/lifeevents/more.js"), { after: true });
 later(on("weekendChallenge"), "weekendChallenge", () => import("./features/challenge/index.js"), { after: true });
+/* docs/life-events.md (two more, a holiday and a new baby, with lifeEvents): after lifeEvents2, so its pack is laid on after the second */
+later(() => on("lifeEvents3")() && on("lifeEvents")(), "lifeEvents3", () => import("./features/lifeevents/more3.js"), { after: true });
 
 /* the EU withdrawal function (withdrawalButton flag, with payments; docs/withdrawal.md): the two steps behind "Withdraw from
    contract here" instead of the placeholder, and the link on the paywall and in Me for EU markets. Before the first screen

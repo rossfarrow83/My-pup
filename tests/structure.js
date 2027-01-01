@@ -393,6 +393,18 @@ const SHIPPED_MAY = new Set([...SHIPPED_ON, ...[...reach(SHIPPED_ON, true)].filt
       }
     }
     check(sprobs.length === l2probs, `${loc}: the three more life events' wording is translated (${texts - l2texts} texts in content/${loc}/lifeevents/scenarios2.json), with matching placeholders and no numbers or rules`, sprobs.slice(l2probs));
+    // The two more life events (lifeEvents3 flag): content/<locale>/lifeevents/scenarios3.json, the same rules
+    const l3probs = sprobs.length, l3texts = texts;
+    {
+      const file = path.join(dir, 'lifeevents', 'scenarios3.json');
+      if (!fs.existsSync(file)) sprobs.push('lifeevents/scenarios3.json is not translated');
+      else {
+        const tr = JSON.parse(fs.readFileSync(file, 'utf8'));
+        walk(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/en/lifeevents/scenarios3.json'), 'utf8')), tr, '', 'lifeevents/scenarios3');
+        rules(tr, 'lifeevents/scenarios3');
+      }
+    }
+    check(sprobs.length === l3probs, `${loc}: the two more life events' wording is translated (${texts - l3texts} texts in content/${loc}/lifeevents/scenarios3.json), with matching placeholders and no numbers or rules`, sprobs.slice(l3probs));
   }
 
   /* ---------- 4. Generated files are up to date ---------- */

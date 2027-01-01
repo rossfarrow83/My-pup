@@ -73,6 +73,7 @@ const DEFAULTS = {
   paymentLinks: false,   // with payments, web only: Stripe Payment Links, plans granted by hand (docs/launch-by-hand.md)
   bigRoom: false,        // with wideLayouts: the game's bigger room from 900 px (docs/bigroom.md)
   siteLangs: false,      // website only (docs/sitelangs.md)
+  lifeEvents3: false,    // 2 more draft life events (a holiday, a new baby), with lifeEvents (docs/life-events.md)
 };
 
 const given = (window.TR_CONFIG && window.TR_CONFIG.flags) || {};

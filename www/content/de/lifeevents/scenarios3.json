@@ -1,0 +1,271 @@
+{
+ "type": "sim-life-events",
+ "about": "Deutscher Entwurf für zwei weitere Ereignisse aus dem Leben (content/en/lifeevents/scenarios3.json): nur Text, über das Englische gelegt (features/lifeevents/pack3.js). Braucht die Prüfung durch Muttersprachler (docs/i18n/translation-gaps.md) und die Prüfung des Englischen durch Tierarzt und Verhaltensberatung (HOLD-FOR-REVIEW).",
+ "status": "draft",
+ "items": [
+  {
+   "id": "holiday",
+   "status": "draft",
+   "title": "Ein Urlaub",
+   "body": "Eine Woche Urlaub ist gebucht, und jemand muss sich um den Welpen kümmern.",
+   "text": "Plane die Betreuung deines Welpen, sobald du buchst: ihn mitnehmen, ein Hundesitter, eine Freundin, ein Freund oder die Familie, denen du vertraust, oder eine Hundepension. Lernt sie vorher kennen oder besuch sie. Frag den Sitter oder die Pension, was sie vor dem Aufenthalt brauchen, zum Beispiel welche Impfungen und bis wann, und frag deine Tierarztpraxis, ob er rechtzeitig so weit ist. Lass ihn die Betreuung vorher kennenlernen, gib sein eigenes Futter, seine Decke, ein Lieblingsspielzeug, seinen Tagesablauf und die Daten deiner Tierarztpraxis mit, und halte die Heimkehr ruhig.",
+   "debrief": "Plane die Betreuung im Urlaub früh. Jemand, den er schon kennt, ist für einen jungen Welpen oft am leichtesten; wer es auch ist: Lass ihn die Person vorher kennenlernen, frag sie und deine Tierarztpraxis, was er vor dem Aufenthalt braucht, gib seine Sachen und seinen Tagesablauf schriftlich mit, und komm ruhig nach Hause.",
+   "beats": [
+    {
+     "id": "leHolidayPlan",
+     "status": "draft",
+     "card": {
+      "title": "Urlaub buchen",
+      "body": "Du buchst eine Woche weg. Was machst du mit dem Welpen?",
+      "options": [
+       {
+        "id": "familiar",
+        "status": "draft",
+        "label": "Bitte eine vertraute Freundin, einen Freund oder jemanden aus der Familie, den er schon kennt, auf ihn aufzupassen, wenn möglich bei euch zu Hause und nach seinem Tagesablauf",
+        "why": "Jemand, den er kennt, und wenn möglich das eigene Zuhause halten die Veränderung für einen jungen Welpen klein. Lasst sie vor der Abreise Zeit miteinander verbringen (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "checkedCare",
+        "status": "draft",
+        "label": "Buch einen Hundesitter oder eine Hundepension, die du kennengelernt oder besucht und geprüft hast, und frag, was sie vor dem Aufenthalt brauchen, zum Beispiel welche Impfungen und bis wann",
+        "why": "Ein Sitter oder eine Pension kann gut passen, wenn du sie kennengelernt und geklärt hast, was sie brauchen. Neue Menschen und ein neuer Ort sind eine größere Veränderung, daher hilft vorher ein kurzer Besuch oder Probeaufenthalt (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "takeAlong",
+        "status": "draft",
+        "label": "Nimm ihn mit, an einen Ort, von dem du weißt, dass Welpen willkommen sind, mit seinem Bett, Futter und einem Plan für jeden Tag, und frag deine Tierarztpraxis, was er für die Reise braucht",
+        "why": "Ein gemeinsamer Urlaub kann gut gehen, wenn der Ort zu einem jungen Welpen passt und seine Tage um ihn herum geplant sind. Lange Fahrten und volle Tage an einem neuen Ort sind viel, also halte sie kurz (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "lastMinute",
+        "status": "draft",
+        "label": "Erst mal nicht; du findest kurz vorher schon jemanden",
+        "why": "Gute Betreuung ist kurzfristig oft schwer zu finden, und ein junger Welpe kommt am besten mit jemandem zurecht, den er schon kennt. Plane früh (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leHolidayReady",
+     "status": "draft",
+     "card": {
+      "title": "Gut vorbereitet",
+      "body": "Der Urlaub ist in ein paar Wochen. Wie hilfst du deinem Welpen, sich darauf vorzubereiten?",
+      "options": [
+       {
+        "id": "prepare",
+        "status": "draft",
+        "label": "Lass ihn die Person, die ihn betreut, bei kurzen Besuchen oder einem kurzen Probeaufenthalt kennenlernen; frag sie und deine Tierarztpraxis, was er vorher braucht, zum Beispiel Impfungen; und schreib Futter, Tagesablauf und die Daten deiner Tierarztpraxis auf",
+        "why": "Ein erstes Kennenlernen und ein Probeaufenthalt machen die echte Zeit ohne dich zu einer kleineren Veränderung. Wer vorher fragt, vergisst nichts, und schriftliche Notizen lassen nichts dem Zufall über (S21).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "packOnly",
+        "status": "draft",
+        "label": "Pack sein eigenes Futter, seine Decke und ein Lieblingsspielzeug ein, schreib seinen Tagesablauf auf und kläre mit ihnen, was er vorher braucht",
+        "why": "Sein eigenes Futter und Dinge, die nach zu Hause riechen, helfen ihm anzukommen, und Notizen helfen der Betreuung. Kurze Besuche zum Kennenlernen vorher würden noch mehr helfen (S21).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "assume",
+        "status": "draft",
+        "label": "Geh davon aus, dass es schon klappt: kein Besuch vorher, und was sie brauchen, regelst du am Tag selbst",
+        "why": "Neue Menschen und ein neuer Ort auf einmal sind viel für einen jungen Welpen, und eine Frage, die bis zum letzten Tag offen bleibt, kann den Plan durcheinanderbringen. Bereite dich früh vor (S21, S22).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leHolidayHome",
+     "status": "draft",
+     "card": {
+      "title": "Wieder zu Hause",
+      "body": "Ein Sprung nach vorn: Der Urlaub ist vorbei und der Welpe ist wieder zu Hause. Er ist aufgeregt, dann müde und etwas durcheinander.",
+      "options": [
+       {
+        "id": "calmReturn",
+        "status": "draft",
+        "label": "Begrüß ihn ruhig, lass ihn herumschnüffeln und ausruhen, kehr zu seinem gewohnten Tagesablauf zurück und frag die Betreuung, wie er gefressen, geschlafen und sich gelöst hat",
+        "why": "Eine ruhige Begrüßung und sein gewohnter Tagesablauf helfen ihm, wieder anzukommen, und was der Betreuung aufgefallen ist, zeigt dir, worauf du achten solltest (S62, S63).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "bigFuss",
+        "status": "draft",
+        "label": "Mach ein großes Theater um ihn und lade gleich Freunde ein, die von der Reise hören wollen",
+        "why": "Nach einer Veränderung braucht er Ruhe und seinen Tagesablauf mehr als Aufregung. Großer Trubel und gleich ein volles Haus können ihn aufdrehen und unruhig machen (S63).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Schimpf mit ihm wegen eines Missgeschicks im Haus; vor dem Urlaub hat es doch so gut geklappt",
+        "why": "Ein Missgeschick nach einer Veränderung ist keine Ungezogenheit. Schimpfen macht ihm Sorgen; geh lieber wieder öfter mit ihm raus und lobe ihn (S54).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "newBaby",
+   "status": "draft",
+   "title": "Ein Baby ist unterwegs",
+   "body": "In ein paar Monaten kommt ein Baby in die Familie, und das Leben zu Hause wird sich ändern.",
+   "text": "Bereite deinen Welpen lange vor der Ankunft des Babys vor. Gib ihm hinter einem Gitter einen sicheren Rückzugsort, ändere seinen Tagesablauf nach und nach, und gewöhne ihn ruhig an Babygeräusche, anfangs sehr leise. Halte das erste Kennenlernen ruhig und kurz, mit einem Erwachsenen, der das Baby hält, und einem anderen beim Welpen. Beaufsichtige sie jeden Moment, in dem sie zusammen sind, und lass einen Hund und ein Baby niemals allein zusammen, nicht einmal für einen Moment.",
+   "debrief": "Fang früh an: ein sicherer Rückzugsort hinter einem Gitter, Veränderungen nach und nach, und ruhige, kurze Begegnungen mit einem Erwachsenen direkt dabei. Lass einen Hund und ein Baby niemals allein zusammen, nicht einmal für einen Moment; nimm das Baby mit oder bring den Welpen hinter sein Gitter.",
+   "beats": [
+    {
+     "id": "leBabyPrep",
+     "status": "draft",
+     "card": {
+      "title": "Ein Baby ist unterwegs",
+      "body": "Das Baby kommt in ein paar Monaten. Wie bereitest du deinen Welpen vor?",
+      "options": [
+       {
+        "id": "prepareEarly",
+        "status": "draft",
+        "label": "Fang jetzt an, Schritt für Schritt: ein eigener sicherer Rückzugsort hinter einem Gitter, die Babysachen früh aufgebaut, sein Tagesablauf langsam umgestellt, und aufgenommene Babygeräusche sehr leise abgespielt, während er frisst oder spielt",
+        "why": "Kleine Veränderungen über Wochen verteilt sind leichter als alles auf einmal, und ein sicherer Rückzugsort gibt ihm einen ruhigen Platz. Geräusche, die anfangs sehr leise sind und langsam lauter werden, während er entspannt ist, können helfen (S59; der Rest ist eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "safeSpace",
+        "status": "draft",
+        "label": "Richte ihm jetzt einen sicheren Rückzugsort hinter einem Gitter ein und plane, seinen Tagesablauf weitgehend gleich zu lassen, wenn das Baby kommt",
+        "why": "Ein Rückzugsort, den er schon mag, gibt ihm einen ruhigen Platz, wenn im Haus viel los ist. Ihn nach und nach an Babygeräusche und neue Abläufe zu gewöhnen, würde auch helfen (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "waitAndSee",
+        "status": "draft",
+        "label": "Abwarten; er gewöhnt sich an das Baby, wenn es da ist",
+        "why": "Ein neues Baby bringt neue Geräusche, Gerüche und Abläufe auf einmal. Ohne Vorbereitung ist das viel für einen jungen Hund (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "allAtOnce",
+        "status": "draft",
+        "label": "Am Tag, an dem das Baby nach Hause kommt, alles ändern: neue Regeln, ein Bett in einem anderen Zimmer und viel weniger Zeit mit dir",
+        "why": "Viele Veränderungen auf einmal, gerade wenn das Baby kommt, können ihn unruhig machen und das Baby mit Verzicht verbinden. Ändere Dinge früh und langsam (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leBabyMeet",
+     "status": "draft",
+     "card": {
+      "title": "Das erste Kennenlernen",
+      "body": "Ein Sprung nach vorn: Das Baby ist zu Hause. Der Welpe hört und riecht, dass etwas neu ist.",
+      "options": [
+       {
+        "id": "calmMeet",
+        "status": "draft",
+        "label": "Begrüß den Welpen zuerst ruhig, dann lass ihn das Baby aus kurzer Entfernung sehen, an der Leine oder hinter dem Gitter, mit einem Erwachsenen, der das Baby hält, und einem anderen beim Welpen; lobe Ruhe und halte es kurz",
+        "why": "Erst eine ruhige Begrüßung, dann ein kurzer, stiller Blick aus der Entfernung lässt ihn das Baby in seinem Tempo kennenlernen. Achte auf seine Körpersprache und hör auf, bevor er sich Sorgen macht (S35, S37).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "watchOnly",
+        "status": "draft",
+        "label": "Lass ihn das Baby hinter dem Gitter mit etwas zum Kauen sehen und hören, und heb ein näheres Hallo für einen anderen Tag auf",
+        "why": "Von einem sicheren Platz mit etwas zum Kauen zuzuschauen, ist ein sanfter Anfang. Kurze, ruhige Begegnungen mit Erwachsenen direkt dabei können danach kommen (S35).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "letRush",
+        "status": "draft",
+        "label": "Lass ihn zum Baby in der Babyschale rennen und hochspringen; er will nur Hallo sagen",
+        "why": "Ein aufgeregter Welpe, der an einem Baby hochspringt, kann beide erschrecken, und der Anfang geht schief. Halte das erste Kennenlernen ruhig, mit dem Welpen an der Leine oder hinter einem Gitter (S35, S37).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Schimpf scharf mit ihm, weil er am Baby schnüffelt",
+        "why": "Schnüffeln ist seine Art, jemand Neues kennenzulernen. Schimpfen bringt ihm bei, dass das Baby Ärger bedeutet. Lenk ihn ruhig und lobe Ruhe (S35, S54).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leBabyAlone",
+     "status": "draft",
+     "card": {
+      "title": "Nur einen Moment",
+      "body": "Das Baby schläft auf einer Spieldecke, der Welpe döst in der Nähe. Es klingelt an der Tür.",
+      "options": [
+       {
+        "id": "takeOrGate",
+        "status": "draft",
+        "label": "Nimm das Baby mit, oder bring zuerst den Welpen hinter sein Gitter; lass die beiden niemals allein zusammen, nicht einmal für einen Moment",
+        "why": "Ein Hund und ein Baby sollten niemals allein zusammen gelassen werden, so ruhig der Hund auch wirkt. Das Baby mitzunehmen oder ein Gitter dazwischen dauert nur einen Moment (allgemeiner Sicherheitsrat, den die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "askAdult",
+        "status": "draft",
+        "label": "Bitte einen anderen Erwachsenen, direkt bei ihnen zu bleiben und aufzupassen, während du zur Tür gehst",
+        "why": "Ein Erwachsener direkt dabei, der jeden Moment aufpasst, geht auch. Wenn niemand bleiben kann, nimm das Baby mit oder nutze das Gitter (eine Annahme, die die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "quickDash",
+        "status": "draft",
+        "label": "Lass sie kurz allein; der Welpe schläft, und du bist gleich zurück",
+        "why": "Ein Welpe kann in einem Moment aufwachen, ein Baby weinen oder nach ihm greifen, und niemand ist da, um einzugreifen. Lass sie niemals allein zusammen, auch nicht kurz (allgemeiner Sicherheitsrat, den die Verhaltensberatung prüfen soll).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

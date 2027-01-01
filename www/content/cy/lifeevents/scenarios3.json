@@ -1,0 +1,271 @@
+{
+ "type": "sim-life-events",
+ "about": "Drafft Cymraeg ar gyfer dau ddigwyddiad bywyd arall (content/en/lifeevents/scenarios3.json): testun yn unig, wedi'i osod dros y Saesneg (features/lifeevents/pack3.js). Mae angen adolygiad gan siaradwr brodorol (docs/i18n/translation-gaps.md) ac adolygiad o'r Saesneg gan filfeddyg ac ymddygiadwr (HOLD-FOR-REVIEW).",
+ "status": "draft",
+ "items": [
+  {
+   "id": "holiday",
+   "status": "draft",
+   "title": "Gwyliau",
+   "body": "Mae wythnos i ffwrdd wedi'i threfnu, ac mae angen i rywun ofalu am y ci bach.",
+   "text": "Cynlluniwch ofal eich ci bach cyn gynted ag y byddwch yn archebu: mynd ag ef gyda chi, gwarchodwr cŵn, ffrind neu aelod o'r teulu rydych yn ymddiried ynddyn nhw, neu gytiau cŵn preswyl. Cwrddwch â nhw neu ymwelwch yn gyntaf. Gofynnwch i'r gwarchodwr neu'r cytiau beth sydd ei angen arnyn nhw cyn iddo aros, fel pa frechiadau ac erbyn pryd, a gofynnwch i'ch milfeddyg a fydd yn barod mewn pryd. Gadewch iddo ddod i'w hadnabod ymlaen llaw, gadewch ei fwyd ei hun, ei wely, hoff degan, ei drefn a manylion eich milfeddyg, a chadwch y dod adref yn dawel.",
+   "debrief": "Cynlluniwch ofal dros y gwyliau'n gynnar. Rhywun mae eisoes yn ei adnabod sydd hawsaf yn aml i gi bach ifanc; pwy bynnag yw, gadewch iddo gwrdd â nhw yn gyntaf, gofynnwch iddyn nhw ac i'ch milfeddyg beth sydd ei angen arno cyn mynd, gadewch ei bethau a'i drefn wedi'u hysgrifennu, a dewch adref yn dawel.",
+   "beats": [
+    {
+     "id": "leHolidayPlan",
+     "status": "draft",
+     "card": {
+      "title": "Archebu gwyliau",
+      "body": "Rydych chi'n archebu wythnos i ffwrdd. Beth wnewch chi am y ci bach?",
+      "options": [
+       {
+        "id": "familiar",
+        "status": "draft",
+        "label": "Gofynnwch i ffrind neu aelod o'r teulu rydych yn ymddiried ynddyn nhw, ac mae eisoes yn eu hadnabod, ofalu amdano, yn eich cartref os gallan nhw, gan gadw at ei drefn",
+        "why": "Mae rhywun mae'n ei adnabod, a'i gartref ei hun os oes modd, yn cadw'r newid yn fach i gi bach ifanc. Gadewch iddyn nhw dreulio amser gyda'i gilydd cyn i chi fynd (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "checkedCare",
+        "status": "draft",
+        "label": "Trefnwch warchodwr cŵn neu gytiau cŵn preswyl rydych wedi cwrdd â nhw neu ymweld â nhw a'u gwirio, a gofynnwch beth sydd ei angen arnyn nhw cyn iddo aros, fel pa frechiadau ac erbyn pryd",
+        "why": "Gall gwarchodwr neu gytiau weithio'n dda ar ôl i chi gwrdd â nhw a gwirio beth sydd ei angen arnyn nhw. Mae pobl newydd a lle newydd yn newid mwy, felly mae ymweliad byr neu arhosiad ymarfer yn gyntaf yn helpu (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "takeAlong",
+        "status": "draft",
+        "label": "Ewch ag ef gyda chi, i le rydych wedi gwirio sy'n croesawu cŵn bach, gyda'i wely, ei fwyd a chynllun ar gyfer pob diwrnod, a gofynnwch i'ch milfeddyg beth sydd ei angen arno ar gyfer y daith",
+        "why": "Gall gwyliau gyda'ch gilydd weithio os yw'r lle'n addas i gi bach ifanc a'i ddyddiau wedi'u cynllunio o'i gwmpas. Mae teithiau hir a dyddiau prysur mewn lle newydd yn llawer, felly cadwch nhw'n fyr (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "lastMinute",
+        "status": "draft",
+        "label": "Gadewch hynny am y tro; fe ddewch o hyd i rywun yn nes at yr amser",
+        "why": "Gall gofal da fod yn anodd ei gael ar fyr rybudd, ac mae ci bach ifanc yn ymdopi orau gyda rhywun mae eisoes wedi cwrdd ag ef. Cynlluniwch yn gynnar (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leHolidayReady",
+     "status": "draft",
+     "card": {
+      "title": "Ei baratoi",
+      "body": "Mae'r gwyliau ychydig wythnosau i ffwrdd. Sut byddwch chi'n helpu eich ci bach i baratoi?",
+      "options": [
+       {
+        "id": "prepare",
+        "status": "draft",
+        "label": "Gadewch iddo ddod i adnabod pwy bynnag fydd yn gofalu amdano, gydag ymweliadau byr neu arhosiad ymarfer byr; gofynnwch iddyn nhw ac i'ch milfeddyg beth sydd ei angen arno cyn mynd, fel brechiadau; ac ysgrifennwch ei fwyd, ei drefn a manylion eich milfeddyg",
+        "why": "Mae cwrdd yn gyntaf ac arhosiad ymarfer yn gwneud yr amser go iawn i ffwrdd yn llai o newid. Mae gofyn ymlaen llaw yn golygu nad oes dim yn cael ei golli, ac mae nodiadau ysgrifenedig yn golygu nad oes dim yn cael ei adael i ddyfalu (S21).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "packOnly",
+        "status": "draft",
+        "label": "Paciwch ei fwyd ei hun, ei wely a hoff degan, ysgrifennwch ei drefn, a gwiriwch gyda nhw beth sydd ei angen arno cyn mynd",
+        "why": "Mae ei fwyd ei hun a phethau sy'n arogli o gartref yn ei helpu i setlo, ac mae nodiadau'n helpu pwy bynnag sy'n gofalu amdano. Byddai ymweliadau byr i ddod i'w hadnabod yn gyntaf yn helpu mwy fyth (S21).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "assume",
+        "status": "draft",
+        "label": "Cymerwch y bydd popeth yn iawn: dim ymweliad yn gyntaf, a threfnu beth sydd ei angen arnyn nhw ar y diwrnod",
+        "why": "Mae pobl newydd a lle newydd i gyd ar unwaith yn llawer i gi bach ifanc, a gall cwestiwn sy'n cael ei adael tan y diwrnod ddrysu'r cynllun. Paratowch yn gynnar (S21, S22).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leHolidayHome",
+     "status": "draft",
+     "card": {
+      "title": "Adref eto",
+      "body": "Neidio ymlaen: mae'r gwyliau drosodd ac mae'r ci bach adref. Mae wedi cyffroi, yna'n flinedig ac ychydig yn ansefydlog.",
+      "options": [
+       {
+        "id": "calmReturn",
+        "status": "draft",
+        "label": "Cadwch y cyfarchiad yn dawel, gadewch iddo sniffian o gwmpas a gorffwys, ewch yn ôl at ei drefn arferol, a gofynnwch i bwy bynnag oedd yn gofalu amdano sut roedd wedi bwyta, cysgu a mynd i'r tŷ bach",
+        "why": "Mae croeso tawel a'i drefn arferol yn ei helpu i setlo'n ôl, ac mae'r hyn sylwodd y gofalwr arno yn dweud wrthych beth i gadw llygad arno (S62, S63).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "bigFuss",
+        "status": "draft",
+        "label": "Gwnewch ffwdan fawr ohono, yna gwahoddwch ffrindiau draw ar unwaith i glywed am y daith",
+        "why": "Ar ôl newid mae angen gorffwys a'i drefn arno yn fwy na chyffro. Gall ffwdan fawr a thŷ prysur ar unwaith ei adael wedi cynhyrfu ac yn ansefydlog (S63).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Rhowch row iddo am ddamwain yn y tŷ; roedd yn gwneud mor dda cyn i chi fynd",
+        "why": "Nid drygioni yw damwain ar ôl newid. Mae rhoi row yn ychwanegu pryder; ewch yn ôl at fynd allan yn aml a'i ganmol yn lle hynny (S54).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  },
+  {
+   "id": "newBaby",
+   "status": "draft",
+   "title": "Babi newydd ar y ffordd",
+   "body": "Mae babi i fod i gyrraedd y teulu ymhen ychydig fisoedd, ac mae bywyd gartref ar fin newid.",
+   "text": "Paratowch eich ci bach ymhell cyn i'r babi gyrraedd. Rhowch le diogel iddo ei hun y tu ôl i giât, newidiwch ei drefn fesul tipyn, a'i gael i arfer â synau babi yn dawel, yn isel iawn i ddechrau. Cadwch y cyfarfod cyntaf yn dawel ac yn fyr, gydag un oedolyn yn dal y babi ac un arall gyda'r ci bach. Goruchwyliwch bob eiliad maen nhw gyda'i gilydd, a pheidiwch byth â gadael ci a babi ar eu pennau eu hunain gyda'i gilydd, hyd yn oed am eiliad.",
+   "debrief": "Dechreuwch yn gynnar: lle diogel y tu ôl i giât, newidiadau fesul tipyn, a chyfarfodydd tawel, byr gydag oedolyn yno. Peidiwch byth â gadael ci a babi ar eu pennau eu hunain gyda'i gilydd, hyd yn oed am eiliad; ewch â'r babi gyda chi neu rhowch y ci bach y tu ôl i'w giât.",
+   "beats": [
+    {
+     "id": "leBabyPrep",
+     "status": "draft",
+     "card": {
+      "title": "Babi ar y ffordd",
+      "body": "Mae'r babi i fod i gyrraedd ymhen ychydig fisoedd. Sut byddwch chi'n paratoi eich ci bach?",
+      "options": [
+       {
+        "id": "prepareEarly",
+        "status": "draft",
+        "label": "Dechreuwch nawr, fesul tipyn: lle diogel iddo ei hun y tu ôl i giât, pethau'r babi wedi'u gosod yn gynnar, ei drefn wedi'i newid yn araf, a synau babi wedi'u recordio yn cael eu chwarae'n dawel iawn tra mae'n bwyta neu'n chwarae",
+        "why": "Mae newidiadau bach dros wythnosau yn haws na phopeth ar unwaith, ac mae lle diogel yn rhoi rhywle tawel iddo fynd. Gall synau sy'n dawel iawn i ddechrau ac yn cael eu codi'n araf tra mae wedi ymlacio helpu (S59; mae'r gweddill yn dybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "safeSpace",
+        "status": "draft",
+        "label": "Gosodwch le diogel y tu ôl i giât iddo nawr, a chynlluniwch i gadw ei drefn yn debyg iawn pan ddaw'r babi",
+        "why": "Mae lle diogel mae eisoes yn ei hoffi yn rhoi rhywle tawel iddo fynd pan fydd y tŷ'n brysur. Byddai ei gael i arfer â synau babi a threfn newydd fesul tipyn yn helpu hefyd (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "waitAndSee",
+        "status": "draft",
+        "label": "Arhoswch i weld; fe ddaw i arfer â'r babi unwaith mae'r babi yma",
+        "why": "Mae babi newydd yn dod â synau, arogleuon a threfn newydd i gyd ar unwaith. Heb baratoi mae hynny'n llawer i gi ifanc ei gymryd i mewn (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "allAtOnce",
+        "status": "draft",
+        "label": "Newidiwch bopeth ar y diwrnod mae'r babi'n dod adref: rheolau newydd, gwely mewn ystafell arall a llawer llai o amser gyda chi",
+        "why": "Gall llawer o newidiadau ar unwaith, yn union wrth i'r babi gyrraedd, ei adael yn ansefydlog a chysylltu'r babi â cholli allan. Gwnewch newidiadau yn gynnar ac yn araf (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leBabyMeet",
+     "status": "draft",
+     "card": {
+      "title": "Y cyfarfod cyntaf",
+      "body": "Neidio ymlaen: mae'r babi wedi dod adref. Gall y ci bach glywed ac arogli bod rhywbeth yn newydd.",
+      "options": [
+       {
+        "id": "calmMeet",
+        "status": "draft",
+        "label": "Cyfarchwch y ci bach yn dawel yn gyntaf, yna gadewch iddo weld y babi o bellter byr, ar dennyn neu y tu ôl i'r giât, gydag un oedolyn yn dal y babi ac un arall gyda'r ci bach; canmolwch dawelwch a'i gadw'n fyr",
+        "why": "Mae cyfarchiad tawel yn gyntaf, yna golwg fer, dawel o bellter, yn gadael iddo ddod i adnabod y babi yn ei amser ei hun. Gwyliwch iaith ei gorff a gorffennwch cyn iddo boeni (S35, S37).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "watchOnly",
+        "status": "draft",
+        "label": "Gadewch iddo weld a chlywed y babi o'r tu ôl i'r giât gyda rhywbeth i'w gnoi, a gadewch helô agosach am ddiwrnod arall",
+        "why": "Mae gwylio o le diogel gyda rhywbeth i'w gnoi yn ddechrau tyner. Gall cyfarfodydd byr, tawel gydag oedolion yno ddod nesaf (S35).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "letRush",
+        "status": "draft",
+        "label": "Gadewch iddo ruthro draw a neidio at y babi yn ei gadair gario; dim ond eisiau dweud helô mae e",
+        "why": "Gall ci bach cyffrous sy'n neidio at fabi ddychryn y ddau, ac mae'n dechrau pethau'n wael. Cadwch y cyfarfod cyntaf yn dawel, gyda'r ci bach ar dennyn neu y tu ôl i giât (S35, S37).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "tellOff",
+        "status": "draft",
+        "label": "Rhowch row siarp iddo am sniffian y babi",
+        "why": "Sniffian yw sut mae'n dod i adnabod rhywun newydd. Mae rhoi row yn ei ddysgu bod y babi'n golygu trwbl. Arweiniwch ef yn dawel a chanmolwch dawelwch yn lle hynny (S35, S54).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    },
+    {
+     "id": "leBabyAlone",
+     "status": "draft",
+     "card": {
+      "title": "Dim ond am eiliad",
+      "body": "Mae'r babi'n cysgu ar fat chwarae ac mae'r ci bach yn hepian gerllaw. Mae cloch y drws yn canu.",
+      "options": [
+       {
+        "id": "takeOrGate",
+        "status": "draft",
+        "label": "Ewch â'r babi gyda chi, neu rhowch y ci bach y tu ôl i'w giât yn gyntaf; peidiwch byth â'u gadael ar eu pennau eu hunain gyda'i gilydd, hyd yn oed am eiliad",
+        "why": "Ddylai ci a babi byth gael eu gadael ar eu pennau eu hunain gyda'i gilydd, pa mor dawel bynnag mae'r ci yn ymddangos. Dim ond eiliad mae'n ei gymryd i fynd â'r babi gyda chi, neu i roi giât rhyngddyn nhw (cyngor diogelwch cyffredinol i'r ymddygiadwr ei wirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "askAdult",
+        "status": "draft",
+        "label": "Gofynnwch i oedolyn arall aros gyda nhw, yn gwylio, tra byddwch chi'n ateb y drws",
+        "why": "Mae oedolyn yno, yn gwylio bob eiliad, hefyd yn gweithio. Os na all neb aros, ewch â'r babi gyda chi neu defnyddiwch y giât (tybiaeth i'r ymddygiadwr ei gwirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       },
+       {
+        "id": "quickDash",
+        "status": "draft",
+        "label": "Gadewch nhw am eiliad; mae'r ci bach yn cysgu a byddwch chi'n gyflym",
+        "why": "Gall ci bach ddeffro a gall babi grio neu estyn allan mewn eiliad, heb neb yno i gamu i mewn. Peidiwch byth â'u gadael ar eu pennau eu hunain gyda'i gilydd, hyd yn oed am ychydig (cyngor diogelwch cyffredinol i'r ymddygiadwr ei wirio).",
+        "reviewer": "",
+        "reviewedAt": ""
+       }
+      ]
+     },
+     "reviewer": "",
+     "reviewedAt": ""
+    }
+   ],
+   "reviewer": "",
+   "reviewedAt": ""
+  }
+ ]
+}

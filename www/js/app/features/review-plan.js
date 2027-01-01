@@ -47,7 +47,7 @@ export const AREAS = [
   { id: "rescue-behaviour", title: "Adult rescue dogs: decompression, trust, common issues and getting help (rescue flag)" },
   { id: "rescue-app", title: "Adult rescue dogs: app wording (road, badges, skills) (rescue flag)" },
   { id: "kitsim", title: "The realistic kitten trial (kitSim flag): the kitten's needs, behaviour, cards and hazards in the simulation" },
-  { id: "lifeevents", title: "Life events in the puppy simulation (lifeEvents flag): a work day, a family party, a thunderstorm night, something it ate, a weekend away; with lifeEvents2, moving house, a toddler visiting and a first trip in the car" },
+  { id: "lifeevents", title: "Life events in the puppy simulation (lifeEvents flag): a work day, a family party, a thunderstorm night, something it ate, a weekend away; with lifeEvents2, moving house, a toddler visiting and a first trip in the car; with lifeEvents3, a holiday and a new baby arriving" },
   { id: "seo", title: "Search pages (www/guides/): page wording and \"in <place>\" phrases (docs/seo.md)" },
   { id: "site", title: "The public website (www/site/): headings, buttons, questions and answers; advertising claims (docs/site.md)" },
   { id: "podcasts", title: "Podcasts and panels (podcasts flag): each episode's title, summary, chapters, guests and their declared interests; listen to the audio and read the transcript with it" },
