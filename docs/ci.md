@@ -299,6 +299,15 @@ which does not build.
   three: the Road 6,422 to 5,996 ms, JavaScript 1,246,021 to 1,054,100 bytes in 140 to 116 files, everything loaded
   10,736 to 10,864 ms (the screens now come after the Road); the shipped numbers did not move. `tests/perf.js` now also
   checks that none of the screens is fetched before the Road with everything on.
+  **The kitten and rescue courses' screens after the Road too (January 2027), no budget changed**: their screens
+  (`cats/room.js`, `trial.js`, `cert.js`, `reminders.js`; `rescue/trial.js`) import the puppy's, so each of their page
+  loads brought all the screens in before the Road; they are now `{ screen: true }` lines wanted only on their course's
+  page load (`docs/code-notes.md`, "The course's screens"). Median of six, before and after in alternation: the kitten
+  with `cats` on, the Road 5,489 to 4,243 ms and JavaScript 813,223 to 495,997 bytes in 95 to 60 files; the rescue dog
+  with `rescue` on, 5,311 to 4,643 ms and 710,075 to 498,787 bytes in 90 to 59 files; everything on, the kitten 7,599 to
+  6,737 ms and 1,315,486 to 1,042,617 bytes in 145 to 115 files, the rescue dog 7,387 to 6,829 ms and 1,261,968 to
+  1,061,579 bytes in 142 to 115 files. These page loads had no budget; `tests/perf.js` now measures all four against
+  `COURSE_BUDGET` and `COURSE_ALL_BUDGET` (`tests/lib/perf-load.js`) and checks that no screen is fetched before the Road.
 - **Life events, "work day handled well".** Waiting for the verdict (ec5a13f) could not help: the report is drawn in
   one go. The practice room (`features/simui/scenarios.js`) started a new carer routine at every card, while the
   careful carer it is compared with keeps one, so a player who chose the best answer every time was told a careful

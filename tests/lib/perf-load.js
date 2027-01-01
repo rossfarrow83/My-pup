@@ -11,9 +11,10 @@ const ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 
 /* Budgets for the median load (tests/perf.js has the history behind them): with the shipped flags (BUDGET), and with
-   every flag on (ALL_BUDGET, tests/perf.js and tests/all-flags.js). JavaScript with the shipped flags: 500 KB in 64
-   files, about a fifth over the 422 KB (431,832 bytes) in 53 files measured in December 2026 once the course's screens
-   loaded after the Road (it was 700 KB in 90 over 599 KB in 78). The Road: 5,300 ms, over a third above the 3.9 s
+   every flag on (ALL_BUDGET, tests/perf.js and tests/all-flags.js); the kitten and rescue courses' below (COURSE_BUDGET,
+   COURSE_ALL_BUDGET). JavaScript with the shipped flags: 500 KB in 64 files, about a fifth over the 422 KB (431,832
+   bytes) in 53 files measured in December 2026 once the course's screens loaded after the Road (it was 700 KB in 90
+   over 599 KB in 78). The Road: 5,300 ms, over a third above the 3.9 s
    measured (it was 6,300 ms over 4.4 s), as runners are slower than the dev container. */
 const BUDGET = { fcp: 2500, ready: 5300, loaded: 9000, jsBytes: 500 * 1024, jsFiles: 64 };
 /* Road with every flag on: 7,500 ms. Measured (median of 3) 5.9 s in the dev container and 6.7 s on GitHub's runners
@@ -25,6 +26,17 @@ const BUDGET = { fcp: 2500, ready: 5300, loaded: 9000, jsBytes: 500 * 1024, jsFi
    instead, on 31 December 2026 the Road went to 6.5 s and 1,217 KB in 140 files (the life events' wording fetched with
    their module, comments moved to docs/code-notes.md), and the shipped JavaScript from 510,601 to 459,624 bytes. */
 const ALL_BUDGET = { fcp: 2500, ready: 7500, loaded: 12000, jsBytes: 1300 * 1024, jsFiles: 145 };
+/* The kitten and rescue courses' Road (tests/perf.js, January 2027): a returning visitor on each course, with its flag
+   on (cats, rescue; the rest as shipped: COURSE_BUDGET) and with every flag on (COURSE_ALL_BUDGET). Their screens load
+   after the Road since January 2027, as the puppy's do (docs/code-notes.md "The course's screens"); measured then on the
+   dev container (median of six), the Road interactive with its flag at 4.2 s with the kitten (495,997 bytes of
+   JavaScript in 60 files) and 4.6 s with the rescue dog (498,787 in 59), everything on at 6.7 s (1,042,617 in 115) and
+   6.8 s (1,061,579 in 115). Times about a third over the slower course, JavaScript about a fifth (its flag) and a tenth
+   (everything on) over the larger, and files as much: well under what these page loads
+   fetched before the Road while their screens came first (813 KB in 95 files with the kitten, 710 KB in 90 with the
+   rescue dog; everything on 1,315 KB in 145 and 1,262 KB in 142), so the screens sliding back before the Road fails. */
+const COURSE_BUDGET = { fcp: 2500, ready: 6200, loaded: 9000, jsBytes: 600 * 1024, jsFiles: 72 };
+const COURSE_ALL_BUDGET = { fcp: 2500, ready: 9000, loaded: 13500, jsBytes: 1170 * 1024, jsFiles: 128 };
 /* Every screen size (wideLayouts on; tests/perf.js "Every screen size", docs/devices.md): the Road on a low-end Android
    phone (360 x 800, the same 4x CPU and Slow 4G) and on a tablet (1024 x 768, the same network and CPU), against the
    shipped budget plus what the flag adds before the Road (one module and one stylesheet, about 30 KB: 40 KB and 2
@@ -115,4 +127,4 @@ async function measureLoad(b, url, save, { prepare, viewport = { width: 390, hei
 const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; CSS ${(r.cssBytes / 1024).toFixed(1)} KB (${r.cssBytes} bytes, ${(r.cssWire / 1024).toFixed(1)} KB gzipped) in ${r.cssFiles.length} files; content and wording ${(r.jsonBytes / 1024).toFixed(0)} KB (${(r.jsonWire / 1024).toFixed(0)} KB gzipped) in ${r.jsonFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
 const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)), cssBytes: median(runs.map((r) => r.cssBytes)), cssFiles: median(runs.map((r) => r.cssFiles.length)), jsonBytes: median(runs.map((r) => r.jsonBytes)), wire: median(runs.map((r) => r.wire)) });
 
-module.exports = { BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, median, medians, describe, startServer, measureLoad };
+module.exports = { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, median, medians, describe, startServer, measureLoad };

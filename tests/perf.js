@@ -15,12 +15,14 @@
    Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
    marks { after: true } is fetched before the Road is interactive, nor any of the course's screens.
+   Then the kitten and rescue courses' Road, with their flag on and with every flag on, against COURSE_BUDGET and
+   COURSE_ALL_BUDGET, and that none of the course's screens (the puppy's, nor that course's own) is fetched before it.
    Run with: NODE_PATH=$(npm root -g) node tests/perf.js
    PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall,
    PERF_NO_RETRY=1 fails the everything-on times on the first batch (no second batch; see below). */
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
-const { BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
 const SI = require('./lib/standins');
 const PORT = 5217;
 const RUNS = +process.env.PERF_RUNS || 3;
@@ -125,7 +127,26 @@ const RUNS = +process.env.PERF_RUNS || 3;
      shipped flags           unchanged: Road interactive 3,856 to 3,864, 3,865, 3,881 ms, everything 7.1 s, 459,624 to
                                459,434 bytes in 58 files (core/lazy-files.js leaves out what an earlier line of the same
                                batch lists). No budget changed.
-   The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
+   The kitten and rescue courses' screens after the Road too (January 2027; docs/code-notes.md "The course's screens"):
+   their screens (cats/room.js, trial.js, cert.js, reminders.js; rescue/trial.js) import the puppy's, so each of their
+   page loads brought all the screens in before the Road; they are now main.js { screen: true } lines wanted on their
+   course's page load, and the kitten's state is put right by cats/state.js before the first screen. Median of six
+   loads each, before and after measured in alternation (three and three) on a shared machine:
+     kitten, cats on         Road interactive 5.5 to 4.2 s (5,489 to 4,243 ms), everything 6.5 to 6.2 s, first paint
+                               1,516 to 1,500 ms, 813,223 to 495,997 bytes of JavaScript in 95 to 60 files, 481 to 345 KB
+                               on the wire before the Road
+     rescue dog, rescue on   Road interactive 5.3 to 4.6 s (5,311 to 4,643 ms), everything 6.6 s both, first paint
+                               1,508 to 1,516 ms, 710,075 to 498,787 bytes in 90 to 59 files, 424 to 327 KB on the wire
+     kitten, everything on   Road interactive 7.6 to 6.7 s (7,599 to 6,737 ms), everything 10.1 to 10.0 s, first paint
+                               1,592 to 1,556 ms, 1,315,486 to 1,042,617 bytes in 145 to 115 files (over ALL_BUDGET's
+                               1,300 KB before), 731 to 622 KB on the wire
+     rescue dog, everything on Road interactive 7.4 to 6.8 s (7,387 to 6,829 ms), everything 10.2 s both, first paint
+                               1,564 to 1,548 ms, 1,261,968 to 1,061,579 bytes in 142 to 115 files, 705 to 624 KB on the wire
+   Those page loads had no budget: they now have COURSE_BUDGET and COURSE_ALL_BUDGET (below). The puppy's page loads
+   load 431 bytes more with the shipped flags (459,434 to 459,865: the new main.js lines) and 1,450 with everything on
+   (1,054,100 to 1,055,550: the course filters' later files, the adult dog's art); Road interactive 3,965 and 6,169 ms
+   in the run with these (a busier machine than the line above; not measured in alternation). No budget changed.
+   The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
    reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
    flag-gated module or of the simulation, or a big new module, fails here. */
@@ -141,7 +162,9 @@ const APP = path.join(__dirname, '..', 'www', 'js', 'app');
 const staticImports = (rel) => { const f = path.join(APP, rel); return fs.existsSync(f) ? [...fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*(?:import|export)\s+(?:[^"'();]*?from\s+)?["'](\.{1,2}\/[^"']+)["']/gm)].map((m) => path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1]))) : []; };
 const reachFrom = (from) => { const seen = new Set(from), todo = [...from]; while (todo.length) for (const d of staticImports(todo.pop())) if (!seen.has(d)) { seen.add(d); todo.push(d); } return seen; };
 const UP_FRONT = reachFrom(['main.js']);
-const SCREEN_FILES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\), \{ screen: true \}\);$/gm)].map((m) => m[1]);
+const SCREEN_FILES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\(course, .*?import\("\.\/([^"]+)"\), \{ screen: true \}\);$/gm)].map((m) => m[1]);
+/* The kitten and rescue courses' own screens ({ screen: true } too, wanted only on their course's page load). */
+const COURSE_SCREEN_FILES = [...fs.readFileSync(path.join(APP, 'main.js'), 'utf8').matchAll(/^later\((?!course,).*?import\("\.\/([^"]+)"\), \{ screen: true \}\);$/gm)].map((m) => m[1]);
 const SCREENS = [...reachFrom(SCREEN_FILES)].filter((m) => !UP_FRONT.has(m)).map((m) => 'js/app/' + m);
 const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^js\/app\/features\/live\/(push|panel|sync)\.js$|^js\/app\/features\/(review-mode|review-plan|insurer|emails|backers|circles)\.js$|^js\/app\/features\/cats\/(?!species)/;
 
@@ -378,6 +401,44 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
        (6.5 s and 1,217 KB in 140 files since the headroom work of 31 December, in the header). */
     const close = Object.keys(ALL_BUDGET).filter((k) => am[k] <= ALL_BUDGET[k] && am[k] > ALL_BUDGET[k] * 0.97);
     if (close.length) console.log(`::warning title=perf everything on::within 3% of the budget on ${close.map((k) => `${k} (${am[k]} of ${ALL_BUDGET[k]})`).join(', ')}: load less before the Road with every flag on, or re-measure the budget on purpose (tests/lib/perf-load.js)`);
+  }
+
+  /* The kitten and rescue courses (January 2027; docs/code-notes.md "The course's screens"): a returning visitor on
+     each course's Road, with its flag on (cats, rescue) and with every flag on, against COURSE_BUDGET and
+     COURSE_ALL_BUDGET (tests/lib/perf-load.js). None of the course's screens, the puppy's nor that course's own, is
+     fetched before the Road is interactive. A time over the budget takes a second batch, as everything on does. */
+  {
+    const CONFIG = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
+    const flagOn = (f) => CONFIG.replace(new RegExp('^(\\s+' + f + ': )false', 'm'), '$1true');
+    const FLAGS = SI.everyFlagOn(), prepareAll = (ctx) => SI.installStandIns(ctx, { flags: FLAGS, files: false });
+    const ALL_FILES = { '/config.js': SI.configJs(SI.SERVICES, FLAGS), '/js/cloud.js': SI.cloudStub() };
+    const SEEN = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', xp: 40 };
+    const COURSES = [
+      ['kitten', 'cats', Object.assign({}, SEEN, { species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 } }), 'js/app/features/cats/'],
+      ['rescue dog', 'rescue', Object.assign({}, SEEN, { track: 'rescue', trackSet: true, pup: { name: 'Rex', look: 1 } }), 'js/app/features/rescue/']
+    ];
+    const SCREEN_MODS = SCREEN_FILES.concat(COURSE_SCREEN_FILES).map((f) => 'js/app/' + f);
+    check(COURSE_SCREEN_FILES.length >= 5, `the kitten and rescue courses' own screens are read from main.js (${COURSE_SCREEN_FILES.join(', ')})`);
+    for (const [course, flagName, courseSave, dir] of COURSES) {
+      for (const [label, files, prepare, budget] of [[`the ${course} course, ${flagName} on`, { '/config.js': flagOn(flagName) }, undefined, COURSE_BUDGET], [`the ${course} course, everything on`, ALL_FILES, prepareAll, COURSE_ALL_BUDGET]]) {
+        const srv = await startServer({ files }), runs = [];
+        const loads = async (n) => { for (let i = 0; i < n; i++) { const r = await measureLoad(b, srv.url, JSON.stringify(courseSave), { prepare }); runs.push(r); console.log(`${label}, load ${runs.length}: ${describe(r)}`); } };
+        await loads(RUNS);
+        const TIMES = ['fcp', 'ready', 'loaded'], overTime = (m) => TIMES.filter((k) => m[k] > budget[k]);
+        let cm = medians(runs);
+        if (!process.env.PERF_NO_BUDGET && !process.env.PERF_NO_RETRY && overTime(cm).length && Object.keys(budget).every((k) => TIMES.includes(k) || cm[k] <= budget[k])) {
+          console.log(`${label}: the median of ${runs.length} loads is over the budget on ${overTime(cm).join(', ')}; ${RUNS} more loads, judged on the median of all`);
+          await loads(RUNS); cm = medians(runs);
+        }
+        srv.close();
+        check(runs.every((r) => r.view === 'road' && r.road && !r.pageErrs.length), `${label}: each load ends on the Road, no page errors`, runs.map((r) => [r.view, r.pageErrs]));
+        check(runs.every((r) => r.files.some((f) => f.startsWith(dir))), `${label}: it is that course's page load (its modules are fetched)`);
+        const early = [...new Set(runs.flatMap((r) => r.files.filter((f) => SCREEN_MODS.includes(f))))];
+        check(!early.length, `${label}: none of the course's screens (the puppy's ${SCREEN_FILES.length} and the kitten and rescue courses' ${COURSE_SCREEN_FILES.length}) is fetched before the Road is interactive`, early);
+        console.log(`${label}, median of ${runs.length} loads`, JSON.stringify(cm), 'budget', JSON.stringify(budget));
+        if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(budget)) check(cm[k] <= budget[k], `${label}: ${k} ${cm[k]} within the budget of ${budget[k]}`);
+      }
+    }
   }
 
   await b.close();
