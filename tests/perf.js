@@ -101,6 +101,18 @@ const RUNS = +process.env.PERF_RUNS || 3;
    Android 360 x 800 the same bytes, Road 4.1 s; tablet 1024 x 768 fcp 1.5 s, Road 4.2 s, everything 7.4 s, 522,403
    bytes in 59 files; a fold opened brings the layouts in and draws them in 121 ms (local server); a resize drawn in 72
    ms at the median; the key day's frames 17 ms at the median. No budget raised.
+   Headroom before the Road (31 December 2026; docs/code-notes.md), median of three on the dev container, before and after:
+     shipped flags           JavaScript 510,601 to 459,624 bytes, 58 files (52,376 bytes under the 512,000 budget, from
+       (390 x 844)             1,399): the 63 longest comments (400 bytes or more) of the 34 files loaded before the Road
+                               moved word for word to docs/code-notes.md, a one-line pointer left in each; fcp 1.5 s,
+                               Road interactive 4.0 s (4,036 to 3,986 ms), everything 7.3 to 7.2 s, 320 to 300 KB on the
+                               wire; the tablet (wideLayouts) 522,363 to 471,386 bytes in 59
+     every flag on           Road interactive 7.2 to 6.5 s (7,199 to 6,459 ms), everything 11.5 to 10.8 s, 1,299,516 to
+                               1,246,021 bytes of JavaScript in 141 to 140 files, 718 to 700 KB on the wire: the life
+                               events' wording (strings-lifeevents) was fetched only once every module had run, about
+                               570 ms after the rest of the content, and is now fetched with its module
+                               (scripts/lazy-files.mjs reads SIM_WANTED as sim2); the same comments; and the App Review
+                               demo sign-in (store/review.js, only Me uses it) after the first screen. No budget changed.
    The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
    reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
@@ -346,7 +358,8 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     console.log(`everything on, median of ${all.length} loads`, JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
     if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(ALL_BUDGET)) check(am[k] <= ALL_BUDGET[k], `everything on: ${k} ${am[k]} within the budget of ${ALL_BUDGET[k]}`);
     /* Little headroom left is said on every run (a warning on GitHub), so the trend shows before it fails: in December
-       2026 the Road with everything on was 7.3 s of 7.5 s on the dev container and its JavaScript 1,268 of 1,300 KB. */
+       2026 the Road with everything on was 7.3 s of 7.5 s on the dev container and its JavaScript 1,268 of 1,300 KB
+       (6.5 s and 1,217 KB in 140 files since the headroom work of 31 December, in the header). */
     const close = Object.keys(ALL_BUDGET).filter((k) => am[k] <= ALL_BUDGET[k] && am[k] > ALL_BUDGET[k] * 0.97);
     if (close.length) console.log(`::warning title=perf everything on::within 3% of the budget on ${close.map((k) => `${k} (${am[k]} of ${ALL_BUDGET[k]})`).join(', ')}: load less before the Road with every flag on, or re-measure the budget on purpose (tests/lib/perf-load.js)`);
   }

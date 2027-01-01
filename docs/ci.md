@@ -286,6 +286,13 @@ which does not build.
   budget is not raised here: loading less before the Road with every flag on, or re-measuring the budget on purpose,
   is a decision for the app. (Calibrating the CPU throttling to each runner's speed, as Lighthouse's benchmark index
   does, would take out the rest of the runner-to-runner spread; not done, since it would also move the shipped budget.)
+  **Headroom won back (31 December 2026), budgets unchanged** (`tests/perf.js` header, median of three on the dev
+  container, before and after): with everything on the Road 7,199 to 6,459 ms, everything 11,508 to 10,778 ms,
+  JavaScript 1,299,516 to 1,246,021 bytes in 141 to 140 files. The life events' wording was fetched only after every
+  module had run, a round trip of about 570 ms at the end; it now comes with its module (`scripts/lazy-files.mjs`).
+  With the shipped flags the phone's JavaScript before the Road went from 510,601 to 459,624 bytes of the 512,000
+  (52 KB of headroom, from 1.4 KB): the longest comments of the modules loaded before the Road moved to
+  `docs/code-notes.md`, since comments ship to the browser.
 - **Life events, "work day handled well".** Waiting for the verdict (ec5a13f) could not help: the report is drawn in
   one go. The practice room (`features/simui/scenarios.js`) started a new carer routine at every card, while the
   careful carer it is compared with keeps one, so a player who chose the best answer every time was told a careful
