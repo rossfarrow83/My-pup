@@ -293,6 +293,12 @@ which does not build.
   With the shipped flags the phone's JavaScript before the Road went from 510,601 to 459,624 bytes of the 512,000
   (52 KB of headroom, from 1.4 KB): the longest comments of the modules loaded before the Road moved to
   `docs/code-notes.md`, since comments ship to the browser.
+  **The course's screens after the Road with every flag on (January 2027), budgets unchanged**: 11 flag-gated modules
+  wanted before the Road imported a screen module, so with their flags on all the screens loaded before it; they now
+  reach them through `features/screens-ext.js` (`docs/code-notes.md`, "The course's screens"). Everything on, median of
+  three: the Road 6,422 to 5,996 ms, JavaScript 1,246,021 to 1,054,100 bytes in 140 to 116 files, everything loaded
+  10,736 to 10,864 ms (the screens now come after the Road); the shipped numbers did not move. `tests/perf.js` now also
+  checks that none of the screens is fetched before the Road with everything on.
 - **Life events, "work day handled well".** Waiting for the verdict (ec5a13f) could not help: the report is drawn in
   one go. The practice room (`features/simui/scenarios.js`) started a new carer routine at every card, while the
   careful carer it is compared with keeps one, so a player who chose the best answer every time was told a careful

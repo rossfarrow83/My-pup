@@ -14,7 +14,7 @@
    { screen: true } lines) before the Road is interactive.
    Then the same with every flag on (read from core/flags.js, as tests/all-flags.js does; accounts and the outside
    services stood in for by tests/lib/standins.js), against ALL_BUDGET, and checks that none of the modules main.js
-   marks { after: true } is fetched before the Road is interactive.
+   marks { after: true } is fetched before the Road is interactive, nor any of the course's screens.
    Run with: NODE_PATH=$(npm root -g) node tests/perf.js
    PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall,
    PERF_NO_RETRY=1 fails the everything-on times on the first batch (no second batch; see below). */
@@ -113,6 +113,18 @@ const RUNS = +process.env.PERF_RUNS || 3;
                                570 ms after the rest of the content, and is now fetched with its module
                                (scripts/lazy-files.mjs reads SIM_WANTED as sim2); the same comments; and the App Review
                                demo sign-in (store/review.js, only Me uses it) after the first screen. No budget changed.
+   The course's screens after the Road with every flag on too (January 2027; docs/code-notes.md "The course's screens"),
+   median of three, before and after (three runs of this suite after):
+     every flag on           Road interactive 6.4 to 6.0 s (6,422 to 5,996, 5,998, 5,997 ms), everything 10.7 to 10.9 s
+                               (10,736 to 10,864, 10,890, 10,873 ms: the screens now load after the Road, with the
+                               simulation), 1,246,021 to 1,054,100 bytes of JavaScript in 140 to 116 files, 696 to 618 KB
+                               on the wire before the Road: the 11 flag-gated modules that imported a screen module (live
+                               and offline households, notifications and push, lifecycle, deep links, backers, adaptive,
+                               seasons, games2, the rescue course's switch) reach them through features/screens-ext.js;
+                               only the kitten course and the rescue course's trial still bring them before the Road
+     shipped flags           unchanged: Road interactive 3,856 to 3,864, 3,865, 3,881 ms, everything 7.1 s, 459,624 to
+                               459,434 bytes in 58 files (core/lazy-files.js leaves out what an earlier line of the same
+                               batch lists). No budget changed.
    The budgets are in tests/lib/perf-load.js (BUDGET, ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET), with the load measurement, which tests/all-flags.js
    reuses.
    Times have about a third of headroom for slower CI machines; bytes and files less, so an always-loaded import of a
@@ -355,6 +367,10 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     check(AFTER.length >= 20, `everything on: ${AFTER.length} modules load after the first screen (main.js { after: true })`);
     const early = all[0].files.filter((f) => AFTER.includes(f));
     check(!early.length, 'everything on: none of them is fetched before the Road is interactive', early);
+    /* Nor are the course's screens (main.js { screen: true }): a flag-gated module wanted before the Road reaches them
+       through features/screens-ext.js, never by importing one (January 2027, docs/code-notes.md "The course's screens"). */
+    const SCREEN_MODS = SCREEN_FILES.map((f) => 'js/app/' + f), earlyScreens = all.flatMap((r) => r.files.filter((f) => SCREEN_MODS.includes(f)));
+    check(SCREEN_MODS.length >= 25 && !earlyScreens.length, `everything on: none of the course's ${SCREEN_MODS.length} screens is fetched before the Road is interactive`, [...new Set(earlyScreens)]);
     console.log(`everything on, median of ${all.length} loads`, JSON.stringify(am), 'budget', JSON.stringify(ALL_BUDGET));
     if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(ALL_BUDGET)) check(am[k] <= ALL_BUDGET[k], `everything on: ${k} ${am[k]} within the budget of ${ALL_BUDGET[k]}`);
     /* Little headroom left is said on every run (a warning on GitHub), so the trend shows before it fails: in December
