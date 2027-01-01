@@ -8,7 +8,8 @@
     "askUrl": "$IT_ASK_URL",
     "paymentsUrl": "$IT_PAYMENTS_URL",
     "emailUrl": "$IT_EMAIL_URL",
-    "remoteFlagsUrl": ""
+    "remoteFlagsUrl": "",
+    "pushUrl": "$IT_PUSH_URL"
   },
   "flags": {
     "payments": true,

@@ -15,11 +15,14 @@ const TYPES = {
   ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".mp4": "video/mp4", ".webm": "video/webm", ".vtt": "text/vtt", ".txt": "text/plain", ".xml": "application/xml"
 };
 
-/* Builds the copy into out/ with these settings ({ siteUrl, supabaseUrl, ... } → $IT_* in the overlay). */
-export function stageApp(out, settings) {
+/* Builds the copy into out/ with these settings ({ siteUrl, supabaseUrl, ... } → $IT_* in the overlay). opts.from: another
+   www/ to copy (the by-hand rehearsal's, lib/byhand.mjs); opts.overlay: another overlay file. */
+export function stageApp(out, settings, opts = {}) {
   const env = { ...process.env };
   for (const [k, v] of Object.entries(settings)) env["IT_" + k.replace(/[A-Z]/g, (c) => "_" + c).toUpperCase()] = v;
-  execFileSync(process.execPath, [path.join(ROOT, "scripts", "stage.mjs"), "--out", out, "--overlay", path.join(HERE, "..", "overlay.json"), "--label", "integration"], { env, stdio: "inherit" });
+  const args = [path.join(ROOT, "scripts", "stage.mjs"), "--out", out, "--overlay", opts.overlay || path.join(HERE, "..", "overlay.json"), "--label", "integration"];
+  if (opts.from) args.push("--from", opts.from);
+  execFileSync(process.execPath, args, { env, stdio: "inherit" });
   return out;
 }
 

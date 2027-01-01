@@ -7,18 +7,31 @@
      IT_REALTIME=0                                  the stack has no Realtime (a stand-in without it): skip the checks
                                                     that need it instead of failing them
      IT_ONLY=signin,household,...                   run only these journeys (they build on each other, in order)
+     IT_BYHAND=1                                    the launch by hand (lib/byhand.mjs): the database made by pasting
+                                                    dist/supabase-all-in-one.sql, the app pointed at it by
+                                                    npm run connect:supabase, no Worker addresses in the app (so the
+                                                    stripe and ask journeys, and the invite by email, are left out)
      IT_HEADED=1, IT_VERBOSE=1                      watch the browser; the Workers' logs
-   Starts the payments, ask and email Workers in Miniflare with Stripe, Anthropic and the email provider stubbed
+   Starts the payments, ask, email and push Workers in Miniflare with Stripe, Anthropic, the email provider and the push
+   services stubbed
    (lib/stubs.mjs), serves the web app staged with those addresses (lib/web.mjs), then drives Chromium through the
    journeys below and checks the database after each step. Exits 1 if any check failed.
 
    Journeys (each a named block below, in this order; later ones use the people made by earlier ones):
      signin      sign-in by emailed code (read from the mail catcher), progress synced both ways across two browsers
+     devices     progress follows a person between a phone and a computer: the phone's progress on the computer, the
+                 computer's back on the phone, an older phone sent to the background never overwriting newer progress;
+                 then with deviceSync on, an open phone catching up without a reload and an older open phone's change
+                 added to the computer's progress instead of replacing it
      household   a household, an invite sent by email (the email Worker's cron, the provider stubbed), joined from
-                 the emailed link by a second person
+                 the emailed link by a second person (IT_BYHAND: from the invite link itself)
      stripe      web checkout (a monthly subscription) through the payments Worker; a signed Stripe webhook grants the plan + second person, which
                  covers the other member too; a repeated and a forged webhook; a RevenueCat webhook
      live        a live trial shared with the household: the same puppy on both phones (needs Realtime)
+     notifications  reminders: browser notifications through the app's one flow (nativePush), then the server's
+                 path: the push Worker's cron finds a due moment in a shared live trial and reminds the person on
+                 duty on each of their devices (Web Push, APNs and FCM, stubbed, with this run's made-up keys), once;
+                 the app's "Send a test notification" path (POST /native/test)
      marking     the theory test drawn and marked by the database, a certificate, checked on verify.html
      ask         a question to the AI service (the ask Worker, Anthropic stubbed)
      pilot       joining a pilot group with a code and sending feedback
@@ -31,11 +44,12 @@ import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { createStubs, stripeSignature, TEST_KEYS } from "./lib/stubs.mjs";
+import { createStubs, stripeSignature, TEST_KEYS, pushTestKeys, browserSubscription, readJwt } from "./lib/stubs.mjs";
 import { startWorkers } from "./lib/workers.mjs";
 import { stageApp, serve } from "./lib/web.mjs";
 import { mailbox } from "./lib/mail.mjs";
 import { connect, createUser } from "./lib/db.mjs";
+import { byhandPrepare } from "./lib/byhand.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -53,13 +67,16 @@ const STACK = {
   mail: process.env.IT_MAIL_URL || "http://127.0.0.1:55324",
   realtime: process.env.IT_REALTIME !== "0"
 };
-const PORTS = { web: 55380, payments: 55381, ask: 55382, email: 55383 };
+const PORTS = { web: 55380, payments: 55381, ask: 55382, email: 55383, push: 55384 };
 const ONLY = (process.env.IT_ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+const BYHAND = process.env.IT_BYHAND === "1";
+/* The launch by hand sets up no Worker for the app (docs/launch-by-hand.md): these journeys need one in the app. */
+const NEEDS_WORKER_IN_APP = ["stripe", "ask"];
 
 /* One run's people. A fresh address each run, so a kept stack (KEEP_STACK=1) can run the suite again. */
 const RUN = Date.now().toString(36) + crypto.randomBytes(2).toString("hex");
 const who = (n) => `${n}.${RUN}@integration.test`;
-const ADA = who("ada"), BEN = who("ben"), CAT = who("cat"), ADMIN = who("admin");
+const ADA = who("ada"), BEN = who("ben"), CAT = who("cat"), ADMIN = who("admin"), DEE = who("dee");
 const PILOT_CODE = "ITPIL-OTABC", BACKER_CODE = "KMNP-QRST-UVWX-YZ23";   /* from stack/seed.sql */
 /* What this phone has saved already: the first run done, so each journey starts on the Road. */
 const SAVE = (name) => ({ v: 1, view: "road", onboard: { done: true, step: "done" }, nation: "eng", breed: "lab", match: { step: 0, a: {}, done: true }, pup: { name: "Biscuit", look: 1 }, name });
@@ -74,8 +91,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const stubs = createStubs({ passThrough: (u) => u.host === supaHost.host });
   /* localhost, not 127.0.0.1: the email Worker only puts https:// or http://localhost links in emails. */
   const origin = `http://localhost:${PORTS.web}`, site = origin + "/";
-  const workers = await startWorkers({ ports: PORTS, urls: { origin, site }, supabase: { url: STACK.api, anonKey: STACK.anonKey, serviceKey: STACK.serviceKey }, stubs });
-  stageApp(path.join(WORK, "www"), { siteUrl: site, supabaseUrl: STACK.api, supabaseAnonKey: STACK.anonKey, askUrl: workers.ask + "/ask", paymentsUrl: workers.payments, emailUrl: workers.email });
+  const pushKeys = pushTestKeys();
+  /* The Workers first: their ports (553xx) are inside Linux's range for outgoing connections, so binding them before
+     the many database connections below leaves no chance of one of those holding the same number. */
+  const workers = await startWorkers({ ports: PORTS, urls: { origin, site }, supabase: { url: STACK.api, anonKey: STACK.anonKey, serviceKey: STACK.serviceKey }, stubs, push: pushKeys });
+  /* The launch by hand: the database from the pasted bundle, the app's address and key from connect:supabase. */
+  let byhand = null;
+  if (BYHAND) {
+    console.log("\n== byhand (the database pasted from dist/supabase-all-in-one.sql; the app connected by connect:supabase)");
+    /* the key the owner sends: the anon key, or (IT_BYHAND_KEY=publishable) the newer publishable key */
+    const PUB = process.env.IT_BYHAND_KEY === "publishable";
+    if (PUB && !/^sb_publishable_/.test(process.env.IT_PUBLISHABLE_KEY || "")) throw new Error("IT_BYHAND_KEY=publishable, but this Supabase CLI gave no publishable key (supabase status)");
+    if (PUB) STACK.appKey = process.env.IT_PUBLISHABLE_KEY;
+    byhand = await byhandPrepare({ work: WORK, dbUrl: STACK.db, api: STACK.api, anonKey: STACK.appKey || STACK.anonKey });
+    const ran = byhand.first.notices.filter((n) => / ran$/.test(n)).length, skippedAgain = byhand.second.notices.filter((n) => /already recorded: skipped$/.test(n)).length;
+    check(byhand.bundle.fresh, "byhand: the database had none of the app's tables before the paste");
+    check(!byhand.first.superuser && byhand.first.role === "postgres", "byhand: pasted as postgres, not a superuser (as the SQL Editor runs it on a hosted project)", { role: byhand.first.role, superuser: byhand.first.superuser });
+    check(ran === byhand.bundle.migrations, `byhand: the paste runs every migration once (${ran} of ${byhand.bundle.migrations}, ${Math.round(byhand.bundle.bytes / 1024)} KB, ${Math.round(byhand.first.ms / 1000)} s, fingerprint ${byhand.bundle.fingerprint})`, byhand.first.notices.slice(-3));
+    check(skippedAgain === byhand.bundle.migrations && !byhand.second.notices.some((n) => / ran$/.test(n)), "byhand: pasting it again runs nothing twice", byhand.second.notices.slice(0, 3));
+    const cfgLines = byhand.connect.after.split("\n").filter((l, i) => l !== byhand.connect.before.split("\n")[i]);
+    check(byhand.connect.res.changed && byhand.connect.res.type === (STACK.appKey ? "publishable" : "anon") && cfgLines.length === 2 && cfgLines.every((l) => /supabaseUrl|supabaseAnonKey/.test(l)) && !byhand.connect.keyShown, `byhand: connect:supabase writes the local address and the ${STACK.appKey ? "publishable" : "anon"} key into config.js, nothing else, the key masked in what it prints`, cfgLines.map((l) => l.replace(STACK.appKey || STACK.anonKey, "<key>")));
+    const counts = await (async () => { const d = await connect(STACK.db); try { return await d.one("select (select count(*) from supabase_migrations.schema_migrations)::int as migrations, (select count(*) from public.test_answer_key)::int as answers, (select count(*) from public.word_filter_terms)::int as terms, (select count(*) from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'live_actions')::int as realtime"); } catch (e) { return { error: e.message }; } finally { await d.close(); } })();
+    check(counts.migrations === byhand.bundle.migrations && counts.answers > 0 && counts.terms > 0 && counts.realtime === 1, "byhand: after the paste the migrations are recorded, the answer key and word filter are in, and live households are on Realtime", counts);
+  }
+  if (BYHAND) stageApp(path.join(WORK, "www"), { siteUrl: site }, { from: byhand.www, overlay: path.join(HERE, "overlay-byhand.json") });
+  else stageApp(path.join(WORK, "www"), { siteUrl: site, supabaseUrl: STACK.api, supabaseAnonKey: STACK.anonKey, askUrl: workers.ask + "/ask", paymentsUrl: workers.payments, emailUrl: workers.email, pushUrl: workers.push });
   const web = await serve(path.join(WORK, "www"), PORTS.web, "localhost");
   const APP = web.url;
   const db = await connect(STACK.db);
@@ -85,7 +125,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (STACK.realtime) console.log("live_enable_realtime:", JSON.stringify((await db.one("select public.live_enable_realtime() as done")).done));
   const browser = await chromium.launch({ headless: !process.env.IT_HEADED });
   console.log(`stack: ${STACK.api} (realtime ${STACK.realtime ? "on" : "off"}), mail ${STACK.mail} (${await mail.detect()}), app ${APP}`);
-  console.log(`workers: payments ${workers.payments}, ask ${workers.ask}, email ${workers.email}`);
+  console.log(`workers: payments ${workers.payments}, ask ${workers.ask}, email ${workers.email}, push ${workers.push}${BYHAND ? " (by hand: none of them in the app)" : ""}`);
   /* Before the first sign-in: Supabase Auth must be sending the app's own sign-in email, with its six-digit code. Right
      after "supabase start" it can still be sending its built-in default (no code), see waitForTemplates in lib/mail.mjs. */
   try {
@@ -96,8 +136,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const pages = new Set();
   /* A phone: its own browser context (storage), the app's real cloud.js and Supabase client. The Content-Security-Policy
      is bypassed because it lists the live service addresses, not these local ones. */
-  const phone = async (label, save) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block", bypassCSP: true, acceptDownloads: true });
+  /* opts: { viewport (a phone, 390 x 844, unless given), flags (switched on in this browser only, over the staged
+     config.js), init (a script run before the page's own) } */
+  const phone = async (label, save, opts = {}) => {
+    const ctx = await browser.newContext({ viewport: opts.viewport || { width: 390, height: 844 }, locale: "en-GB", timezoneId: "Europe/London", serviceWorkers: "block", bypassCSP: true, acceptDownloads: true });
+    if (opts.flags) await ctx.route("**/config.js", async (route) => { const r = await route.fetch(); route.fulfill({ response: r, body: (await r.text()) + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(opts.flags)});\n` }); });
+    if (opts.init) await ctx.addInitScript(opts.init);
     if (save) await ctx.addInitScript((s) => { if (!sessionStorage.getItem("it-seeded")) { sessionStorage.setItem("it-seeded", "1"); if (!localStorage.getItem("trialrun.v1")) localStorage.setItem("trialrun.v1", JSON.stringify(s)); } }, save);
     const p = await ctx.newPage();
     ready(p);
@@ -120,7 +164,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const before = await mail.seen(email);
     await p.fill("#acct-email", email);
     await p.click('[data-act="asend"]');
-    await p.waitForSelector("#acct-code");
+    /* Supabase Auth sends one email per address at most once a second here (max_frequency; a minute by default on a
+       project): a second device asking straight after the first is told to wait, as a person would be. Then ask again. */
+    if (!(await p.waitForSelector("#acct-code", { timeout: 8000 }).then(() => true, () => false))) {
+      notes.push(`sign-in ${p.label}: ${(await text(p, "#acct-msg")).slice(0, 120)} (asked again)`);
+      await sleep(2000);
+      await p.click('[data-act="asend"]');
+      await p.waitForSelector("#acct-code");
+    }
     const got = await mail.waitForCode(email, before);
     await p.fill("#acct-code", got.code);
     await p.click('[data-act="acode"]');
@@ -150,6 +201,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const journey = async (name, needs, body) => {
     if (!want(name)) return;
     console.log(`\n== ${name}`);
+    if (BYHAND && NEEDS_WORKER_IN_APP.includes(name)) { console.log(`not run by hand: the launch by hand puts no Worker in the app (docs/launch-by-hand.md)`); return; }
     if (skip(name, needs)) return;
     const before = errs.length;
     try { await body(); } catch (e) { errs.push(`FAIL ${name}: ${e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e}`); }
@@ -164,6 +216,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await ada.goto(APP + "#me");
     const s = await signIn(ada, ADA);
     check(s.ok && /Pawprentice/.test(s.subject), "sign-in: the emailed code (the app's own email template) signs Ada in", s);
+    if (BYHAND) check(/^Confirm your email for Pawprentice$/.test(s.subject), "sign-in (by hand, Confirm email on): a new person's first email is the Confirm signup template, and its code signs her in", s.subject);
     ids.ada = await db.userId(ADA);
     have.ada = check(!!ids.ada, "sign-in: the account exists in Supabase Auth") && s.ok;
     const first = await db.until(() => db.one("select state from public.progress where user_id = $1", [ids.ada]));
@@ -187,6 +240,91 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await b.context().close();
   });
 
+  /* ---------- Progress follows a person between a phone and a computer ---------- */
+  await journey("devices", [], async () => {
+    const DESK = { width: 1280, height: 800 };
+    const row = () => db.one("select (state->>'xp')::int as xp, state->'learn'->'done' as done, updated_at from public.progress where user_id = $1", [ids.dee]);
+    const has = (r, ...n) => !!r && !!r.done && n.every((k) => r.done[k]);
+    const fetched = (p) => p.evaluate(() => performance.getEntriesByType("resource").some((e) => /features\/devicesync\//.test(e.name)));
+    const background = (p) => p.evaluate(() => {
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+      document.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("pagehide"));
+    });
+    const foreground = (p) => p.evaluate(() => {
+      delete document.hidden; delete document.visibilityState;
+      document.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("focus"));
+    });
+    /* As shipped (deviceSync off): the phone's progress on the computer and back, each at its next start or sign-in. */
+    const A = await phone("dee-phone", SAVE("Dee Rao"));
+    await A.goto(APP + "#me");
+    const s = await signIn(A, DEE);
+    ids.dee = await db.userId(DEE);
+    if (!check(s.ok && !!ids.dee, "devices: Dee signs in on her phone (390 x 844)")) return;
+    const x1 = await A.evaluate(() => { S.learn.done[1] = true; S.learn.done[2] = true; S.xp = (S.xp || 0) + 50; save(); return S.xp; });
+    check(!!(await db.until(async () => { const r = await row(); return r && r.xp === x1 && has(r, 1, 2) ? r : null; }, { timeout: 30000 })), "devices: the phone's progress (lessons 1 and 2, points) reaches her account", { x1 });
+    const B = await phone("dee-desk", null, { viewport: DESK });
+    await B.goto(APP + "#me");
+    check((await signIn(B, DEE)).ok, "devices: she signs in on a computer (1280 x 800) with a new code");
+    await until(B, (x) => S.xp === x && !!S.learn.done[1] && !!S.learn.done[2] && S.name === "Dee Rao" && S.pup && S.pup.name === "Biscuit", x1, "the computer takes the phone's progress");
+    check(await B.evaluate((x) => S.xp === x && !!S.learn.done[1] && !!S.learn.done[2] && S.name === "Dee Rao", x1), "devices: the computer shows the phone's progress: her name, her puppy, lessons 1 and 2, the points");
+    check(await B.evaluate(() => document.documentElement.classList.contains("wl") && innerWidth === 1280) && !(await A.evaluate(() => document.documentElement.classList.contains("wl"))), "devices: the computer in its wide layout, the phone in the phone layout");
+    check(!(await fetched(A)) && !(await fetched(B)), "devices (deviceSync off, as shipped): nothing of it is fetched");
+    const x2 = await B.evaluate(() => { S.learn.done[3] = true; S.xp += 25; save(); return S.xp; });
+    check(!!(await db.until(async () => { const r = await row(); return r && r.xp === x2 && has(r, 3) ? r : null; }, { timeout: 30000 })), "devices: a lesson finished on the computer reaches the account");
+    /* The phone, left open with the older progress, goes to the background (the fix of December 2026: it keeps "last
+       in" on the phone only, core/state.js saveLocal) and is reloaded: it never uploads its older copy over the newer one. */
+    await background(A);
+    await sleep(4500);   /* longer than the 3-second pause before an upload */
+    const after = await row();
+    check(after && after.xp === x2 && has(after, 1, 2, 3), "devices: the phone, still holding older progress, sent to the background uploads nothing over the computer's newer progress", after && { xp: after.xp, done: after.done });
+    await foreground(A);
+    await A.reload();
+    await until(A, (x) => S.xp === x && !!S.learn.done[3], x2, "the phone takes the computer's progress at its next start");
+    check(await A.evaluate((x) => S.xp === x && !!S.learn.done[3] && !!localStorage.getItem("trialrun.v1.backup"), x2), "devices: at its next start the phone shows the lesson finished on the computer (its own older copy kept as a backup)");
+    const x3 = await A.evaluate(() => { S.learn.done[4] = true; S.xp += 10; save(); return S.xp; });
+    check(!!(await db.until(async () => { const r = await row(); return r && r.xp === x3 && has(r, 1, 2, 3, 4) ? r : null; }, { timeout: 30000 })), "devices: a lesson finished on the phone reaches the account");
+    await B.reload();
+    await until(B, (x) => S.xp === x && !!S.learn.done[4], x3, "the computer takes the phone's progress at its next start");
+    check(await B.evaluate((x) => S.xp === x && [1, 2, 3, 4].every((n) => S.learn.done[n]), x3), "devices: and the computer shows it at its next start");
+    await A.context().close(); await B.context().close();
+
+    /* With deviceSync on (docs/device-sync.md): both stay open, and neither needs a reload. */
+    const on = { deviceSync: true };
+    const A2 = await phone("dee-phone-sync", null, { flags: on });
+    await A2.goto(APP + "#me");
+    check((await signIn(A2, DEE)).ok, "devices (deviceSync): Dee signs in on the phone again");
+    const B2 = await phone("dee-desk-sync", null, { viewport: DESK, flags: on });
+    await B2.goto(APP + "#me");
+    check((await signIn(B2, DEE)).ok, "devices (deviceSync): and on the computer");
+    for (const p of [A2, B2]) await until(p, (x) => S.xp === x && !!localStorage.getItem("trialrun.v1.syncedAt"), x3, "the account's progress, and the time it was had, on " + p.label, 30000);
+    check(await fetched(A2) && await fetched(B2), "devices (deviceSync): its module is fetched, after the first screen, on both");
+    const x4 = await B2.evaluate(() => { S.learn.done[5] = true; S.xp += 5; save(); return S.xp; });
+    check(!!(await db.until(async () => { const r = await row(); return r && r.xp === x4 && has(r, 5) ? r : null; }, { timeout: 30000 })), "devices (deviceSync): a lesson finished on the computer reaches the account");
+    /* every message the toast shows, in order (a stop done on the Road can come first) */
+    const toasts = (p) => p.evaluate(() => { const n = document.getElementById("toast"); window.__toasts = []; new MutationObserver(() => { if (n.textContent) window.__toasts.push(n.textContent); }).observe(n, { childList: true, characterData: true, subtree: true }); });
+    await toasts(A2);
+    await background(A2); await sleep(300); await foreground(A2);
+    await until(A2, (x) => S.xp === x && !!S.learn.done[5], x4, "the open phone catches up when it comes back into view");
+    await until(A2, () => window.__toasts.some((m) => /other device/.test(m)), null, "the phone says where the progress came from", 20000);
+    const caught = await A2.evaluate((x) => ({ xp: S.xp === x, lesson: !!S.learn.done[5], toasts: window.__toasts }), x4);
+    check(caught.xp && caught.lesson && caught.toasts.some((m) => /other device/.test(m)), "devices (deviceSync): the open phone shows the computer's new lesson when it comes back into view, without a reload, and says so", caught);
+    /* The phone, open and not brought back into view, has older progress; the computer finishes lesson 6, then the
+       phone finishes lesson 7. As shipped the phone's upload would put its copy, without lesson 6, over the account's. */
+    const x5 = await B2.evaluate(() => { S.learn.done[6] = true; S.xp += 6; save(); return S.xp; });
+    check(!!(await db.until(async () => { const r = await row(); return r && r.xp === x5 && has(r, 6) ? r : null; }, { timeout: 30000 })), "devices (deviceSync): lesson 6 finished on the computer reaches the account");
+    check(await A2.evaluate(() => !S.learn.done[6]), "devices (deviceSync): the phone, not looked at since, does not have lesson 6 yet");
+    await A2.evaluate(() => { S.learn.done[7] = true; S.xp += 7; save(); });
+    const both = await db.until(async () => { const r = await row(); return r && has(r, 6, 7) ? r : null; }, { timeout: 30000 });
+    check(both && has(both, 1, 2, 3, 4, 5, 6, 7) && both.xp >= x5, "devices (deviceSync): the older phone's new lesson is added to the account's progress, not put over it (lessons 6 and 7 both kept)", both && { xp: both.xp, done: both.done });
+    await until(A2, () => !!S.learn.done[6] && !!S.learn.done[7], null, "the phone shows both");
+    check(await A2.evaluate(() => !!S.learn.done[6] && !!S.learn.done[7]), "devices (deviceSync): the phone now shows lesson 6 from the computer as well as its own lesson 7");
+    await background(B2); await sleep(300); await foreground(B2);
+    await until(B2, () => !!S.learn.done[7], null, "the computer catches up with lesson 7");
+    check(await B2.evaluate(() => [1, 2, 3, 4, 5, 6, 7].every((n) => S.learn.done[n])), "devices (deviceSync): the computer catches up too: lessons 1 to 7 on both");
+    await A2.context().close(); await B2.context().close();
+  });
+
   /* ---------- Household: invite by email, join from the link, a shared live trial ---------- */
   await journey("household", ["ada"], async () => {
     await ada.evaluate(() => go("me"));
@@ -200,21 +338,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const link = await ada.inputValue("#acct-invite");
     const code = (/#invite=([A-Za-z0-9-]+)/.exec(link) || [])[1];
     check(!!code && link.startsWith(APP), "household: an invite link to this site", link);
-    /* Email it to Ben: queued in the database, sent by the email Worker's every-minute cron through the provider. */
-    await ME.openMeFor(ada, "#em-invite-to");
-    await ada.waitForSelector("#em-invite-to");
-    await ada.fill("#em-invite-to", BEN);
-    await ada.click('[data-act="eminvite"]');
-    await until(ada, () => /sent|on its way/i.test((document.querySelector("#em-invite-msg") || {}).textContent || ""), null, "invite email queued");
-    const queued = await db.one("select id, status from public.scheduled_sends where template = 'household_invite' and to_email = $1", [BEN]);
-    check(queued && queued.status === "pending", "email: the invite is queued for the email Worker", queued);
-    await workers.cron("email", "* * * * *");
-    const sent = await db.until(() => db.one("select status, provider_id from public.scheduled_sends where id = $1 and status <> 'pending' and status <> 'sending'", [queued && queued.id]));
-    check(sent && sent.status === "sent" && /^re_/.test(sent.provider_id || ""), "email: the Worker's cron sends it through the provider (Resend, stubbed) and marks it sent", sent);
-    const msg = stubs.log.email.find((m) => m.body && JSON.stringify(m.body.to || "").includes(BEN));
-    const emailed = msg && (/https?:\/\/[^\s"'<>]+#invite=[A-Za-z0-9-]+/.exec(`${msg.body.html || ""} ${msg.body.text || ""}`) || [])[0];
-    check(emailed && emailed.endsWith("#invite=" + code) && msg.body.from && /Pawprentice/.test(msg.body.subject || ""), "email: Ben's email has the invite link, from the Pawprentice address", msg && { subject: msg.body.subject, emailed });
-    /* Ben opens the link from the email, signs in, and joins. */
+    /* Email it to Ben: queued in the database, sent by the email Worker's every-minute cron through the provider.
+       By hand there is no email Worker (emails flag off): Ada sends Ben the link herself, as the app says. */
+    let emailed = null;
+    if (!BYHAND) {
+      await ME.openMeFor(ada, "#em-invite-to");
+      await ada.waitForSelector("#em-invite-to");
+      await ada.fill("#em-invite-to", BEN);
+      await ada.click('[data-act="eminvite"]');
+      await until(ada, () => /sent|on its way/i.test((document.querySelector("#em-invite-msg") || {}).textContent || ""), null, "invite email queued");
+      const queued = await db.one("select id, status from public.scheduled_sends where template = 'household_invite' and to_email = $1", [BEN]);
+      check(queued && queued.status === "pending", "email: the invite is queued for the email Worker", queued);
+      await workers.cron("email", "* * * * *");
+      const sent = await db.until(() => db.one("select status, provider_id from public.scheduled_sends where id = $1 and status <> 'pending' and status <> 'sending'", [queued && queued.id]));
+      check(sent && sent.status === "sent" && /^re_/.test(sent.provider_id || ""), "email: the Worker's cron sends it through the provider (Resend, stubbed) and marks it sent", sent);
+      const msg = stubs.log.email.find((m) => m.body && JSON.stringify(m.body.to || "").includes(BEN));
+      emailed = msg && (/https?:\/\/[^\s"'<>]+#invite=[A-Za-z0-9-]+/.exec(`${msg.body.html || ""} ${msg.body.text || ""}`) || [])[0];
+      check(emailed && emailed.endsWith("#invite=" + code) && msg.body.from && /Pawprentice/.test(msg.body.subject || ""), "email: Ben's email has the invite link, from the Pawprentice address", msg && { subject: msg.body.subject, emailed });
+    } else check(await ada.locator("#em-invite-to").count() === 0, "household (by hand): no invite by email without the email Worker; the link is there to send");
+    /* Ben opens the link (from the email), signs in, and joins. */
     ben = await phone("ben", SAVE("Ben Jones"));
     await ben.goto(emailed || link);
     await ME.openMeFor(ben, "#acct", { timeout: 15000 });
@@ -332,6 +474,80 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check(!!ended, "live: ending it on Ada's phone ends it on the server");
     await until(ben, () => window.S.sim && window.S.sim.phase === "result", null, "the end reaches Ben", 30000);
     check(await ben.evaluate(() => window.S.sim.phase === "result"), "live: the end reaches Ben's phone");
+  });
+
+  /* ---------- Reminders: browser notifications, and the server's push for a shared live trial ---------- */
+  await journey("notifications", ["ada", "ben", "house"], async () => {
+    /* 1. On the website (nativePush on in this browser): the explain-first flow, then the browser's own notifications
+       (a stand-in for window.Notification, as tests/notifications.js: a headless browser shows none to look at). */
+    const WEBNOTE = () => {
+      window.__notes = []; window.__wreq = 0;
+      let perm = "default";
+      function N(title, o) { window.__notes.push({ title, body: o && o.body, tag: o && o.tag }); }
+      Object.defineProperty(N, "permission", { get: () => perm });
+      N.requestPermission = async () => { window.__wreq++; perm = "granted"; return perm; };
+      window.Notification = N;
+    };
+    const w = await phone("ben-web", null, { flags: { nativePush: true }, init: WEBNOTE });
+    await w.goto(APP + "#me");
+    check((await signIn(w, BEN)).ok, "notifications: Ben signs in on a browser with notifications switched on (nativePush)");
+    await ME.openMeFor(w, "#nt-me", { inner: true });
+    check(/Notifications/.test(await text(w, "#nt-me")) && /hand-overs/i.test(await text(w, "#nt-me")), "notifications: Me has the Notifications card, with household hand-overs (he is in a household)", (await text(w, "#nt-me")).slice(0, 200));
+    await w.click('#nt-me [data-act="ntturnon"]');
+    check(await w.evaluate(() => window.__wreq) === 0, "notifications: turning them on explains first; the browser is not asked yet");
+    await w.click('[data-act="ntallow"]');
+    await until(w, () => window.__wreq === 1 && Notification.permission === "granted", null, "the browser asked once");
+    const shown = await w.evaluate(() => { const R = { web: "on" }; TR.webShowNote(R, { title: "Biscuit: dinner", body: "Your turn." }, "trialrun-it-meal"); TR.webShowNote(R, { title: "Biscuit", body: "Awake" }, "trialrun-it-night"); return window.__notes.map((n) => n.tag); });
+    check(shown.length === 1 && shown[0] === "trialrun-it-meal", "notifications: after Allow, the browser is asked once; a moment is shown, a night waking he did not opt into is held back", shown);
+    await w.context().close();
+
+    /* 2. The server's path: Ben's devices as the apps and the browser register them (a browser subscription made here,
+       as PushManager.subscribe() would; an iPhone's APNs token; an Android phone's FCM token). */
+    const sub = browserSubscription(RUN), apnsToken = crypto.randomBytes(32).toString("hex"), fcmToken = "itfcm_" + RUN + "_" + crypto.randomBytes(12).toString("hex");
+    const reg = await ben.evaluate(async ([s, a, f]) => [await TRCloud.pushSubscribe("web", s.endpoint, s.p256dh, s.auth), await TRCloud.pushSubscribe("apns", a), await TRCloud.pushSubscribe("fcm", f)].map((r) => r.ok), [{ endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth }, apnsToken, fcmToken]);
+    const subs = await db.q("select id, platform from public.push_subscriptions where user_id = $1 order by platform", [ids.ben]);
+    check(reg.every(Boolean) && subs.map((x) => x.platform).join() === "apns,fcm,web", "notifications: Ben's browser, iPhone and Android devices are registered for reminders", { reg, subs: subs.map((x) => x.platform) });
+    /* Ada starts a trial shared with the household with Ben on duty all day, and a moment that opened a minute ago. */
+    const day = new Date().toISOString().slice(0, 10), now = Date.now();
+    const started = await ada.evaluate(async ([h, b, d, t]) => TRCloud.liveStart(h, { days: 3, quiet: { from: 23, to: 7 } },
+      [{ id: d + "-itmeal", kind: "meal", g: "day", at: t - 60000, win: 30 }, { id: d + "-itwalk", kind: "walk", g: "day", at: t + 3 * 3600e3, win: 30 }],
+      { morning: b, day: b, evening: b, night: b }, "itclient" + Math.random().toString(36).slice(2, 8), "itaction" + Math.random().toString(36).slice(2, 8)), [ids.house, ids.ben, day, now]);
+    if (!check(started && started.ok && started.trial_id, "notifications: a live trial shared with the household, Ben on duty, a moment due now", started)) return;
+    const before = stubs.log.push.length;
+    await workers.cron("push", "* * * * *");
+    const sent = async (n) => { for (let i = 0; i < 60 && stubs.log.push.length - before < n; i++) await sleep(250); return stubs.log.push.slice(before); };
+    const got = await sent(4);
+    const apns = got.find((x) => x.service === "apns"), fcm = got.find((x) => x.service === "fcm"), oauth = got.find((x) => x.service === "google_oauth"), web = got.find((x) => x.service === "webpush");
+    const aj = apns && readJwt((apns.headers.authorization || "").replace(/^bearer /i, ""), pushKeys.apnsPublic);
+    check(apns && apns.host === "api.sandbox.push.apple.com" && apns.path === "/3/device/" + apnsToken && apns.headers["apns-topic"] === "com.pawprentice.app" && apns.headers["apns-push-type"] === "alert"
+      && aj && aj.valid && aj.header.alg === "ES256" && aj.header.kid === "ITKEY00001" && aj.payload.iss === "ITTEAM0001"
+      && apns.body && apns.body.route === "trial" && /Your turn/.test(apns.body.aps.alert.body),
+      "push: the cron reminds Ben, on duty, on his iPhone: APNs (sandbox), the app's topic, a signed token, \"Your turn\", opening the trial", apns && { host: apns.host, topic: apns.headers["apns-topic"], jwt: aj && aj.valid, body: apns.body });
+    const oj = oauth && readJwt(oauth.assertion, pushKeys.fcmPublic);
+    check(oauth && oj && oj.valid && oj.header.alg === "RS256" && oj.payload.iss === "push@pawprentice-integration.example.test" && /firebase\.messaging/.test(oj.payload.scope)
+      && fcm && fcm.path === "/v1/projects/pawprentice-integration/messages:send" && fcm.headers.authorization === "Bearer ya29.integration-not-real" && fcm.body.message.token === fcmToken && fcm.body.message.data.route === "trial",
+      "push: and on his Android phone: an OAuth token from the service account (signed), then FCM's send with his token, opening the trial", fcm && { path: fcm.path, data: fcm.body.message.data });
+    let wp = null;
+    try { wp = web && JSON.parse(sub.decrypt(web.body)); } catch (e) { wp = { error: e.message }; }
+    check(web && web.endpoint === sub.endpoint && web.headers["content-encoding"] === "aes128gcm" && new RegExp("^vapid t=[^,]+, k=" + pushKeys.VAPID_PUBLIC_KEY + "$").test(web.headers.authorization || "") && wp && wp.url === "./#trial" && /Your turn/.test(wp.body || ""),
+      "push: and in his browser: Web Push, encrypted for that browser alone (read back here with its keys), signed with the VAPID key", wp);
+    check(!JSON.stringify(got.map((x) => ({ b: x.body && !Buffer.isBuffer(x.body) ? x.body : null, a: x.assertion || "" }))).match(/@integration\.test/), "push: nothing sent to Apple or Google carries an email address");
+    const okRows = await db.until(async () => { const r = await db.q("select platform from public.push_subscriptions where user_id = $1 and last_ok_at is not null", [ids.ben]); return r.length === 3 ? r : null; });
+    check(!!okRows, "push: the Worker reports each delivery back (push_report: last_ok_at on all three)");
+    const n1 = stubs.log.push.length;
+    await workers.cron("push", "* * * * *"); await sleep(2500);
+    check(stubs.log.push.length === n1, "push: the next minute's run reminds nobody again for the same moment (live_push_claim)", stubs.log.push.length - n1);
+    /* The app's "Send a test notification" (Me, in the apps): the Worker checks who is asking from their sign-in. */
+    const tok = await ben.evaluate(async () => { const r = await TRCloud.accessToken(); return r && r.ok ? r.token : null; });
+    const n2 = stubs.log.push.length;
+    const t1 = await fetch(workers.push + "/native/test", { method: "POST", headers: { Authorization: "Bearer " + tok } });
+    const tj = await t1.json().catch(() => null);
+    const tests = stubs.log.push.slice(n2).filter((x) => x.service === "apns" || x.service === "fcm");
+    check(t1.status === 200 && tj && tj.sent === 2 && tests.length === 2 && tests.every((x) => (x.body.route || (x.body.message && x.body.message.data.route)) === "me"), "push: POST /native/test with Ben's sign-in sends one test to his iPhone and Android phone (not the browser)", { status: t1.status, tj });
+    const anon = await fetch(workers.push + "/native/test", { method: "POST" });
+    check(anon.status === 401, "push: without a sign-in the test is refused", anon.status);
+    /* Cleanup for the journeys after: the trial ends as its owner would end it. */
+    await db.q("update public.live_trials set status = 'ended', ended_at = now() where id = $1", [started.trial_id]);
   });
 
   /* ---------- Theory test marked by the database; certificate checked on verify.html ---------- */

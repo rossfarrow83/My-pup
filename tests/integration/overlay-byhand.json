@@ -1,0 +1,15 @@
+{
+  "about": "App settings for the by-hand rehearsal (IT_BYHAND=1, tests/integration/README.md), applied by scripts/stage.mjs over the config.js that npm run connect:supabase wrote in a scratch copy (lib/byhand.mjs). It sets NO Supabase address or key: those come from connect:supabase. No Worker addresses either: the launch by hand has none (docs/launch-by-hand.md). It switches on the flags that go with accounts (deviceSync is switched on per browser by the devices journey, so its first half runs as shipped), in this staged copy only (docs/switch-on-accounts.md); the repository's config.js keeps them off.",
+  "banner": false,
+  "config": {
+    "siteUrl": "$IT_SITE_URL",
+    "remoteFlagsUrl": ""
+  },
+  "flags": {
+    "liveHouseholds": true,
+    "nativePush": true,
+    "serverMarking": true,
+    "backers": true,
+    "pilot": true
+  }
+}

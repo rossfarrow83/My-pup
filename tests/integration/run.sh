@@ -6,6 +6,12 @@
 #   KEEP_STACK=1 bash tests/integration/run.sh     leave the stack running afterwards (a second run reuses it)
 #   IT_ONLY=signin,household bash ...              only these journeys (see journeys.mjs)
 #   IT_HEADED=1 / IT_VERBOSE=1                     watch the browser / see the Workers' logs
+#   IT_BYHAND=1 bash ...                           the launch by hand instead (docs/launch-by-hand.md): the stack starts with
+#                                                  no migrations and no seed, journeys.mjs pastes dist/supabase-all-in-one.sql
+#                                                  (npm run supabase:bundle) the way the SQL Editor does and points the app at
+#                                                  it with npm run connect:supabase (lib/byhand.mjs)
+#   IT_BYHAND=1 IT_BYHAND_KEY=publishable bash ... the same with the publishable key (sb_publishable_...) in config.js
+#                                                  instead of the anon key, as a newer project may only have that
 #
 # Needs Docker, Node.js 22 and the Chromium that Playwright installs (npx playwright install chromium, run in
 # tests/integration). The stack has its own project id and ports (553xx), so a Supabase you run for development is
@@ -15,6 +21,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
 WORK="$HERE/.stack"
 cd "$HERE"
+# The Supabase CLI's own usage statistics: not sent from a test run.
+export DO_NOT_TRACK=1 SUPABASE_TELEMETRY_DISABLED=1
 
 [ -d node_modules ] || npm ci --no-audit --no-fund
 [ -d "$ROOT/node_modules/esbuild" ] || (cd "$ROOT" && npm ci --no-audit --no-fund)
@@ -29,10 +37,20 @@ fi
 rm -rf "$WORK/supabase"
 mkdir -p "$WORK/supabase/migrations" "$WORK/supabase/seed" "$WORK/supabase/templates"
 cp "$HERE/stack/config.jsonc" "$WORK/supabase/config.jsonc"
-cp "$ROOT"/supabase/migrations/*.sql "$WORK/supabase/migrations/"
-cp "$ROOT/supabase/word-filter.sql" "$WORK/supabase/seed/1-word-filter.sql"
-cp "$ROOT/supabase/answer-key.sql" "$WORK/supabase/seed/2-answer-key.sql"
-cp "$HERE/stack/seed.sql" "$WORK/supabase/seed/3-integration.sql"
+if [ "${IT_BYHAND:-}" = "1" ]; then
+  # By hand: an empty database (the CLI still wants the seed files it is told about, so they are empty); the paste
+  # and the test data come from journeys.mjs (lib/byhand.mjs).
+  for f in 1-word-filter 2-answer-key 3-integration; do echo "-- by hand: pasted by tests/integration/lib/byhand.mjs" > "$WORK/supabase/seed/$f.sql"; done
+  # And Auth as docs/launch-by-hand.md sets it in the dashboard: email sign-in with "Confirm email" on, so a new
+  # person's first email is the Confirm signup template (with its code), as it will be on the real project.
+  sed -i 's/"enable_confirmations": false/"enable_confirmations": true/' "$WORK/supabase/config.jsonc"
+  grep -q '"enable_confirmations": true' "$WORK/supabase/config.jsonc" || { echo "run.sh: could not switch Confirm email on in the by-hand settings" >&2; exit 2; }
+else
+  cp "$ROOT"/supabase/migrations/*.sql "$WORK/supabase/migrations/"
+  cp "$ROOT/supabase/word-filter.sql" "$WORK/supabase/seed/1-word-filter.sql"
+  cp "$ROOT/supabase/answer-key.sql" "$WORK/supabase/seed/2-answer-key.sql"
+  cp "$HERE/stack/seed.sql" "$WORK/supabase/seed/3-integration.sql"
+fi
 cp "$ROOT/worker/email/auth-templates/magic_link.html" "$ROOT/worker/email/auth-templates/confirm_signup.html" "$WORK/supabase/templates/"
 
 stop() {
@@ -75,6 +93,9 @@ fi
 eval "$("$SUPA" status --workdir "$WORK" -o env \
   --override-name api.url=IT_API_URL,db.url=IT_DB_URL,mailpit.url=IT_MAIL_URL,auth.anon_key=IT_ANON_KEY,auth.service_role_key=IT_SERVICE_ROLE_KEY \
   | grep -E '^IT_[A-Z_]+=' | sed 's/^/export /')"
+# The new-style public key too (sb_publishable_...), for IT_BYHAND_KEY=publishable.
+IT_PUBLISHABLE_KEY="$("$SUPA" status --workdir "$WORK" -o env 2>/dev/null | sed -n 's/^PUBLISHABLE_KEY="\(.*\)"$/\1/p')"
+export IT_PUBLISHABLE_KEY
 echo "run.sh: Supabase at $IT_API_URL, mail at ${IT_MAIL_URL:-?}"
 
 node "$HERE/journeys.mjs"

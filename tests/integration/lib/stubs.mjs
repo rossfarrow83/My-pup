@@ -1,5 +1,6 @@
-/* Stand-ins for the third parties the Workers call: Stripe, Anthropic (Claude), Resend and Postmark (email), and
-   Cloudflare Turnstile. Every request a Worker makes goes through outbound() (Miniflare's outboundService):
+/* Stand-ins for the third parties the Workers call: Stripe, Anthropic (Claude), Resend and Postmark (email),
+   Cloudflare Turnstile, and the push services (Apple's APNs, Google's FCM and its token endpoint, a browser's Web Push
+   service). Every request a Worker makes goes through outbound() (Miniflare's outboundService):
    - Supabase (the local stack) is passed through to the real local server;
    - the third parties above are answered here, from memory, and recorded;
    - anything else is refused and recorded, so a test run can never reach a real provider.
@@ -15,6 +16,57 @@ export const TEST_KEYS = Object.freeze({
   UNSUBSCRIBE_SECRET: "integration-unsubscribe-secret-not-real",
   TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA"
 });
+
+/* The push Worker's keys, made fresh for each run (Web Push's VAPID pair, an APNs .p8-style EC key, an FCM service
+   account with an RSA key): real key shapes, so the Worker signs and encrypts as it would in production, but nobody
+   else has them and no real push service ever sees them. */
+export function pushTestKeys() {
+  const ec = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+  const jwk = ec.privateKey.export({ format: "jwk" });
+  const pub = Buffer.concat([Buffer.from([4]), Buffer.from(jwk.x, "base64url"), Buffer.from(jwk.y, "base64url")]);
+  const apns = crypto.generateKeyPairSync("ec", { namedCurve: "P-256" });
+  const rsa = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+  return {
+    VAPID_PUBLIC_KEY: pub.toString("base64url"), VAPID_PRIVATE_KEY: jwk.d,
+    APNS_KEY: apns.privateKey.export({ format: "pem", type: "pkcs8" }), apnsPublic: apns.publicKey,
+    FCM_SERVICE_ACCOUNT: JSON.stringify({ type: "service_account", project_id: "pawprentice-integration", client_email: "push@pawprentice-integration.example.test",
+      private_key: rsa.privateKey.export({ format: "pem", type: "pkcs8" }), token_uri: "https://oauth2.googleapis.com/token" }),
+    fcmPublic: rsa.publicKey
+  };
+}
+
+/* A browser's push subscription, as PushManager.subscribe() gives it: its own P-256 pair and 16-byte secret, at an
+   address on Google's push service (a stub here). decrypt() reads a message sent to it, as the browser would
+   (RFC 8188 and 8291), so a test can read what the Worker sent. */
+export function browserSubscription(tag) {
+  const ua = crypto.createECDH("prime256v1"); ua.generateKeys();
+  const auth = crypto.randomBytes(16);
+  const sub = { endpoint: "https://fcm.googleapis.com/fcm/send/it-" + tag, p256dh: ua.getPublicKey().toString("base64url"), auth: auth.toString("base64url") };
+  const hkdf = (salt, ikm, info, len) => Buffer.from(crypto.hkdfSync("sha256", ikm, salt, info, len));
+  sub.decrypt = (msg) => {
+    const salt = msg.subarray(0, 16), idlen = msg[20], asPublic = msg.subarray(21, 21 + idlen), ct = msg.subarray(21 + idlen);
+    const ecdh = ua.computeSecret(asPublic);
+    const ikm = hkdf(auth, ecdh, Buffer.concat([Buffer.from("WebPush: info\0"), ua.getPublicKey(), asPublic]), 32);
+    const cek = hkdf(salt, ikm, Buffer.from("Content-Encoding: aes128gcm\0"), 16);
+    const nonce = hkdf(salt, ikm, Buffer.from("Content-Encoding: nonce\0"), 12);
+    const d = crypto.createDecipheriv("aes-128-gcm", cek, nonce);
+    d.setAuthTag(ct.subarray(ct.length - 16));
+    const plain = Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
+    let end = plain.length - 1;
+    while (end >= 0 && plain[end] === 0) end--;
+    return plain.subarray(0, end).toString("utf8");
+  };
+  return sub;
+}
+
+/* A JWT's parts, and whether its ES256 or RS256 signature checks out with the public key. */
+export function readJwt(token, publicKey) {
+  const [h, p, s] = String(token || "").split(".");
+  if (!s) return null;
+  const header = JSON.parse(Buffer.from(h, "base64url").toString()), payload = JSON.parse(Buffer.from(p, "base64url").toString());
+  const valid = !!publicKey && crypto.verify("sha256", Buffer.from(h + "." + p), header.alg === "ES256" ? { key: publicKey, dsaEncoding: "ieee-p1363" } : publicKey, Buffer.from(s, "base64url"));
+  return { header, payload, valid };
+}
 
 const id = (prefix, n = 24) => prefix + crypto.randomBytes(n).toString("base64url").replace(/[^A-Za-z0-9]/g, "").slice(0, n);
 
@@ -41,7 +93,7 @@ export function stripeSignature(body, secret = TEST_KEYS.STRIPE_WEBHOOK_SECRET, 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
 export function createStubs({ passThrough }) {
-  const log = { stripe: [], anthropic: [], email: [], turnstile: [], refused: [] };
+  const log = { stripe: [], anthropic: [], email: [], turnstile: [], push: [], refused: [] };
   const sessions = new Map();
 
   /* ---------- Stripe (https://api.stripe.com/v1/...) ---------- */
@@ -126,6 +178,29 @@ export function createStubs({ passThrough }) {
   }
 
   /* Miniflare's outboundService: every fetch a Worker makes arrives here. */
+  /* ---------- Push services: APNs (HTTP/2 in reality), FCM's HTTP v1 API and Google's OAuth token endpoint, and a
+     browser's Web Push endpoint on fcm.googleapis.com/fcm/send/. Each answers as the real one does on success. ---------- */
+  async function push(req, url) {
+    const headers = Object.fromEntries(req.headers);
+    if (url.hostname === "oauth2.googleapis.com" && url.pathname === "/token") {
+      const form = new URLSearchParams(await req.text());
+      log.push.push({ service: "google_oauth", grant: form.get("grant_type"), assertion: form.get("assertion") });
+      return json(200, { access_token: "ya29.integration-not-real", expires_in: 3599, token_type: "Bearer" });
+    }
+    if (url.hostname === "fcm.googleapis.com" && url.pathname.startsWith("/fcm/send/")) {
+      log.push.push({ service: "webpush", endpoint: url.origin + url.pathname, headers, body: Buffer.from(await req.arrayBuffer()) });
+      return new Response(null, { status: 201 });
+    }
+    if (url.hostname === "fcm.googleapis.com") {
+      const body = await req.json().catch(() => null);
+      log.push.push({ service: "fcm", path: url.pathname, headers, body });
+      return json(200, { name: "projects/x/messages/it-" + log.push.length });
+    }
+    const body = await req.json().catch(() => null);
+    log.push.push({ service: "apns", host: url.hostname, path: url.pathname, headers, body });
+    return new Response(null, { status: 200, headers: { "apns-id": crypto.randomUUID() } });
+  }
+
   async function outbound(req) {
     const url = new URL(req.url);
     if (passThrough(url)) {
@@ -139,6 +214,7 @@ export function createStubs({ passThrough }) {
     if (url.hostname === "api.resend.com") return resend(req);
     if (url.hostname === "api.postmarkapp.com") return postmark(req);
     if (url.hostname === "challenges.cloudflare.com") return turnstile(req);
+    if (["api.sandbox.push.apple.com", "api.push.apple.com", "fcm.googleapis.com", "oauth2.googleapis.com"].includes(url.hostname)) return push(req, url);
     log.refused.push(req.method + " " + url.origin + url.pathname);
     return json(599, { error: "integration_stub_refused", host: url.hostname });
   }

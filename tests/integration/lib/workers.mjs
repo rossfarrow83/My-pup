@@ -1,10 +1,11 @@
-/* The payments, ask and email Workers in Miniflare (workerd, the same runtime as Cloudflare), each on its own port.
+/* The payments, ask, email and push Workers in Miniflare (workerd, the same runtime as Cloudflare), each on its own port.
    Bundled from worker/<name>/src/index.ts with esbuild (as wrangler does), configured like their wrangler.toml with
    test values, and with every outgoing request sent to stubs.outbound (lib/stubs.mjs). */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+import fs from "node:fs";
 import { TEST_KEYS } from "./stubs.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -29,8 +30,10 @@ async function bundle(name) {
   return out.outputFiles[0].text;
 }
 
-/* Starts the three Workers. urls: { supabase, site, origin }. Returns { payments, ask, email, close, mf }. */
-export async function startWorkers({ ports, urls, supabase, stubs }) {
+/* Starts the four Workers. urls: { supabase, site, origin }. push: the push Worker's keys (stubs.pushTestKeys()).
+   Returns { payments, ask, email, push, close, mf, cron }. */
+export async function startWorkers({ ports, urls, supabase, stubs, push }) {
+  const brand = JSON.parse(fs.readFileSync(path.join(ROOT, "www", "brand.json"), "utf8"));
   const common = { compatibilityDate: "2026-12-01", outboundService: stubs.outbound };
   const defs = {
     payments: {
@@ -56,6 +59,18 @@ export async function startWorkers({ ports, urls, supabase, stubs }) {
         REMINDERS_NEED_CONSENT: "off", PASS_RECEIPTS: "off", POSTMARK_STREAM: "outbound", POSTMARK_BROADCAST_STREAM: "broadcast",
         MODERATOR_EMAIL: "", REVIEW_DEMO: "off", TURNSTILE_HOSTNAMES: "",
         RESEND_API_KEY: TEST_KEYS.RESEND_API_KEY, UNSUBSCRIBE_SECRET: TEST_KEYS.UNSUBSCRIBE_SECRET
+      }
+    },
+    /* Reminders for shared live trials (docs/live-households.md, docs/notifications.md): sending on, with all three
+       adapters set up with this run's made-up keys, and Apple's sandbox (a development build's tokens). */
+    push: {
+      port: ports.push,
+      bindings: {
+        PUSH_SENDING: "on", SUPABASE_URL: supabase.url, SUPABASE_SERVICE_ROLE_KEY: supabase.serviceKey,
+        VAPID_PUBLIC_KEY: push.VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY: push.VAPID_PRIVATE_KEY, VAPID_SUBJECT: "mailto:push@pawprentice-integration.example.test",
+        ESCALATE_AFTER_MIN: "10", MAX_SENDS: "40",
+        APNS_KEY: push.APNS_KEY, APNS_KEY_ID: "ITKEY00001", APNS_TEAM_ID: "ITTEAM0001", APNS_TOPIC: brand.appId, APNS_ENV: "sandbox",
+        FCM_PROJECT_ID: "pawprentice-integration", FCM_SERVICE_ACCOUNT: push.FCM_SERVICE_ACCOUNT
       }
     }
   };
