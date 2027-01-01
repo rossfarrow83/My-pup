@@ -36,7 +36,6 @@ async function scan(p, why) {
        rest (docs/ci.md, "Flaky checks"). Endless decorative loops, and animations that would outlast the wait, are left
        alone (the motion checks in tests/a11y.js cover them), and so is the simulation's puppy, which walks for as long as the day runs: what it can overlap is
        the documented exception in tests/lib/a11y-rules.js. */
-    let settle = async () => {};
     {
       /* read from here, not timed in the page: a suite may have the page's clock stopped (page.clock) */
       const pos = () => p.evaluate(() => {
@@ -47,11 +46,8 @@ async function scan(p, why) {
         const playing = document.getAnimations().filter((a) => { if (a.playState !== 'running' || !a.effect || (a.effect.target && a.effect.target.closest && a.effect.target.closest('.sim-pup'))) return false; const t = a.effect.getComputedTiming(); return Number.isFinite(t.endTime) && t.endTime - (t.localTime || 0) <= 1500; }).length;
         return { at: scroll + '|' + boxes, playing };
       }).catch(() => null);
-      settle = async () => {
-        let last = await pos(), still = 0;
-        for (let i = 0; i < 20 && still < 2; i++) { await new Promise((r) => setTimeout(r, 75)); const now = await pos(); if (!now) break; still = last && now.at === last.at && !now.playing ? still + 1 : 0; last = now; }
-      };
-      await settle();
+      let last = await pos(), still = 0;
+      for (let i = 0; i < 20 && still < 2; i++) { await new Promise((r) => setTimeout(r, 75)); const now = await pos(); if (!now) break; still = last && now.at === last.at && !now.playing ? still + 1 : 0; last = now; }
     }
     const vp = p.viewportSize();
     /* where the app's screen is scrolled to (it scrolls inside its own container, not the page): the widths below can
@@ -76,13 +72,14 @@ async function scan(p, why) {
       return out;
     }).catch(() => []);
     try {
-      for (const scheme of ['light', 'dark']) for (const width of [320, 1280]) {
+      /* both schemes at 320 px first, then both at 1280: axe runs as soon as the width is set, and the app answers a
+         change of width in its own time (the game's bar and rooms redrawn for the new size, the tablet layouts'
+         handlers). 320 straight after 1280 could be caught half way on a slow machine (seen on GitHub: the paused
+         game's room buttons, dark, 320 px); from the suite's own phone width to 320 the layout barely changes. A wait
+         after each width (tried on 1 January) made the scans slow enough to time out suites' own waits. */
+      for (const width of [320, 1280]) for (const scheme of ['light', 'dark']) {
         await p.emulateMedia({ colorScheme: scheme });
         if (vp) await p.setViewportSize({ width, height: vp.height });
-        /* the app answers a change of width in its own time (the game's bar and room redrawn for the new size, the
-           tablet layouts' handlers): on a slow machine axe could catch it half way, as at 320 px straight after 1280
-           (seen on GitHub: the game's room buttons, paused, dark, 320 px). So the same wait as above, after each. */
-        if (vp) await settle();
         const r = await axe(p);
         if (!r || !/^https?:\/\/localhost[:/]/.test(r.url)) continue;   /* the click may have gone on to the stand-in */
         for (const v of r.violations) for (const n of v.nodes) {
