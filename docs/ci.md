@@ -371,6 +371,9 @@ Job logs can be read with `gh run view <run id> -R rossfarrow83/My-pup --log-fai
 - **Integration, the launch by hand:** the rehearsal's scratch copy for `connect:supabase` was inside the checkout,
   so on `main` (as on GitHub) git found the branch and the branch rule refused, correctly. The copy is now made in
   the system's temporary folder. Locally it had run on a feature branch, which the rule allows.
+  On the next run the by-hand step could not start its database: the provisioned step's stack had not given back port
+  55322 ("address already in use", twice). `run.sh` now stops and removes what an earlier run left and waits (up to
+  a minute) for its ports before starting. Both steps back to back pass here.
 - **Demo, "bigtext" at 390 px** (the game's clock runs on, so the bar can be a moment's or a walk's with no More to
   fold): the check now wants the bar folded wherever it has a More.
 - **Store screenshots, German Android phone, the game "mid-day":** once on GitHub the puppy counted as off screen

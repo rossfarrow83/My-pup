@@ -76,6 +76,16 @@ if [ -n "${KEEP_STACK:-}" ] && "$SUPA" status --workdir "$WORK" >/dev/null 2>&1;
   echo "run.sh: reusing the running local Supabase; resetting its database to the migrations and seed"
   "$SUPA" db reset --workdir "$WORK"
 else
+  # What an earlier run left (the by-hand step comes straight after the provisioned one in CI): its containers
+  # removed, and its ports given back, or the database cannot bind 55322 ("address already in use", seen on GitHub).
+  "$SUPA" stop --workdir "$WORK" --no-backup >/dev/null 2>&1 || true
+  docker ps -aq --filter name=_trialrun-integration | xargs -r docker rm -f >/dev/null 2>&1 || true
+  for _ in $(seq 1 30); do
+    busy=""
+    for port in 55321 55322 55324; do (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && busy="$busy $port"; done
+    [ -z "$busy" ] && break
+    echo "run.sh: waiting for port(s)$busy to be free"; sleep 2
+  done
   echo "run.sh: starting the local Supabase (the first run pulls its images, which takes a few minutes)"
   # Postgres, the API gateway, PostgREST, Auth, Realtime, Storage (0037 makes the lesson-videos bucket) and Mailpit.
   start() { "$SUPA" start --workdir "$WORK" -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta; }
