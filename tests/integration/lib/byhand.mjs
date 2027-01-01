@@ -9,6 +9,7 @@
       staged copy only.
    Nothing here contacts anything but the local stack. */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
@@ -47,8 +48,9 @@ export async function byhandPrepare({ work, dbUrl, api, anonKey }) {
   const second = await paste(dbUrl, b.all);
   /* 2. The test data. */
   await paste(dbUrl, fs.readFileSync(path.join(HERE, "..", "stack", "seed.sql"), "utf8"));
-  /* 3. A scratch copy of what connect:supabase reads and writes (not a git checkout, so no branch rule applies). */
-  const scratch = path.join(dir, "repo");
+  /* 3. A scratch copy of what connect:supabase reads and writes, outside this checkout: inside it, git finds the
+     checkout's branch, and on main (as on GitHub) the branch rule refuses, as it should for a real launch. */
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "byhand-repo-"));
   fs.cpSync(path.join(ROOT, "www"), path.join(scratch, "www"), { recursive: true });
   fs.cpSync(path.join(ROOT, "worker", "email", "auth-templates"), path.join(scratch, "worker", "email", "auth-templates"), { recursive: true });
   const before = fs.readFileSync(path.join(scratch, "www", "config.js"), "utf8");

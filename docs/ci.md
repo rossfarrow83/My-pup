@@ -358,6 +358,21 @@ pages, the simulation unit tests (109) and the CI tools' tests (22). `.github/wo
   single sim-ui and smoke timeouts: no readable log; look at the job log (it needs signing in) the next time.
 - `release.yml` also runs on `macos-latest` and has no queue check (it is run by hand, so a re-run is the remedy).
 
+### 1 January 2027
+
+Job logs can be read with `gh run view <run id> -R rossfarrow83/My-pup --log-failed` (gh is signed in here).
+
+- **Accessibility, `art2` under the hook: target-size on the game's room buttons, paused, dark, 320 px.** The hook
+  checks each screen at 320 and 1280 px in light and then dark; dark 320 comes straight after light 1280, and axe ran
+  the moment the width changed, before the app had answered the resize (the bar and the rooms redrawn for the width).
+  The hook now waits for the screen to settle after each width change, as it already did before the first. 0 of 2
+  runs here showed it before the change; it showed once on GitHub.
+- **Integration, the launch by hand:** the rehearsal's scratch copy for `connect:supabase` was inside the checkout,
+  so on `main` (as on GitHub) git found the branch and the branch rule refused, correctly. The copy is now made in
+  the system's temporary folder. Locally it had run on a feature branch, which the rule allows.
+- **Demo, "bigtext" at 390 px** (the game's clock runs on, so the bar can be a moment's or a walk's with no More to
+  fold): the check now wants the bar folded wherever it has a More.
+
 ## Manual step: the database load test (not in CI)
 
 `npm run loadtest` (`scripts/loadtest/`, docs/loadtest.md) builds a throwaway local database with every migration,
