@@ -2,12 +2,12 @@
    A returning visitor opens the app cold (empty cache, no service worker) on a mid-range Android phone, emulated with
    Chrome's CPU throttling (4x) and its "Slow 4G" network profile (562.5 ms latency, 1.6 Mbps down, 750 kbps up).
    Files are served over HTTP/2 and gzipped, as GitHub Pages does. tests/perf.js says what each number means.
-   startServer({ port, files }) serves www/ (files: { "/config.js": "body" } served instead of those files, so they go
+   startServer({ port, files, root }) serves www/ (or root: another copy of it; files: { "/config.js": "body" } served instead of those files, so they go
    through the same throttled network); measureLoad(browser, url, save, { prepare }) loads the app once (prepare(ctx)
    can add routes, for stand-ins; viewport, mobile and cpu, the throttling rate, change the device: tests/perf.js's
    every-screen-size section) and returns the timings, bytes and files. */
 const http2 = require('http2'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
-const ROOT = path.join(__dirname, '..', '..', 'www');
+const WWW_ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 
 /* Budgets for the median load (tests/perf.js has the history behind them): with the shipped flags (BUDGET), and with
@@ -37,6 +37,19 @@ const ALL_BUDGET = { fcp: 2500, ready: 7500, loaded: 12000, jsBytes: 1300 * 1024
    rescue dog; everything on 1,315 KB in 145 and 1,262 KB in 142), so the screens sliding back before the Road fails. */
 const COURSE_BUDGET = { fcp: 2500, ready: 6200, loaded: 9000, jsBytes: 600 * 1024, jsFiles: 72 };
 const COURSE_ALL_BUDGET = { fcp: 2500, ready: 9000, loaded: 13500, jsBytes: 1170 * 1024, jsFiles: 128 };
+/* A page opened at a screen's address (#me, #learn) with screenFirst on (docs/screenfirst.md; tests/perf.js, January
+   2027): the screen loads first, the rest after it. Measured on the dev container, median of three, in alternation with
+   the code before it (which loaded every module before such a screen, as the flag off still does): the puppy course with
+   the shipped flags, Me interactive at 4.7 s (from 5.3 s) with 693,314 bytes of JavaScript in 89 files (from 871,934 in
+   109), Learn 4.6 s (from 5.2 s) with 671,519 in 88; the kitten course (cats on) 5.5 s at Me (from 5.8 s), 839,362 in 97
+   (from 954,100 in 109); the rescue course (rescue on) 5.5 s at Me (from 6.6 s), 735,380 in 91 (from 936,501 in 114);
+   every flag on, the puppy at Me 6.9 s (from 9.6 s), 1,278,675 in 143 (from 1,963,243 in 215). Times about a third over
+   (the slower course for the kitten and rescue budget), JavaScript and files under what the same page loads fetched
+   before (so screens loading everything first again fails here), about a sixth over for the puppy (SCREEN_BUDGET), a
+   tenth for the other two courses (SCREEN_COURSE_BUDGET) and a fifth with every flag on (SCREEN_ALL_BUDGET). */
+const SCREEN_BUDGET = { fcp: 2500, ready: 6200, loaded: 9500, jsBytes: 800 * 1024, jsFiles: 100 };
+const SCREEN_COURSE_BUDGET = { fcp: 2500, ready: 7400, loaded: 9000, jsBytes: 900 * 1024, jsFiles: 105 };
+const SCREEN_ALL_BUDGET = { fcp: 2500, ready: 9000, loaded: 14500, jsBytes: 1500 * 1024, jsFiles: 165 };
 /* Every screen size (wideLayouts on; tests/perf.js "Every screen size", docs/devices.md): the Road on a low-end Android
    phone (360 x 800, the same 4x CPU and Slow 4G) and on a tablet (1024 x 768, the same network and CPU), against the
    shipped budget plus what the flag adds before the Road (one module and one stylesheet, about 30 KB: 40 KB and 2
@@ -49,7 +62,7 @@ const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math
 
 /* Static server over HTTP/2 with gzip, like the hosted site (GitHub Pages). Browsers speak HTTP/2 only over TLS, so
    a throwaway self-signed certificate for localhost is made with openssl. Compressed copies are kept in memory. */
-async function startServer({ port = 0, files = {} } = {}) {
+async function startServer({ port = 0, files = {}, root: ROOT = WWW_ROOT } = {}) {
   const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'tr-perf-'));
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=localhost', '-keyout', path.join(TMP, 'key.pem'), '-out', path.join(TMP, 'cert.pem')], { stdio: 'ignore' });
   const gz = new Map();
@@ -75,12 +88,18 @@ async function measureLoad(b, url, save, { prepare, viewport = { width: 390, hei
   if (prepare) await prepare(ctx);
   await ctx.addInitScript((s) => {
     localStorage.setItem('trialrun.v1', s);
+    /* room for every file: the browser keeps 250 by default, fewer than a page load opened at a screen's address
+       fetches with every flag on, and those past it would go uncounted */
+    try { performance.setResourceTimingBufferSize(1000); } catch (e) { /* older browser */ }
     /* The moment the app says it is on screen (TR.interactive), then the first moment after it that the main thread is
        free; and when everything else this page load wants has loaded too (TR.ready: the simulation, after the Road). */
     const TR = {}; let interactive, ready;
     Object.defineProperty(TR, 'interactive', { configurable: true, enumerable: true, get: () => interactive, set: (v) => {
       interactive = v; if (v !== true) return;
       window.__readyAt = performance.now();
+      /* what the first screen is: a loading state in place of the screen asked for (the course's screens, or the
+         simulation, still on their way), or the screen itself (tests/perf.js "Opened at a screen's address") */
+      window.__waiting = !!document.querySelector('#later-loading, #sim-loading');
       setTimeout(() => requestAnimationFrame(() => { window.__idleAt = performance.now(); }), 0);
     } });
     Object.defineProperty(TR, 'ready', { configurable: true, enumerable: true, get: () => ready, set: (v) => { ready = v; if (v === true) window.__loadedAt = performance.now(); } });
@@ -100,7 +119,7 @@ async function measureLoad(b, url, save, { prepare, viewport = { width: 390, hei
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
   await p.goto(url, { waitUntil: 'commit' });
   await p.waitForFunction(() => window.__idleAt, null, { timeout: 30000, polling: 50 });
-  const idle = await p.evaluate(() => ({ view: window.TR.S && window.TR.S.view, road: !!document.querySelector('#view .stop, #view [data-stop]') }));
+  const idle = await p.evaluate(() => ({ view: window.TR.S && window.TR.S.view, road: !!document.querySelector('#view .stop, #view [data-stop]'), waiting: window.__waiting === true }));
   await p.waitForFunction(() => window.__loadedAt, null, { timeout: 60000, polling: 100 });
   const r = await p.evaluate(() => {
     const fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime;
@@ -127,4 +146,4 @@ async function measureLoad(b, url, save, { prepare, viewport = { width: 390, hei
 const describe = (r) => `fcp ${r.fcp} ms, Road interactive ${r.ready} ms, JS ${(r.jsBytes / 1024).toFixed(0)} KB (${(r.jsWire / 1024).toFixed(0)} KB gzipped) in ${r.jsFiles} files; CSS ${(r.cssBytes / 1024).toFixed(1)} KB (${r.cssBytes} bytes, ${(r.cssWire / 1024).toFixed(1)} KB gzipped) in ${r.cssFiles.length} files; content and wording ${(r.jsonBytes / 1024).toFixed(0)} KB (${(r.jsonWire / 1024).toFixed(0)} KB gzipped) in ${r.jsonFiles} files; ${r.requests} requests, ${(r.wire / 1024).toFixed(0)} KB on the wire in all; then everything (the simulation) loaded at ${r.loaded} ms, ${r.longest ? `longest main-thread task after the Road ${r.longest} ms` : 'no long task (50 ms or more) after the Road'}`;
 const medians = (runs) => ({ fcp: median(runs.map((r) => r.fcp)), ready: median(runs.map((r) => r.ready)), loaded: median(runs.map((r) => r.loaded)), jsBytes: median(runs.map((r) => r.jsBytes)), jsFiles: median(runs.map((r) => r.jsFiles)), cssBytes: median(runs.map((r) => r.cssBytes)), cssFiles: median(runs.map((r) => r.cssFiles.length)), jsonBytes: median(runs.map((r) => r.jsonBytes)), wire: median(runs.map((r) => r.wire)) });
 
-module.exports = { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, median, medians, describe, startServer, measureLoad };
+module.exports = { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, SCREEN_BUDGET, SCREEN_COURSE_BUDGET, SCREEN_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, median, medians, describe, startServer, measureLoad };

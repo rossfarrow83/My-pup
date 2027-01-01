@@ -17,12 +17,15 @@
    marks { after: true } is fetched before the Road is interactive, nor any of the course's screens.
    Then the kitten and rescue courses' Road, with their flag on and with every flag on, against COURSE_BUDGET and
    COURSE_ALL_BUDGET, and that none of the course's screens (the puppy's, nor that course's own) is fetched before it.
+   Then, with screenFirst on (docs/screenfirst.md), a page opened at Me or Learn on each course, against SCREEN_BUDGET,
+   SCREEN_COURSE_BUDGET and SCREEN_ALL_BUDGET: the screen itself is the first screen, drawn before the modules marked
+   { after: true } (but Me's sections, which lay Me out).
    Run with: NODE_PATH=$(npm root -g) node tests/perf.js
    PERF_RUNS=n changes the number of loads, PERF_NO_BUDGET=1 only reports, PERF_DEBUG=1 prints each load's waterfall,
    PERF_NO_RETRY=1 fails the everything-on times on the first batch (no second batch; see below). */
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
-const { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, SCREEN_BUDGET, SCREEN_COURSE_BUDGET, SCREEN_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
 const SI = require('./lib/standins');
 const PORT = 5217;
 const RUNS = +process.env.PERF_RUNS || 3;
@@ -438,6 +441,47 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
         console.log(`${label}, median of ${runs.length} loads`, JSON.stringify(cm), 'budget', JSON.stringify(budget));
         if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(budget)) check(cm[k] <= budget[k], `${label}: ${k} ${cm[k]} within the budget of ${budget[k]}`);
       }
+    }
+  }
+
+  /* A page opened at a screen's address, with screenFirst on (docs/screenfirst.md; January 2027): a returning visitor
+     sent to Me or Learn (a link, a reminder) on each course, with the shipped flags (and the course's own) and, on the
+     puppy course, with every flag on, against SCREEN_BUDGET, SCREEN_COURSE_BUDGET and SCREEN_ALL_BUDGET (tests/lib/perf-load.js, which has the
+     numbers they come from). "ready" is that screen on and answering taps. The first screen is the screen asked for,
+     not a loading state, and none of the modules main.js marks { after: true } is fetched before it but Me's sections
+     (me-groups, which lays Me out: later(..., { views: ["me"] })). A time over the budget takes a second batch, as above. */
+  {
+    const CONFIG = fs.readFileSync(path.join(__dirname, '..', 'www', 'config.js'), 'utf8');
+    const withFlags = (list) => list.reduce((src, f) => src.replace(new RegExp('^(\\s+' + f + ': )false', 'm'), '$1true'), CONFIG);
+    const FLAGS = Object.assign(SI.everyFlagOn(), { screenFirst: true }), prepareAll = (ctx) => SI.installStandIns(ctx, { flags: FLAGS, files: false });
+    const SEEN = { v: 1, view: 'road', onboard: { done: true, step: 'done' }, nation: 'eng', xp: 40 };
+    const PUP = Object.assign({}, SEEN, { pup: { name: 'Biscuit', look: 1 } });
+    const AFTER = [...fs.readFileSync(path.join(__dirname, '..', 'www', 'js', 'app', 'main.js'), 'utf8').matchAll(/^later\(.*?import\("\.\/([^"]+)"\), \{[^}]*\bafter: true\b[^}]*\}\);$/gm)].map((x) => 'js/app/' + x[1]);
+    const ME_GROUPS = 'js/app/features/me-groups/index.js';
+    const CASES = [
+      ['puppy, the shipped flags, #me', 'me', { '/config.js': withFlags(['screenFirst']) }, undefined, PUP, SCREEN_BUDGET],
+      ['puppy, the shipped flags, #learn', 'learn', { '/config.js': withFlags(['screenFirst']) }, undefined, PUP, SCREEN_BUDGET],
+      ['kitten, cats on, #me', 'me', { '/config.js': withFlags(['screenFirst', 'cats']) }, undefined, Object.assign({}, SEEN, { species: 'cat', speciesSet: true, pup: { name: 'Mog', look: 1 } }), SCREEN_COURSE_BUDGET],
+      ['rescue dog, rescue on, #me', 'me', { '/config.js': withFlags(['screenFirst', 'rescue']) }, undefined, Object.assign({}, SEEN, { track: 'rescue', trackSet: true, pup: { name: 'Rex', look: 1 } }), SCREEN_COURSE_BUDGET],
+      ['puppy, every flag on, #me', 'me', { '/config.js': SI.configJs(SI.SERVICES, FLAGS), '/js/cloud.js': SI.cloudStub() }, prepareAll, PUP, SCREEN_ALL_BUDGET]
+    ];
+    for (const [what, hash, files, prepare, courseSave, budget] of CASES) {
+      const label = `screenFirst on, ${what}`;
+      const srv = await startServer({ files }), runs = [];
+      const loads = async (n) => { for (let i = 0; i < n; i++) { const r = await measureLoad(b, srv.url + '#' + hash, JSON.stringify(courseSave), { prepare }); runs.push(r); console.log(`${label}, load ${runs.length}: ${describe(r).replace('Road interactive', 'screen interactive')}`); } };
+      await loads(RUNS);
+      const TIMES = ['fcp', 'ready', 'loaded'], overTime = (m) => TIMES.filter((k) => m[k] > budget[k]);
+      let sm = medians(runs);
+      if (!process.env.PERF_NO_BUDGET && !process.env.PERF_NO_RETRY && overTime(sm).length && Object.keys(budget).every((k) => TIMES.includes(k) || sm[k] <= budget[k])) {
+        console.log(`${label}: the median of ${runs.length} loads is over the budget on ${overTime(sm).join(', ')}; ${RUNS} more loads, judged on the median of all`);
+        await loads(RUNS); sm = medians(runs);
+      }
+      srv.close();
+      check(runs.every((r) => r.view === hash && !r.waiting && !r.pageErrs.length), `${label}: the first screen is ${hash} itself, not a loading state; no page errors`, runs.map((r) => [r.view, r.waiting, r.pageErrs]));
+      const early = [...new Set(runs.flatMap((r) => r.files.filter((f) => AFTER.includes(f) && !(hash === 'me' && f === ME_GROUPS))))];
+      check(!early.length, `${label}: none of the modules marked after is fetched before it${hash === 'me' ? ' (but Me\'s sections)' : ''}`, early);
+      console.log(`${label}, median of ${runs.length} loads`, JSON.stringify(sm), 'budget', JSON.stringify(budget));
+      if (!process.env.PERF_NO_BUDGET) for (const k of Object.keys(budget)) check(sm[k] <= budget[k], `${label}: ${k} ${sm[k]} within the budget of ${budget[k]}`);
     }
   }
 
