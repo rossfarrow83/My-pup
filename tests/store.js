@@ -318,6 +318,23 @@ const capacitor = (o) => {
     const plist = fs.readFileSync(path.join(__dirname, '..', 'ios/App/App/Info.plist'), 'utf8');
     const ipad = (/<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>([\s\S]*?)<\/array>/.exec(plist) || [])[1] || '';
     check(['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight'].every((o) => ipad.includes('UIInterfaceOrientation' + o + '<')) && !/<key>UIRequiresFullScreen<\/key>\s*<true\/>/.test(plist), 'iOS Info.plist: every iPad orientation, and no full-screen requirement (Split View works)');
+    /* The privacy manifest and export compliance (docs/store-review.md, "Privacy manifest and export compliance"): the
+       manifest is in the App target's resources, says no tracking, and declares the file timestamp reason the filesystem
+       plugin needs; Info.plist answers the encryption question (standard HTTPS only). Both must parse as property lists
+       (Python's plistlib, when python3 is there; macOS runners and Ubuntu both have it). */
+    const priv = fs.readFileSync(path.join(__dirname, '..', 'ios/App/App/PrivacyInfo.xcprivacy'), 'utf8');
+    check(/PrivacyInfo\.xcprivacy in Resources \*\/ = \{isa = PBXBuildFile/.test(pbx) && (pbx.match(/\/\* PrivacyInfo\.xcprivacy in Resources \*\//g) || []).length === 2
+      && /path = PrivacyInfo\.xcprivacy;/.test(pbx), 'iOS project: PrivacyInfo.xcprivacy is bundled with the app (Resources)');
+    check(/<key>NSPrivacyTracking<\/key>\s*<false\/>/.test(priv) && /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/.test(priv)
+      && /NSPrivacyAccessedAPICategoryFileTimestamp<\/string>\s*<key>NSPrivacyAccessedAPITypeReasons<\/key>\s*<array>\s*<string>C617\.1<\/string>/.test(priv), 'iOS privacy manifest: no tracking, no tracking domains, file timestamps for the app\'s own files (C617.1)');
+    const py = require('child_process').spawnSync('python3', ['-c', 'import plistlib,sys\nfor f in sys.argv[1:]: plistlib.load(open(f, "rb"))', path.join(__dirname, '..', 'ios/App/App/Info.plist'), path.join(__dirname, '..', 'ios/App/App/PrivacyInfo.xcprivacy')], { encoding: 'utf8' });
+    if (py.error) console.log('note: python3 not found, the plist parse check is skipped');
+    else check(py.status === 0, 'iOS: Info.plist and PrivacyInfo.xcprivacy parse as property lists', py.stderr);
+    const cfgSrc = fs.readFileSync(path.join(__dirname, '..', 'www/config.js'), 'utf8');
+    const nothingCollected = /supabaseUrl: "",/.test(cfgSrc) && /askUrl: "",/.test(cfgSrc) && /sentryDsn: "",/.test(cfgSrc) && /posthogKey: "",/.test(cfgSrc) && /revenuecatIosKey: "",/.test(cfgSrc);
+    check(!nothingCollected || /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/.test(priv), 'iOS privacy manifest: no collected data declared while config.js switches on no service that collects any', { nothingCollected });
+    check(/<key>ITSAppUsesNonExemptEncryption<\/key>\s*<false\/>/.test(plist), 'iOS Info.plist: ITSAppUsesNonExemptEncryption is false (standard HTTPS only)');
+    check(!/<key>NSUserTrackingUsageDescription<\/key>/.test(plist), 'iOS Info.plist: no tracking permission text (no tracking)');
     check(!/android:screenOrientation=|android:resizeableActivity="false"|<uses-feature[^>]*android:required="true"|android\.hardware\.telephony"(?![^>]*required="false")/.test(manifest), 'Android manifest: tablets, foldables and Chromebooks are not shut out (no fixed orientation, resizable, no required hardware)');
   }
 

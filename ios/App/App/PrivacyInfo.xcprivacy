@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Pawprentice's privacy manifest (App Store requirement since May 2024). Bundled with the App target
+  (project.pbxproj, Resources). What it says and why: docs/store-review.md, "Privacy manifest and export compliance".
+
+  Tracking: none. No advertising identifier, no tracking SDK, no tracking domains.
+
+  Required-reason APIs: only what the app's own native code and the Capacitor plugins compiled into it use and do not
+  declare themselves. Capacitor itself (Capacitor, Cordova) ships its own, empty, manifest. RevenueCat (PurchasesHybridCommon)
+  and ion-ios-filesystem come from Swift packages that Xcode fetches at build time: their own manifests, if any, are
+  bundled with them and combined by Xcode. Check Xcode's privacy report (Product > Archive, then in Organizer right-click
+  the archive > Generate Privacy Report) before each submission.
+    - File timestamps, C617.1: @capacitor/filesystem (the native share sheet, nativeShare flag) reads the creation and
+      modification times of files inside the app's own container (its stat call).
+
+  Collected data (NSPrivacyCollectedDataTypes): empty, because as shipped (www/config.js, 1 January 2027) nothing
+  leaves the phone to be kept by us: no accounts (supabaseUrl empty), no in-app purchases (flags.payments false and no
+  RevenueCat keys), no AI helper (askUrl empty), no usage statistics or error reports (analytics false, posthogKey and
+  sentryDsn empty), no emails, no push. When any of those is switched on for a store build, add the matching entries
+  here AND in App Store Connect's App Privacy answers, from the table in docs/store-review.md (the same rows as the
+  business pack's privacy/apple-app-privacy.md, configurations A and B).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
