@@ -330,6 +330,12 @@ const capacitor = (o) => {
     const info = files.filter((f) => fs.existsSync(f)).map((f) => { const x = fs.readFileSync(f); return [x.readUInt32BE(16), x.readUInt32BE(20), x[25]]; });
     check(r.status === 0 && info.length === 6 && info.every((i) => i[0] === 1080 && i[1] === 1920 && i[2] === 2), 'screenshots: English and German, with captions, at exactly 1080 x 1920, no alpha; the puppy game mid-day with the puppy and the action bar', [r.stderr.slice(-400), info]);
     fs.rmSync(out, { recursive: true, force: true });
+    /* The action bar sticks to the bottom and draws over what is behind it: the script fails when it covers a room
+       button. The iPhone 6.5-inch picture with its caption band, where it once did, now places the room clear of it. */
+    check(/the action bar or the tab bar covers room buttons/.test(shotSrc) && /simLayout, "none"/.test(shotSrc), 'screenshots: a room button under the action bar (or off screen) in the puppy game fails the run');
+    const r65 = node(['scripts/store-screenshots.mjs', '--device', 'iphone-6.5', '--screens', 'trial', '--locale', 'en', '--captions', '--out', out]);
+    check(r65.status === 0 && fs.existsSync(path.join(out, 'en', 'iphone-6.5', '01-trial.png')), 'screenshots: iPhone 6.5-inch with captions, the puppy game with every room button clear of the action bar', (r65.stderr || '').slice(-400));
+    fs.rmSync(out, { recursive: true, force: true });
     /* Every caption fits the band (three lines at most: 65 characters, captionMax), and the script refuses one that does not. */
     check(cfg.captionMax === 65, 'screenshots: captions are limited to 65 characters (captionMax)');
     const cc = node(['scripts/store-screenshots.mjs', '--check-captions']);

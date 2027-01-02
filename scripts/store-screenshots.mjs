@@ -21,7 +21,7 @@
    written: exact size, no alpha channel, a caption of at most three lines. With --captions, captions longer than
    captionMax are refused before anything is taken. The trial screen ("play": "simMidDay") plays the realistic puppy
    game to just after noon on its first key day, in a phone of its own, so the puppy and the action bar are in the
-   picture. First-run tips are not in the pictures: the phone starts with the app's own marks for tips already seen
+   picture, with every room button on screen and none under the action bar (checked again as the picture is taken). First-run tips are not in the pictures: the phone starts with the app's own marks for tips already seen
    (screenshots.json "seen", put over the demo state), as for someone who has used the app a while, and every picture
    is checked for a tip left showing. The Google Play feature graphic is scripts/feature-graphic.mjs. */
 import fs from "fs";
@@ -124,30 +124,72 @@ async function simMidDay(page) {
   });
   if (got) return "the puppy game is not mid-day with the puppy awake: " + got;
   /* From the top of the screen (the game's clock and day in view); if that leaves the puppy or the action bar off
-     screen (a short phone), from the room instead. */
-  const seen = await page.evaluate(() => {
-    const top = () => { const v = document.querySelector("#view"); if (v) v.scrollTop = 0; window.scrollTo(0, 0); };
-    const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; };
-    /* the puppy as drawn: clipped by the room (overflow hidden), so a pose that reaches above the room's top edge (a
-       jump, a stretch) counts by what shows, not by its whole box (seen once on GitHub: German, Android phone) */
-    const pupShown = () => { const p = document.getElementById("sim-pup"), sc = document.getElementById("sim-scene"); if (!p || !sc) return false;
-      const a = p.getBoundingClientRect(), b = sc.getBoundingClientRect(); const top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
-      return a.width > 0 && bottom - top >= Math.min(40, a.height) && top >= 0 && bottom <= innerHeight + 1; };
-    const look = () => ({ pup: pupShown(), bar: inView(document.getElementById("sim-bar")), acts: document.querySelectorAll("#sim-bar [data-sim-act]").length });
-    top();
-    let s = look();
-    if (!(s.pup && s.bar)) { const st = document.getElementById("sim-status") || document.getElementById("sim-scene"); if (st) st.scrollIntoView({ block: "start" }); s = look(); }
-    if (!(s.pup && s.bar)) { const sc = document.getElementById("sim-scene"); if (sc) sc.scrollIntoView({ block: "start" }); s = look(); }
-    /* A screen under 560 px tall (a11y.css) keeps the bar in the page rather than stuck to the bottom: its end at the
-       bottom of the screen, with the room above it. */
-    const end = () => { const b = document.getElementById("sim-bar"); if (b) b.scrollIntoView({ block: "end" }); return look(); };
-    if (!(s.pup && s.bar)) s = end();
-    if (!(s.pup && s.bar)) { const r = (id) => { const e = document.getElementById(id); if (!e) return null; const b = e.getBoundingClientRect(); return [b.top, b.bottom, b.width].map(Math.round); };
-      s.at = { pup: r("sim-pup"), scene: r("sim-scene"), bar: r("sim-bar"), h: innerHeight }; }
-    return s;
-  });
+     screen (a short phone), from the status line, then from the room, then with the bar's end at the bottom. The room
+     buttons must also be on screen and clear of the bar, which sticks to the bottom of the screen and draws over what
+     is behind it (seen on the iPhone 6.5-inch picture with its caption band): when none of those places manages that,
+     the page scrolls on from each until the buttons sit just above the bar. */
+  const ok = (x) => x.pup && x.bar && x.clear;
+  let seen = null;
+  for (const at of ["top", "status", "scene", "end"]) { seen = await page.evaluate(simLayout, at); if (ok(seen)) break; }
+  if (!ok(seen)) for (const at of ["top", "status", "scene"]) {
+    seen = await page.evaluate(simLayout, at);
+    if (seen.pup && seen.bar) seen = await page.evaluate(simLayout, "rooms");
+    if (ok(seen)) break;
+  }
   if (!seen.pup || !seen.bar || !seen.acts) return "the puppy and the action bar are not both on screen " + JSON.stringify(seen);
+  if (!seen.clear) return "the action bar covers room buttons, or they are off screen " + JSON.stringify(seen);
   return "";
+}
+
+/* In the page: scrolls the puppy game for the picture ("top", "status", "scene", "end", "rooms", or "none" to only
+   look) and says what is on screen: the puppy (as drawn), the whole action bar and its buttons, and whether every
+   room button is on screen and clear of the bar and the tab bar (clear; covered and off list the ones that are not,
+   with the boxes in "at"). Evaluated by Playwright, so it takes only its argument. */
+function simLayout(at) {
+  const $ = (id) => document.getElementById(id);
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1; };
+  /* the puppy as drawn: clipped by the room (overflow hidden), so a pose that reaches above the room's top edge (a
+     jump, a stretch) counts by what shows, not by its whole box (seen once on GitHub: German, Android phone) */
+  const pupShown = () => { const p = $("sim-pup"), sc = $("sim-scene"); if (!p || !sc) return false;
+    const a = p.getBoundingClientRect(), b = sc.getBoundingClientRect(); const top = Math.max(a.top, b.top), bottom = Math.min(a.bottom, b.bottom);
+    return a.width > 0 && bottom - top >= Math.min(40, a.height) && top >= 0 && bottom <= innerHeight + 1; };
+  const rooms = () => [...document.querySelectorAll("#sim-rooms [data-sim-room]")];
+  /* what draws over the page: the action bar when it sticks to the bottom, and the tab bar */
+  const over = () => [$("sim-bar"), $("tabs")].filter((e) => e && e.getClientRects().length && /sticky|fixed/.test(getComputedStyle(e).position));
+  const hits = (a, b) => a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5 && a.right > b.left + 0.5 && a.left < b.right - 0.5;
+  const look = () => {
+    const rs = rooms(), obs = over().map((e) => e.getBoundingClientRect());
+    const covered = rs.filter((e) => obs.some((o) => hits(e.getBoundingClientRect(), o))).map((e) => e.dataset.simRoom);
+    const off = rs.filter((e) => !inView(e)).map((e) => e.dataset.simRoom);
+    const s = { pup: pupShown(), bar: inView($("sim-bar")), acts: document.querySelectorAll("#sim-bar [data-sim-act]").length, rooms: rs.length, clear: rs.length > 0 && !covered.length && !off.length, covered, off };
+    if (!(s.pup && s.bar && s.clear)) { const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return [b.top, b.bottom, b.width].map(Math.round); };
+      s.at = { pup: r($("sim-pup")), scene: r($("sim-scene")), rooms: r($("sim-rooms")), bar: r($("sim-bar")), tabs: r($("tabs")), h: innerHeight }; }
+    return s;
+  };
+  /* the box that scrolls the game: #view, or the page */
+  const scroller = () => { let b = $("sim-rooms"); while (b && b !== document.body && !(/(auto|scroll)/.test(getComputedStyle(b).overflowY) && b.scrollHeight > b.clientHeight)) b = b.parentElement;
+    return b && b !== document.body ? b : document.scrollingElement; };
+  if (at === "top") { const v = $("view"); if (v) v.scrollTop = 0; window.scrollTo(0, 0); }
+  else if (at === "status") { const st = $("sim-status") || $("sim-scene"); if (st) st.scrollIntoView({ block: "start" }); }
+  else if (at === "scene") { const sc = $("sim-scene"); if (sc) sc.scrollIntoView({ block: "start" }); }
+  /* A screen under 560 px tall (a11y.css) keeps the bar in the page rather than stuck to the bottom: its end at the
+     bottom of the screen, with the room above it. */
+  else if (at === "end") { const b = $("sim-bar"); if (b) b.scrollIntoView({ block: "end" }); }
+  /* the lowest room button just above the highest thing drawn over it (the bar keeps its place, the page moves up) */
+  else if (at === "rooms") {
+    const rs = rooms(), obs = over();
+    if (rs.length && obs.length) {
+      const low = Math.max(...rs.map((e) => e.getBoundingClientRect().bottom)), top = Math.min(...obs.map((e) => e.getBoundingClientRect().top));
+      const by = Math.ceil(low + 6 - top);
+      if (by > 0) {
+        const sc = scroller(); sc.scrollTop += by;
+        /* no line of the game's clock and day cut in half at the top of the screen: all of it scrolled away instead */
+        const st = $("sim-status"), edge = sc === document.scrollingElement ? 0 : sc.getBoundingClientRect().top;
+        if (st) { const r = st.getBoundingClientRect(); if (r.top < edge && r.bottom > edge) sc.scrollTop += Math.ceil(r.bottom - edge); }
+      }
+    }
+  }
+  return look();
 }
 
 /* PNG header: width, height, alpha. */
@@ -219,6 +261,9 @@ try {
         if (tips.length) problems.push(`${loc} ${d.id} ${s.id}: a first-run tip still shows (${[...new Set(tips)].join(", ")}): add its mark to screenshots.json "seen"`);
         await page.evaluate(async (keep) => { await document.fonts.ready; const t = document.getElementById("toast"); if (t) t.style.visibility = "hidden"; if (!keep) window.scrollTo(0, 0); }, !!s.play);
         await page.waitForTimeout(500);
+        /* The picture as taken: the action bar covers no room button (it sticks to the bottom and draws over them). */
+        if (s.play === "simMidDay") { const l = await page.evaluate(simLayout, "none");
+          if (!l.clear) problems.push(`${loc} ${d.id} ${s.id}: the action bar or the tab bar covers room buttons (${l.covered.join(", ") || "none"}), or they are off screen (${l.off.join(", ") || "none"}) ${JSON.stringify(l.at || {})}`); }
         const shot = await page.screenshot({ type: "png" });
         await page.close();
         if (own) await own.close();
