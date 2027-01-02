@@ -12,7 +12,9 @@
       German editions (390 px light), the admin console's tabs and the partner portal's tabs for each of the person's
       organisations (a rescue, a council, an examiner). On every screen: no uncaught error and no console
       error, no failed request (the stand-ins answer every call the app makes; a call they do not know is a failure,
-      so a new feature's calls get a stand-in answer here), no duplicate element id, exactly one h1, no card drawn
+      so a new feature's calls get a stand-in answer here), no connection to an outside host that the stand-ins did
+      not answer and no preconnect or prefetch link to one (tests/lib/outside-guard.js: the browser's proxy is a local
+      guard that answers nothing and lists what reaches it), no duplicate element id, exactly one h1, no card drawn
       twice (by two features, or by one feature on a second render), nothing wider than the screen, and axe
       (WCAG 2.2 AA, the allow-list in tests/lib/a11y-rules.js) with no violations. The Me screen, which now holds a
       card from many features, in sections (meGroups): its height as it opens, with every section closed (under 4
@@ -34,6 +36,7 @@ const PL = require('./lib/perf-load');
 const { TAGS, falsePositive } = require('./lib/a11y-rules');
 const ME = require('./lib/me');
 const PLAN = require('./lib/all-flags-plan');
+const OG = require('./lib/outside-guard');
 const [SHARD, SHARDS] = require('./lib/ci-shard').parseShard(process.env.ALLFLAGS_SHARD) || [1, 1];
 const ROOT = SI.WWW, APP = path.join(ROOT, 'js', 'app');
 const SHOTS = process.env.SHOTS || '';
@@ -49,6 +52,8 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
 });
 let URL = '';
+/* Every connection to an outside host goes through this guard, which answers none and lists them (tests/lib/outside-guard.js). */
+let guard = null;
 const FLAGS = SI.everyFlagOn();
 const errs = [], check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 900) : '')); else console.log('ok', m); };
 const SHELL = JSON.parse(/^const SHELL = (\[.*\]);$/m.exec(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'))[1]);
@@ -145,10 +150,16 @@ async function audit(p, ctxInfo, where) {
     const again = await p.evaluate(() => { TR.render(); return new Promise((res) => setTimeout(() => res([...(document.getElementById('view')).querySelectorAll('.card, section')].filter((c) => !c.parentElement.closest('.card, section') || c.parentElement === document.getElementById('view')).map((c) => { const h = c.querySelector('h2, h3, h4'); return (c.id ? '#' + c.id : '') + '|' + (h ? h.textContent.trim().replace(/\s+/g, ' ').replace(/\d+/g, '#') : ''); })), 150)); });
     if (JSON.stringify(again) !== JSON.stringify(r.cards)) errs.push(`FAIL ${label}: a second render draws different cards: ${JSON.stringify({ before: r.cards.filter((c) => !again.includes(c)), after: again.filter((c) => !r.cards.includes(c)) })}`);
   }
+  /* Nothing reaches an outside host by itself: no preconnect or prefetch link to one, and no connection the stand-ins
+     did not answer since the screen before (tests/lib/outside-guard.js; all of them are checked again at the end). */
+  const hints = await OG.outsideHints(p);
+  if (hints.length) errs.push(`FAIL ${label}: links that make the browser reach an outside host by itself: ${hints.join(', ')}`);
+  if (guard && guard.attempts.length > audit.attempts) { errs.push(`FAIL ${label}: connections to outside hosts the stand-ins did not answer, around this screen: ${guard.attempts.slice(audit.attempts).join(', ')}`); audit.attempts = guard.attempts.length; }
   await axe(p, label);
   if (SHOTS) await p.screenshot({ path: path.join(SHOTS, label.replace(/[^\w-]+/g, '_') + '.png') }).catch(() => {});
   return r;
 }
+audit.attempts = 0;
 async function axe(p, label) {
   const sig = await p.evaluate(() => { const s = location.pathname + '|' + document.documentElement.className + '|' + document.body.innerHTML.replace(/\d+/g, '#'); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; });
   if (axe.seen.has(sig)) return; axe.seen.add(sig);
@@ -400,7 +411,8 @@ async function load(b) {
 (async () => {
   if (SHARD === 1) staticChecks();
   await new Promise((r) => server.listen(0, r)); URL = `http://localhost:${server.address().port}/`;
-  const b = await chromium.launch();
+  guard = await OG.start();
+  const b = await chromium.launch(OG.launchOptions(guard));
   const run = QUICK ? PLAN.combos().slice(0, 1) : PLAN.shard(SHARD, SHARDS);
   if (SHARDS > 1) console.log(`part ${SHARD} of ${SHARDS}: ${run.map(PLAN.key).join('; ')}`);
   for (const o of run) {
@@ -423,7 +435,8 @@ async function load(b) {
     await ctx.close();
   }
   const perf = HOOKED || SHARD !== 1 ? { m: {}, over: [] } : await load(b);
-  await b.close(); server.close();
+  await b.close(); server.close(); await guard.close();
+  check(!guard.attempts.length, 'no connection to an outside host that the stand-ins did not answer, in any part of the run (PostHog and every other service included; tests/lib/outside-guard.js)', guard.attempts);
 
   /* ---------- 4. Every file fetched is in the offline list ---------- */
   const missing = [...report.served].filter((f) => !NOT_OFFLINE(f) && !SHELL.includes(f) && f !== 'index.html');

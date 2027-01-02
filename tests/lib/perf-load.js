@@ -6,6 +6,7 @@
    through the same throttled network); measureLoad(browser, url, save, { prepare }) loads the app once (prepare(ctx)
    can add routes, for stand-ins; viewport, mobile and cpu, the throttling rate, change the device: tests/perf.js's
    every-screen-size section) and returns the timings, bytes and files. */
+const { outsideHints } = require('./outside-guard');
 const http2 = require('http2'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
 const WWW_ROOT = path.join(__dirname, '..', '..', 'www');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -138,8 +139,10 @@ async function measureLoad(b, url, save, { prepare, viewport = { width: 390, hei
       waterfall: performance.getEntriesByType('resource').map((e) => [Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize, new URL(e.name).pathname.slice(1)]),
     };
   });
+  /* preconnect or prefetch links to another host, which a real browser would open by itself (tests/lib/outside-guard.js) */
+  const outside = await outsideHints(p);
   await ctx.close();
-  return Object.assign(r, idle, { pageErrs });
+  return Object.assign(r, idle, { pageErrs, outside });
 }
 
 /* One line per load, as tests/perf.js prints it. */

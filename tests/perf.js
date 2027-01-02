@@ -25,7 +25,13 @@
    PERF_NO_RETRY=1 fails the everything-on times on the first batch (no second batch; see below). */
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
-const { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, SCREEN_BUDGET, SCREEN_COURSE_BUDGET, SCREEN_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad } = require('./lib/perf-load');
+const { BUDGET, ALL_BUDGET, COURSE_BUDGET, COURSE_ALL_BUDGET, SCREEN_BUDGET, SCREEN_COURSE_BUDGET, SCREEN_ALL_BUDGET, WIDE_BUDGET, RESIZE_BUDGET, FRAME_BUDGET, describe, medians, startServer, measureLoad: measureOne } = require('./lib/perf-load');
+/* No page load reaches an outside host by itself: each is checked for preconnect and prefetch links to one, and the
+   browser's proxy is a local guard that answers nothing and lists every connection that reaches it, so one the
+   stand-ins did not answer fails the run (tests/lib/outside-guard.js). */
+const OG = require('./lib/outside-guard');
+const outsideLinks = new Set();
+const measureLoad = async (...a) => { const r = await measureOne(...a); for (const h of r.outside || []) outsideLinks.add(h); return r; };
 const SI = require('./lib/standins');
 const PORT = 5217;
 const RUNS = +process.env.PERF_RUNS || 3;
@@ -173,7 +179,8 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
 
 (async () => {
   const server = await startServer({ port: PORT }), URL = server.url;
-  const b = await chromium.launch();
+  const guard = await OG.start();
+  const b = await chromium.launch(OG.launchOptions(guard));
 
   /* A returning visitor's saved progress: the first run done, so the app opens on the Road. */
   let save;
@@ -485,7 +492,9 @@ const GATED = /^js\/app\/features\/(payments|partners|store|pilot|analytics)\/|^
     }
   }
 
-  await b.close();
+  await b.close(); await guard.close();
+  check(!guard.attempts.length, 'no connection to an outside host that the stand-ins did not answer, in any load (PostHog included)', guard.attempts);
+  check(!outsideLinks.size, 'no page load has a preconnect or prefetch link to an outside host', [...outsideLinks]);
   if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   console.log('perf: all checks passed');
 })().catch((e) => { console.error(e); process.exit(1); });
