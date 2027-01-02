@@ -251,8 +251,9 @@ const EXPECT = {
   bigtext: (s, p) => s.view === 'trial' && p.evaluate(() => { const bar = document.getElementById('sim-bar');
     /* the game's clock runs on: on a slow machine the bar can be a moment's or a walk's by now, with no More to fold
        into. Judge the bar that is showing: folded wherever it has a More, and never over about a quarter. */
-    const more = !!bar && !!bar.querySelector('[data-sim-act="more"]');
-    return document.documentElement.classList.contains('demo-bigtext') && parseFloat(getComputedStyle(document.documentElement).fontSize) === 24 && !!bar && (!more || !!bar.querySelector('.sim-acts.folded [data-sim-act="more"]')) && bar.getBoundingClientRect().height <= innerHeight * 0.27; }),
+    /* (a busy puppy leaves only More in the row, with nothing to fold: judged by size then) */
+    const acts = bar ? bar.querySelectorAll('.sim-acts [data-sim-act]').length : 0, more = !!bar && !!bar.querySelector('[data-sim-act="more"]');
+    return document.documentElement.classList.contains('demo-bigtext') && parseFloat(getComputedStyle(document.documentElement).fontSize) === 24 && !!bar && (!more || acts <= 2 || !!bar.querySelector('.sim-acts.folded [data-sim-act="more"]')) && bar.getBoundingClientRect().height <= innerHeight * 0.27; }),
   /* the AI helper's busy answer (503, code busy) shown in the app's own wording, in the app's language */
   askerror: (s, p) => s.view === 'learn' && p.evaluate(() => { const a = document.querySelector('#ask-box .alert'); return !!a && a.innerText.trim() === TR.t('ask.err_busy'); }),
   cohort: (s, p) => /\/partners\/$/.test(s.url) && p.evaluate(() => !!document.querySelector('.ptabs .tab[data-tab="cohort"][aria-current="page"]') && /18/.test(document.querySelector('main').innerText)),
