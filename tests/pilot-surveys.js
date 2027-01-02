@@ -174,6 +174,10 @@ const REPORT = { generated_at: T0, cohorts: [
     await p.context().close();
   }
   check(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8').includes('pilotSurveys: false') && /pilotSurveys: false/.test(fs.readFileSync(path.join(ROOT, 'js/app/core/flags.js'), 'utf8')), 'the flag ships off in config.js and flags.js');
+  /* The price questions ask about the current price (owner decision, 25 December 2026: $6.99 a month, $3 a month for a
+     second person; legal item P142), in every language, never the old one-off passes. */
+  check(['en', 'de', 'cy'].every((l) => /6[.,]99/.test(STR[l]['pilotsurveys.q.E8']) && /\b3\b/.test(STR[l]['pilotsurveys.q.E9']) && /6[.,]99/.test(STR[l]['pilotsurveys.opt.pick.learner']) && STR[l]['pilotsurveys.price_note']
+    && !['q.E8', 'q.E9', 'q.E10', 'opt.pick.learner', 'opt.pick.household'].some((k) => /£|15|25/.test(STR[l]['pilotsurveys.' + k]))), 'the price questions (E8 to E10) ask about $6.99 a month and $3 a month more in English, German and Welsh, with no old £ price');
   check(/pilotSurveys:\s*\{ off: true,\s*on: false \}/.test(fs.readFileSync(path.join(ROOT, 'js/app/core/remote-flags.js'), 'utf8')), 'the remote switches can only turn it off');
 
   /* ---------- 2. Offered only to pilot participants ---------- */
@@ -277,9 +281,10 @@ const REPORT = { generated_at: T0, cohorts: [
   const tabTo = (sel, max) => tabIn(p, sel, max);
   let kb = await tabTo('#psv-offer [data-act="psvopen"]');
   await p.keyboard.press('Enter'); await p.waitForSelector('#psv-form');
-  const steps = [];
+  const steps = [], priceShown = {};
   for (let i = 0; i < 14; i++) {
     const cur = await q(p); steps.push(cur.id + (cur.focus ? '' : ' (no focus)'));
+    if (/^E(8|9|10)$/.test(cur.id)) priceShown[cur.id] = await p.evaluate(() => { const n = document.getElementById('psv-price-note'), f = document.querySelector('#psv-form fieldset'); return !!n && !!n.getClientRects().length && f.getAttribute('aria-describedby') === 'psv-price-note' ? f.textContent.replace(/\s+/g, ' ') : ''; });
     if (!cur.focus) kb = false;
     const form = await p.evaluate(() => { const f = document.getElementById('psv-form'); return { radios: [...new Set([...f.querySelectorAll('input[type=radio]')].map((x) => x.name))], text: [...f.querySelectorAll('textarea')].map((x) => x.id) }; });
     if (cur.id === 'E7') { kb = kb && await tabTo('#psv-E7'); await p.keyboard.type('Crate before bed, ' + SECRET); }
@@ -291,6 +296,8 @@ const REPORT = { generated_at: T0, cohorts: [
     await p.keyboard.press('Enter'); await settle(p, 150);
   }
   await p.waitForSelector('#psv-thanks', { timeout: 3000 }).catch(() => {});
+  check(['E8', 'E9', 'E10'].every((k) => (priceShown[k] || '').includes(EN['pilotsurveys.price_note'])) && /\$6\.99 a month/.test(priceShown.E8) && /\$3 a month/.test(priceShown.E9) && /\$6\.99 a month/.test(priceShown.E10) && !/£/.test(Object.values(priceShown).join()),
+    'E8, E9 and E10 ask about the current price ($6.99 a month, $3 a month for a second person), each with "This is a question, not an offer"', priceShown);
   check(kb && await p.locator('#psv-thanks').count() === 1 && steps.join() === 'E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12,E13,E14', 'the 14-question exit survey can be done with the keyboard only, focus on each new question', steps);
   const ex = (await store(p)).exit;
   check(ex.done > 0 && ex.a.E8 === 'probably' && ex.a.E10 === 'learner' && ex.a.E14 === 'yes' && ex.a.E4 && ex.a.E4.lessons === 3 && ex.a.E6 && ex.a.E6.toilet === 3, 'Space picks, the arrows move the choice; the answers are kept', ex.a);

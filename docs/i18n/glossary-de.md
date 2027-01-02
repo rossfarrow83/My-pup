@@ -83,7 +83,7 @@ blue „L“, so the L is familiar in two of the three countries; the P is not f
 | breed matcher | Rassen-Check | |
 | certificate / buyer record / buyer profile | Zertifikat / Vorbereitungsbericht / Käuferprofil | |
 | Learner pass / Household pass | Lernpass / Haushaltspass | Kickstarter rewards and older text only, since December 2026. |
-| Monthly plan / Monthly plan + second person (payments, December 2026) | Monatsabo / Monatsabo + zweite Person | Draft, **needs native review**: „{price} im Monat“, „+{price} im Monat für eine zweite Person“, „Jederzeit kündbar“, the subscription waiver (`waiver_uk`, `waiver_eu`, `cancel_right_*`) and „Abo verwalten“ in `strings-payments.json`; also `strings-referrals.json` gift wording and the pilot survey's E8 and E9. |
+| Monthly plan / Monthly plan + second person (payments, December 2026) | Monatsabo / Monatsabo + zweite Person | Draft, **needs native review**: „{price} im Monat“, „+{price} im Monat für eine zweite Person“, „Jederzeit kündbar“, the subscription waiver (`waiver_uk`, `waiver_eu`, `cancel_right_*`) and „Abo verwalten“ in `strings-payments.json`; also `strings-referrals.json` gift wording and the pilot survey's E8 and E9, and E10's two plan options (legal item P142). |
 | Restore purchases | Käufe wiederherstellen | |
 | Withdraw from contract | Vertrag hier widerrufen | [confirm: legal], see below |
 | Confirm withdrawal here (the withdrawal function's second step) | Widerruf bestätigen | [confirm: legal] The German wording of Art. 11a's labels (Directive (EU) 2023/2673, as transposed in the BGB) must be checked by a German lawyer against the transposed text; `strings-withdrawal.json`, `docs/withdrawal.md`, P173 |
