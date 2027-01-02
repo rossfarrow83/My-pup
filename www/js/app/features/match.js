@@ -58,7 +58,7 @@ export function vMatch() {
     <p class="note">${t("match.breed_tells_you_about_size")}</p>${kids}
     <div class="stack">${res.map((r) => `<div class="card"><div class="row"><div class="puppy" style="width:64px">${puppy(r.b, "happy")}</div><div class="grow"><h3>${esc(r.b.name)}</h3><span class="chip ${r.tier === 0 ? "good" : r.tier === 2 ? "warn" : ""}">${TIERS[r.tier]}</span> ${r.b.health >= 4 ? `<span class="chip warn">${t("match.higher_health_risk")}</span>` : ""}</div></div>
       <p class="small">${esc(r.b.note)}</p>${r.reasons.length ? `<p class="small"><b>${t("match.watch_out")}</b> ${r.reasons.map(esc).join(". ")}.</p>` : ""}
-      <p class="small">${t("match.illustrative_running_cost_about_a", { cost: money(r.cost) })}</p>
+      <p class="small">${t("match.illustrative_running_cost_about_a", { cost: pounds(Math.round(r.cost)) })}</p>
       <button class="btn ${S.breed === r.b.id ? "ghost" : ""}" data-pick="${r.b.id}">${S.breed === r.b.id ? t("match.chosen") : t("match.try_this_breed")}</button></div>`).join("")}</div>
     <button class="btn ghost" data-act="mredo">${t("match.answer_the_questions_again")}</button>`;
 }

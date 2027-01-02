@@ -287,9 +287,10 @@ function renderPage({ page, C, U, strings, F, money, plans, images, brand, confi
       if (k in F) { usedFigures.add(k); return F[k][0]; }
       throw new Error(`site-pages: site.json ${id} has an unknown placeholder {${k}}`);
     });
-    return esc(text).replace(/\[([^\]]+)\]\((\w+)\)/g, (m, t, k) => `<a href="${href(k)}">${t}</a>`);
+    /* "P-plate" never breaks after its hyphen (a word joiner, as the app's tie() in core/content.js does). */
+    return esc(text).replace(/\[([^\]]+)\]\((\w+)\)/g, (m, t, k) => `<a href="${href(k)}">${t}</a>`).replace(/(^|[^\p{L}])([LPD])-(?=\p{L})/gu, "$1$2-\u2060");
   };
-  const plain = (id, vars) => w(id, vars).replace(/<[^>]+>/g, "");
+  const plain = (id, vars) => w(id, vars).replace(/<[^>]+>/g, "").replace(/\u2060/g, "");
   const lessonTitle = (n) => { const l = C.lessons.items.find((x) => x.n === n); return esc(unit("lessons/" + l.id).item.title); };
   const soon = `<span class="chip soon">${w("coming-soon")}</span>`;
   const notFinal = `<span class="chip">${w("not-final")}</span>`;
@@ -338,7 +339,7 @@ ${art}
     const ICONS = {
       paw: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18" cy="10" rx="2.2" ry="2.8"/><path d="M12 11.5c3 0 5.5 3.6 5.5 6 0 2-1.6 3-3.2 3-1 0-1.5-.6-2.3-.6s-1.3.6-2.3.6c-1.6 0-3.2-1-3.2-3 0-2.4 2.5-6 5.5-6Z"/></svg>`,
       heart: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10Z"/></svg>`,
-      plate: `<svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 7.5h2.6v6.4h4.2v2.6H9Z"/></svg>`
+      plate: `<svg viewBox="3 5 60 60" width="38" height="38" focusable="false">${markInner(brand, "P")}</svg>`   /* the brand's own P-plate: the card is about earning it */
     };
     blocks.push(section("why", w("why-heading"), `<ul class="why">${why(1, ICONS.paw)}${why(2, ICONS.heart)}${why(3, ICONS.plate)}</ul>`, " why-band"));
     blocks.push(section("steps", w("steps-heading"), `<ol class="steps">

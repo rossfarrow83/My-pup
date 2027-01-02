@@ -803,14 +803,14 @@
     },
     {
       "id": "trust-review-title",
-      "text": "In fachlicher Prüfung",
+      "text": "Fachliche Prüfung vor dem Start",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "trust-review-text",
-      "text": "Tierärzt:innen, Fachleute für Tierverhalten und eine Juristin oder ein Jurist prüfen den Kurs vor dem Start. Bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine Organisation empfiehlt {brand}.",
+      "text": "Vor dem Start werden eine Tierärztin oder ein Tierarzt, eine Fachperson für Tierverhalten und eine Juristin oder ein Jurist den Kurs prüfen. Bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine Organisation empfiehlt {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -908,7 +908,7 @@
     },
     {
       "id": "health-note",
-      "text": "Gesundheitsinformationen im Kurs sind allgemeine Informationen. Sie werden von Tierärzt:innen geprüft und ersetzen nicht deine eigene Tierarztpraxis.",
+      "text": "Gesundheitsinformationen im Kurs sind allgemeine Informationen. Eine Tierärztin oder ein Tierarzt wird sie vor dem Start prüfen. Sie ersetzen nicht deine eigene Tierarztpraxis.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "a-vets",
-      "text": "Er wird gerade geprüft. Tierärzt:innen, Fachleute für Tierverhalten und eine Juristin oder ein Jurist prüfen den Kurs vor dem Start, und bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine tierärztliche Organisation empfiehlt {brand}. Es sind allgemeine Informationen, keine tierärztliche Beratung: Wenn du dir Sorgen um ein Tier machst, ruf eine Tierarztpraxis an.",
+      "text": "Noch nicht. Vor dem Start werden eine Tierärztin oder ein Tierarzt, eine Fachperson für Tierverhalten und eine Juristin oder ein Jurist den Kurs prüfen, und bis ein Teil freigegeben ist, ist er als Entwurf markiert. Keine Tierärztin, kein Tierarzt und keine tierärztliche Organisation empfiehlt {brand}. Es sind allgemeine Informationen, keine tierärztliche Beratung: Wenn du dir Sorgen um ein Tier machst, ruf eine Tierarztpraxis an.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

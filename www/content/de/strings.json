@@ -760,7 +760,7 @@
   "test.view.seconds_in_a_living_room": "{hz} Sekunden in einem Wohnzimmer, Tempo: {v1}. Bestanden ab 5 Punkten.",
   "test.view.reading_your_dog": "Deinen Hund lesen",
   "test.view.three_short_scenes_step_in": "Drei kurze Szenen. Greif beim ersten Warnzeichen ein: 5 Punkte für das erste Zeichen, weniger, je länger du wartest. Bestanden mit {RD_PASS} von {RD_MAX}.",
-  "test.view.the_full_version_uses_filmed": "Die fertige Version nutzt gefilmte Szenen mit echten Hunden.",
+  "test.view.the_full_version_uses_filmed": "Vorerst gezeichnete Szenen. Wir planen gefilmte Szenen mit echten Hunden.",
   "test.view.practice_first": "Erst üben",
   "test.view.every_question_is_public_with": "Alle Fragen sind öffentlich, mit erklärter Antwort. Üben zählt nicht für dein Ergebnis.",
   "test.view.of_4": "{right} von {length}",

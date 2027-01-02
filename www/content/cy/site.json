@@ -803,14 +803,14 @@
     },
     {
       "id": "trust-review-title",
-      "text": "Yn cael ei adolygu gan arbenigwyr",
+      "text": "Adolygiad arbenigol cyn y lansiad",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "trust-review-text",
-      "text": "Mae milfeddygon, ymddygiadwyr anifeiliaid a chyfreithiwr yn gwirio’r cwrs cyn y lansiad. Hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad yn cymeradwyo {brand}.",
+      "text": "Bydd milfeddyg, ymddygiadwr anifeiliaid a chyfreithiwr yn gwirio’r cwrs cyn y lansiad. Hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad yn cymeradwyo {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -908,7 +908,7 @@
     },
     {
       "id": "health-note",
-      "text": "Gwybodaeth gyffredinol yw’r wybodaeth iechyd yn y cwrs. Mae milfeddygon yn ei hadolygu, ac nid yw’n cymryd lle eich milfeddyg eich hun.",
+      "text": "Gwybodaeth gyffredinol yw’r wybodaeth iechyd yn y cwrs. Bydd milfeddyg yn ei hadolygu cyn y lansiad. Nid yw’n cymryd lle eich milfeddyg eich hun.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "a-vets",
-      "text": "Mae’n cael ei wirio. Mae milfeddygon, ymddygiadwyr anifeiliaid a chyfreithiwr yn adolygu’r cwrs cyn y lansiad, a hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad milfeddygol yn cymeradwyo {brand}. Gwybodaeth gyffredinol yw hi, nid cyngor milfeddygol: os ydych chi’n poeni am anifail, ffoniwch filfeddyg.",
+      "text": "Ddim eto. Bydd milfeddyg, ymddygiadwr anifeiliaid a chyfreithiwr yn gwirio’r cwrs cyn y lansiad, a hyd nes y caiff eitem ei chymeradwyo, mae wedi’i marcio’n ddrafft. Does dim milfeddyg na sefydliad milfeddygol yn cymeradwyo {brand}. Gwybodaeth gyffredinol yw hi, nid cyngor milfeddygol: os ydych chi’n poeni am anifail, ffoniwch filfeddyg.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""

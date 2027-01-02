@@ -760,7 +760,7 @@
   "test.view.seconds_in_a_living_room": "{hz} seconds in a living room at {v1} speed. Pass with a score of 5 or more.",
   "test.view.reading_your_dog": "Reading your dog",
   "test.view.three_short_scenes_step_in": "Three short scenes. Step in at the first warning sign: 5 points for the first sign, fewer the longer you wait. Pass with {RD_PASS} of {RD_MAX}.",
-  "test.view.the_full_version_uses_filmed": "The full version uses filmed clips of real dogs.",
+  "test.view.the_full_version_uses_filmed": "Drawn scenes for now. We plan to add filmed clips of real dogs.",
   "test.view.practice_first": "Practice first",
   "test.view.every_question_is_public_with": "Every question is public, with the answer explained. Practice does not count towards your result.",
   "test.view.of_4": "{right} of {length}",

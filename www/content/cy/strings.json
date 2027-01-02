@@ -848,7 +848,7 @@
   "test.view.seconds_in_a_living_room": "{hz} eiliad mewn ystafell fyw ar gyflymder {v1}. Pasiwch gyda sgôr o 5 neu fwy.",
   "test.view.reading_your_dog": "Deall eich ci",
   "test.view.three_short_scenes_step_in": "Tair golygfa fer. Ymyrrwch ar yr arwydd rhybudd cyntaf: 5 pwynt am yr arwydd cyntaf, llai po hiraf y byddwch chi’n aros. Pasiwch gyda {RD_PASS} o {RD_MAX}.",
-  "test.view.the_full_version_uses_filmed": "Mae’r fersiwn lawn yn defnyddio clipiau wedi’u ffilmio o gŵn go iawn.",
+  "test.view.the_full_version_uses_filmed": "Golygfeydd wedi’u darlunio am y tro. Rydyn ni’n bwriadu ychwanegu clipiau wedi’u ffilmio o gŵn go iawn.",
   "test.view.practice_first": "Ymarfer yn gyntaf",
   "test.view.every_question_is_public_with": "Mae pob cwestiwn yn gyhoeddus, gyda’r ateb wedi’i esbonio. Dydy ymarfer ddim yn cyfrif tuag at eich canlyniad.",
   "test.view.of_4": "{right} o {length}",

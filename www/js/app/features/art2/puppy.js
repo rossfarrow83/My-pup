@@ -19,8 +19,9 @@ import { useArt } from "../pupanim/art.js";
 import { PuppyRig, puppyBody, puppySvg } from "../pupanim/rig.js";
 import { CSS as PR_CSS } from "../pupanim/style.js";
 import { POSE_CLIP } from "../pupanim/states.js";
+import { BREEDS } from "../match.js";
 import { dogBody, setPuppyArt, setPuppyRig } from "../puppy/drawing.js";
-import { pupDog, pupWeeks } from "../puppy/growth.js";
+import { LOOKS, pupDog, pupWeeks } from "../puppy/growth.js";
 import ART2 from "./puppy-art.js";
 import { face, FACE_MOODS } from "./face.js";
 import { Art2Rig, onMove, route } from "./motion.js";
@@ -45,6 +46,14 @@ setPuppyArt({ face, body, card });
 /* The Road is drawn before this loads: swap its puppy in place (the button and its focus stay). */
 const road = $(".road-pup");
 if (road && S.view === "road") road.innerHTML = dogBody(pupDog(), pupWeeks() >= 14 ? "sit" : "stand");
+
+/* The first run's first screen (features/onboarding2) is drawn before this loads too, so the first puppy a new visitor
+   met was the old drawing: swap the big one and the four looks in place (the buttons, focus and labels stay). */
+const hello = $("#ob2-pup");
+if (hello && S.view === "intro") {
+  hello.innerHTML = dogBody(pupDog(), "sit");
+  for (const b of document.querySelectorAll("[data-ob2look]")) { const lk = LOOKS[+b.dataset.ob2look]; if (lk) b.innerHTML = dogBody(Object.assign({}, BREEDS[0], lk, { label: lk.name }), "sit"); }
+}
 
 /* The Puppy tab's puppy and the hour-by-hour trial's are rebuilt after a trick, a tap or a new hour: they stay alive
    (breathing, blinking: not held still) and move from their last pose to the new one. */

@@ -803,14 +803,14 @@
     },
     {
       "id": "trust-review-title",
-      "text": "In expert review",
+      "text": "Expert review before launch",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
     },
     {
       "id": "trust-review-text",
-      "text": "Vets, animal behaviourists and a lawyer are checking the course before launch. Until an item is approved it is marked as a draft. No vet or organisation endorses {brand}.",
+      "text": "A vet, an animal behaviourist and a lawyer will check the course before launch. Until an item is approved it is marked as a draft. No vet or organisation endorses {brand}.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -908,7 +908,7 @@
     },
     {
       "id": "health-note",
-      "text": "Health information in the course is general information. It is being reviewed by vets and is not a substitute for your own vet.",
+      "text": "Health information in the course is general information. A vet will review it before launch. It is not a substitute for your own vet.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "a-vets",
-      "text": "It is being checked. Vets, animal behaviourists and a lawyer are reviewing the course before launch, and until an item is approved it is marked as a draft. No vet or veterinary organisation endorses {brand}. It is general information, not veterinary advice: if you are worried about an animal, phone a vet.",
+      "text": "Not yet. A vet, an animal behaviourist and a lawyer will check the course before launch, and until an item is approved it is marked as a draft. No vet or veterinary organisation endorses {brand}. It is general information, not veterinary advice: if you are worried about an animal, phone a vet.",
       "status": "draft",
       "reviewer": "",
       "reviewedAt": ""
