@@ -29,6 +29,7 @@ export const replayLoaded = simLoaded.then((ok) => (!ok ? false : import("./view
 }))).catch((e) => { console.warn("Pawprentice: the replay could not be loaded", e); return false; }).then((ok) => {
   const was = waiting; waiting = false;
   if (S && S.view === "simReplay" && (ok || was) && window.TR && window.TR.interactive) render();
+  else if (ok) wayIn();
   return ok;
 });
 
@@ -52,12 +53,18 @@ onAfterRender(() => {
   if (!V) return;
   if (S.view === "simReplay") { V.mount(); return; }
   V.unmount();
-  const st = S.sim;
-  if (S.view !== "trial" || !st) return;
+  wayIn();
+}, 520);
+
+/* The way in from the summary and the result. Also run once when the screen's module arrives, in case the day ended
+   before it had loaded (a slow connection): nothing else would draw the card until the next change of screen. */
+function wayIn() {
+  const st = S && S.sim;
+  if (!V || !st || S.view !== "trial") return;
   if (st.phase === "debrief" && st.mode !== "live" && !st.liveDebrief) V.debriefEntry();
   else if (st.phase === "planner") setTimeout(() => { try { V.recordDay(); } catch (e) { /* kept for the next day */ } }, 0);
   else if (st.phase === "result") V.resultEntry();
-}, 520);
+}
 
 /* For the tests and the console: TR.replay (one name, so nothing here shadows another module's export). */
 export const replay = { loaded: () => !!V };

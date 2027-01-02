@@ -42,11 +42,14 @@ const SHAMING_RE = /\b(fail|failed|wrong|bad|mistake|poor|should have|you didn)/
   const check = (c, m, extra) => { if (!c) errs.push('FAIL ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra).slice(0, 600) : '')); else console.log('ok', m); };
   const R = await import(path.join(__dirname, '..', 'www/js/app/features/replay/record.js'));
 
-  const mk = async ({ flags = { replay: true }, viewport = { width: 390, height: 844 }, reducedMotion = 'no-preference', colorScheme = 'light' } = {}) => {
+  const mk = async ({ flags = { replay: true }, viewport = { width: 390, height: 844 }, hold = '', reducedMotion = 'no-preference', colorScheme = 'light' } = {}) => {
     const ctx = await b.newContext({ viewport, timezoneId: 'Europe/London', locale: 'en-GB', reducedMotion, colorScheme, serviceWorkers: 'block' });
     await ctx.addInitScript((s) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('trialrun.v1', JSON.stringify(s)); } }, SAVE);
     await ctx.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: CONFIG + `\nObject.assign(window.TR_CONFIG.flags, ${JSON.stringify(Object.assign({ sim2: true, art2: false }, flags))});` }));
+    let release = () => {}; const held = new Promise((r) => { release = r; });
+    if (hold) await ctx.route(hold, async (r) => { await held; await r.continue(); });
     const p = await ctx.newPage(); require('./lib/ready')(p);
+    p.release = release;
     p.log = []; p.asked = [];
     p.on('request', (r) => p.asked.push(r.url()));
     p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/Service Worker registration blocked|fonts|net::/.test(m.text())) p.log.push(m.type() + ': ' + m.text()); });
@@ -278,6 +281,18 @@ const SHAMING_RE = /\b(fail|failed|wrong|bad|mistake|poor|should have|you didn)/
       check(got === '#card=' + why, 'the "Why?" link opens that exact card', [got, why]);
     }
     noErrors(p, 'adaptive on');
+    await ctx.close();
+  }
+
+  /* ---------- 7b. A slow connection: the day ends before the replay's screen has loaded ---------- */
+  {
+    const { ctx, p } = await mk({ hold: '**/features/replay/view.js*' });
+    await playDay(p);
+    check(await p.locator('#rp-entry').count() === 0, 'replay still loading: the summary has no replay card yet');
+    await p.release();
+    await openReplay(p);
+    check(await p.locator('#rp-list [data-rp-row]').count() > 0, 'the card arrives once the replay has loaded, without leaving the summary');
+    noErrors(p, 'replay loaded late');
     await ctx.close();
   }
 
