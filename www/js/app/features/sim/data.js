@@ -18,13 +18,17 @@ const values = (items) => { const m = Object.create(null); for (const it of item
 
 const cache = new WeakMap();
 
+/* A copy without the source codes the content keeps for its reviewers, such as " (S61, S63)" or " (S45-S49)": the
+   player never sees them, in any language. The raw data, the JSON and the review packs keep them. */
+const readable = (x) => JSON.parse(JSON.stringify(x).replace(/ \(S\d[^()"]*\)/g, ""));
+
 /* raw: { ages: <ages.json>, needs: <needs.json>, ... } keyed by file name. */
 export function prepareData(raw) {
   if (raw && raw.__prepared) return raw;
   if (cache.has(raw)) return cache.get(raw);
   const missing = DATA_FILES.filter((f) => !raw[f]);
   if (missing.length) throw new Error("Sim data missing: " + missing.join(", "));
-  const ev = raw.events, bl = raw.bodylang;
+  const ev = readable(raw.events), bl = raw.bodylang;
   const D = {
     __prepared: true,
     raw,
@@ -77,7 +81,7 @@ export function prepareData(raw) {
     visitorStyles: byId(raw.world.visitorStyles),
     sourceIds: new Set(raw.sources.items.map((s) => s.id))
   };
-  prepareScenarios(D, raw.scenarios);
+  prepareScenarios(D, readable(raw.scenarios));
   if (raw.species) { D.species = raw.species; D.rules = speciesRules(raw.species.id); }
   cache.set(raw, D);
   return D;

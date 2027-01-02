@@ -107,3 +107,27 @@ test("every decision option has a grade from the rubric", () => {
     for (const o of c.card.options) assert.ok(["best", "good", "poor", "harmful"].includes(o.grade), c.id + "." + o.id);
   }
 });
+
+test("the advice a player reads never shows source codes such as (S61, S63)", async () => {
+  const { prepareData, localiseSimData, overlaySimText, addScenarioPack, SIM_TEXT_FILES } = await import("../../www/js/app/features/sim/data.js");
+  const { SIM_DATA } = await import("../../www/js/app/features/sim/defaults.generated.js");
+  const fsm = await import("node:fs");
+  const read = (p) => JSON.parse(fsm.readFileSync(new URL("../../www/content/" + p, import.meta.url), "utf8"));
+  for (const loc of ["en", "de", "cy"]) {
+    let raw = SIM_DATA;
+    if (loc !== "en") { const text = {}; for (const f of SIM_TEXT_FILES) text[f] = read(`${loc}/sim/${f}.json`); raw = localiseSimData(raw, text); }
+    for (const n of ["", "2", "3"]) {
+      const en = read(`en/lifeevents/scenarios${n}.json`);
+      raw = addScenarioPack(raw, loc === "en" ? en : overlaySimText(en, read(`${loc}/lifeevents/scenarios${n}.json`)));
+    }
+    const D = prepareData(raw), seen = [];
+    const walk = (o, k) => {
+      if (typeof o === "string") { if ((k === "why" || k === "debrief" || k === "text") && /\bS\d+[a-z]?\b/.test(o)) seen.push(o); }
+      else if (Array.isArray(o)) o.forEach((x) => walk(x, k));
+      else if (o && typeof o === "object") for (const key of Object.keys(o)) walk(o[key], key);
+    };
+    for (const part of [D.cards, D.emergent, D.conditions, D.scenarioList, D.carryList, D.hazards, D.phoneVet]) walk(part, "");
+    assert.deepEqual(seen, [], loc);
+    assert.ok(/\(S\d+/.test(JSON.stringify(raw.events)), "the raw data keeps its codes for reviewers");
+  }
+});
